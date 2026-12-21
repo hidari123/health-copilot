@@ -45,7 +45,7 @@ export function InfoTip({ text, label, align = 'left', className = '' }: InfoTip
         onMouseEnter={() => setOpen(true)}
         aria-expanded={open}
         aria-describedby={open ? tipId : undefined}
-        className="hc-focus inline-flex items-center gap-1 rounded-[6px] px-1 py-0.5 text-ink-muted transition hover:text-hc-brand"
+        className="hc-focus inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-[6px] px-1 py-0.5 text-ink-muted transition hover:text-hc-brand"
       >
         <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
         {label != null && <span className="text-[0.8125rem]">{label}</span>}
