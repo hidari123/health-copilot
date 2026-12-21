@@ -132,7 +132,7 @@ export function computeDualTrackScore(input: ConsistencyScoringInput): DualTrack
   // 4. 计算核心骨架分 S_base（严格仅依赖车端基础 3 项体征）
   // 4.1 心血管稳态分 (0~100, 权重 0.45)
   const absHrDelta = Math.abs(hrDeltaPct ?? 0);
-  let cardioScore = 96;
+  let cardioScore: number;
   if (absHrDelta <= 4) {
     cardioScore = 96 - absHrDelta * 0.8;
   } else if (absHrDelta <= 10) {
@@ -144,7 +144,7 @@ export function computeDualTrackScore(input: ConsistencyScoringInput): DualTrack
 
   // 4.2 自主神经与同向恢复分 (0~100, 权重 0.35)
   const rmssdDrop = rmssdDeltaPct !== null ? Math.max(0, -rmssdDeltaPct) : 0;
-  let autonomicScore = 92;
+  let autonomicScore: number;
   if (recoveryDirection === 'improving') {
     autonomicScore = Math.min(98, 93 + Math.min(5, (rmssdDeltaPct ?? 0) * 0.2));
   } else if (rmssdDrop <= 8) {

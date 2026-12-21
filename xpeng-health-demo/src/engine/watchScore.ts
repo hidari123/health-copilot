@@ -255,7 +255,7 @@ export function buildPersonScore(person: WatchPersonReport): PersonScore {
   const countedDims = dims.filter((d) => d.counted).length;
 
   let total: number | null = null;
-  let totalReason = '';
+  let totalReason: string;
   if (person.grade === 'insufficient') {
     totalReason = '本周期可判定维度有限，不给总分，只给维度覆盖度';
   } else if (countedWeight < MIN_WEIGHT_FOR_TOTAL) {

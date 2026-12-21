@@ -269,7 +269,7 @@ export function synthesizeRespiration(
   let coSecEstimate = 0;
   if (rrStart != null && hrStart != null) {
     let runStart: number | null = null;
-    let runEnd = 0;
+    let runEnd: number;
     for (const p of merged) {
       const hit =
         p.hr !== null && p.rr !== null && p.hr > hrStart * 1.1 && p.rr > rrStart * 1.1;

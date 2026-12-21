@@ -213,7 +213,7 @@ export function processSignals(rawSignals: SignalPoint[]): ProcessedSignalResult
     if (hrFrozenSecSet.has(pt.sec)) frozenChannel.push('HR');
 
     const isFrozen = frozenChannel.length > 0;
-    let sqi = 0.95;
+    let sqi: number;
     if (isEmpty) {
       sqi = 0;
     } else if (isColdStart) {
