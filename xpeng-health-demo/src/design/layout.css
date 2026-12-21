@@ -12,15 +12,23 @@
 
 /* 设备框内容区：声明为查询容器 */
 .hc-frame-body,
-.hc-content {
+.hc-content,
+.hc-page {
   container-type: inline-size;
   container-name: hc;
+}
+
+/* 设备屏幕整体（包含 app-bar / 内容区 / 底部 tab）。
+   触控目标与栅格都按这个容器的宽度判定 —— 它才是「用户看到的屏幕」。 */
+.hc-screen {
+  container-type: inline-size;
+  container-name: hcscreen;
 }
 
 /* 页面内容主区 */
 .hc-page {
   container-type: inline-size;
-  container-name: hcpage;
+  container-name: hc;
 }
 
 /* ── 响应式表格 ──────────────────────────────────────────────────
@@ -51,7 +59,8 @@
 }
 
 .hc-rt-card-title {
-  font-size: 0.9375rem;
+  /* 1.125rem = 车机 18px（随 --fs-device 缩放，手机 14.4px） */
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--cockpit-text);
   margin-bottom: 6px;
@@ -70,12 +79,13 @@
 }
 
 .hc-rt-card-row dt {
-  font-size: 0.8125rem;
+  /* 1.125rem = 车机 18px（手机 14.4px） */
+  font-size: 1.125rem;
   color: var(--cockpit-muted);
 }
 
 .hc-rt-card-row dd {
-  font-size: 0.8125rem;
+  font-size: 1.125rem;
   color: var(--cockpit-soft);
   margin: 0;
   min-width: 0;
@@ -168,7 +178,16 @@
 }
 
 /* ── 触控目标下限 ───────────────────────────────────────────────
-   车机 56px、手机 44px。用 CSS 约束而非逐个改，避免漏。 */
+   车机 56px、手机 44px。用 CSS 约束而非逐个改，避免漏。
+
+   ⚠️ 必须用**容器查询**而不是媒体查询：
+   设备框内容只有 386px 宽，但媒体查询看的是浏览器窗口宽度。
+   在 1911px 的桌面窗口里看手机框时，媒体查询会误判成宽屏，
+   触控目标约束就完全不生效 —— 这正是之前 min-h 失效的原因。
+
+   手机视口下所有按钮/链接至少 44px 高：
+   实测字号缩放后文字按钮只有 27–28px 高，手指点不中。
+   宽度不强制 —— 窄按钮（41×20 的「看明细」）拉宽会挤布局，只保证高度可点。 */
 .hc-touch-target {
   min-height: 44px;
   min-width: 44px;
@@ -182,13 +201,30 @@
   }
 }
 
-/* 手机视口下的通用可点击元素下限。
-   只对「图标型」按钮生效 —— 文字型按钮由 padding 自然撑到够高，
-   强行 min-width 会把长文案按钮拉变形。 */
-@media (max-width: 767px) {
+/* 手机容器（<520px）：按容器宽度而非窗口宽度判定。
+   用 .hc-screen（整个手机屏，含 app-bar 与底部 tab）。 */
+@container hcscreen (max-width: 519px) {
+  /* 文字型按钮：保证高度可点（不强制宽度，避免撑破布局） */
+  button,
+  a,
+  [role='button'] {
+    min-height: 44px;
+  }
+
+  /* 图标型按钮：宽高都要够，手指点得准 */
   button[data-hc-icon],
   a[data-hc-icon],
   [role='button'][data-hc-icon] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* 设备框**外部**的演示工具栏（PresenterBar）。
+   它不在设备屏内，用媒体查询按真实窗口宽度判定 ——
+   真机上整个窗口就是手机屏，窗口宽度 = 屏宽度，判定成立。 */
+@media (max-width: 767px) {
+  .hc-outer-toolbar button[data-hc-icon] {
     min-height: 44px;
     min-width: 44px;
   }
@@ -203,4 +239,27 @@
   white-space: normal;
   overflow-wrap: anywhere;
   line-height: 1.55;
+}
+
+/* ── Tooltip：口径说明浮层 ───────────────────────────────────────
+   触发器是 button，Esc 可关，焦点移出自动关。 */
+.hc-tip {
+  animation: hc-tip-in 0.12s ease-out;
+}
+
+@keyframes hc-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-tip {
+    animation: none;
+  }
 }

@@ -753,6 +753,8 @@ export function VoiceChatPage({
               type="button"
               onClick={handleToggleVoice}
               title="座舱语音输入（优先浏览器普通话识别，不支持时自动切换口语案例）"
+              aria-label={isListening ? '停止语音输入' : '开始语音输入'}
+              data-hc-icon
               className={`rounded-xl border p-2.5 transition ${
                 isListening
                   ? 'animate-pulse border-red-400 bg-red-50 text-red-600'

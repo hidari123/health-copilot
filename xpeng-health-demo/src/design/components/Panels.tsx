@@ -232,7 +232,7 @@ export function ActionBar({ text, actions, secondary }: ActionBarProps) {
             key={a.key}
             type="button"
             onClick={a.onClick}
-            className="hc-focus inline-flex h-9 items-center gap-1.5 rounded-pill bg-hc-brand px-4 text-sm font-semibold text-white transition hover:bg-hc-brand-deep"
+            className="hc-focus inline-flex h-9 items-center gap-1.5 rounded-pill bg-hc-brand px-4 text-sm font-semibold text-white transition hover:bg-[var(--cockpit-brand-deep)]"
           >
             {a.label}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

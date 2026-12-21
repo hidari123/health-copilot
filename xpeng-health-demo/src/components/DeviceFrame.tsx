@@ -407,7 +407,7 @@ export function DeviceFrame({
             className="absolute left-1/2 top-1/2 rounded-[44px] bg-slate-900 p-[8px] shadow-2xl ring-1 ring-slate-800"
           >
             <div
-              className={`relative flex h-full w-full flex-col overflow-hidden rounded-[36px] transition-colors ${
+              className={`hc-screen relative flex h-full w-full flex-col overflow-hidden rounded-[36px] transition-colors ${
                 isDark ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
               }`}
             >
@@ -560,7 +560,7 @@ export function DeviceFrame({
           className="absolute left-1/2 top-1/2 rounded-[24px] bg-slate-900 p-[6px] shadow-2xl ring-1 ring-slate-800"
         >
           <div
-            className={`relative flex h-full w-full flex-col overflow-hidden rounded-[18px] transition-colors ${
+            className={`hc-screen relative flex h-full w-full flex-col overflow-hidden rounded-[18px] transition-colors ${
               isDark ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
             }`}
           >

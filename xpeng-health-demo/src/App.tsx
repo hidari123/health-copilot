@@ -228,11 +228,12 @@ export default function App() {
   }, [fontScale]);
 
   // 设备字号系数：车机与手机用两套字号阶梯。
-  // 车机正文 24px、手机正文 16px —— 同一套 rem 阶梯，按视口整体缩放。
+  // 车机 xs 20 / base 24，手机 xs 16 / base 19 —— 同一套 rem 阶梯按设备缩放。
+  // 系数 0.8 = 16/20，保证手机最小档（text-xs）也是 16px 而不是 13px。
   useEffect(() => {
     document.documentElement.style.setProperty(
       '--fs-device',
-      viewport === 'mobile_portrait' ? '0.667' : '1',
+      viewport === 'mobile_portrait' ? '0.8' : '1',
     );
   }, [viewport]);
 

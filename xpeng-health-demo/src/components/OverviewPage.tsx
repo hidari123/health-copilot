@@ -430,6 +430,7 @@ export function OverviewPage({
             onClick={speaking ? onStopSpeak : onSpeak}
             disabled={!speechSupported}
             aria-label={speaking ? '停止播报' : '语音播报结论'}
+            data-hc-icon
             className="mt-0.5 shrink-0 rounded-btn p-1 text-ink-muted transition hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-slate-800"
           >
             {speaking ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}

@@ -156,7 +156,7 @@ export function PresenterBar({
 
   return (
     <header
-      className={`sticky top-0 z-30 border-b backdrop-blur-md transition-colors ${
+      className={`hc-outer-toolbar sticky top-0 z-30 border-b backdrop-blur-md transition-colors ${
         isDark
           ? 'border-[#24324B] bg-[#0E1525]/95 text-slate-100'
           : 'border-[#E6E3DC] bg-white/95 text-slate-800'
