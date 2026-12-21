@@ -1,5 +1,6 @@
 import { EXAMPLE_CSV_RAW_SIGNALS } from './exampleCsvData';
 import type { DemoScenario, ScenarioId, SignalPoint } from '../types/health';
+import { staticDemoAudit } from '../engine/safetyGuard';
 
 function formatSec(sec: number): string {
   const h = Math.floor(sec / 3600);
@@ -248,12 +249,7 @@ export const DEMO_SCENARIOS: Record<ScenarioId, DemoScenario> = {
         medicalBoundary:
           '本结果基于车端非接触式光学监测（rPPG）实测样本生成，仅作工程质控与个人健康趋势建档参考，不构成临床诊断。如日常伴随胸闷、心悸、头晕等不适，请及时前往医院就诊。',
         guidelineIds: ['prv_consensus_2023', 'respiration_monitoring'],
-        safetyAudit: {
-          f2FactualityScore: 98,
-          f2FaithfulnessScore: 99,
-          gatesPassed: ['输入门控', '约束生成', '输出校验', '状态留痕', '降级隔离', '人在回路'],
-          interceptedCount: 0,
-        },
+        safetyAudit: staticDemoAudit(),
       },
       '30B_PRO': {
         generatedBy: '30B_PRO',
@@ -280,12 +276,7 @@ export const DEMO_SCENARIOS: Record<ScenarioId, DemoScenario> = {
         medicalBoundary:
           '本解读由端侧选装 30B 模型（离线模式）基于实测信号生成，仅作健康趋势与信号质量参考，不构成任何临床疾病诊断或医疗建议；如有不适请及时就医。',
         guidelineIds: ['prv_consensus_2023', 'respiration_monitoring'],
-        safetyAudit: {
-          f2FactualityScore: 99,
-          f2FaithfulnessScore: 99,
-          gatesPassed: ['输入门控', '约束生成', '输出校验', '状态留痕', '降级隔离', '人在回路'],
-          interceptedCount: 0,
-        },
+        safetyAudit: staticDemoAudit(),
       },
     },
   },
@@ -386,12 +377,7 @@ export const DEMO_SCENARIOS: Record<ScenarioId, DemoScenario> = {
         medicalBoundary:
           '本结果基于车端非接触监测生成，仅作个人健康趋势参考，不构成临床诊断；如伴随持续胸闷、心悸、头晕或明显气短，请及时前往正规医院就诊。',
         guidelineIds: ['fatigue_driving_2022', 'sleep_aasm_2023'],
-        safetyAudit: {
-          f2FactualityScore: 98,
-          f2FaithfulnessScore: 98,
-          gatesPassed: ['输入门控', '约束生成', '输出校验', '状态留痕', '降级隔离', '人在回路'],
-          interceptedCount: 0,
-        },
+        safetyAudit: staticDemoAudit(),
       },
       '30B_PRO': {
         generatedBy: '30B_PRO',
@@ -418,12 +404,7 @@ export const DEMO_SCENARIOS: Record<ScenarioId, DemoScenario> = {
         medicalBoundary:
           '本解读由端侧选装 30B 增强模式离线生成，仅代表相对您个人 18 天基线的趋势评估，不构成临床诊断；若出现胸痛、黑矇或持续心慌请及时就医。',
         guidelineIds: ['fatigue_driving_2022', 'sleep_aasm_2023'],
-        safetyAudit: {
-          f2FactualityScore: 99,
-          f2FaithfulnessScore: 99,
-          gatesPassed: ['输入门控', '约束生成', '输出校验', '状态留痕', '降级隔离', '人在回路'],
-          interceptedCount: 0,
-        },
+        safetyAudit: staticDemoAudit(),
       },
     },
   },
@@ -525,12 +506,7 @@ export const DEMO_SCENARIOS: Record<ScenarioId, DemoScenario> = {
         medicalBoundary:
           '本结果融合车端非接触监测与个人可穿戴导出数据生成，仅作健康趋势参考，不构成临床诊断；如出现胸闷、气促或持续低氧提示，请及时就医。',
         guidelineIds: ['sleep_aasm_2023', 'fatigue_driving_2022'],
-        safetyAudit: {
-          f2FactualityScore: 98,
-          f2FaithfulnessScore: 99,
-          gatesPassed: ['输入门控', '约束生成', '输出校验', '状态留痕', '降级隔离', '人在回路'],
-          interceptedCount: 0,
-        },
+        safetyAudit: staticDemoAudit(),
       },
       '30B_PRO': {
         generatedBy: '30B_PRO',
@@ -557,12 +533,7 @@ export const DEMO_SCENARIOS: Record<ScenarioId, DemoScenario> = {
         medicalBoundary:
           '本多源融合解读由端侧选装 30B 模型离线生成，仅作个人纵向健康趋势参考，不替代临床医疗诊断；如有不适请及时线下就医。',
         guidelineIds: ['sleep_aasm_2023', 'fatigue_driving_2022'],
-        safetyAudit: {
-          f2FactualityScore: 99,
-          f2FaithfulnessScore: 99,
-          gatesPassed: ['输入门控', '约束生成', '输出校验', '状态留痕', '降级隔离', '人在回路'],
-          interceptedCount: 0,
-        },
+        safetyAudit: staticDemoAudit(),
       },
     },
   },
@@ -691,12 +662,7 @@ export const DEMO_SCENARIOS: Record<ScenarioId, DemoScenario> = {
         medicalBoundary:
           '本报告基于多源非接触/穿戴数据与您导入的脱敏体检档案生成，仅作健康管理与复诊沟通参考，不构成临床诊断或处方调整依据；如出现头痛、视物模糊、胸闷或血压骤升请立即就医。',
         guidelineIds: ['htn_2024', 'nafld_2024', 'sleep_aasm_2023'],
-        safetyAudit: {
-          f2FactualityScore: 99,
-          f2FaithfulnessScore: 99,
-          gatesPassed: ['输入门控', '约束生成', '输出校验', '状态留痕', '降级隔离', '人在回路'],
-          interceptedCount: 0,
-        },
+        safetyAudit: staticDemoAudit(),
       },
       '30B_PRO': {
         generatedBy: '30B_PRO',
@@ -728,12 +694,7 @@ export const DEMO_SCENARIOS: Record<ScenarioId, DemoScenario> = {
         medicalBoundary:
           '本 L3 医学增强解读由端侧选装 30B 模型离线生成，严格引用权威指南原文片段，不提供疾病确诊与药物剂量调整；若伴随胸痛、眩晕、言语不清或血压显著升高请立即急诊就医。',
         guidelineIds: ['htn_2024', 'nafld_2024', 'sleep_aasm_2023'],
-        safetyAudit: {
-          f2FactualityScore: 99,
-          f2FaithfulnessScore: 99,
-          gatesPassed: ['输入门控', '约束生成', '输出校验', '状态留痕', '降级隔离', '人在回路'],
-          interceptedCount: 0,
-        },
+        safetyAudit: staticDemoAudit(),
       },
     },
   },

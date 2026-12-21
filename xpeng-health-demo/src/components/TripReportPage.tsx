@@ -516,9 +516,17 @@ export function TripReportPage({
                 {modelTier === '10B_STANDARD' ? '基础 7B 蒸馏版' : '选装 30B 增强版'} ·{' '}
                 {activeReport.latencyMs}ms
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                  activeReport.safetyAudit.unverifiedGates.length > 0
+                    ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                    : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                }`}
+              >
                 <ShieldCheck className="h-3 w-3" />
-                F2 自查 {activeReport.safetyAudit.f2FactualityScore}%
+                {activeReport.safetyAudit.unverifiedGates.length > 0
+                  ? `门控未验证（${activeReport.safetyAudit.unverifiedGates.length} 道）`
+                  : `门控 ${activeReport.safetyAudit.gatesPassed.length} 道通过`}
               </span>
             </div>
 

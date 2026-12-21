@@ -472,17 +472,26 @@ export function TechInspector({
                 <ClipboardCheck className="h-3.5 w-3.5 text-[#0D9488]" />
                 5. 报告质量评测指标卡
               </span>
-              <span className="rounded bg-[#073A78]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#073A78] dark:bg-sky-500/20 dark:text-sky-300">
-                自动评测 PASS
+              <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+                {activeReport.safetyAudit.unverifiedGates.length > 0 ? '静态数据 · 未评测' : '已评测'}
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
               <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
-                <div className="text-[10px] text-ink-muted">F2 事实 / 忠实得分</div>
+                <div className="text-[10px] text-ink-muted">数字可追溯率</div>
                 <div className="font-bold text-emerald-600 dark:text-emerald-400">
-                  {activeReport.safetyAudit.f2FactualityScore}% /{' '}
-                  {activeReport.safetyAudit.f2FaithfulnessScore}%
+                  {activeReport.safetyAudit.traceability?.rate != null
+                    ? `${Math.round(activeReport.safetyAudit.traceability.rate * 100)}%（${activeReport.safetyAudit.traceability.traced}/${activeReport.safetyAudit.traceability.total}）`
+                    : '未计算'}
+                </div>
+              </div>
+              <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
+                <div className="text-[10px] text-ink-muted">安全门控</div>
+                <div className="font-bold text-[#073A78] dark:text-sky-300">
+                  {activeReport.safetyAudit.unverifiedGates.length > 0
+                    ? `${activeReport.safetyAudit.unverifiedGates.length} 道未验证`
+                    : `${activeReport.safetyAudit.gatesPassed.length} 道通过`}
                 </div>
               </div>
               <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">

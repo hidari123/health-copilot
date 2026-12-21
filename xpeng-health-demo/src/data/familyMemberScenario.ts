@@ -1,4 +1,5 @@
 import type { DemoScenario, SignalPoint } from '../types/health';
+import { staticDemoAudit } from '../engine/safetyGuard';
 
 function formatSec(sec: number): string {
   const h = Math.floor(sec / 3600);
@@ -127,12 +128,7 @@ export const FAMILY_MEMBER_SCENARIO: DemoScenario = {
       medicalBoundary:
         '本档案基于 FACE ID 本地 UFS 硬件隔离存储，与主驾数据完全隔离；内容仅作个人纵向健康趋势参考，不构成临床诊断。',
       guidelineIds: ['fatigue_driving_2022'],
-      safetyAudit: {
-        f2FactualityScore: 99,
-        f2FaithfulnessScore: 99,
-        gatesPassed: ['输入门控', '约束生成', '输出校验', '状态留痕', '降级隔离', '人在回路'],
-        interceptedCount: 0,
-      },
+      safetyAudit: staticDemoAudit(),
     },
     '30B_PRO': {
       generatedBy: '30B_PRO',
@@ -153,12 +149,7 @@ export const FAMILY_MEMBER_SCENARIO: DemoScenario = {
       medicalBoundary:
         '本结果由端侧选装 30B 增强模式离线生成，仅作个人纵向健康趋势参考，不构成临床诊断。',
       guidelineIds: ['sleep_aasm_2023'],
-      safetyAudit: {
-        f2FactualityScore: 99,
-        f2FaithfulnessScore: 99,
-        gatesPassed: ['输入门控', '约束生成', '输出校验', '状态留痕', '降级隔离', '人在回路'],
-        interceptedCount: 0,
-      },
+      safetyAudit: staticDemoAudit(),
     },
   },
 };

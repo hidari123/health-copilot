@@ -180,6 +180,43 @@ export interface SafetyAuditEvent {
   actionTaken: string;
 }
 
+/**
+ * 门控状态。
+ *
+ * `unverified` 是关键：没有上下文就无法检查的门控必须如实报告「未验证」，
+ * 而不是假装「已通过」。把没检查的东西显示成通过，在医疗场景里是危险的。
+ */
+export type SafetyGateStatus = 'passed' | 'intercepted' | 'unverified';
+
+/** 审计所需的上下文。缺哪项，对应门控就是 unverified。 */
+export interface SafetyAuditContext {
+  /** 是否要求输出遵循四段式结构（约束生成门控用）。 */
+  requireFourSection?: boolean;
+  /** 本次会话已写入的审计事件数（状态留痕门控用）。 */
+  auditEventsWritten?: number;
+  /** 降级状态（降级隔离门控用）。 */
+  degradation?: {
+    /** 端侧离线推理是否生效。 */
+    offline: boolean;
+    /** 本次缺失的传感通道。 */
+    missingChannels: string[];
+  };
+  /** 上下文里出现过的数值，用于数字可追溯率。 */
+  contextNumbers?: number[];
+}
+
+/** 数字可追溯率：输出里的数值有多少能在上下文里找到。 */
+export interface NumberTraceability {
+  /** 输出里出现的数值个数。 */
+  total: number;
+  /** 其中能在上下文里找到的个数。 */
+  traced: number;
+  /** traced / total，total 为 0 时为 null。 */
+  rate: number | null;
+  /** 无法追溯的数值。 */
+  untraced: number[];
+}
+
 /** 六类安全门控检查结果 */
 export interface SafetyCheckResult {
   passed: boolean;
@@ -189,11 +226,11 @@ export interface SafetyCheckResult {
   gates: {
     key: string;
     label: string;
-    status: 'passed' | 'intercepted' | 'active';
+    status: SafetyGateStatus;
     detail: string;
   }[];
-  f2FactualityScore: number;
-  f2FaithfulnessScore: number;
+  /** 数字可追溯率。上下文没给数值时为 null —— 不再返回编造的分数。 */
+  traceability: NumberTraceability | null;
 }
 
 /** 四段式受控大模型报告 */
@@ -210,9 +247,13 @@ export interface StructuredAIReport {
   medicalBoundary: string;
   guidelineIds: string[];
   safetyAudit: {
-    f2FactualityScore: number;
-    f2FaithfulnessScore: number;
+    /** 数字可追溯率。null = 未提供上下文数值，不编造分数。 */
+    traceability: NumberTraceability | null;
+    /** 已通过的门控标签。 */
     gatesPassed: string[];
+    /** 未能验证的门控标签 —— 界面必须如实显示「未验证」。 */
+    unverifiedGates: string[];
+    /** 被拦截的门控数。 */
     interceptedCount: number;
   };
 }
@@ -287,7 +328,10 @@ export interface ChatMessage {
   safetyIntercepted?: boolean;
   matchedRedLines?: string[];
   citations?: string[];
-  f2Score?: { factuality: number; faithfulness: number };
+  /** 六道门控的实际状态（含 unverified），来自 safetyGuard.auditModelOutput。 */
+  safetyGates?: SafetyCheckResult['gates'];
+  /** 数字可追溯率。null = 未提供上下文数值。 */
+  traceability?: NumberTraceability | null;
   /** RFI B47 要求的结论三要素溯源（来源记录 / 数据时段 / 适用限制） */
   provenance?: {
     sourceRecord: string;

@@ -79,7 +79,6 @@ function createWelcomeMessage(sc: DemoScenario): ChatMessage {
     content: `您好！我是车端 HealthCopilot 健康管家。当前为车端能力演示：已本地挂载 ${sc.user.faceId} 档案与本次 ${sc.tripDurationMin} 分钟行程数据（全程端侧离线，不上云）。您可以询问本次心率/PRV 趋势原因，或点击左侧「合规红线测试」体验六类医疗安全门控拦截。`,
     timestamp: '刚刚',
     modelLabel: 'HealthCopilot 端侧医疗引擎',
-    f2Score: { factuality: 99, faithfulness: 99 },
     provenance: {
       sourceRecord: `车端 OMS (${sc.id === 'S1' ? 'example.csv 181s' : `${sc.tripDurationMin}min`})${sc.user.watchConnected ? ' + 智能手表 14d' : ''}${sc.user.medicalHistory.length > 0 ? ' + 体检报告 PDF' : ''}`,
       timeWindow: `${sc.tripDate} ${sc.tripTimeRange}`,
@@ -639,10 +638,8 @@ export default function App() {
                 safetyIntercepted: result.safetyIntercepted,
                 matchedRedLines: result.matchedRedLines,
                 citations: result.citations,
-                f2Score: {
-                  factuality: result.f2FactualityScore,
-                  faithfulness: result.f2FaithfulnessScore,
-                },
+                safetyGates: result.gates,
+                traceability: result.traceability,
                 provenance: result.provenance,
                 followUpQuestion: result.followUpQuestion,
                 quickReplies: result.quickReplies,

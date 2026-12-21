@@ -600,7 +600,9 @@ export function VoiceChatPage({
                             <Cpu className="h-3 w-3 text-[#0D9488]" />
                             <span>
                               {msg.agentSteps ? `${msg.agentSteps.length} 步推理` : '安全溯源'}
-                              {msg.f2Score ? ` · F2 ${msg.f2Score.factuality}%` : ''}
+                              {msg.traceability?.rate != null
+                                ? ` · 数字可追溯 ${Math.round(msg.traceability.rate * 100)}%`
+                                : ''}
                               {' · 来源与边界'}
                             </span>
                             {auditExpanded ? (
@@ -705,9 +707,15 @@ export function VoiceChatPage({
                             {msg.latencyMs && (
                               <span className="font-mono">TTFT {msg.latencyMs}ms</span>
                             )}
-                            {msg.f2Score && (
+                            {msg.traceability?.rate != null && (
                               <span className="text-emerald-600 dark:text-emerald-400">
-                                F2 事实 {msg.f2Score.factuality}% / 忠实 {msg.f2Score.faithfulness}%
+                                数字可追溯 {msg.traceability.traced}/{msg.traceability.total}（
+                                {Math.round(msg.traceability.rate * 100)}%）
+                              </span>
+                            )}
+                            {msg.safetyGates && msg.safetyGates.some((g) => g.status === 'unverified') && (
+                              <span className="text-amber-600 dark:text-amber-400">
+                                {msg.safetyGates.filter((g) => g.status === 'unverified').length} 道门控未验证
                               </span>
                             )}
                           </div>

@@ -7,6 +7,8 @@ import type {
   LLMConfig,
   LLMProviderPreset,
   ModelTier,
+  NumberTraceability,
+  SafetyCheckResult,
   SavedLLMProfile,
   SignalQualityReport,
   UserProfile,
@@ -762,8 +764,10 @@ export interface StreamCompletionResult {
   modelLabel: string;
   safetyIntercepted: boolean;
   matchedRedLines: string[];
-  f2FactualityScore: number;
-  f2FaithfulnessScore: number;
+  /** 六道门控的实际状态，含 unverified。 */
+  gates: SafetyCheckResult['gates'];
+  /** 数字可追溯率。null = 未提供上下文数值，不编造分数。 */
+  traceability: NumberTraceability | null;
   citations: string[];
   provenance: {
     sourceRecord: string;
@@ -837,8 +841,8 @@ export async function streamHealthCompletion(
       modelLabel: '六类医疗安全门控 · 合规拦截引擎',
       safetyIntercepted: true,
       matchedRedLines: audit.matchedRedLines,
-      f2FactualityScore: audit.f2FactualityScore,
-      f2FaithfulnessScore: audit.f2FaithfulnessScore,
+      gates: audit.gates,
+      traceability: audit.traceability,
       citations: ['《医疗人工智能安全门控规范》', '《中国高血压防治指南（2024 年修订版）》'],
       provenance: {
         sourceRecord: meta.provenance.sourceRecord,
@@ -958,8 +962,8 @@ export async function streamHealthCompletion(
         modelLabel: `国产 API · ${config.modelName || 'OpenAI 兼容'}`,
         safetyIntercepted: audit.intercepted,
         matchedRedLines: audit.matchedRedLines,
-        f2FactualityScore: audit.f2FactualityScore,
-        f2FaithfulnessScore: audit.f2FaithfulnessScore,
+        gates: audit.gates,
+        traceability: audit.traceability,
         citations,
         provenance: meta.provenance,
         followUpQuestion: meta.followUpQuestion,
@@ -997,8 +1001,8 @@ export async function streamHealthCompletion(
     modelLabel: `${tierLabel}（内置智能体流式）`,
     safetyIntercepted: audit.intercepted,
     matchedRedLines: audit.matchedRedLines,
-    f2FactualityScore: audit.f2FactualityScore,
-    f2FaithfulnessScore: audit.f2FaithfulnessScore,
+    gates: audit.gates,
+    traceability: audit.traceability,
     citations: fallback.citations,
     provenance: meta.provenance,
     followUpQuestion: meta.followUpQuestion,
