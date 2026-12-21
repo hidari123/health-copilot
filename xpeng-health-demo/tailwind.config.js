@@ -19,7 +19,29 @@ export default {
         ink: {
           DEFAULT: 'var(--cockpit-text)',
           muted: 'var(--cockpit-muted)',
-          soft: 'var(--cockpit-muted-soft)',
+          soft: 'var(--cockpit-soft)',
+        },
+        // 语义色：正常 / 需关注 / 建议就医。只有真正需要行动时才出现。
+        hc: {
+          canvas: 'var(--cockpit-canvas)',
+          card: 'var(--cockpit-card)',
+          brand: 'var(--cockpit-brand)',
+          'brand-deep': 'var(--cockpit-brand-deep)',
+          'brand-tint': 'var(--cockpit-brand-tint)',
+          notice: 'var(--cockpit-notice)',
+          'notice-tint': 'var(--cockpit-notice-tint)',
+          risk: 'var(--cockpit-risk)',
+          'risk-tint': 'var(--cockpit-risk-tint)',
+          sunken: 'var(--cockpit-sunken)',
+          line: 'var(--cockpit-line)',
+        },
+        // 数据色：日/夜两套不同。实线=本周，虚线=上周，填充带=基线带。
+        // 不靠颜色单独承载信息 —— 灰度相邻差不足的组合靠线型区分。
+        data: {
+          1: 'var(--data-1)',
+          2: 'var(--data-2)',
+          3: 'var(--data-3)',
+          4: 'var(--data-4)',
         },
       },
       fontSize: {

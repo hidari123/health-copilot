@@ -1,0 +1,144 @@
+/**
+ * 健康管家设计系统 · 组件契约
+ *
+ * 这些类型是「数据无关」的边界：UI 只依赖这些 props，
+ * 数据文档到位后按契约填充即可，不需要改组件。
+ */
+
+/**
+ * 统一状态。优先级：error > loading > empty > not-judged > partial > missing > normal
+ *
+ * 为什么需要 7 个而不是 2 个（有无数据）：
+ * 7 位受试者的数据类型从 5 种到 41 种不等，
+ * 「无数据」是常态；而「无数据」和「数据不足」和「这条不判定」是三件不同的事——
+ * 混成一个「暂无」会丢掉最重要的信息。
+ */
+export type HcStatus =
+  'normal' | 'partial' | 'empty' | 'not-judged' | 'missing' | 'loading' | 'error';
+
+export const HC_STATUS_PRIORITY: Record<HcStatus, number> = {
+  error: 7,
+  loading: 6,
+  empty: 5,
+  'not-judged': 4,
+  partial: 3,
+  missing: 2,
+  normal: 1,
+};
+
+/** 取优先级最高的状态用于渲染。 */
+export function dominantStatus(statuses: HcStatus[]): HcStatus {
+  if (statuses.length === 0) return 'normal';
+  return statuses.reduce((a, b) => (HC_STATUS_PRIORITY[a] >= HC_STATUS_PRIORITY[b] ? a : b));
+}
+
+/** 语义等级：决定颜色。默认中性，只有真正需要行动时才升级。 */
+export type HcLevel = 'ok' | 'notice' | 'risk' | 'neutral';
+
+/** 总分环。 */
+export interface ScoreRingProps {
+  /** 分数。null = 不给分（数据不足），此时改画覆盖率说明。 */
+  value: number | null;
+  /** 置信区间 [下界, 上界]。null = 未计算，不显示区间。 */
+  ci?: [number, number] | null;
+  /** 0–100 满量程。 */
+  max?: number;
+  level?: HcLevel;
+  /** 固定口径声明。不可省略 —— 防止分数被误读为健康评级。 */
+  caption: string;
+  /** value 为 null 时的说明。 */
+  reason?: string;
+  /** 无障碍播报文本。 */
+  ariaLabel?: string;
+}
+
+/** 覆盖率。 */
+export interface CoverageBarProps {
+  covered: number;
+  total: number;
+  /** 分项明细。每项独立状态。 */
+  items?: {
+    label: string;
+    covered: number;
+    total: number;
+    status: HcStatus;
+  }[];
+  note?: string;
+  /** 补充数据入口。 */
+  actions?: { label: string; onClick: () => void }[];
+}
+
+/** 一句话总评。 */
+export interface HeadlineProps {
+  text: string;
+  /** 需要高亮的关键片段（如具体数值）。 */
+  emphasis?: string[];
+  level?: HcLevel;
+}
+
+/** 异常摘要卡。 */
+export interface AlertCardProps {
+  name: string;
+  value: string;
+  /** 与基线的差。 */
+  delta?: string;
+  status: 'notice' | 'risk' | 'not-judged';
+  /** 解释「为什么」。 */
+  why: string;
+  /** 「不能归因什么」。必填 —— 每条异常都要说清边界。 */
+  limit: string;
+  action?: { label: string; onClick: () => void };
+}
+
+/** 证据面板：来源 / 口径 / 覆盖率 / 文献。 */
+export interface EvidencePanelProps {
+  /** 数据来源，如「Apple 健康」。 */
+  source?: string;
+  /** 具体来源表，如「resting_heart_rate.csv · 同日多条取中位数」。 */
+  method?: string;
+  coverage?: { covered: number; total: number };
+  /** 文献引用，带链接。 */
+  refs?: { title: string; url?: string }[];
+  /** 口径版本号，用于复现。 */
+  revision?: string;
+  /** 状态。 */
+  status?: HcStatus;
+  /** 无数据时的说明。 */
+  emptyText?: string;
+}
+
+/** 行车态卡片。 */
+export type DriverState = 'recording' | 'silent' | 'lost' | 'stopped' | 'ended' | 'blocked';
+
+export const DRIVER_STATE_TEXT: Record<DriverState, string> = {
+  recording: '记录中',
+  silent: '复杂路况 · 静默记录中',
+  lost: '信号受限 · 暂无有效读数',
+  stopped: '采集已停止',
+  ended: '行程已结束',
+  blocked: '本次未采集',
+};
+
+export interface DriverCardProps {
+  state: DriverState;
+  metrics?: { label: string; value: number | null; unit: string }[];
+  /** 停止 / 恢复采集。 */
+  onStop?: () => void;
+  onResume?: () => void;
+  /** 有乘客：卡片默认收起，避免暴露健康信息。 */
+  passengerPresent?: boolean;
+}
+
+/** 健康模块。 */
+export interface ModuleGridProps {
+  modules: {
+    key: string;
+    title: string;
+    status: HcStatus;
+    summary?: string;
+    /** 空状态时说明「需要什么」。 */
+    needs?: string[];
+    /** 补充数据入口。 */
+    action?: { label: string; onClick: () => void };
+  }[];
+}

@@ -6,14 +6,40 @@
   /* 全局字号档位：1 = 标准，1.12 = 大，1.25 = 特大（建议文档 4.1 整体放大字号与间距） */
   --fs: 1;
 
-  /* 日间座舱色阶：暖白底，避免纯白眩光 */
+  /* ── 日间座舱色阶：暖白底，避免纯白眩光 ──────────────────────────────
+     对比度已实测（WCAG AA 正文 ≥4.5:1，图形 ≥3:1）：
+       --cockpit-text   on canvas 16.51:1
+       --cockpit-muted  on canvas  5.02:1
+       --cockpit-notice on canvas  4.64:1
+       --cockpit-risk   on canvas  5.98:1
+     ⚠️ #6B7280 仅 4.47:1，不达标，禁用。 */
   --cockpit-canvas: #f7f6f2;
   --cockpit-card: #ffffff;
+  --cockpit-sunken: #efede7;
   --cockpit-border: #e6e3dc;
   --cockpit-text: #0f172a;
   /* 原 slate-400 #94A3B8 在浅底上对比度仅约 2.6:1，统一提高到 #5F6B7A（约 5.4:1） */
   --cockpit-muted: #5f6b7a;
   --cockpit-muted-soft: #4a5568;
+  --cockpit-soft: #475569; /* 次要文字 7.01:1 */
+  --cockpit-line: rgba(15, 23, 42, 0.1);
+
+  /* 语义色：只在真正需要行动时出现，默认中性 */
+  --cockpit-brand: #0f766e; /* 品牌 / 正常 5.06:1 */
+  --cockpit-brand-deep: #115e59;
+  --cockpit-brand-tint: #ccfbf1;
+  --cockpit-notice: #b45309; /* 需关注 4.64:1 */
+  --cockpit-notice-tint: #fef3c7;
+  --cockpit-risk: #b91c1c; /* 建议就医 5.98:1 */
+  --cockpit-risk-tint: #fee2e2;
+
+  /* 数据色（浅色版）：图形元素需 ≥3:1，已实测
+     brand 5.06 / muted 4.40 / notice 4.64 / violet 6.57 */
+  --data-1: #0f766e;
+  --data-2: #64748b;
+  --data-3: #b45309;
+  --data-4: #6d28d9;
+
   --medical-blue: #073a78;
   --medical-teal: #0d9488;
 
@@ -26,10 +52,30 @@
   /* 夜间座舱色阶：单独定义，不做日间色值直接翻转（建议文档 4.2 第 5 条） */
   --cockpit-canvas: #0e1525;
   --cockpit-card: #162033;
+  --cockpit-sunken: #0a1120;
   --cockpit-border: #2b3a55;
   --cockpit-text: #f1f5f9;
   --cockpit-muted: #a8b4c7;
   --cockpit-muted-soft: #8c9aae;
+  --cockpit-soft: #cbd5e1; /* 次要文字 12.27:1 */
+  --cockpit-line: rgba(241, 245, 249, 0.1);
+
+  --cockpit-brand: #2dd4bf; /* 9.79:1 */
+  --cockpit-brand-deep: #5eead4;
+  --cockpit-brand-tint: #134e4a;
+  --cockpit-notice: #fbbf24; /* 10.91:1 */
+  --cockpit-notice-tint: #451a03;
+  --cockpit-risk: #f87171; /* 6.59:1 */
+  --cockpit-risk-tint: #450a0a;
+
+  /* 数据色（深色版）：与浅色版不同！
+     浅色下 #0f766e 达标但深色下只有 3.33:1（surface 上 2.98:1），故深色改用亮色。
+     深色实测 brand 8.76 / muted 6.36 / notice 9.76 / violet 8.83 */
+  --data-1: #2dd4bf;
+  --data-2: #94a3b8;
+  --data-3: #fbbf24;
+  --data-4: #c4b5fd;
+
   --medical-blue: #38bdf8;
   --medical-teal: #14b8a6;
 }

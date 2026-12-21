@@ -19,6 +19,7 @@ import { buildVerdictSpeech, isSpeechSupported, speak, stopSpeaking } from './se
 import { PresenterBar } from './components/PresenterBar';
 import { DeviceFrame, type SocActionRecord } from './components/DeviceFrame';
 import { OverviewPage } from './components/OverviewPage';
+import { DesignSystemPreview } from './components/DesignSystemPreview';
 import { DrivingMinimalView } from './components/DrivingMinimalView';
 import { DrivingVoicePanel } from './components/DrivingVoicePanel';
 import type { TriggerScene } from './components/TriggerScenePanel';
@@ -98,6 +99,10 @@ function createWelcomeMessage(sc: DemoScenario): ChatMessage {
 }
 
 export default function App() {
+  // 设计系统状态预览（?design=1）。这是设计验收工具，不是业务页面。
+  const [designPreview] = useState(
+    () => new URLSearchParams(window.location.search).get('design') === '1',
+  );
   const [scenarioId, setScenarioId] = useState<ScenarioId>('S2');
   const [faceProfile, setFaceProfile] = useState<FaceProfileMode>('primary_driver');
   const [drivingMode, setDrivingMode] = useState<DrivingMode>('normal_cruise');
@@ -794,6 +799,10 @@ export default function App() {
       onEnd: () => setSpeaking(false),
     });
   };
+
+  if (designPreview) {
+    return <DesignSystemPreview theme={theme} />;
+  }
 
   return (
     <div
