@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { computeDualTrackScore } from '../engine/consistencyScorer';
 import { RFI_11_HEALTH_MODULES, RFI_DEVICE_ECOSYSTEM } from '../data/rfiMatrix';
+import { ResponsiveTable } from '../design/components/ResponsiveTable';
 import type { RfiComboKey } from './RfiConsistencySwitcher';
 import type {
   LLMConfig,
@@ -127,6 +128,14 @@ export function RfiEvaluationPage({
         : hasMedicalHistory
           ? 'car_medical'
           : 'car_only';
+
+  // ResponsiveTable 的行数据走 Record<string, unknown>，用这几个取回原始对象。
+  const rfiKeyOf = (row: Record<string, unknown>): RfiComboKey =>
+    (row as { __key: RfiComboKey }).__key;
+  const rfiOf = (row: Record<string, unknown>) =>
+    (row as { __row: (typeof fourComboRows)[number] }).__row;
+  const rfiResultOf = (row: Record<string, unknown>) => rfiOf(row).result;
+  const rfiDisabledOf = (row: Record<string, unknown>): boolean => rfiOf(row).disabled === true;
 
   const handleCopyRfiSnapshot = () => {
     const lines = [
@@ -245,83 +254,109 @@ export function RfiEvaluationPage({
           </button>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[620px] border-collapse text-left text-xs">
-            <thead>
-              <tr
-                className={`border-b text-[11px] ${
-                  isDark
-                    ? 'border-[#24324B] bg-[#0E1525]/70 text-ink-muted'
-                    : 'border-[#E6E3DC] bg-[#F7F6F2] text-ink-soft'
-                }`}
-              >
-                <th className="px-3 py-2 font-semibold">输入组合</th>
-                <th className="px-3 py-2 font-semibold">车端骨架分 S_base</th>
-                <th className="px-3 py-2 font-semibold">进阶残差修正</th>
-                <th className="px-3 py-2 font-semibold">综合健康分</th>
-                <th className="px-3 py-2 font-semibold">覆盖模块</th>
-                <th className="px-3 py-2 font-semibold">高风险透传</th>
-                <th className="px-3 py-2 text-right font-semibold">实时切换</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200/60 dark:divide-[#24324B]">
-              {fourComboRows.map((row) => {
-                const isActive = currentComboKey === row.key;
+        {/* 7 列宽表格（min-w-[620px]）在手机上必然横向溢出。
+            改用 ResponsiveTable：窄容器变卡片列表，宽容器仍是表格。 */}
+        <ResponsiveTable
+          columns={[
+            {
+              key: 'label',
+              label: '输入组合',
+              cardTitle: true,
+              render: (v) => <span className="font-semibold text-ink">{String(v)}</span>,
+            },
+            {
+              key: 'base',
+              label: '车端骨架分 S_base',
+              align: 'right',
+              render: (_v, row) => {
+                const r = rfiResultOf(row);
                 return (
-                  <tr
-                    key={row.key}
-                    className={isActive ? (isDark ? 'bg-[#0D9488]/10' : 'bg-[#F0FAF8]') : ''}
-                  >
-                    <td className="px-3 py-2.5 font-semibold text-[#073A78] dark:text-white">
-                      {row.label}
-                    </td>
-                    <td className="px-3 py-2.5 font-mono font-bold">
-                      {row.result.baseSkeletonScore !== null
-                        ? `${row.result.baseSkeletonScore}.0`
-                        : '建档期屏蔽'}
-                    </td>
-                    <td className="px-3 py-2.5 font-mono font-semibold text-[#0D9488]">
-                      {row.result.isColdStartBuilding
-                        ? '--'
-                        : `${row.result.effectiveWatchDelta >= 0 ? '+' : ''}${row.result.effectiveWatchDelta.toFixed(1)}`}
-                    </td>
-                    <td className="px-3 py-2.5 font-mono text-sm font-bold text-[#073A78] dark:text-sky-300">
-                      {row.result.finalScore !== null
-                        ? `${row.result.finalScore} 分`
-                        : '建档 1/7 天'}
-                    </td>
-                    <td className="px-3 py-2.5 text-[11px]">{row.result.coverageText}</td>
-                    <td className="px-3 py-2.5 text-[11px]">
-                      {row.result.highRiskBypassAlerts.length > 0 ? (
-                        <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold text-red-600 dark:text-red-300">
-                          触发 {row.result.highRiskBypassAlerts.length} 条透传
-                        </span>
-                      ) : (
-                        <span className="text-ink-muted">无高危告警</span>
-                      )}
-                    </td>
-                    <td className="px-3 py-2.5 text-right">
-                      <button
-                        type="button"
-                        disabled={row.disabled}
-                        onClick={() => onSelectRfiCombo(row.key)}
-                        className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
-                          row.disabled
-                            ? 'cursor-not-allowed bg-slate-100 text-ink-muted dark:bg-slate-800'
-                            : isActive
-                              ? 'bg-[#073A78] text-white'
-                              : 'border border-[#073A78]/30 text-[#073A78] hover:bg-[#073A78] hover:text-white dark:border-sky-500/40 dark:text-sky-300'
-                        }`}
-                      >
-                        {isActive ? '当前激活' : '切换实测'}
-                      </button>
-                    </td>
-                  </tr>
+                  <span className="font-mono font-bold">
+                    {r.baseSkeletonScore !== null ? `${r.baseSkeletonScore}.0` : '建档期屏蔽'}
+                  </span>
                 );
-              })}
-            </tbody>
-          </table>
-        </div>
+              },
+            },
+            {
+              key: 'delta',
+              label: '进阶残差修正',
+              align: 'right',
+              render: (_v, row) => {
+                const r = rfiResultOf(row);
+                return (
+                  <span className="font-mono font-semibold text-hc-brand">
+                    {r.isColdStartBuilding
+                      ? '--'
+                      : `${r.effectiveWatchDelta >= 0 ? '+' : ''}${r.effectiveWatchDelta.toFixed(1)}`}
+                  </span>
+                );
+              },
+            },
+            {
+              key: 'final',
+              label: '综合健康分',
+              align: 'right',
+              render: (_v, row) => {
+                const r = rfiResultOf(row);
+                return (
+                  <span className="font-mono text-body font-bold text-ink">
+                    {r.finalScore !== null ? `${r.finalScore} 分` : '建档 1/7 天'}
+                  </span>
+                );
+              },
+            },
+            {
+              key: 'coverage',
+              label: '覆盖模块',
+              render: (_v, row) => (
+                <span className="text-note text-ink-soft">{rfiResultOf(row).coverageText}</span>
+              ),
+            },
+            {
+              key: 'risk',
+              label: '高风险透传',
+              render: (_v, row) => {
+                const r = rfiResultOf(row);
+                return r.highRiskBypassAlerts.length > 0 ? (
+                  <span className="rounded-full bg-hc-risk-tint px-2 py-0.5 font-semibold text-hc-risk">
+                    触发 {r.highRiskBypassAlerts.length} 条透传
+                  </span>
+                ) : (
+                  <span className="text-ink-muted">无高危告警</span>
+                );
+              },
+            },
+            {
+              key: 'switch',
+              label: '实时切换',
+              align: 'right',
+              render: (_v, row) => {
+                const key = rfiKeyOf(row);
+                const isActive = currentComboKey === key;
+                return (
+                  <button
+                    type="button"
+                    disabled={rfiDisabledOf(row)}
+                    onClick={() => onSelectRfiCombo(key)}
+                    className={`rounded-lg px-2.5 py-1 text-note font-semibold transition ${
+                      rfiDisabledOf(row)
+                        ? 'cursor-not-allowed bg-hc-sunken text-ink-muted'
+                        : isActive
+                          ? 'bg-hc-brand text-white'
+                          : 'border border-hc-brand/30 text-hc-brand hover:bg-hc-brand hover:text-white'
+                    }`}
+                  >
+                    {isActive ? '当前激活' : '切换实测'}
+                  </button>
+                );
+              },
+            },
+          ]}
+          rows={fourComboRows.map((row) => ({
+            __key: row.key,
+            __row: row,
+          }))}
+        />
 
         {/* 大模型生成的 RFI 一致性评估结论框 */}
         {rfiAiReview && (
@@ -442,10 +477,10 @@ export function RfiEvaluationPage({
                 }`}
               >
                 <div className="min-w-0">
-                  <div className="truncate font-semibold text-[#073A78] dark:text-white">
-                    {d.name}
-                  </div>
-                  <div className="truncate text-[10px] text-ink-muted">{d.protocol}</div>
+                  <div className="font-semibold text-[#073A78] dark:text-white">{d.name}</div>
+                  {/* 接入方式是关键信息（厂商 App / 协议 / 授权方式），
+                      截断等于没写。允许换行。 */}
+                  <div className="hc-reason text-note text-ink-muted">{d.protocol}</div>
                 </div>
                 <span
                   className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${

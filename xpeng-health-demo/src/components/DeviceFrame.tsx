@@ -454,8 +454,10 @@ export function DeviceFrame({
                 </div>
               </div>
 
-              {/* 手机内容区 */}
-              <div className="flex-1 overflow-y-auto px-3.5 py-3.5">{children}</div>
+              {/* 手机内容区。
+                  hc-frame-body 声明为容器查询容器 —— 布局按内容实际宽度算，
+                  而不是按浏览器窗口宽度（否则桌面窗口里看手机框会误判成宽屏）。 */}
+              <div className="hc-frame-body flex-1 overflow-y-auto px-3.5 py-3.5">{children}</div>
 
               {/* 手机端底部常驻免责条 + 隐私状态条 */}
               <div
@@ -619,8 +621,8 @@ export function DeviceFrame({
                 </div>
               </aside>
 
-              {/* 中央核心内容区 */}
-              <main className="flex-1 overflow-y-auto p-5">{children}</main>
+              {/* 中央核心内容区。hc-page 声明为容器查询容器。 */}
+              <main className="hc-page flex-1 overflow-y-auto p-5">{children}</main>
             </div>
 
             {/* 底部常驻免责条 + 隐私状态条（建议文档 4.3）：14px 常驻，不散落在各卡片底部 */}

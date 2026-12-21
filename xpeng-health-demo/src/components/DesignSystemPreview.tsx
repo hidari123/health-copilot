@@ -362,119 +362,124 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
           </div>
         </Section>
 
-          <Section
-            title="九、TrendChart 趋势图"
-            note="null = 缺测，断线并画斜纹柱，不连成 0。本周实线、上周虚线、基线带填充 —— 灰度相邻差不足时靠线型区分。"
-          >
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-                <TrendChart
-                  unit="次/分"
-                  labels={['09/01', '09/03', '09/05', '09/07', '09/09', '09/11', '09/13', '09/15']}
-                  series={[
-                    { label: '本周', style: 'solid', points: [70, 68, null, null, 65, 63, 61, 59] },
-                    { label: '上周', style: 'dashed', points: [72, 71, 70, 70, 69, 68, 68, 67] },
-                  ]}
-                  band={{
-                    label: '个人基线带 P25–P75',
-                    low: [62, 62, 62, 62, 62, 62, 62, 62],
-                    high: [67, 67, 67, 67, 67, 67, 67, 67],
-                  }}
-                  selectedIndex={7}
-                />
-                <p className="mt-3 text-[0.75rem] leading-[1.6] text-ink-muted">
-                  09/05 与 09/07 缺测 —— 断线 + 斜纹柱，不补 0。
-                </p>
-              </div>
-              <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-                <TrendChart unit="次/分" labels={[]} series={[]} emptyText="本期没有可绘制的记录" />
-                <p className="mt-3 text-[0.75rem] leading-[1.6] text-ink-muted">
-                  全空时用斜纹底 + 说明，不画空坐标系。
-                </p>
-              </div>
+        <Section
+          title="九、TrendChart 趋势图"
+          note="null = 缺测，断线并画斜纹柱，不连成 0。本周实线、上周虚线、基线带填充 —— 灰度相邻差不足时靠线型区分。"
+        >
+          <div className="grid grid-cols-2 gap-4">
+            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+              <TrendChart
+                unit="次/分"
+                labels={['09/01', '09/03', '09/05', '09/07', '09/09', '09/11', '09/13', '09/15']}
+                series={[
+                  { label: '本周', style: 'solid', points: [70, 68, null, null, 65, 63, 61, 59] },
+                  { label: '上周', style: 'dashed', points: [72, 71, 70, 70, 69, 68, 68, 67] },
+                ]}
+                band={{
+                  label: '个人基线带 P25–P75',
+                  low: [62, 62, 62, 62, 62, 62, 62, 62],
+                  high: [67, 67, 67, 67, 67, 67, 67, 67],
+                }}
+                selectedIndex={7}
+              />
+              <p className="mt-3 text-[0.75rem] leading-[1.6] text-ink-muted">
+                09/05 与 09/07 缺测 —— 断线 + 斜纹柱，不补 0。
+              </p>
             </div>
-          </Section>
+            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+              <TrendChart unit="次/分" labels={[]} series={[]} emptyText="本期没有可绘制的记录" />
+              <p className="mt-3 text-[0.75rem] leading-[1.6] text-ink-muted">
+                全空时用斜纹底 + 说明，不画空坐标系。
+              </p>
+            </div>
+          </div>
+        </Section>
 
-          <Section
-            title="十、DimBar / FactorRow / ModuleGrid / StatTable / ActionBar"
-            note="分维得分条不判定时用斜纹 + 文字；扣分因子三段式（扣多少 / 为什么 / 怎么算的）。"
-          >
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-                <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink">分维得分</h3>
-                <DimBar label="心血管" score={90} />
-                <DimBar label="睡眠" score={71} />
-                <DimBar label="运动" score={65} />
-                <DimBar label="呼吸" score={null} reason="无独立呼吸通道" />
-              </div>
-              <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-                <h3 className="mb-1 text-[0.9375rem] font-semibold text-ink">扣分因子</h3>
-                <FactorRow
-                  penalty={22}
-                  title="睡眠时长 405 分钟"
-                  basis="低于常见建议区间（420–540 分钟）"
-                  method="Apple 健康 sleep.csv · 合并核心/深睡/REM，排除清醒与卧床"
-                />
-                <FactorRow
-                  penalty={8}
-                  title="睡眠记录仅 3 晚"
-                  basis="有效天数不足，不计入总分"
-                  method="仅 09/05、09/13、09/20 有睡眠分期"
-                />
-              </div>
-              <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-                <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink">健康模块</h3>
-                <ModuleGrid
-                  modules={[
-                    { key: 'cv', title: '心血管', status: 'normal', summary: '心率 / HRV / 静息心率' },
-                    {
-                      key: 'resp',
-                      title: '呼吸系统',
-                      status: 'partial',
-                      summary: '呼吸频率 · 仅部分日期有采样',
-                    },
-                    {
-                      key: 'tcm',
-                      title: '中医辨证',
-                      status: 'empty',
-                      needs: ['舌象', '问诊记录'],
-                      action: { label: '导入体检报告', onClick: () => undefined },
-                    },
-                  ]}
-                />
-              </div>
-              <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-                <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink">统计表</h3>
-                <StatTable
-                  columns={[
-                    { key: 'metric', label: '指标' },
-                    { key: 'n', label: '记录数', align: 'right' },
-                    { key: 'mid', label: '中位数', align: 'right', format: 'number' },
-                    { key: 'iqr', label: '中间 50%', align: 'right' },
-                    { key: 'unit', label: '单位' },
-                  ]}
-                  rows={[
-                    { metric: '锻炼时间', n: 30, mid: 26.5, iqr: '13.3 – 39.8', unit: '分钟' },
-                    { metric: '静息心率', n: 30, mid: 64, iqr: '61.3 – 66.8', unit: '次/分' },
-                    { metric: '夜间睡眠', n: 3, mid: null, iqr: null, unit: '时:分' },
-                  ]}
-                  footnote="本月有效日等权统计。中间 50% 为第 25 至第 75 百分位，少于 4 条不展示这个区间。缺测不计为零。"
-                />
-                <h3 className="mb-2 mt-5 text-[0.9375rem] font-semibold text-ink">建议与行动</h3>
-                <ActionBar
-                  text="回看这两周，选一个容易坚持的运动时段，下周再看完成天数。"
-                  actions={[
-                    { key: 'retest', label: '复测', onClick: () => undefined },
-                    { key: 'tip', label: '贴士', onClick: () => undefined },
-                  ]}
-                  secondary={[
-                    { key: 'focus', label: '关注这项', onClick: () => undefined },
-                    { key: 'ask', label: '问小P', onClick: () => undefined },
-                  ]}
-                />
-              </div>
+        <Section
+          title="十、DimBar / FactorRow / ModuleGrid / StatTable / ActionBar"
+          note="分维得分条不判定时用斜纹 + 文字；扣分因子三段式（扣多少 / 为什么 / 怎么算的）。"
+        >
+          <div className="grid grid-cols-2 gap-4">
+            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+              <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink">分维得分</h3>
+              <DimBar label="心血管" score={90} />
+              <DimBar label="睡眠" score={71} />
+              <DimBar label="运动" score={65} />
+              <DimBar label="呼吸" score={null} reason="无独立呼吸通道" />
             </div>
-          </Section>
+            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+              <h3 className="mb-1 text-[0.9375rem] font-semibold text-ink">扣分因子</h3>
+              <FactorRow
+                penalty={22}
+                title="睡眠时长 405 分钟"
+                basis="低于常见建议区间（420–540 分钟）"
+                method="Apple 健康 sleep.csv · 合并核心/深睡/REM，排除清醒与卧床"
+              />
+              <FactorRow
+                penalty={8}
+                title="睡眠记录仅 3 晚"
+                basis="有效天数不足，不计入总分"
+                method="仅 09/05、09/13、09/20 有睡眠分期"
+              />
+            </div>
+            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+              <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink">健康模块</h3>
+              <ModuleGrid
+                modules={[
+                  {
+                    key: 'cv',
+                    title: '心血管',
+                    status: 'normal',
+                    summary: '心率 / HRV / 静息心率',
+                  },
+                  {
+                    key: 'resp',
+                    title: '呼吸系统',
+                    status: 'partial',
+                    summary: '呼吸频率 · 仅部分日期有采样',
+                  },
+                  {
+                    key: 'tcm',
+                    title: '中医辨证',
+                    status: 'empty',
+                    needs: ['舌象', '问诊记录'],
+                    action: { label: '导入体检报告', onClick: () => undefined },
+                  },
+                ]}
+              />
+            </div>
+            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+              <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink">统计表</h3>
+              <StatTable
+                columns={[
+                  { key: 'metric', label: '指标' },
+                  { key: 'n', label: '记录数', align: 'right' },
+                  { key: 'mid', label: '中位数', align: 'right', format: 'number' },
+                  { key: 'iqr', label: '中间 50%', align: 'right' },
+                  { key: 'unit', label: '单位' },
+                ]}
+                rows={[
+                  { metric: '锻炼时间', n: 30, mid: 26.5, iqr: '13.3 – 39.8', unit: '分钟' },
+                  { metric: '静息心率', n: 30, mid: 64, iqr: '61.3 – 66.8', unit: '次/分' },
+                  { metric: '夜间睡眠', n: 3, mid: null, iqr: null, unit: '时:分' },
+                ]}
+                footnote="本月有效日等权统计。中间 50% 为第 25 至第 75 百分位，少于 4 条不展示这个区间。缺测不计为零。"
+              />
+              <h3 className="mb-2 mt-5 text-[0.9375rem] font-semibold text-ink">建议与行动</h3>
+              <ActionBar
+                text="回看这两周，选一个容易坚持的运动时段，下周再看完成天数。"
+                actions={[
+                  { key: 'retest', label: '复测', onClick: () => undefined },
+                  { key: 'tip', label: '贴士', onClick: () => undefined },
+                ]}
+                secondary={[
+                  { key: 'focus', label: '关注这项', onClick: () => undefined },
+                  { key: 'ask', label: '问小P', onClick: () => undefined },
+                ]}
+              />
+            </div>
+          </div>
+        </Section>
 
         <Section title="八、对比度实测" note="以下为 WCAG 实测值。设计 token 全部达标。">
           <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">

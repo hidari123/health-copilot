@@ -103,15 +103,21 @@ export function TrendsSourcesPage({
         textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 12 },
       },
       legend: {
-        top: 0,
+        // 图例移到图表**下方**。原来放在 top:0 时，3 个系列名（含较长的
+        // 「PRV (RMSSD · 个人纵向)」）横向排不下，会与曲线和右侧轴名叠在一起。
+        bottom: 0,
         left: 0,
-        textStyle: { color: textColor, fontSize: 11 },
+        right: 0,
+        itemGap: 20,
+        itemWidth: 18,
+        textStyle: { color: textColor, fontSize: 12 },
       },
       grid: {
         left: 42,
         right: 42,
-        top: 36,
-        bottom: 26,
+        // 顶部留 22px 给左右轴名（bpm / PRV (ms)），否则轴名被切掉一半
+        top: 22,
+        bottom: 44,
       },
       xAxis: {
         type: 'category',
@@ -123,18 +129,23 @@ export function TrendsSourcesPage({
         {
           type: 'value',
           name: 'bpm',
+          // 轴名放在轴末端（middle 居中会压到曲线），并留出间距
+          nameLocation: 'end',
+          nameGap: 12,
           min: (v) => Math.max(50, Math.floor(v.min - 4)),
           max: (v) => Math.ceil(v.max + 4),
-          nameTextStyle: { color: textColor, fontSize: 10 },
+          nameTextStyle: { color: textColor, fontSize: 11, align: 'left' },
           splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
-          axisLabel: { color: textColor, fontSize: 10 },
+          axisLabel: { color: textColor, fontSize: 11 },
         },
         {
           type: 'value',
           name: 'PRV (ms)',
-          nameTextStyle: { color: textColor, fontSize: 10 },
+          nameLocation: 'end',
+          nameGap: 12,
+          nameTextStyle: { color: textColor, fontSize: 11, align: 'right' },
           splitLine: { show: false },
-          axisLabel: { color: textColor, fontSize: 10 },
+          axisLabel: { color: textColor, fontSize: 11 },
         },
       ],
       series: [
@@ -289,7 +300,11 @@ export function TrendsSourcesPage({
           </div>
         </div>
 
-        <EChartsBox option={trendOption} className={isMobile ? 'h-56 w-full' : 'h-64 w-full'} />
+        {/* 图例移到了图表下方，容器高度相应加 24px，否则图例会被裁掉。 */}
+        <EChartsBox
+          option={trendOption}
+          className={isMobile ? 'h-[15.5rem] w-full' : 'h-[17.5rem] w-full'}
+        />
       </div>
 
       {/* 全部行程横向比较 + 周期汇总（移植自上一版 demo 的趋势页） */}

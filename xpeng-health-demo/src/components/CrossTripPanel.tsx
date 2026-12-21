@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { EChartsOption } from 'echarts';
 import { EChartsBox } from './EChartsBox';
+import { ResponsiveTable } from '../design/components/ResponsiveTable';
 import {
   TRIP_HISTORY_BY_FACE,
   buildCurrentTrip,
@@ -72,6 +73,10 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
   }, [scenario]);
 
   const metricMeta = METRICS.find((m) => m.key === metric) ?? METRICS[0];
+
+  // ResponsiveTable 的行数据是 Record<string, unknown>，用这两个取回原始对象。
+  const tripsOf = (row: Record<string, unknown>): TripRecord => row.__trip as TripRecord;
+  const judgeOf = (row: Record<string, unknown>): TripJudgement => row.__judge as TripJudgement;
 
   const chart = useMemo(() => {
     const cats: string[] = [];
@@ -294,78 +299,120 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
         分钟。历史行程为演示样本（合成数据，非实测），呼吸频率为人群分布合成值。
       </p>
 
-      {/* 各次行程对比表 */}
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[560px] text-left text-xs">
-          <thead>
-            <tr className="border-b border-slate-200/80 text-[11px] text-ink-muted dark:border-[#24324B]">
-              <th className="py-1.5 pr-2 font-semibold">行程</th>
-              <th className="px-2 py-1.5 font-semibold">日期</th>
-              <th className="px-2 py-1.5 font-semibold">时长</th>
-              <th className="px-2 py-1.5 font-semibold">心率均值</th>
-              <th className="px-2 py-1.5 font-semibold">心率区间</th>
-              <th className="px-2 py-1.5 font-semibold">PRV 均值</th>
-              <th className="px-2 py-1.5 font-semibold">事件</th>
-              <th className="py-1.5 pl-2 font-semibold">档位</th>
-            </tr>
-          </thead>
-          <tbody>
-            {judged.map(({ trip, j }) => {
-              const active = selected?.trip.id === trip.id;
-              return (
-                <tr
-                  key={trip.id}
-                  onClick={() => setSelectedId(trip.id)}
-                  className={`cursor-pointer border-b border-slate-100 transition dark:border-[#24324B]/60 ${
-                    active
-                      ? isDark
-                        ? 'bg-slate-800/70'
-                        : 'bg-[#073A78]/5'
-                      : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
-                  }`}
-                >
-                  <td className="py-2 pr-2">
-                    <div className="font-semibold text-[#073A78] dark:text-white">
-                      {trip.name}
-                      {trip.isCurrent && (
-                        <span className="ml-1.5 rounded-full bg-[#0D9488]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#0D9488]">
+      {/* 各次行程对比表。
+          8 列的宽表格在手机上会横向溢出（实测 min-w-[560px] > 视口 390px），
+          改用 ResponsiveTable：窄容器变卡片列表，宽容器仍是表格。 */}
+      <div className="mt-3">
+        <ResponsiveTable
+          columns={[
+            {
+              key: 'name',
+              label: '行程',
+              cardTitle: true,
+              render: (_v, row) => {
+                const t = tripsOf(row);
+                return (
+                  <div>
+                    <div className="font-semibold text-ink">
+                      {t.name}
+                      {t.isCurrent && (
+                        <span className="ml-1.5 rounded-full bg-hc-brand-tint px-1.5 py-0.5 font-semibold text-hc-brand">
                           本次
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] text-ink-muted">{trip.route}</div>
-                  </td>
-                  <td className="px-2 py-2 font-mono text-[11px] text-ink-soft dark:text-ink-muted">
-                    {trip.date.slice(5)}
-                    <div className="text-[10px] text-ink-muted">{trip.startTime}</div>
-                  </td>
-                  <td className="px-2 py-2 font-mono text-[11px]">{trip.durationMin} 分</td>
-                  <td className="px-2 py-2 font-mono text-[11px]">{fmt(j.hrMean)}</td>
-                  <td className="px-2 py-2 font-mono text-[11px]">
+                    <div className="text-note text-ink-muted">{t.route}</div>
+                  </div>
+                );
+              },
+            },
+            {
+              key: 'date',
+              label: '日期',
+              render: (_v, row) => {
+                const t = tripsOf(row);
+                return (
+                  <span className="font-mono text-ink-soft">
+                    {t.date.slice(5)}
+                    <div className="text-note text-ink-muted">{t.startTime}</div>
+                  </span>
+                );
+              },
+            },
+            {
+              key: 'duration',
+              label: '时长',
+              align: 'right',
+              render: (_v, row) => {
+                const t = tripsOf(row);
+                return <span className="font-mono text-ink-soft">{t.durationMin} 分</span>;
+              },
+            },
+            {
+              key: 'hrMean',
+              label: '心率均值',
+              align: 'right',
+              render: (_v, row) => (
+                <span className="font-mono text-ink-soft">{fmt(judgeOf(row).hrMean)}</span>
+              ),
+            },
+            {
+              key: 'hrRange',
+              label: '心率区间',
+              align: 'right',
+              render: (_v, row) => {
+                const j = judgeOf(row);
+                return (
+                  <span className="font-mono text-ink-soft">
                     {fmt(j.hrMin)}–{fmt(j.hrMax)}
-                  </td>
-                  <td className="px-2 py-2 font-mono text-[11px]">
+                  </span>
+                );
+              },
+            },
+            {
+              key: 'prv',
+              label: 'PRV 均值',
+              align: 'right',
+              render: (_v, row) => {
+                const j = judgeOf(row);
+                return (
+                  <span className="font-mono text-ink-soft">
                     {j.rmssdMean == null ? '—' : fmt(j.rmssdMean, 0)}
-                  </td>
-                  <td className="px-2 py-2 font-mono text-[11px]">{trip.eventCount}</td>
-                  <td className="py-2 pl-2">
-                    {j.undecidable ? (
-                      <span className="rounded-full bg-slate-200/70 px-2 py-0.5 text-[10px] font-semibold text-ink-soft dark:bg-slate-700 dark:text-ink-muted">
-                        无法判定
-                      </span>
-                    ) : (
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${gradeClass(j.grade)}`}
-                      >
-                        {j.grade}
-                      </span>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                  </span>
+                );
+              },
+            },
+            {
+              key: 'events',
+              label: '事件',
+              align: 'right',
+              render: (_v, row) => (
+                <span className="font-mono text-ink-soft">{tripsOf(row).eventCount}</span>
+              ),
+            },
+            {
+              key: 'grade',
+              label: '档位',
+              render: (_v, row) => {
+                const j = judgeOf(row);
+                return j.undecidable ? (
+                  <span className="rounded-full bg-hc-sunken px-2 py-0.5 font-semibold text-ink-soft">
+                    无法判定
+                  </span>
+                ) : (
+                  <span className={`rounded-full px-2 py-0.5 font-semibold ${gradeClass(j.grade)}`}>
+                    {j.grade}
+                  </span>
+                );
+              },
+            },
+          ]}
+          rows={judged.map(({ trip, j }) => ({
+            __trip: trip,
+            __judge: j,
+          }))}
+          onRowClick={(row) => setSelectedId(tripsOf(row).id)}
+        />
       </div>
 
       {/* 选中行程：纵向基线刻度 */}

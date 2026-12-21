@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, GitBranch, ListChecks, ShieldAlert } from 'lucide-react';
+import { ResponsiveTable } from '../design/components/ResponsiveTable';
 import type { TripReportData } from '../engine/tripReportBuilder';
 import type { ThemeMode, ViewportMode } from '../types/health';
 
@@ -93,39 +94,47 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
             需就医三条条件逐条状态
           </h3>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-xs">
-            <thead>
-              <tr className="border-b border-slate-200/80 text-[11px] text-ink-muted dark:border-[#24324B]">
-                <th className="py-1.5 pr-2 font-semibold">条件</th>
-                <th className="px-2 py-1.5 font-semibold">状态</th>
-                <th className="py-1.5 pl-2 font-semibold">判定依据</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.conditions.map((c) => (
-                <tr key={c.name} className="border-b border-slate-100 dark:border-[#24324B]/60">
-                  <td className="py-2 pr-2">{c.name}</td>
-                  <td className="px-2 py-2">
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                        c.state === 'hit'
-                          ? 'bg-red-500/15 text-red-700 dark:text-red-300'
-                          : c.state === 'na'
-                            ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
-                            : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                      }`}
-                    >
-                      {c.state === 'hit' ? '命中' : c.state === 'na' ? '无法判定' : '未命中'}
-                    </span>
-                  </td>
-                  <td className={`py-2 pl-2 text-[11px] ${muted}`}>{c.why}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-2 text-[11px] text-ink-muted">
+        <ResponsiveTable
+          columns={[
+            {
+              key: 'name',
+              label: '条件',
+              cardTitle: true,
+              render: (v) => <span className="text-ink">{String(v)}</span>,
+            },
+            {
+              key: 'state',
+              label: '状态',
+              render: (v) => {
+                const s = String(v);
+                return (
+                  <span
+                    className={`rounded-full px-2 py-0.5 font-semibold ${
+                      s === 'hit'
+                        ? 'bg-hc-risk-tint text-hc-risk'
+                        : s === 'na'
+                          ? 'bg-hc-notice-tint text-hc-notice'
+                          : 'bg-hc-brand-tint text-hc-brand'
+                    }`}
+                  >
+                    {s === 'hit' ? '命中' : s === 'na' ? '无法判定' : '未命中'}
+                  </span>
+                );
+              },
+            },
+            {
+              key: 'why',
+              label: '判定依据',
+              render: (v) => <span className="hc-reason text-ink-soft">{String(v)}</span>,
+            },
+          ]}
+          rows={data.conditions.map((c) => ({
+            name: c.name,
+            state: c.state,
+            why: c.why,
+          }))}
+        />
+        <p className="mt-2 text-note text-ink-muted">
           报告级档位取各模块最高档；「未命中」不等于「正常」，数据时长或通道不足的条件仍为无法判定。
         </p>
       </div>
@@ -230,38 +239,48 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
         </div>
 
         {showRules && (
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-xs">
-              <thead>
-                <tr className="border-b border-slate-200/80 text-[11px] text-ink-muted dark:border-[#24324B]">
-                  <th className="py-1.5 pr-2 font-semibold">规则</th>
-                  <th className="px-2 py-1.5 font-semibold">结果</th>
-                  <th className="py-1.5 pl-2 font-semibold">说明</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.rules.map((r) => (
-                  <tr key={r.rule} className="border-b border-slate-100 dark:border-[#24324B]/60">
-                    <td className="py-2 pr-2">{r.rule}</td>
-                    <td className="px-2 py-2">
+          <div className="mt-3">
+            <ResponsiveTable
+              columns={[
+                {
+                  key: 'rule',
+                  label: '规则',
+                  cardTitle: true,
+                  render: (v) => <span className="text-ink">{String(v)}</span>,
+                },
+                {
+                  key: 'result',
+                  label: '结果',
+                  render: (v) => {
+                    const s = String(v);
+                    return (
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                          r.result === '命中'
-                            ? 'bg-red-500/15 text-red-700 dark:text-red-300'
-                            : r.result === '无法判定'
-                              ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
-                              : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                        className={`rounded-full px-2 py-0.5 font-semibold ${
+                          s === '命中'
+                            ? 'bg-hc-risk-tint text-hc-risk'
+                            : s === '无法判定'
+                              ? 'bg-hc-notice-tint text-hc-notice'
+                              : 'bg-hc-brand-tint text-hc-brand'
                         }`}
                       >
-                        {r.result}
+                        {s}
                       </span>
-                    </td>
-                    <td className={`py-2 pl-2 text-[11px] ${muted}`}>{r.detail}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="mt-2 flex items-start gap-1.5 text-[11px] text-ink-muted">
+                    );
+                  },
+                },
+                {
+                  key: 'detail',
+                  label: '说明',
+                  render: (v) => <span className="hc-reason text-ink-soft">{String(v)}</span>,
+                },
+              ]}
+              rows={data.rules.map((r) => ({
+                rule: r.rule,
+                result: r.result,
+                detail: r.detail,
+              }))}
+            />
+            <p className="mt-2 flex items-start gap-1.5 text-note text-ink-muted">
               <ListChecks className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>
                 大模型的位置：只负责把既定结论转成可读文案与非病理诱因表述，不参与数值计算与方向判定，不得新增、修改、删除任何方向。

@@ -424,7 +424,9 @@ export function SubjectOverviewPage({
               >
                 <div className="min-w-0">
                   <div className="text-body font-semibold">{f.label}</div>
-                  <div className={`mt-0.5 truncate text-tag ${subText}`}>依据：{f.basis}</div>
+                  {/* 依据允许换行：这是结论的理由，截断等于把理由藏起来
+                      （实测 463px 内容挤在 259px 里被切掉）。 */}
+                  <div className={`hc-reason mt-0.5 text-tag ${subText}`}>依据：{f.basis}</div>
                 </div>
                 <span
                   className={`shrink-0 rounded-pill border px-2 py-0.5 text-tag font-semibold ${

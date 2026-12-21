@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════════════════════════
+   容器查询 + 响应式布局基础设施
+
+   为什么用容器查询而不是媒体查询：
+   DeviceFrame 把内容渲染在 358px 宽的框里，但 CSS 媒体查询评估的是
+   **浏览器窗口宽度**。在 1911px 的窗口里看手机框时，媒体查询会命中
+   `lg:`（≥1024px），于是 5 张指标卡挤进 358px，每张只有 62px，
+   文字全部截断。真机（390px 视口）反而正常。
+
+   容器查询让布局看**内容实际占多宽**，与外层窗口无关。
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 设备框内容区：声明为查询容器 */
+.hc-frame-body,
+.hc-content {
+  container-type: inline-size;
+  container-name: hc;
+}
+
+/* 页面内容主区 */
+.hc-page {
+  container-type: inline-size;
+  container-name: hcpage;
+}
+
+/* ── 响应式表格 ──────────────────────────────────────────────────
+   宽容器 → 表格；窄容器 → 卡片列表。
+   不用横向滚动：手机上重要信息常被藏在右侧，体验差。 */
+.hc-rt {
+  container-type: inline-size;
+}
+
+.hc-rt-table {
+  display: block;
+  overflow-x: auto;
+}
+
+.hc-rt-cards {
+  display: none;
+}
+
+.hc-rt-card {
+  border: 1px solid var(--cockpit-border);
+  border-radius: 12px;
+  background: var(--cockpit-card);
+  padding: 12px 14px;
+}
+
+.hc-rt-card + .hc-rt-card {
+  margin-top: 8px;
+}
+
+.hc-rt-card-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--cockpit-text);
+  margin-bottom: 6px;
+}
+
+.hc-rt-card-rows {
+  display: grid;
+  gap: 4px;
+}
+
+.hc-rt-card-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.hc-rt-card-row dt {
+  font-size: 0.8125rem;
+  color: var(--cockpit-muted);
+}
+
+.hc-rt-card-row dd {
+  font-size: 0.8125rem;
+  color: var(--cockpit-soft);
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 容器 <640px：切到卡片列表 */
+@container (max-width: 639px) {
+  .hc-rt-table {
+    display: none;
+  }
+  .hc-rt-cards {
+    display: block;
+  }
+}
+
+/* ── 栅格：按容器宽度而非窗口宽度决定列数 ──────────────────────
+   .hc-grid-auto 声明后，用 .hc-cols-N 指定"容器够宽时的列数"，
+   容器不够宽时自动降为更少列。 */
+.hc-grid-auto {
+  container-type: inline-size;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+
+/* 容器 ≥380px：2 列 */
+@container (min-width: 380px) {
+  .hc-grid-auto.hc-cols-2,
+  .hc-grid-auto.hc-cols-3,
+  .hc-grid-auto.hc-cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 容器 ≥640px：3 列 */
+@container (min-width: 640px) {
+  .hc-grid-auto.hc-cols-3,
+  .hc-grid-auto.hc-cols-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 容器 ≥900px：5 列 */
+@container (min-width: 900px) {
+  .hc-grid-auto.hc-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* 容器 ≥900px：4 列 */
+@container (min-width: 900px) {
+  .hc-grid-auto.hc-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ── 触控目标下限 ───────────────────────────────────────────────
+   车机 56px、手机 44px。用 CSS 约束而非逐个改，避免漏。 */
+.hc-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* 车机视口：抬到 56px */
+@media (min-width: 768px) {
+  .hc-touch-target {
+    min-height: 56px;
+    min-width: 56px;
+  }
+}
+
+/* 手机视口下的通用可点击元素下限。
+   只对「图标型」按钮生效 —— 文字型按钮由 padding 自然撑到够高，
+   强行 min-width 会把长文案按钮拉变形。 */
+@media (max-width: 767px) {
+  button[data-hc-icon],
+  a[data-hc-icon],
+  [role='button'][data-hc-icon] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ── 依据类说明：允许换行，不再 truncate ────────────────────────
+   「依据：睡眠时长低于成人每晚常见建议区间」这类信息是结论的理由，
+   截断等于把理由藏起来。 */
+.hc-reason {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
