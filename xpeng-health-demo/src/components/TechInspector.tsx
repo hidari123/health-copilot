@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Cpu,
   Gauge,
+  HelpCircle,
   PauseCircle,
   ShieldCheck,
   SlidersHorizontal,
@@ -373,21 +374,42 @@ export function TechInspector({
                 <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
                 4. 安全门控与实时调度审计
               </span>
-              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
-                6/6 在线
+              <span
+                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                  activeReport.safetyAudit.unverifiedGates.length > 0
+                    ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                    : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                }`}
+              >
+                {activeReport.safetyAudit.unverifiedGates.length > 0
+                  ? `${activeReport.safetyAudit.unverifiedGates.length}/6 未验证`
+                  : '6/6 已验证'}
               </span>
             </div>
 
             <div className="grid grid-cols-3 gap-1.5">
-              {SIX_SAFETY_GATES.map((gate) => (
-                <div
-                  key={gate.key}
-                  className="flex items-center gap-1 rounded-lg bg-emerald-500/10 px-2 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
-                >
-                  <CheckCircle2 className="h-3 w-3 shrink-0" />
-                  <span>{gate.label}</span>
-                </div>
-              ))}
+              {SIX_SAFETY_GATES.map((gate) => {
+                // 静态演示数据未经门控审计 —— 如实显示「未验证」，
+                // 不能显示成「已通过」。
+                const verified = activeReport.safetyAudit.unverifiedGates.includes(gate.label);
+                return (
+                  <div
+                    key={gate.key}
+                    className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${
+                      verified
+                        ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                        : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                    }`}
+                  >
+                    {verified ? (
+                      <HelpCircle className="h-3 w-3 shrink-0" />
+                    ) : (
+                      <CheckCircle2 className="h-3 w-3 shrink-0" />
+                    )}
+                    <span>{gate.label}</span>
+                  </div>
+                );
+              })}
             </div>
 
             {/* 实时审计日志（红线拦截 + Chat Agents 负荷抑制 + SOC 快路径联动） */}
