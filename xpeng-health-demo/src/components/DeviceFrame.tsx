@@ -1,0 +1,644 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  LayoutDashboard,
+  ClipboardCheck,
+  FileHeart,
+  CalendarRange,
+  TrendingUp,
+  MessageSquareHeart,
+  Lock,
+  Thermometer,
+  WifiOff,
+  Signal,
+  BatteryCharging,
+  UserCheck,
+  AlertOctagon,
+  Wind,
+  Navigation,
+  Volume2,
+  CheckCircle2,
+  Zap,
+  X,
+} from 'lucide-react';
+import type {
+  DrivingMode,
+  FaceProfileMode,
+  ModelTier,
+  NavTab,
+  ThemeMode,
+  TripStage,
+  ViewportMode,
+} from '../types/health';
+
+export interface SocActionRecord {
+  id: 'ac_vent' | 'nav_hospital' | 'calm_voice';
+  label: string;
+  feedback: string;
+}
+
+interface DeviceFrameProps {
+  viewport: ViewportMode;
+  theme: ThemeMode;
+  activeTab: NavTab;
+  onChangeTab: (tab: NavTab) => void;
+  cabinTempC: number;
+  userName: string;
+  primaryDriverName: string;
+  faceId: string;
+  faceProfile: FaceProfileMode;
+  onChangeFaceProfile: (mode: FaceProfileMode) => void;
+  modelTier: ModelTier;
+  drivingMode: DrivingMode;
+  /** 行驶中锁定：车速 > 5 km/h 时禁用一切非安全级交互 */
+  drivingLocked: boolean;
+  stage: TripStage;
+  executedSocActions: string[];
+  onTriggerSocAction: (action: SocActionRecord) => void;
+  onDismissExtremeHr: () => void;
+  children: ReactNode;
+}
+
+const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string; icon: typeof LayoutDashboard }[] = [
+  { id: 'overview', label: '健康总览', shortLabel: '总览', icon: LayoutDashboard },
+  { id: 'health_report', label: '健康报告', shortLabel: '健康', icon: CalendarRange },
+  { id: 'trip_report', label: '行程报告', shortLabel: '行程', icon: FileHeart },
+  { id: 'trends_sources', label: '趋势与多源', shortLabel: '多源', icon: TrendingUp },
+  { id: 'voice_chat', label: '健康问答', shortLabel: '问答', icon: MessageSquareHeart },
+  { id: 'rfi_eval', label: 'RFI 专项评测', shortLabel: 'RFI', icon: ClipboardCheck },
+];
+
+const STAGE_LABEL: Record<TripStage, string> = {
+  pre_trip: '上车前',
+  driving: '行驶中',
+  post_trip: '行程后',
+  off_duty: '非行驶时间',
+};
+
+const SOC_RECOVERY_ACTIONS: (SocActionRecord & { icon: typeof Wind })[] = [
+  {
+    id: 'ac_vent',
+    label: '调低空调至 22°C 并开启通风',
+    feedback: '座舱空调已下调至 22.0°C，同步开启外循环新风模式',
+    icon: Wind,
+  },
+  {
+    id: 'nav_hospital',
+    label: '导航至最近服务区或医院',
+    feedback: '已规划最近安全停靠点：前方 2.4km 滨海服务区 / 3.8km 三甲医院急诊',
+    icon: Navigation,
+  },
+  {
+    id: 'calm_voice',
+    label: '开启安抚语音并播报就医建议',
+    feedback: '已启动座舱温和安抚语音：请保持平稳呼吸，就近安全停靠，如伴胸闷头晕请及时就医',
+    icon: Volume2,
+  },
+];
+
+/**
+ * 屏幕框逻辑尺寸（px，固定值，不随字号档位变化）。
+ * 车机横屏按小鹏 P7 中控屏：14.96 英寸 · 2400×1200（2:1）· 179 PPI，
+ * 显示区约 340.6 × 170.2 mm；取物理分辨率的一半作为逻辑分辨率 1200×600，
+ * 再用 transform 整体等比缩放铺满可用区域（与 GLM demo 相同的做法）。
+ */
+const DESKTOP_SCREEN = {
+  innerW: 1200,
+  innerH: 600,
+  bezel: 6,
+  label: '小鹏 P7 中控屏 · 14.96 英寸 · 2400×1200（2:1）· 逻辑 1200×600',
+};
+const MOBILE_SCREEN = {
+  innerW: 386,
+  innerH: 816,
+  bezel: 8,
+  label: '手机竖屏 · 逻辑 386×816',
+};
+
+export function DeviceFrame({
+  viewport,
+  theme,
+  activeTab,
+  onChangeTab,
+  cabinTempC,
+  userName,
+  primaryDriverName,
+  faceId,
+  faceProfile,
+  onChangeFaceProfile,
+  modelTier,
+  drivingMode,
+  drivingLocked,
+  stage,
+  executedSocActions,
+  onTriggerSocAction,
+  onDismissExtremeHr,
+  children,
+}: DeviceFrameProps) {
+  const isDark = theme === 'dark';
+
+  // 屏幕框：固定逻辑尺寸 + 整体等比缩放，页面本身不滚动，内容只在屏幕框内滚动
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const screen = viewport === 'mobile_portrait' ? MOBILE_SCREEN : DESKTOP_SCREEN;
+  const outerW = screen.innerW + screen.bezel * 2;
+  const outerH = screen.innerH + screen.bezel * 2;
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const update = () => {
+      // 四周留白；说明条已移出舞台，单独占一行
+      const availW = Math.max(el.clientWidth - 24, 160);
+      const availH = Math.max(el.clientHeight - 16, 160);
+      const next = Math.min(availW / outerW, availH / outerH);
+      setScale(Number.isFinite(next) && next > 0 ? next : 1);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [outerW, outerH]);
+
+  const handleSocClick = (action: SocActionRecord) => {
+    if (action.id === 'calm_voice' && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(
+        '检测到您的心率持续偏高，请保持平稳呼吸，建议就近在安全区域停靠休息。如伴随胸闷、头晕或心悸，请及时前往医院就诊。'
+      );
+      utter.lang = 'zh-CN';
+      utter.rate = 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+    onTriggerSocAction(action);
+  };
+
+  // SOC 极端心率异常毫秒级预警卡片本体（不经大模型推理）
+  const socAlertCard = (
+      <div
+        className={`pointer-events-auto my-auto w-full ${
+          viewport === 'mobile_portrait' ? 'max-w-[380px]' : 'max-w-lg'
+        } rounded-3xl border-2 border-red-500/80 p-3.5 sm:p-4 shadow-2xl ${
+          isDark ? 'bg-[#162033] text-slate-100' : 'bg-white text-slate-900'
+        }`}
+      >
+        {/* 头部脉冲波纹与 SOC 零延迟徽标 */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500/50" />
+              <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-white shadow-lg">
+                <AlertOctagon className="h-6 w-6" />
+              </span>
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                  <Zap className="h-3 w-3" />
+                  SOC 快路径 · 零延迟预警（12ms）
+                </span>
+                <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold text-red-600 dark:text-red-300">
+                  未经大模型推理 · 直接触发
+                </span>
+              </div>
+              <h3 className="mt-1 text-base font-bold text-red-700 dark:text-red-300">
+                检测到持续心率偏高异常
+              </h3>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onDismissExtremeHr}
+            title="解除模拟并返回静默巡航"
+            className="rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* 关键异常指标 */}
+        <div
+          className={`mt-3 grid grid-cols-2 gap-3 rounded-2xl border p-3 ${
+            isDark
+              ? 'border-red-900/60 bg-red-950/30'
+              : 'border-red-100 bg-red-50/80'
+          }`}
+        >
+          <div>
+            <div className="text-[11px] text-red-700/80 dark:text-red-300/80">实时监测心率</div>
+            <div className="mt-0.5 font-mono text-2xl font-extrabold text-red-600 dark:text-red-400">
+              128 <span className="text-xs font-semibold">bpm</span>
+            </div>
+          </div>
+          <div>
+            <div className="text-[11px] text-red-700/80 dark:text-red-300/80">异常持续时长</div>
+            <div className="mt-0.5 font-mono text-2xl font-extrabold text-red-600 dark:text-red-400">
+              10:18 <span className="text-xs font-semibold">(&gt;10 分钟)</span>
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          为保障行车安全，SOC 快路径已绕过云端与端侧大模型直接弹出本预警。请优先平稳降速并选择以下座舱联动恢复操作（仅作安全预警，不构成临床诊断）：
+        </p>
+
+        {/* 3 个可点击座舱联动恢复按钮 */}
+        <div className="mt-3 space-y-1.5">
+          {SOC_RECOVERY_ACTIONS.map((act) => {
+            const Icon = act.icon;
+            const done = executedSocActions.includes(act.id);
+            return (
+              <button
+                key={act.id}
+                type="button"
+                onClick={() => handleSocClick(act)}
+                className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left text-xs font-semibold transition ${
+                  done
+                    ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                    : isDark
+                      ? 'border-[#24324B] bg-[#0E1525] text-slate-100 hover:border-red-400'
+                      : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-red-400 hover:bg-red-50/40'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <Icon className={`h-4 w-4 shrink-0 ${done ? 'text-emerald-600' : 'text-red-600'}`} />
+                  <span>{act.label}</span>
+                </span>
+                {done ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] text-white">
+                    <CheckCircle2 className="h-3 w-3" />
+                    已执行
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-medium text-ink-muted">点击联动</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {executedSocActions.length > 0 && (
+          <div className="mt-3 rounded-xl bg-emerald-500/10 px-3 py-2 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+            最新座舱联动反馈：
+            {
+              SOC_RECOVERY_ACTIONS.find(
+                (a) => a.id === executedSocActions[executedSocActions.length - 1]
+              )?.feedback
+            }
+            （已同步写入右侧「工程透视」审计日志）
+          </div>
+        )}
+
+        <div className="mt-3 flex justify-end">
+          <button
+            type="button"
+            onClick={onDismissExtremeHr}
+            className="rounded-xl bg-[#073A78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0E4F9E]"
+          >
+            解除模拟 · 返回静默巡航
+          </button>
+        </div>
+      </div>
+  );
+
+  // SOC 极端心率预警浮层：渲染在屏幕框内部。
+  // 屏幕框现在是固定逻辑尺寸并整体缩放，卡片始终完整落在屏幕内，
+  // 不会再因为设备框过高而被垂直居中到首屏之外。
+  const socOverlay = drivingMode === 'extreme_hr' && (
+    <div className="absolute inset-0 z-20 flex items-start justify-center overflow-y-auto bg-slate-950/75 p-3.5 backdrop-blur-sm sm:items-center sm:p-4">
+      {socAlertCard}
+    </div>
+  );
+
+  // FACE ID 乘员隔离切换胶囊（主驾 vs 家庭成员，均为演示乘员）
+  const faceIdSwitcher = (
+    <div
+      className={`flex items-center gap-1 rounded-xl border p-0.5 text-[11px] ${
+        isDark ? 'border-[#24324B] bg-[#0E1525]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => onChangeFaceProfile('primary_driver')}
+        disabled={drivingLocked}
+        className={`flex items-center gap-1 rounded-lg px-2 py-1 font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+          faceProfile === 'primary_driver'
+            ? 'bg-[#073A78] text-white shadow-sm'
+            : isDark
+              ? 'text-slate-300 hover:bg-slate-800'
+              : 'text-slate-600 hover:bg-white'
+        }`}
+      >
+        <UserCheck className="h-3 w-3" />
+        <span>FACE ID ① 主驾 · {primaryDriverName}</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => onChangeFaceProfile('family_member')}
+        disabled={drivingLocked}
+        className={`flex items-center gap-1 rounded-lg px-2 py-1 font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+          faceProfile === 'family_member'
+            ? 'bg-[#0D9488] text-white shadow-sm'
+            : isDark
+              ? 'text-slate-300 hover:bg-slate-800'
+              : 'text-slate-600 hover:bg-white'
+        }`}
+      >
+        <Lock className="h-3 w-3" />
+        <span>FACE ID ② 家庭成员 · 演示乘员</span>
+      </button>
+    </div>
+  );
+
+  // 屏幕框下方的尺寸说明条（位于缩放框之外，不参与缩放）
+  const screenCaption = (
+    <p className="shrink-0 pb-1 pt-0.5 text-center text-[11px] text-ink-muted">
+      {screen.label} · 当前缩放 {Math.round(scale * 100)}%
+    </p>
+  );
+
+  if (viewport === 'mobile_portrait') {
+    return (
+      <div className="flex h-full w-full flex-col">
+        <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
+        <div
+          style={{
+            width: outerW,
+            height: outerH,
+            transform: `translate(-50%, -50%) scale(${scale})`,
+          }}
+          className="absolute left-1/2 top-1/2 rounded-[44px] bg-slate-900 p-[8px] shadow-2xl ring-1 ring-slate-800"
+        >
+          <div
+            className={`relative flex h-full w-full flex-col overflow-hidden rounded-[36px] transition-colors ${
+              isDark ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
+            }`}
+          >
+            {socOverlay}
+
+          {/* 手机顶部状态栏 */}
+          <div
+            className={`flex items-center justify-between px-6 pb-2 pt-3 text-[11px] font-medium ${
+              isDark ? 'bg-[#162033] text-slate-300' : 'bg-white text-slate-700'
+            }`}
+          >
+            <span className="font-mono font-semibold">18:52</span>
+            <div className="h-4 w-24 rounded-full bg-slate-900" />
+            <div className="flex items-center gap-1.5">
+              <Signal className="h-3.5 w-3.5" />
+              <BatteryCharging className="h-3.5 w-3.5 text-[#0D9488]" />
+            </div>
+          </div>
+
+          {/* 手机 App 顶栏：XP 车主 APP + HealthCopilot + FACE ID 切换 */}
+          <div
+            className={`space-y-2 border-b px-4 py-2.5 ${
+              isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-sm font-bold text-[#073A78] dark:text-sky-300">
+                    XP 车主 APP
+                  </span>
+                  <span className="rounded bg-[#0D9488]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#0D9488]">
+                    HealthCopilot
+                  </span>
+                </div>
+                <p className="text-[10px] text-ink-muted">
+                  {userName} · {faceId} · 本地 UFS 隔离档案
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+                <Lock className="h-2.5 w-2.5" />
+                <span>端侧离线</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1 text-[10px]">
+              <button
+                type="button"
+                onClick={() => onChangeFaceProfile('primary_driver')}
+                disabled={drivingLocked}
+                className={`rounded-lg px-2 py-1 font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                  faceProfile === 'primary_driver'
+                    ? 'bg-[#073A78] text-white'
+                    : isDark
+                      ? 'bg-[#0E1525] text-slate-300'
+                      : 'bg-[#F3F1EC] text-slate-600'
+                }`}
+              >
+                ① 主驾 · {primaryDriverName}
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeFaceProfile('family_member')}
+                disabled={drivingLocked}
+                className={`rounded-lg px-2 py-1 font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                  faceProfile === 'family_member'
+                    ? 'bg-[#0D9488] text-white'
+                    : isDark
+                      ? 'bg-[#0E1525] text-slate-300'
+                      : 'bg-[#F3F1EC] text-slate-600'
+                }`}
+              >
+                ② 家庭成员 · 演示乘员
+              </button>
+            </div>
+          </div>
+
+          {/* 手机内容区 */}
+          <div className="flex-1 overflow-y-auto px-3.5 py-3.5">{children}</div>
+
+          {/* 手机端底部常驻免责条 + 隐私状态条 */}
+          <div
+            className={`border-t px-4 py-2 text-note ${
+              isDark
+                ? 'border-[#2B3A55] bg-[#162033] text-slate-300'
+                : 'border-[#E6E3DC] bg-white text-ink-soft'
+            }`}
+          >
+            本结果仅作健康趋势参考，不构成临床诊断 · 端侧离线 · 数据本地加密
+          </div>
+
+          {/* 手机底部 Tab 栏 */}
+          <nav
+            className={`grid grid-cols-6 border-t px-2 pb-4 pt-2 ${
+              isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+            }`}
+          >
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onChangeTab(item.id)}
+                  disabled={drivingLocked}
+                  className={`flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                    active
+                      ? 'text-[#073A78] dark:text-sky-400'
+                      : isDark
+                        ? 'text-ink-muted hover:text-slate-200'
+                        : 'text-ink-soft hover:text-slate-800'
+                  }`}
+                >
+                  <Icon className={`h-4 w-4 ${active ? 'stroke-[2.4]' : ''}`} />
+                  <span>{item.shortLabel}</span>
+                </button>
+              );
+            })}
+          </nav>
+          </div>
+        </div>
+        </div>
+
+        {screenCaption}
+      </div>
+    );
+  }
+
+  // 默认：车机横屏（小鹏 P7 中控屏 14.96 英寸 · 2400×1200 · 2:1 的屏幕框）
+  return (
+    <div className="flex h-full w-full flex-col">
+      <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
+      <div
+        style={{
+          width: outerW,
+          height: outerH,
+          transform: `translate(-50%, -50%) scale(${scale})`,
+        }}
+        className="absolute left-1/2 top-1/2 rounded-[24px] bg-slate-900 p-[6px] shadow-2xl ring-1 ring-slate-800"
+      >
+        <div
+          className={`relative flex h-full w-full flex-col overflow-hidden rounded-[18px] transition-colors ${
+            isDark ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
+          }`}
+        >
+          {socOverlay}
+
+        {/* 车机顶栏状态条 */}
+        <div
+          className={`flex flex-wrap items-center justify-between gap-2 border-b px-5 py-2.5 text-xs ${
+            isDark
+              ? 'border-[#24324B] bg-[#162033] text-slate-300'
+              : 'border-[#E6E3DC] bg-white text-slate-600'
+          }`}
+        >
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#073A78] text-[11px] font-bold text-white">
+                XP
+              </span>
+              <span className="font-bold text-[#073A78] dark:text-white">XP 健康 APP</span>
+              <span className="text-slate-300 dark:text-slate-600">|</span>
+              <span className="rounded-md bg-[#0D9488]/10 px-2 py-0.5 text-[11px] font-semibold text-[#0D9488]">
+                HealthCopilot 端侧医疗引擎
+              </span>
+            </div>
+            {faceIdSwitcher}
+          </div>
+
+          <div className="flex items-center gap-3.5 text-[11px]">
+            <span className="rounded-pill bg-[#073A78]/10 px-2 py-0.5 font-semibold text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300">
+              {STAGE_LABEL[stage]}
+            </span>
+            <span className="flex items-center gap-1">
+              <Thermometer className="h-3.5 w-3.5 text-[#0D9488]" />
+              座舱 {cabinTempC.toFixed(1)}°C
+            </span>
+            <span className="flex items-center gap-1">
+              <WifiOff className="h-3.5 w-3.5 text-[#073A78] dark:text-sky-400" />
+              {modelTier === '10B_STANDARD' ? '基础 7B 端侧离线' : '选装 30B 端侧离线'}
+            </span>
+            <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
+              <Lock className="h-3 w-3" />
+              {userName}（UFS 隔离）
+            </span>
+          </div>
+        </div>
+
+        {/* 车机主体：左侧导航栏 + 中央内容区 */}
+        <div className="flex flex-1 overflow-hidden">
+          <aside
+            className={`flex w-44 shrink-0 flex-col justify-between border-r p-3 ${
+              isDark ? 'border-[#24324B] bg-[#162033]/85' : 'border-[#E6E3DC] bg-white/95'
+            }`}
+          >
+            <nav className="space-y-1.5">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onChangeTab(item.id)}
+                    disabled={drivingLocked}
+                    className={`flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
+                      active
+                        ? 'bg-[#073A78] text-white shadow-sm'
+                        : isDark
+                          ? 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                          : 'text-slate-600 hover:bg-[#F3F1EC] hover:text-[#073A78]'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* 左侧栏底部双 Logo 联合署名（暗色模式自动白底圆角保护） */}
+            <div
+              className={`mt-4 rounded-xl border p-2.5 ${
+                isDark
+                  ? 'border-[#24324B] bg-[#0E1525]/80'
+                  : 'border-[#E6E3DC] bg-[#F7F6F2]'
+              }`}
+            >
+              <div className="rounded-lg bg-white/95 p-1.5 shadow-sm">
+                <img
+                  src="./Logo-2.png"
+                  alt="人工智能与智慧医疗中心"
+                  className="mx-auto h-5 w-auto max-w-full object-contain"
+                />
+              </div>
+              <p className="mt-1.5 text-center text-[10px] leading-relaxed text-ink-muted">
+                行车全程无感监测
+                <br />
+                仅作健康趋势参考
+              </p>
+            </div>
+          </aside>
+
+          {/* 中央核心内容区 */}
+          <main className="flex-1 overflow-y-auto p-5">{children}</main>
+        </div>
+
+        {/* 底部常驻免责条 + 隐私状态条（建议文档 4.3）：14px 常驻，不散落在各卡片底部 */}
+        <div
+          className={`flex flex-wrap items-center justify-between gap-2 border-t px-5 py-2 text-note ${
+            isDark
+              ? 'border-[#2B3A55] bg-[#162033] text-slate-300'
+              : 'border-[#E6E3DC] bg-white text-ink-soft'
+          }`}
+        >
+          <span>本结果仅作健康趋势参考，不构成临床诊断</span>
+          <span className="flex items-center gap-1.5">
+            <Lock className="h-3.5 w-3.5 text-[#0D9488]" />
+            端侧离线 · 数据本地加密
+            {drivingLocked && ' · 行车中交互已锁定'}
+          </span>
+        </div>
+        </div>
+      </div>
+      </div>
+
+      {screenCaption}
+    </div>
+  );
+}

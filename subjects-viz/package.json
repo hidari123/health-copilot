@@ -1,0 +1,7 @@
+{
+  "name": "subjects-viz",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "四位受试者周期健康评分可视化页（独立静态页，数据与评分口径复用 xpeng-health-demo 的 src，只读引用）"
+}

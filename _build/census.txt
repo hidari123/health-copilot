@@ -1,0 +1,159 @@
+===== mg (Apple 类导出) =====
+  resting_heart_rate.csv       行=20     日期 2025-04-01~2025-04-29 共 20 天 value[min=50.00 max=72.00 n=20]
+  respiratory_rate.csv         行=116    日期 2025-04-02~2025-04-13 共 4 天 value[min=10.00 max=22.00 n=116]
+  hrv_sdnn.csv                 行=79     日期 2025-04-01~2025-04-29 共 21 天 value[min=20.65 max=115.60 n=79]
+  spo2.csv                     缺失
+  heart_rate.csv               行=6580   日期 2025-04-01~2025-04-29 共 23 天 value[min=43.00 max=198.00 n=6580]
+  steps.csv                    行=11882  日期 2025-04-01~2025-04-30 共 30 天 value[min=1.00 max=1148.00 n=11882]
+  sleep.csv                    行=153    日期 2025-04-01~2025-04-30 共 29 天
+      sleep 取值分布: {'HKCategoryValueSleepAnalysisInBed': 79, 'HKCategoryValueSleepAnalysisAsleepCore': 36, 'HKCategoryValueSleepAnalysisAwake': 22, 'HKCategoryValueSleepAnalysisAsleepDeep': 6, 'HKCategoryValueSleepAnalysisAsleepREM': 10}
+  workouts.csv                 行=6      日期 2025-04-08~2025-04-27 共 6 天
+      workout 类型: {'HighIntensityIntervalTraining': 5, 'Walking': 1}
+  vo2max.csv                   行=4      日期 2025-04-07~2025-04-22 共 4 天 value[min=35.89 max=36.39 n=4]
+  activity_summary.csv         行=26     日期 2025-04-01~2025-04-29 共 26 天
+  six_min_walk.csv             行=5      日期 2025-04-01~2025-04-29 共 5 天 value[min=500.00 max=500.00 n=5]
+  applewalkingsteadiness.csv   行=4      日期 2025-04-06~2025-04-27 共 4 天 value[min=1.00 max=1.00 n=4]
+
+===== zzh (Apple 类导出) =====
+  resting_heart_rate.csv       行=26     日期 2026-09-01~2026-09-30 共 26 天 value[min=61.00 max=81.00 n=26]
+  respiratory_rate.csv         行=686    日期 2026-09-07~2026-09-28 共 17 天 value[min=13.50 max=33.50 n=686]
+  hrv_sdnn.csv                 行=197    日期 2026-09-01~2026-09-30 共 27 天 value[min=11.31 max=131.07 n=197]
+  spo2.csv                     行=243    日期 2026-09-01~2026-09-30 共 27 天 value[min=0.89 max=1.00 n=243]
+  heart_rate.csv               行=17690  日期 2026-09-01~2026-09-30 共 27 天 value[min=44.00 max=182.00 n=17690]
+  steps.csv                    行=2227   日期 2026-09-01~2026-09-30 共 30 天 value[min=1.00 max=1160.00 n=2227]
+  sleep.csv                    行=315    日期 2026-09-08~2026-09-28 共 16 天
+      sleep 取值分布: {'HKCategoryValueSleepAnalysisAsleepCore': 149, 'HKCategoryValueSleepAnalysisAsleepDeep': 57, 'HKCategoryValueSleepAnalysisAsleepREM': 73, 'HKCategoryValueSleepAnalysisAwake': 36}
+  workouts.csv                 行=8      日期 2026-09-03~2026-09-30 共 8 天
+      workout 类型: {'Tennis': 7, 'Walking': 1}
+  vo2max.csv                   行=3      日期 2026-09-09~2026-09-23 共 3 天 value[min=38.22 max=38.89 n=3]
+  activity_summary.csv         行=30     日期 2026-09-01~2026-09-30 共 30 天
+  six_min_walk.csv             行=3      日期 2026-09-15~2026-09-29 共 3 天 value[min=477.00 max=482.00 n=3]
+  applewalkingsteadiness.csv   行=4      日期 2026-09-03~2026-09-24 共 4 天 value[min=0.85 max=0.93 n=4]
+
+===== tm (DB 表导出) =====
+  DBHeartRateDataStatTable.csv       行=30   日期 20260901~20260930 共 30 天
+      max_hr[90~147]  min_hr[45~83]  average_hr[64~114]  rest_hr[0~60]  walk_avg_hr[0~107]  sleep_base_hr[0~0]
+  DBBloodOxygenSaturationDataStat.csv 行=14   日期 20260901~20260930 共 14 天
+      max_blood_oxygen_saturation[95~99]  min_blood_oxygen_saturation[92~99]  average_blood_oxygen_saturation[94~99]
+  DBBreathRateStat.csv               行=10   日期 20260901~20260928 共 10 天
+      min[130~145]  max[135~145]
+  DBSleepDayStat.csv                 行=14   日期 20260901~20260928 共 14 天
+      total_sleep_time[15~36]  total_deep_sleep_time[0~2]  total_lightly_sleep_time[15~36]  total_rem_time[0~0]  total_wake_up_time[0~1]  wake_count[0~1]
+  DBSleepHeartRateStat.csv           行=14   日期 20260901~20260928 共 14 天
+      min_hr[50~64]  max_hr[54~67]  avg_sleep_heart_rate[0~0]
+  DBStressDataStatTable.csv          行=30   日期 20260901~20260930 共 30 天
+      max_hr[45~56]  min_hr[11~38]  average_hr[33~47]  relax_stress_total_time[0~90]  normal_stress_total_time[10~378]  middle_stress_total_time[0~0]  high_stress_total_time[0~0]
+  DBWristTemperatureStat.csv         行=14   日期 20260901~20260928 共 14 天
+      day_baseline_value[0~0]  value[0~0]  min_value[3222~3487]  max_value[3256~3516]
+  DBSnoreResult.csv                  行=14   日期 20260901~20260928 共 14 天
+      snore_mean_db[0~0]  snore_max_db[0~0]  snore_sum_time[0~0]  snore_sum_num[0~0]
+  DBOsaResult.csv                    行=14   日期 20260901~20260928 共 14 天
+      osa_level[-1~-1]  ahi[0~0]
+  DBOneTimeSportStat.csv             行=50   日期 20260901~20260929 共 23 天
+      total_steps[0~12048]  total_distance[999~15315]  total_calories[56000~683000]  total_duration[761000~8.135e+06]
+  -- 睡眠记录逐条（total_sleep_time 与时间戳差对比） --
+     date=20260928 total_sleep_time=20  span=20 分钟
+     date=20260921 total_sleep_time=16  span=16 分钟
+     date=20260922 total_sleep_time=26  span=26 分钟
+     date=20260920 total_sleep_time=20  span=20 分钟
+     date=20260918 total_sleep_time=15  span=15 分钟
+     date=20260915 total_sleep_time=36  span=37 分钟
+     date=20260914 total_sleep_time=23  span=23 分钟
+     date=20260909 total_sleep_time=28  span=28 分钟
+     date=20260910 total_sleep_time=21  span=21 分钟
+     date=20260908 total_sleep_time=29  span=29 分钟
+     date=20260907 total_sleep_time=26  span=26 分钟
+     date=20260904 total_sleep_time=15  span=15 分钟
+     date=20260903 total_sleep_time=25  span=26 分钟
+     date=20260901 total_sleep_time=26  span=26 分钟
+  -- DBOsaResult 关键列 --
+     date=20260928 osa_level=-1 ahi=0.0 snore_ratio=0 invalid_spo2_ratio=100
+     date=20260922 osa_level=-1 ahi=0.0 snore_ratio=0 invalid_spo2_ratio=100
+     date=20260921 osa_level=-1 ahi=0.0 snore_ratio=0 invalid_spo2_ratio=100
+  -- DBECGRecord --
+     start=2026-09-30 17:23 avg_hr=58 max_hr=0 result=窦性心律
+
+===== zlc (MiFitness 导出) =====
+  hlth_center_fitness_data.csv  Key 清单（行数 / 时间范围 / 样例）:
+   light_sensitivity_value        n=43195   2025-09-01 00:00 ~ 2025-09-30 23:59
+        {"time":1759247940,"light_sensitivity_value":0}
+   body_momentum                  n=43195   2025-09-01 00:00 ~ 2025-09-30 23:59
+        {"time":1759247940,"body_momentum":0}
+   heart_rate                     n=21286   2025-09-01 02:29 ~ 2025-09-30 23:58
+        {"time":1759247880,"bpm":78,"type":0}
+   calories                       n=9384    2025-09-01 01:52 ~ 2025-09-30 23:57
+        {"time":1759247820,"calories":1}
+   steps                          n=5037    2025-09-01 01:52 ~ 2025-09-30 21:35
+        {"time":1759239300,"steps":74,"distance":45,"calories":2}
+   spo2                           n=1674    2025-09-01 02:21 ~ 2025-09-30 09:59
+        {"time":1759197540,"spo2":96}
+   single_heart_rate              n=1202    2025-09-17 15:06 ~ 2025-09-28 11:54
+        {"bpm":90,"time":1759031658}
+   intensity                      n=1100    2025-09-01 09:10 ~ 2025-09-30 21:34
+        {"time":1759239240}
+   valid_stand                    n=474     2025-09-01 09:00 ~ 2025-09-30 21:00
+        {"end_time":1759240800,"start_time":1759237200}
+   headset                        n=125     2025-09-01 14:02 ~ 2025-09-30 23:59
+        {"start_time":1759247944,"end_time":1759248004,"high":false}
+   vitality                       n=30      2025-09-01 08:00 ~ 2025-09-30 08:00
+        {"daily_high_intensity_vitality":0,"daily_low_intensity_vitality":0,"daily_medium_intensity_vitality":0,"suggested_activity_duration":22,"suggested_activity_type":1,"date_time":1759190400,"latest_accu
+   resting_heart_rate             n=30      2025-09-01 08:00 ~ 2025-09-30 08:00
+        {"bpm":63,"date_time":1759190400}
+   sleep                          n=27      2025-09-01 08:52 ~ 2025-09-30 08:30
+        {"avg_breath":14,"avg_hr":65,"avg_spo2":97,"bedtime":1759175940,"sleep_deep_duration":81,"device_bedtime":1759175940,"device_wake_up_time":1759192200,"sleep_duration":360,"bed_timestamp":1759175580,"o
+   training_load                  n=15      2025-09-01 08:00 ~ 2025-09-30 08:00
+        {"date_time":1759190400,"current_train_load_level":1,"wtl_sum":83}
+   high_heart_rate                n=5       2025-09-04 13:34 ~ 2025-09-25 19:04
+        {"threshold":110,"end_time":1758798260,"items":[{"time":1758797672,"value":126},{"time":1758797673,"value":124},{"time":1758797674,"value":123},{"time":1758797675,"value":122},{"time":1758797676,"valu
+   low_heart_rate                 n=1       2025-09-22 06:55 ~ 2025-09-22 06:55
+        {"threshold":50,"end_time":1758495319,"items":[{"time":1758494732,"value":49},{"time":1758494732,"value":48},{"time":1758494734,"value":48},{"time":1758494736,"value":48},{"time":1758494738,"value":48
+  aggregated_fitness_data.csv  Tag/Key 清单:
+   daily_report   valid_stand                  n=30     {"count":8}
+   daily_report   steps                        n=30     {"calories":116,"distance":2086,"steps":3469}
+   daily_report   spo2                         n=30     {"avg_spo2":96,"lack_spo2_count":0,"latest_spo2":{"spo2":98,"time":1756768560,"dbKey":"spo2","dbTime":1756739760,"sid":"968972020"},"max_spo2":99,"min_spo2":92}
+   daily_report   heart_rate                   n=30     {"abnormal_hr_count":0,"aerobic_hr_zone_duration":0,"anaerobic_hr_zone_duration":0,"avg_hr":71,"avg_rhr":62,"extreme_hr_zone_duration":0,"fat_burning_hr_zone_du
+   daily_report   calories                     n=30     {"calories":315}
+   daily_fitness  goal                         n=30     {"goal_items":[{"achieved_value":315,"target_value":400,"field":2},{"achieved_value":3469,"target_value":6000,"field":1},{"achieved_value":16,"target_value":30,
+   daily_report   intensity                    n=29     {"duration":16}
+   daily_mark     valid_stand                  n=29     {"has_data":true}
+   daily_mark     steps                        n=29     {"has_data":true}
+   daily_mark     calories                     n=29     {"has_data":true}
+   daily_mark     spo2                         n=28     {"has_data":true}
+   daily_mark     heart_rate                   n=28     {"has_data":true}
+   daily_report   sleep                        n=27     {"avg_hr":66,"avg_spo2":98,"day_sleep_evaluation":0,"segment_details":[{"avg_hr":66,"avg_spo2":98,"bedtime":1756670460,"sleep_deep_duration":75,"duration":291,"
+   daily_mark     intensity                    n=27     {"has_data":true}
+   daily_mark     sleep                        n=26     {"has_data":true}
+   daily_mark     headset                      n=3      {"has_data":true}
+  user_fitness_data_records.csv  tag/key 清单:
+   weekly_statistics      update_hlthcenter_records        n=4
+   weekly_statistics      start_calculate                  n=3
+   weekly_statistics      fitness_report                   n=3
+   object_name            2025/09/30/1480162102/968972020_083000.iCTbaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/29/1480162102/968972020_084200.2NXZaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/28/1480162102/968972020_082300.5H_YaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/27/1480162102/968972020_152335.95DXaCCk_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/26/1480162102/968972020_083000.iN7VaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/25/1480162102/968972020_060000.4GnUaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/24/1480162102/968972020_082600.mDrTaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/23/1480162102/968972020_083400.-OrRaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/22/1480162102/968972020_084400.0JvQaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/20/1480162102/968972020_101000.-AzOaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/19/1480162102/968972020_084400.UKfMaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/18/1480162102/968972020_080600.6EzLaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/17/1480162102/968972020_083800.6ALKaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/16/1480162102/968972020_084500.DLPIaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/15/1480162102/968972020_083500.NF_HaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/14/1480162102/968972020_100300.VCLGaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/13/1480162102/968972020_204118.bmbFaCCk_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/12/1480162102/968972020_084000.4GvDaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/11/1480162102/968972020_074800.MA7CaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/10/1480162102/968972020_083400.eMfAaCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/09/1480162102/968972020_084100.nHe_aCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/08/1480162102/968972020_083300.PCS-aCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/07/1480162102/968972020_091200.4Nu8aCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/06/1480162102/968972020_080500.rHq7aCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/05/1480162102/968972020_083900.JDG6aCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/04/1480162102/968972020_084400.0OC4aCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/03/1480162102/968972020_084200.2I63aCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/02/1480162102/968972020_084000.4Dy2aCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1
+   object_name            2025/09/01/1480162102/968972020_085200.MO60aCAg_cvKeC9xW4kFZdf78NpYKLnu2o-8 n=1

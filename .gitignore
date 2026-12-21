@@ -1,0 +1,61 @@
+# 依赖
+node_modules/
+**/node_modules/
+
+# 构建产物
+dist/
+**/dist/
+*.tsbuildinfo
+**/*.tsbuildinfo
+*.local
+subjects-viz/_build/
+subjects-viz/_build/entry.cjs
+subjects-viz/_build/entry.mjs
+subjects-viz/_build/client.js
+subjects-viz/_build/tailwind.css
+
+# 打包进来的开发工具与本地运行副本（不是项目源码）
+_tools/
+_local_run/
+
+# 原始健康数据（含个人标识：账号 ID、出生日期、性别、身高体重）
+# 不进版本库。结构与放置位置见 1220/数据/README.md
+# 用 /* 而不是 / —— 目录级忽略会让下面的 ! 取消失效
+1220/数据/*
+!1220/数据/README.md
+
+# 编辑器与系统
+.DS_Store
+**/.DS_Store
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+
+# 测试与覆盖率
+coverage/
+**/coverage/
+.vitest/
+
+# Python 管线产物
+__pycache__/
+**/__pycache__/
+*.py[cod]
+_build/backup/
+_build/desensitized/
+_build/normalized/
+_build/export_preview/
+_build/publish_src/
+_build/meeting_imgs/
+_build/meeting_media/

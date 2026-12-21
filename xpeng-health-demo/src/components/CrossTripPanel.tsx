@@ -1,0 +1,563 @@
+import { useMemo, useState } from 'react';
+import type { EChartsOption } from 'echarts';
+import { EChartsBox } from './EChartsBox';
+import {
+  TRIP_HISTORY_BY_FACE,
+  buildCurrentTrip,
+  judgeTrip,
+  type TripBaseline,
+  type TripJudgement,
+  type TripRecord,
+} from '../data/tripHistory';
+import type { DemoScenario, ThemeMode, ViewportMode } from '../types/health';
+
+interface CrossTripPanelProps {
+  scenario: DemoScenario;
+  theme: ThemeMode;
+  viewport: ViewportMode;
+}
+
+type MetricKey = 'hr' | 'rmssd' | 'sdnn' | 'rr';
+type PeriodKey = 'day' | 'week' | 'month';
+
+const METRICS: { key: MetricKey; label: string; unit: string; color: string }[] = [
+  { key: 'hr', label: '心率', unit: 'bpm', color: '#073A78' },
+  { key: 'rmssd', label: 'PRV (RMSSD)', unit: 'ms', color: '#0D9488' },
+  { key: 'sdnn', label: 'SDNN', unit: 'ms', color: '#6366F1' },
+  { key: 'rr', label: '呼吸频率', unit: '次/分', color: '#D97706' },
+];
+
+const PERIODS: { key: PeriodKey; label: string; days: number }[] = [
+  { key: 'day', label: '今日', days: 0 },
+  { key: 'week', label: '近 7 天', days: 7 },
+  { key: 'month', label: '近 30 天', days: 30 },
+];
+
+const fmt = (v: number | null, digits = 1): string =>
+  v == null || Number.isNaN(v) ? '—' : v.toFixed(digits);
+
+function gradeClass(grade: TripJudgement['grade']): string {
+  if (grade === '需就医') return 'bg-red-500/15 text-red-700 dark:text-red-300';
+  if (grade === '关注') return 'bg-amber-500/15 text-amber-800 dark:text-amber-300';
+  return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+}
+
+/**
+ * 全部行程横向比较 + 周期汇总（移植自上一版 demo 的「趋势」页）。
+ * 口径：逐行程先判定，再在行程之间做频次与分布汇总；不把多段行程的样本拼接后计算 HRV。
+ */
+export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProps) {
+  const isDark = theme === 'dark';
+  const isMobile = viewport === 'mobile_portrait';
+  const [metric, setMetric] = useState<MetricKey>('hr');
+  const [period, setPeriod] = useState<PeriodKey>('week');
+  const [selectedId, setSelectedId] = useState<string>('current');
+
+  const cardSurface = isDark
+    ? 'border-[#24324B] bg-[#162033] text-slate-100'
+    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+
+  const { judged, baseline } = useMemo(() => {
+    const b: TripBaseline = {
+      hr: scenario.user.baselineHR,
+      rmssd: scenario.user.baselineRMSSD,
+      rr: scenario.user.baselineRR ?? null,
+      days: scenario.user.baselineDays,
+      building: scenario.user.baselineDays < 7,
+      respiratoryHistory: scenario.user.medicalHistory.some((h) => /慢阻肺|哮喘/.test(h)),
+    };
+    const history = TRIP_HISTORY_BY_FACE[scenario.user.faceId] ?? [];
+    const trips: TripRecord[] = [...history, buildCurrentTrip(scenario)];
+    return { baseline: b, judged: trips.map((t) => ({ trip: t, j: judgeTrip(t, b) })) };
+  }, [scenario]);
+
+  const metricMeta = METRICS.find((m) => m.key === metric) ?? METRICS[0];
+
+  const chart = useMemo(() => {
+    const cats: string[] = [];
+    const vals: (number | null)[] = [];
+    const meta: { name: string; min: number }[] = [];
+    const boundaryIdx: number[] = [];
+    // markArea 的二元组在 ECharts 类型里对 label.position 约束较窄，这里按运行时结构构造
+    const areas: any[] = [];
+
+    const textColor = isDark ? '#94A3B8' : '#64748B';
+    const gridLine = isDark ? 'rgba(51, 65, 85, 0.6)' : 'rgba(226, 232, 240, 0.9)';
+
+    judged.forEach(({ trip }, ti) => {
+      const start = cats.length;
+      trip.samples.forEach((s) => {
+        cats.push(`${s.min}分`);
+        vals.push(s[metric]);
+        meta.push({ name: `${trip.name}（${trip.date.slice(5)}）`, min: s.min });
+      });
+      const end = cats.length - 1;
+      if (ti > 0) boundaryIdx.push(start);
+      areas.push([
+        {
+          name: `${trip.name} ${trip.date.slice(5)}`,
+          xAxis: start,
+          itemStyle: { color: ti % 2 ? 'rgba(148,163,184,0.16)' : 'rgba(148,163,184,0.05)' },
+          label: { color: textColor, fontSize: 10, position: 'insideTop' },
+        },
+        { xAxis: end },
+      ]);
+    });
+
+    const option: EChartsOption = {
+      backgroundColor: 'transparent',
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: isDark ? '#162033' : '#FFFFFF',
+        borderColor: isDark ? '#24324B' : '#E6E3DC',
+        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 12 },
+        formatter: (params: any) => {
+          const arr = Array.isArray(params) ? params : [params];
+          const idx = arr[0]?.dataIndex ?? 0;
+          const m = meta[idx];
+          const v = vals[idx];
+          const valueText = v == null ? '本行程无此通道' : `${v} ${metricMeta.unit}`;
+          return `${m?.name ?? ''} · 第 ${m?.min ?? 0} 分钟<br/>${metricMeta.label}：${valueText}`;
+        },
+      },
+      grid: { left: 42, right: 16, top: 28, bottom: 26 },
+      xAxis: {
+        type: 'category',
+        data: cats,
+        axisLine: { lineStyle: { color: gridLine } },
+        axisLabel: { color: textColor, fontSize: 10, interval: 3 },
+        axisTick: { show: false },
+      },
+      yAxis: {
+        type: 'value',
+        name: metricMeta.unit,
+        nameTextStyle: { color: textColor, fontSize: 10 },
+        splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
+        axisLabel: { color: textColor, fontSize: 10 },
+        scale: true,
+      },
+      series: [
+        {
+          name: metricMeta.label,
+          type: 'line',
+          data: vals,
+          connectNulls: false,
+          smooth: 0.25,
+          symbolSize: 5,
+          lineStyle: { color: metricMeta.color, width: 2 },
+          itemStyle: { color: metricMeta.color },
+          markLine: {
+            symbol: 'none',
+            silent: true,
+            label: { show: false },
+            lineStyle: { type: 'dashed', color: gridLine },
+            data: boundaryIdx.map((i) => ({ xAxis: i })),
+          },
+          markArea: { silent: true, data: areas },
+        },
+      ],
+    };
+
+    return option;
+  }, [judged, metric, metricMeta, isDark]);
+
+  const selected = useMemo(
+    () => judged.find((x) => x.trip.id === selectedId) ?? judged[judged.length - 1],
+    [judged, selectedId],
+  );
+
+  // 基线刻度条：在个人基线 ±10% 区间内的相对位置（仅作相对偏离，不作绝对阈值判病）
+  const scale = useMemo(() => {
+    if (!selected || baseline.building || selected.j.hrMean == null) return null;
+    const lo = baseline.hr * 0.9;
+    const hi = baseline.hr * 1.1;
+    const ext = (hi - lo) * 0.38;
+    const aLo = lo - ext;
+    const aHi = hi + ext;
+    const pos = Math.max(0, Math.min(100, ((selected.j.hrMean - aLo) / (aHi - aLo)) * 100));
+    const bandLeft = ((lo - aLo) / (aHi - aLo)) * 100;
+    const bandWidth = ((hi - lo) / (aHi - aLo)) * 100;
+
+    const hrSamples = judged
+      .map((x) => x.j.hrMean)
+      .filter((v): v is number => v != null)
+      .sort((a, b) => a - b);
+    const pct =
+      hrSamples.length >= 3
+        ? Math.round((hrSamples.filter((v) => v < (selected.j.hrMean as number)).length / (hrSamples.length - 1)) * 100)
+        : null;
+
+    return { lo, hi, pos, bandLeft, bandWidth, pct, sampleCount: hrSamples.length };
+  }, [selected, baseline, judged]);
+
+  const periodRows = useMemo(() => {
+    const cur = new Date(scenario.tripDate).getTime();
+    const span = PERIODS.find((p) => p.key === period)?.days ?? 7;
+    return judged.filter(({ trip }) => {
+      const diff = Math.round((cur - new Date(trip.date).getTime()) / 86400000);
+      return diff >= 0 && diff <= span;
+    });
+  }, [judged, period, scenario.tripDate]);
+
+  const summary = useMemo(() => {
+    const totalMin = periodRows.reduce((a, x) => a + x.trip.durationMin, 0);
+    const hrs = periodRows.map((x) => x.j.hrMean).filter((v): v is number => v != null);
+    const rms = periodRows.map((x) => x.j.rmssdMean).filter((v): v is number => v != null);
+    const avg = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+
+    const grades: Record<string, number> = { 正常: 0, 关注: 0, 需就医: 0 };
+    const dirCount: Record<string, number> = {};
+    const condCount: Record<string, number> = {};
+    const naCount: Record<string, number> = {};
+    let undecidable = 0;
+
+    periodRows.forEach(({ j }) => {
+      if (j.undecidable) undecidable += 1;
+      else grades[j.grade] = (grades[j.grade] ?? 0) + 1;
+      j.directions.forEach((d) => {
+        dirCount[d] = (dirCount[d] ?? 0) + 1;
+      });
+      j.conditions.forEach((c) => {
+        if (c.state === 'hit') condCount[c.name] = (condCount[c.name] ?? 0) + 1;
+        if (c.state === 'na') naCount[c.name] = (naCount[c.name] ?? 0) + 1;
+      });
+    });
+
+    return {
+      count: periodRows.length,
+      totalMin,
+      hrAvg: avg(hrs),
+      rmssdAvg: avg(rms),
+      careTrips: grades['需就医'] ?? 0,
+      outOfBase: periodRows.filter((x) => x.j.outOfBaseline).length,
+      grades,
+      dirCount,
+      condCount,
+      naCount,
+      undecidable,
+    };
+  }, [periodRows]);
+
+  return (
+    <section className={`rounded-2xl border p-4 ${cardSurface}`}>
+      <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 className="text-sm font-bold text-[#073A78] dark:text-white">
+            全部行程横向比较（跨行程）
+          </h2>
+          <p className="text-[11px] text-ink-soft dark:text-ink-muted">
+            把各段行程按时间顺序横向拼接比较；逐行程先判定，再在行程之间做频次与分布汇总，不把多段行程的样本拼在一起计算
+          </p>
+        </div>
+        <div
+          className={`flex flex-wrap items-center rounded-xl p-1 text-xs ${
+            isDark ? 'bg-slate-800' : 'bg-slate-100'
+          }`}
+        >
+          {METRICS.map((m) => (
+            <button
+              key={m.key}
+              type="button"
+              onClick={() => setMetric(m.key)}
+              className={`rounded-lg px-2.5 py-1 font-medium transition ${
+                metric === m.key
+                  ? 'bg-[#073A78] text-white shadow-sm'
+                  : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {judged.length < 2 && (
+        <div
+          className={`mb-3 rounded-xl border border-dashed p-3 text-xs ${
+            isDark ? 'border-slate-700 bg-slate-900/30 text-ink-muted' : 'border-slate-300 bg-slate-50/60 text-ink-soft'
+          }`}
+        >
+          当前档案仅 1 段行程，跨行程比较需 ≥2 段；本页暂只展示本次行程。
+        </div>
+      )}
+
+      <EChartsBox option={chart} className={isMobile ? 'h-52 w-full' : 'h-60 w-full'} />
+
+      <p className="mt-1 text-[11px] text-ink-muted">
+        虚线为行程分隔，底色交替区分各段行程；采样粒度 2 分钟。历史行程为演示样本（合成数据，非实测），呼吸频率为人群分布合成值。
+      </p>
+
+      {/* 各次行程对比表 */}
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[560px] text-left text-xs">
+          <thead>
+            <tr className="border-b border-slate-200/80 text-[11px] text-ink-muted dark:border-[#24324B]">
+              <th className="py-1.5 pr-2 font-semibold">行程</th>
+              <th className="px-2 py-1.5 font-semibold">日期</th>
+              <th className="px-2 py-1.5 font-semibold">时长</th>
+              <th className="px-2 py-1.5 font-semibold">心率均值</th>
+              <th className="px-2 py-1.5 font-semibold">心率区间</th>
+              <th className="px-2 py-1.5 font-semibold">PRV 均值</th>
+              <th className="px-2 py-1.5 font-semibold">事件</th>
+              <th className="py-1.5 pl-2 font-semibold">档位</th>
+            </tr>
+          </thead>
+          <tbody>
+            {judged.map(({ trip, j }) => {
+              const active = selected?.trip.id === trip.id;
+              return (
+                <tr
+                  key={trip.id}
+                  onClick={() => setSelectedId(trip.id)}
+                  className={`cursor-pointer border-b border-slate-100 transition dark:border-[#24324B]/60 ${
+                    active
+                      ? isDark
+                        ? 'bg-slate-800/70'
+                        : 'bg-[#073A78]/5'
+                      : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                  }`}
+                >
+                  <td className="py-2 pr-2">
+                    <div className="font-semibold text-[#073A78] dark:text-white">
+                      {trip.name}
+                      {trip.isCurrent && (
+                        <span className="ml-1.5 rounded-full bg-[#0D9488]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#0D9488]">
+                          本次
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[10px] text-ink-muted">{trip.route}</div>
+                  </td>
+                  <td className="px-2 py-2 font-mono text-[11px] text-ink-soft dark:text-ink-muted">
+                    {trip.date.slice(5)}
+                    <div className="text-[10px] text-ink-muted">{trip.startTime}</div>
+                  </td>
+                  <td className="px-2 py-2 font-mono text-[11px]">{trip.durationMin} 分</td>
+                  <td className="px-2 py-2 font-mono text-[11px]">{fmt(j.hrMean)}</td>
+                  <td className="px-2 py-2 font-mono text-[11px]">
+                    {fmt(j.hrMin)}–{fmt(j.hrMax)}
+                  </td>
+                  <td className="px-2 py-2 font-mono text-[11px]">
+                    {j.rmssdMean == null ? '—' : fmt(j.rmssdMean, 0)}
+                  </td>
+                  <td className="px-2 py-2 font-mono text-[11px]">{trip.eventCount}</td>
+                  <td className="py-2 pl-2">
+                    {j.undecidable ? (
+                      <span className="rounded-full bg-slate-200/70 px-2 py-0.5 text-[10px] font-semibold text-ink-soft dark:bg-slate-700 dark:text-ink-muted">
+                        无法判定
+                      </span>
+                    ) : (
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${gradeClass(j.grade)}`}>
+                        {j.grade}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {/* 选中行程：纵向基线刻度 */}
+      {selected && (
+        <div
+          className={`mt-3 rounded-xl border p-3 text-xs ${
+            isDark ? 'border-slate-700/80 bg-slate-900/40' : 'border-slate-200/80 bg-slate-50/70'
+          }`}
+        >
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-bold text-[#073A78] dark:text-sky-300">
+              纵向基线对比 · {selected.trip.name}（{selected.trip.date}）
+            </span>
+            {selected.j.directions.length > 0 && (
+              <span className="text-[11px] text-ink-soft dark:text-ink-muted">
+                命中方向：{selected.j.directions.join('、')}
+              </span>
+            )}
+          </div>
+
+          {baseline.building ? (
+            <p className="text-[11px] text-ink-muted">
+              个人基线建档中（已累计 {baseline.days} 天，不足 7 天），本段不做纵向对比。
+            </p>
+          ) : scale ? (
+            <>
+              <div className="relative h-3 w-full rounded-full bg-slate-200/70 dark:bg-slate-700">
+                <div
+                  className="absolute top-0 h-3 rounded-full bg-[#0D9488]/25"
+                  style={{ left: `${scale.bandLeft}%`, width: `${scale.bandWidth}%` }}
+                />
+                <div
+                  className="absolute -top-1 h-5 w-1 rounded-full bg-[#073A78] dark:bg-sky-400"
+                  style={{ left: `${scale.pos}%` }}
+                />
+              </div>
+              <div className="mt-1 flex justify-between font-mono text-[10px] text-ink-muted">
+                <span>{scale.lo.toFixed(0)}</span>
+                <span>基线 {baseline.hr} bpm ±10%</span>
+                <span>{scale.hi.toFixed(0)}</span>
+              </div>
+              <p className="mt-1.5 text-[11px] text-ink-soft dark:text-ink-muted">
+                本段心率均值 {fmt(selected.j.hrMean)} bpm，落在个人基线区间 {scale.lo.toFixed(0)}–{scale.hi.toFixed(0)} bpm{' '}
+                {selected.j.outOfBaseline ? '之外' : '之内'}
+                {scale.pct != null
+                  ? `；在本人近 ${scale.sampleCount} 段行程样本中的分位为 P${scale.pct}`
+                  : `；本人行程样本仅 ${scale.sampleCount} 段（需 ≥3 段），不给分位`}
+                。基线只用于判断相对偏离，不作绝对阈值判病。
+              </p>
+            </>
+          ) : (
+            <p className="text-[11px] text-ink-muted">本段无心率有效数据，无法做纵向对比。</p>
+          )}
+
+          {/* 需就医条件逐条状态 */}
+          <div className="mt-2.5 space-y-1">
+            {selected.j.conditions.map((c) => (
+              <div key={c.name} className="flex flex-wrap items-baseline justify-between gap-2 text-[11px]">
+                <span className="text-ink-soft dark:text-ink-muted">{c.name}</span>
+                <span
+                  className={`font-semibold ${
+                    c.state === 'hit'
+                      ? 'text-red-600 dark:text-red-400'
+                      : c.state === 'na'
+                        ? 'text-ink-muted'
+                        : 'text-emerald-600 dark:text-emerald-400'
+                  }`}
+                >
+                  {c.state === 'hit' ? '命中' : c.state === 'na' ? '无法判定' : '未命中'}
+                  <span className="ml-1 font-normal text-ink-muted">（{c.why}）</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 周期汇总 */}
+      <div className="mt-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-[#073A78] dark:text-white">周期汇总</h3>
+          <div
+            className={`flex items-center rounded-xl p-1 text-xs ${
+              isDark ? 'bg-slate-800' : 'bg-slate-100'
+            }`}
+          >
+            {PERIODS.map((p) => (
+              <button
+                key={p.key}
+                type="button"
+                onClick={() => setPeriod(p.key)}
+                className={`rounded-lg px-2.5 py-1 font-medium transition ${
+                  period === p.key
+                    ? 'bg-[#073A78] text-white shadow-sm'
+                    : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
+                }`}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {summary.count === 0 ? (
+          <p className="text-xs text-ink-muted">本周期暂无行程数据。</p>
+        ) : (
+          <>
+            <div className={`grid gap-2 ${isMobile ? 'grid-cols-2' : 'grid-cols-3 lg:grid-cols-6'}`}>
+              {[
+                { v: String(summary.count), l: '行程段数' },
+                { v: String(summary.totalMin), l: '累计分钟' },
+                { v: fmt(summary.hrAvg), l: '心率跨行程均值' },
+                { v: summary.rmssdAvg == null ? '—' : fmt(summary.rmssdAvg, 0), l: 'PRV 跨行程均值' },
+                { v: String(summary.careTrips), l: '需就医行程' },
+                { v: String(summary.outOfBase), l: '心率越出基线区间' },
+              ].map((it) => (
+                <div
+                  key={it.l}
+                  className={`rounded-xl border px-3 py-2 ${
+                    isDark ? 'border-slate-700/80 bg-slate-900/40' : 'border-slate-200/80 bg-slate-50/70'
+                  }`}
+                >
+                  <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">{it.v}</div>
+                  <div className="text-[10px] text-ink-muted">{it.l}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+              <span className="text-ink-muted">档位分布</span>
+              {(['正常', '关注', '需就医'] as const).map((g) => (
+                <span key={g} className={`rounded-full px-2 py-0.5 font-semibold ${gradeClass(g)}`}>
+                  {g} {summary.grades[g] ?? 0}
+                </span>
+              ))}
+              {summary.undecidable > 0 && (
+                <span className="rounded-full bg-slate-200/70 px-2 py-0.5 font-semibold text-ink-soft dark:bg-slate-700 dark:text-ink-muted">
+                  无法判定 {summary.undecidable}
+                </span>
+              )}
+            </div>
+
+            <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+              <div
+                className={`rounded-xl border p-3 text-[11px] ${
+                  isDark ? 'border-slate-700/80 bg-slate-900/40' : 'border-slate-200/80 bg-slate-50/70'
+                }`}
+              >
+                <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">命中方向频次</div>
+                {Object.keys(summary.dirCount).length ? (
+                  <ul className="space-y-0.5 text-ink-soft dark:text-ink-muted">
+                    {Object.entries(summary.dirCount).map(([k, v]) => (
+                      <li key={k}>
+                        {k}：出现于 {v} 段行程
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-ink-muted">本周期各行程均未命中方向。</p>
+                )}
+              </div>
+
+              <div
+                className={`rounded-xl border p-3 text-[11px] ${
+                  isDark ? 'border-slate-700/80 bg-slate-900/40' : 'border-slate-200/80 bg-slate-50/70'
+                }`}
+              >
+                <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">需就医条件命中频次</div>
+                {Object.keys(summary.condCount).length ? (
+                  <ul className="space-y-0.5 text-ink-soft dark:text-ink-muted">
+                    {Object.entries(summary.condCount).map(([k, v]) => (
+                      <li key={k}>
+                        {k}：{v} 次
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-ink-muted">
+                    本周期未命中需就医条件；「未命中」不等于「正常」，数据时长或通道不足的条件仍为无法判定。
+                  </p>
+                )}
+                {Object.keys(summary.naCount).length > 0 && (
+                  <p className="mt-1 text-ink-muted">
+                    无法判定：{Object.entries(summary.naCount).map(([k, v]) => `${k}（${v} 段）`).join('；')}
+                  </p>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* 口径边界 */}
+      <div
+        className={`mt-3 rounded-xl border p-3 text-[11px] leading-relaxed ${
+          isDark ? 'border-slate-700/80 bg-slate-900/40 text-ink-muted' : 'border-slate-200/80 bg-slate-50/70 text-ink-soft'
+        }`}
+      >
+        <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">跨行程口径与边界</div>
+        跨行程比较只在同一指标、同一测量口径下成立；逐拍数据来自不同通道或不同标定方式时，绝对值不可直接相减。HRV 为短窗指标，跨行程不可拼接求均值，本汇总只做逐行程判定后的频次与分布统计。需就医条件按行程分别判定后再累计次数，档位取各段行程的最高档。呼吸与心率同向共现条件命中时，仅在已知呼吸系统慢病史下升为需就医，否则按关注级处理；条件命中状态如实展示。结论只作风险参考，不作疾病诊断与用药建议。
+      </div>
+    </section>
+  );
+}

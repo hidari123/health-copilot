@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fs: 1;
+
+  /* 日间色阶：暖白底，避免纯白眩光（与现有应用一致） */
+  --cockpit-canvas: #f7f6f2;
+  --cockpit-card: #ffffff;
+  --cockpit-border: #e6e3dc;
+  --cockpit-text: #0f172a;
+  --cockpit-muted: #5f6b7a;
+  --cockpit-muted-soft: #4a5568;
+  --medical-blue: #073a78;
+  --medical-teal: #0d9488;
+}
+
+@layer base {
+  html {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    font-size: calc(16px * var(--fs));
+    background-color: var(--cockpit-canvas);
+    color: var(--cockpit-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--cockpit-canvas);
+    color: var(--cockpit-text);
+  }
+}
+
+@layer components {
+  /* 顶部受试者切换：分段控件 */
+  .seg-btn {
+    @apply rounded-pill px-3 py-1.5 text-tag font-semibold text-ink-soft transition;
+  }
+
+  .seg-btn[aria-selected='true'] {
+    @apply bg-white text-[#0D9488] shadow-sm;
+  }
+
+  /* 左侧页签 */
+  .tab-btn {
+    @apply rounded-pill border border-[#E6E3DC] bg-white/80 px-3.5 py-1.5 text-body font-semibold text-ink-soft transition;
+  }
+
+  .tab-btn[aria-selected='true'] {
+    @apply border-[#0D9488] bg-[#0D9488] text-white;
+  }
+
+  .capsule-primary {
+    @apply inline-flex h-10 items-center justify-center gap-1.5 rounded-pill bg-[#0D9488] px-4 text-body font-semibold text-white shadow-sm transition hover:bg-[#0F766E];
+  }
+
+  .capsule-secondary {
+    @apply inline-flex h-10 items-center justify-center gap-1.5 rounded-pill border border-white/80 bg-white/90 px-4 text-body font-semibold text-[#073A78] shadow-sm transition hover:bg-white;
+  }
+
+  .metric-card {
+    @apply relative flex flex-col rounded-[18px] border border-white/80 bg-white p-3.5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-soft transition hover:bg-slate-100;
+  }
+
+  .chat-bubble-a {
+    @apply max-w-[94%] rounded-2xl rounded-tl-sm bg-white px-3 py-2 text-note leading-relaxed text-slate-800 shadow-sm;
+  }
+
+  .chat-bubble-u {
+    @apply ml-auto max-w-[86%] rounded-2xl rounded-tr-sm bg-[#0D9488] px-3 py-2 text-note leading-relaxed text-white;
+  }
+
+  .chat-chip {
+    @apply rounded-pill border border-[#E6E3DC] bg-white px-2.5 py-1 text-left text-tag text-ink-soft transition hover:border-[#0D9488] hover:text-[#0D9488];
+  }
+}
+
+/* 首屏氛围背景：纯 CSS 渐变 + 自绘 SVG，不用任何外部图片 */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, #e6f6f3 0%, #e9f3fb 48%, #f7f6f2 100%);
+  box-shadow: 0 10px 30px rgba(13, 148, 136, 0.08);
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+/* 语音条：播报时柱条跳动 */
+.eq-bar {
+  transform: scaleY(0.3);
+  transform-origin: bottom;
+}
+
+.voice-dock.is-speaking .eq-bar {
+  animation: eq 0.9s ease-in-out infinite;
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+[data-speak].is-speaking {
+  color: #0d9488;
+  background-color: rgba(13, 148, 136, 0.12);
+}
+
+/* 窄屏：右侧助手变成抽屉 */
+.chat-backdrop {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .chat-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    width: min(420px, 100vw);
+    transform: translateX(104%);
+    transition: transform 0.25s ease;
+  }
+
+  [data-chat='open'] .chat-panel {
+    transform: translateX(0);
+  }
+
+  [data-chat='open'] .chat-backdrop {
+    display: block;
+  }
+}
+
+/* 字号硬性下限：任何可见文字 ≥13px */
+.text-\[9px\],
+.text-\[10px\],
+.text-\[11px\] {
+  font-size: calc(13px * var(--fs));
+}
+
+@media print {
+  .no-print,
+  .chat-panel,
+  .chat-backdrop,
+  .voice-dock {
+    display: none !important;
+  }
+
+  /* 打印时输出当前受试者的全部页签 */
+  [data-tab-panel] {
+    display: block !important;
+  }
+
+  .hero-card {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border-color: #e6e3dc;
+  }
+
+  .hero-orb {
+    display: none;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+  }
+
+  .print-avoid {
+    break-inside: avoid;
+  }
+}

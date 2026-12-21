@@ -1,0 +1,452 @@
+import { useState } from 'react';
+import {
+  ChevronUp,
+  ChevronDown,
+  Monitor,
+  Smartphone,
+  Sun,
+  Moon,
+  SlidersHorizontal,
+  Sparkles,
+  ShieldCheck,
+  Car,
+  AlertOctagon,
+  Gauge,
+  Users,
+} from 'lucide-react';
+import { SCENARIO_LIST } from '../data/scenarios';
+import { PERSPECTIVES } from '../data/subjects';
+import type {
+  DrivingMode,
+  FontScaleLevel,
+  LLMConfig,
+  ModelTier,
+  ScenarioId,
+  ThemeMode,
+  TripStage,
+  ViewportMode,
+} from '../types/health';
+
+interface PresenterBarProps {
+  collapsed: boolean;
+  onToggleCollapse: () => void;
+  subjectCode: string;
+  onChangeSubject: (code: string) => void;
+  scenarioId: ScenarioId;
+  onSelectScenario: (id: ScenarioId) => void;
+  drivingMode: DrivingMode;
+  onChangeDrivingMode: (mode: DrivingMode) => void;
+  stage: TripStage;
+  onChangeStage: (stage: TripStage) => void;
+  fontScale: FontScaleLevel;
+  onChangeFontScale: (level: FontScaleLevel) => void;
+  viewport: ViewportMode;
+  onChangeViewport: (v: ViewportMode) => void;
+  modelTier: ModelTier;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+  inspectorOpen: boolean;
+  onToggleInspector: () => void;
+  llmConfig: LLMConfig;
+  onOpenLlmSettings: () => void;
+}
+
+const DRIVING_MODE_OPTIONS: {
+  id: DrivingMode;
+  label: string;
+  icon: typeof Car;
+  activeClass: string;
+}[] = [
+  {
+    id: 'normal_cruise',
+    label: '巡航',
+    icon: Car,
+    activeClass: 'bg-[#0D9488] text-white shadow-sm',
+  },
+  {
+    id: 'high_load',
+    label: '高负荷',
+    icon: Gauge,
+    activeClass: 'bg-amber-600 text-white shadow-sm',
+  },
+  {
+    id: 'extreme_hr',
+    label: '极端预警',
+    icon: AlertOctagon,
+    activeClass: 'bg-red-600 text-white shadow-sm',
+  },
+];
+
+const STAGE_OPTIONS: { id: TripStage; label: string; activeClass: string }[] = [
+  { id: 'pre_trip', label: '上车前', activeClass: 'bg-[#073A78] text-white shadow-sm' },
+  { id: 'driving', label: '行驶中', activeClass: 'bg-amber-600 text-white shadow-sm' },
+  { id: 'post_trip', label: '行程后', activeClass: 'bg-[#0D9488] text-white shadow-sm' },
+  { id: 'off_duty', label: '非行驶', activeClass: 'bg-[#073A78] text-white shadow-sm' },
+];
+
+const FONT_SCALE_OPTIONS: { id: FontScaleLevel; label: string }[] = [
+  { id: 'std', label: '标准' },
+  { id: 'large', label: '大' },
+  { id: 'xlarge', label: '特大' },
+];
+
+export function PresenterBar({
+  collapsed,
+  onToggleCollapse,
+  subjectCode,
+  onChangeSubject,
+  scenarioId,
+  onSelectScenario,
+  drivingMode,
+  onChangeDrivingMode,
+  stage,
+  onChangeStage,
+  fontScale,
+  onChangeFontScale,
+  viewport,
+  onChangeViewport,
+  modelTier,
+  theme,
+  onToggleTheme,
+  inspectorOpen,
+  onToggleInspector,
+  llmConfig,
+  onOpenLlmSettings,
+}: PresenterBarProps) {
+  const isDark = theme === 'dark';
+  // 车端演示控制默认收起：主行只保留「视角切换」，剧本与工况不占首屏
+  const [demoOpen, setDemoOpen] = useState(false);
+
+  const activeSubject = PERSPECTIVES.find((s) => s.code === subjectCode) ?? PERSPECTIVES[0];
+  const subjectTip = (s: (typeof PERSPECTIVES)[number]): string =>
+    s.periodStart ? `${s.periodStart} ~ ${s.periodEnd} · ${s.formatLabel}` : s.formatLabel;
+
+  // 收起后仅留右上角极简悬浮胶囊，方便纯净投屏与截图
+  if (collapsed) {
+    return (
+      <div className="fixed right-4 top-3 z-40">
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-lg backdrop-blur-md transition ${
+            isDark
+              ? 'border-[#24324B] bg-[#162033]/95 text-slate-100 hover:bg-[#1E2B44]'
+              : 'border-[#E6E3DC] bg-white/95 text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
+          <span className="font-semibold text-[#073A78] dark:text-sky-300">展开演示栏</span>
+          <span className="text-ink-muted">·</span>
+          <span className="text-[11px]">{activeSubject.label}</span>
+          <ChevronDown className="h-3.5 w-3.5" />
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <header
+      className={`sticky top-0 z-30 border-b backdrop-blur-md transition-colors ${
+        isDark
+          ? 'border-[#24324B] bg-[#0E1525]/95 text-slate-100'
+          : 'border-[#E6E3DC] bg-white/95 text-slate-800'
+      }`}
+    >
+      {/* 极简单行顶栏：主控只有「受试者视角」，视觉清爽克制 */}
+      <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-2 px-4 py-2">
+        {/* 左侧品牌与双 Logo */}
+        <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 rounded-lg bg-white/95 px-2.5 py-1 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/60">
+            <img
+              src="./Logo-1.png"
+              alt="中国科学院杭州医学研究所"
+              className="h-5 w-auto max-w-[100px] object-contain"
+            />
+            <span className="h-3.5 w-px bg-slate-200" />
+            <img
+              src="./Logo-2.png"
+              alt="人工智能与智慧医疗中心"
+              className="h-4 w-auto max-w-[105px] object-contain"
+            />
+          </div>
+          <div className="hidden md:block">
+            <h1
+              className={`text-sm font-bold tracking-tight ${
+                isDark ? 'text-white' : 'text-[#073A78]'
+              }`}
+            >
+              健康管家 · HealthCopilot
+            </h1>
+            <p className="text-[10px] text-ink-muted">中国科学院杭州医学研究所 × 小鹏汽车</p>
+          </div>
+        </div>
+
+        {/* 中央：四人视角切换 + 车端演示控制开关 */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className={`flex items-center gap-1 rounded-xl p-1 ${
+              isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
+            }`}
+          >
+            <span className="flex items-center gap-1 px-1.5 text-[11px] font-medium text-ink-muted">
+              <Users className="h-3.5 w-3.5" />
+              视角
+            </span>
+            {PERSPECTIVES.map((s) => {
+              const active = s.code === subjectCode;
+              return (
+                <button
+                  key={s.code}
+                  type="button"
+                  onClick={() => onChangeSubject(s.code)}
+                  title={subjectTip(s)}
+                  className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
+                    active
+                      ? 'bg-[#073A78] text-white shadow-sm'
+                      : isDark
+                        ? 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
+                        : 'text-slate-600 hover:bg-white hover:text-[#073A78]'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setDemoOpen((v) => !v)}
+            title="车端能力演示：剧本 S1–S4、行车工况与行程阶段（演示数据，非当前视角实测）"
+            className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+              demoOpen
+                ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
+                : isDark
+                  ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
+                  : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+            }`}
+          >
+            <Car className="h-3 w-3" />
+            <span>车端演示</span>
+            {demoOpen ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+          </button>
+        </div>
+
+        {/* 右侧：字号 / 视口 / 日夜 / 引擎设置 / 工程透视 / 收起（窄屏换行时靠右对齐） */}
+        <div className="ml-auto flex items-center gap-1.5">
+          <div
+            className={`flex items-center rounded-lg border p-0.5 ${
+              isDark ? 'border-[#2B3A55] bg-[#162033]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
+            }`}
+            title="全局字号档位：整体放大字号与间距（建议文档 4.1）"
+          >
+            {FONT_SCALE_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => onChangeFontScale(opt.id)}
+                className={`rounded-md px-2 py-1 text-[11px] font-medium transition ${
+                  fontScale === opt.id
+                    ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                    : 'text-ink-muted hover:text-slate-800'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+          <div
+            className={`flex items-center rounded-lg border p-0.5 ${
+              isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => onChangeViewport('car_landscape')}
+              title="车机 16:9 横屏"
+              className={`rounded-md p-1.5 transition ${
+                viewport === 'car_landscape'
+                  ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                  : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted'
+              }`}
+            >
+              <Monitor className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeViewport('mobile_portrait')}
+              title="手机竖屏"
+              className={`rounded-md p-1.5 transition ${
+                viewport === 'mobile_portrait'
+                  ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                  : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted'
+              }`}
+            >
+              <Smartphone className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            title={isDark ? '切换日间座舱模式' : '切换夜间座舱模式'}
+            className={`rounded-lg border p-1.5 transition ${
+              isDark
+                ? 'border-[#24324B] bg-[#162033] text-amber-300 hover:bg-[#1E2B44]'
+                : 'border-[#E6E3DC] bg-white text-slate-600 hover:bg-[#F7F6F2]'
+            }`}
+          >
+            {isDark ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5 text-amber-500" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenLlmSettings}
+            title="配置端侧模型档位（基础 7B / 选装 30B）与国产大模型 API"
+            className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+              llmConfig.mode === 'api'
+                ? 'border-indigo-500/50 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                : isDark
+                  ? 'border-[#24324B] bg-[#162033] text-slate-200 hover:border-slate-600'
+                  : 'border-[#E6E3DC] bg-white text-slate-700 hover:border-[#073A78]/50'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[#0D9488]" />
+            <span>
+              {llmConfig.mode === 'api'
+                ? '国产 API'
+                : modelTier === '10B_STANDARD'
+                  ? '基础 7B 流式'
+                  : '选装 30B 流式'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleInspector}
+            className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+              inspectorOpen
+                ? 'border-[#073A78] bg-[#073A78] text-white shadow-sm'
+                : isDark
+                  ? 'border-[#24324B] bg-[#162033] text-slate-200 hover:border-slate-500'
+                  : 'border-[#073A78]/30 bg-[#073A78]/5 text-[#073A78] hover:bg-[#073A78]/10'
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>工程透视</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            title="收起演示顶栏，进入纯净投屏"
+            className={`rounded-lg border p-1.5 transition ${
+              isDark
+                ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:bg-[#1E2B44]'
+                : 'border-[#E6E3DC] bg-white text-ink-soft hover:bg-[#F7F6F2] hover:text-slate-800'
+            }`}
+          >
+            <ChevronUp className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* 第二行：车端演示控制（默认收起）——剧本 S1–S4 + 行车工况 + 行程阶段 */}
+      {demoOpen && (
+        <div
+          className={`mx-auto flex max-w-[1680px] flex-wrap items-center gap-2 border-t px-4 py-2 ${
+            isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
+          }`}
+        >
+          <span className="text-[11px] font-medium text-ink-muted">
+            {activeSubject.isDemo
+              ? '车端能力演示 · 主驾演示数据'
+              : `车端能力演示（演示数据，非 ${activeSubject.label} 实测）`}
+          </span>
+
+          <div
+            className={`flex items-center gap-1 rounded-xl p-1 ${
+              isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
+            }`}
+          >
+            {SCENARIO_LIST.map((sc) => {
+              const active = sc.id === scenarioId;
+              return (
+                <button
+                  key={sc.id}
+                  type="button"
+                  onClick={() => onSelectScenario(sc.id)}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
+                    active
+                      ? 'bg-[#073A78] text-white shadow-sm'
+                      : isDark
+                        ? 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
+                        : 'text-slate-600 hover:bg-white hover:text-[#073A78]'
+                  }`}
+                >
+                  {sc.shortTitle}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className={`flex items-center gap-0.5 rounded-xl p-1 ${
+              isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
+            }`}
+            title="行车工况模拟：静默巡航 / 高负荷防打扰 / SOC 极端心率预警"
+          >
+            {DRIVING_MODE_OPTIONS.map((opt) => {
+              const Icon = opt.icon;
+              const active = drivingMode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onChangeDrivingMode(opt.id)}
+                  className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                    active
+                      ? opt.activeClass
+                      : isDark
+                        ? 'text-slate-300 hover:bg-slate-700/70'
+                        : 'text-slate-600 hover:bg-white'
+                  }`}
+                >
+                  <Icon className="h-3 w-3" />
+                  <span>{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className={`flex items-center gap-0.5 rounded-xl p-1 ${
+              isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
+            }`}
+            title="行程阶段：上车前不打扰 / 行驶中零 UI / 行程后完整交互 / 非行驶时间"
+          >
+            {STAGE_OPTIONS.map((opt) => {
+              const active = stage === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onChangeStage(opt.id)}
+                  className={`rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                    active
+                      ? opt.activeClass
+                      : isDark
+                        ? 'text-slate-300 hover:bg-slate-700/70'
+                        : 'text-slate-600 hover:bg-white'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,13 @@
+import sys, zipfile, re
+z = zipfile.ZipFile(sys.argv[1])
+names = z.namelist()
+print("PARTS:", [n for n in names if n.endswith('.xml') or n.endswith('.rels')][:40])
+xml = z.read('word/document.xml').decode('utf-8', 'ignore')
+print("DOCXML_LEN", len(xml))
+print("WT_COUNT", xml.count('<w:t'))
+print("TXBX", xml.count('txbxContent'), "DRAWING", xml.count('<w:drawing'), "PICT", xml.count('<w:pict'))
+texts = re.findall(r'<w:t[^>]*>(.*?)</w:t>', xml, re.S)
+joined = "".join(texts)
+print("TEXT_LEN", len(joined))
+open(sys.argv[2], 'w', encoding='utf-8').write(joined)
+print(joined[:1500])

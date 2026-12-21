@@ -1,0 +1,633 @@
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\active_energy.csv
+size=1330378 bytes  lines=4737  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:19:50 +0800,2025-04-01 08:20:03 +0800,0.088,kcal,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2599560>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:24:24 +0800
+  | 2025-04-01 08:20:24 +0800,2025-04-01 08:20:54 +0800,0.43,kcal,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2599560>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:24:24 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\activity_summary.csv
+size=1316 bytes  lines=27  enc=utf-8-sig
+  | date,activeEnergyBurned,activeEnergyBurnedGoal,activeEnergyBurnedUnit,appleMoveTime,appleMoveTimeGoal,appleExerciseTime,appleExerciseTimeGoal,appleStandHours,appleStandHoursGoal
+  | 2025-04-01,453.293,350,kcal,0,0,34,30,14,12
+  | 2025-04-02,506.433,350,kcal,0,0,37,30,15,12
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\applestandhour.csv
+size=85101 bytes  lines=279  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:00:00 +0800,2025-04-01 09:00:00 +0800,HKCategoryValueAppleStandHourStood,,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2a68720>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:26:04 +0800
+  | 2025-04-01 09:00:00 +0800,2025-04-01 10:00:00 +0800,HKCategoryValueAppleStandHourStood,,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2a68720>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 09:04:35 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\applewalkingsteadiness.csv
+size=1154 bytes  lines=5  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-06 08:00:00 +0800,2025-04-13 08:00:00 +0800,1,%,孟歌的iPhone,2890.16.23,"<<HKDevice: 0xda259bf00>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-13 10:55:17 +0800
+  | 2025-04-13 08:00:00 +0800,2025-04-20 08:00:00 +0800,1,%,孟歌的iPhone,2890.16.23,"<<HKDevice: 0xda259bf00>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-20 10:20:05 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\audio_exposure.csv
+size=156204 bytes  lines=549  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:20:16 +0800,2025-04-01 08:50:16 +0800,64.6346,dBASPL,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2598000>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:30:21 +0800
+  | 2025-04-01 08:50:16 +0800,2025-04-01 09:20:16 +0800,62.7333,dBASPL,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2598000>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:52:11 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\basal_energy.csv
+size=1278041 bytes  lines=4545  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 00:40:41 +0800,2025-04-01 01:40:41 +0800,53.696,kcal,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda25998c0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:20:02 +0800
+  | 2025-04-01 01:40:41 +0800,2025-04-01 02:40:41 +0800,53.696,kcal,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda25998c0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:20:02 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\distance_walk_run.csv
+size=913792 bytes  lines=3264  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:20:19 +0800,2025-04-01 08:20:47 +0800,0.0141979,km,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda259bf00>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:24:57 +0800
+  | 2025-04-01 08:21:12 +0800,2025-04-01 08:21:15 +0800,0.000703867,km,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda259bf00>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:24:57 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\environmentalsoundreduction.csv
+size=66707 bytes  lines=235  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:52:11 +0800,2025-04-01 08:59:46 +0800,21.5107,dBASPL,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda259a1c0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:57:30 +0800
+  | 2025-04-01 12:31:51 +0800,2025-04-01 13:01:41 +0800,21.6206,dBASPL,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda259a1c0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 12:37:06 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\exercise_minutes.csv
+size=218118 bytes  lines=791  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:27:00 +0800,2025-04-01 08:28:00 +0800,1,min,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2599e00>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:30:00 +0800
+  | 2025-04-01 08:28:00 +0800,2025-04-01 08:29:00 +0800,1,min,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2599e00>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:30:00 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\flights_climbed.csv
+size=40645 bytes  lines=150  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 09:26:20 +0800,2025-04-01 09:26:23 +0800,1,count,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2598000>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 09:26:39 +0800
+  | 2025-04-01 09:26:22 +0800,2025-04-01 09:32:58 +0800,2,count,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda2599620>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 09:37:45 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\handwashing.csv
+size=14950 bytes  lines=105  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 09:17:55 +0800,2025-04-01 09:17:57 +0800,HKCategoryValueNotApplicable,,孟歌的Apple Watch,1112.0.189,,2025-04-01 09:17:57 +0800
+  | 2025-04-01 11:01:37 +0800,2025-04-01 11:01:41 +0800,HKCategoryValueNotApplicable,,孟歌的Apple Watch,1112.0.189,,2025-04-01 11:01:41 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\headphone_audio.csv
+size=806902 bytes  lines=2853  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:52:24 +0800,2025-04-01 08:57:00 +0800,40.964,dBASPL,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda25986c0>, name:AirPods Pro, manufacturer:Apple Inc., model:0x2024, localIdentifier:28:2D:7F:D3:02:2D-tacl, creation date:2024-05-18 05:51:50 +0000>",2025-04-01 08:57:08 +0800
+  | 2025-04-01 08:57:05 +0800,2025-04-01 08:57:08 +0800,40.0735,dBASPL,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda25986c0>, name:AirPods Pro, manufacturer:Apple Inc., model:0x2024, localIdentifier:28:2D:7F:D3:02:2D-tacl, creation date:2024-05-18 05:51:50 +0000>",2025-04-01 08:57:11 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\heart_rate.csv
+size=1864692 bytes  lines=6581  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:24:46 +0800,2025-04-01 08:24:46 +0800,87,count/min,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda25997a0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:24:47 +0800
+  | 2025-04-01 08:24:51 +0800,2025-04-01 08:24:51 +0800,81,count/min,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda25997a0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:24:52 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\hrv_sdnn.csv
+size=22272 bytes  lines=80  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:32:48 +0800,2025-04-01 08:33:47 +0800,45.7753,ms,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2d73ae0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:33:50 +0800
+  | 2025-04-01 08:54:45 +0800,2025-04-01 08:55:43 +0800,34.5281,ms,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2d73ae0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-01 08:55:46 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\physicaleffort.csv
+size=1069002 bytes  lines=8298  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:19:58 +0800,2025-04-01 08:20:11 +0800,1.9,kcal/hr·kg,孟歌的Apple Watch,2886.1.2.4,,2025-04-01 08:20:24 +0800
+  | 2025-04-01 08:20:11 +0800,2025-04-01 08:20:31 +0800,5.4,kcal/hr·kg,孟歌的Apple Watch,2886.1.2.4,,2025-04-01 08:21:05 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\respiratory_rate.csv
+size=33018 bytes  lines=117  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-02 23:39:16 +0800,2025-04-02 23:39:16 +0800,16.5,count/min,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2598960>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-02 23:41:30 +0800
+  | 2025-04-02 23:46:16 +0800,2025-04-02 23:46:16 +0800,16,count/min,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda2598960>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>",2025-04-02 23:50:57 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\resting_heart_rate.csv
+size=2518 bytes  lines=21  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:24:46 +0800,2025-04-01 18:57:03 +0800,62,count/min,孟歌的Apple Watch,10.0.1,,2025-04-01 19:05:12 +0800
+  | 2025-04-02 08:27:25 +0800,2025-04-02 16:02:55 +0800,61,count/min,孟歌的Apple Watch,10.0.1,,2025-04-02 16:07:31 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\six_min_walk.csv
+size=643 bytes  lines=6  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 06:34:07 +0800,2025-04-01 06:34:07 +0800,500,m,孟歌的iPhone,2890.16.23,,2025-04-01 06:34:08 +0800
+  | 2025-04-08 08:02:21 +0800,2025-04-08 08:02:21 +0800,500,m,孟歌的iPhone,2890.16.23,,2025-04-08 08:02:22 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\sleep.csv
+size=22030 bytes  lines=154  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 00:11:11 +0800,2025-04-01 05:00:00 +0800,HKCategoryValueSleepAnalysisInBed,,孟歌的iPhone,17.6.1,,2025-04-01 05:00:01 +0800
+  | 2025-04-02 00:12:57 +0800,2025-04-02 00:20:14 +0800,HKCategoryValueSleepAnalysisInBed,,孟歌的iPhone,17.6.1,,2025-04-02 05:00:00 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\stairascentspeed.csv
+size=4360 bytes  lines=35  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 10:22:18 +0800,2025-04-01 10:22:23 +0800,0.370513,m/s,孟歌的Apple Watch,2886.1.2.4,,2025-04-01 10:23:11 +0800
+  | 2025-04-01 11:57:24 +0800,2025-04-01 11:57:30 +0800,0.356352,m/s,孟歌的Apple Watch,2886.1.2.4,,2025-04-01 11:59:16 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\stairdescentspeed.csv
+size=9649 bytes  lines=77  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:28:52 +0800,2025-04-01 08:28:57 +0800,0.326572,m/s,孟歌的Apple Watch,2886.1.2.4,,2025-04-01 08:29:58 +0800
+  | 2025-04-01 09:59:08 +0800,2025-04-01 09:59:12 +0800,0.308441,m/s,孟歌的Apple Watch,2886.1.2.4,,2025-04-01 09:59:54 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\stand_minutes.csv
+size=122291 bytes  lines=1028  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:20:00 +0800,2025-04-01 08:25:00 +0800,1,min,孟歌的Apple Watch,2886.1.2.4,,2025-04-01 08:25:02 +0800
+  | 2025-04-01 08:25:00 +0800,2025-04-01 08:30:00 +0800,3,min,孟歌的Apple Watch,2886.1.2.4,,2025-04-01 08:30:04 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\steps.csv
+size=3212895 bytes  lines=11883  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:26:03 +0800,2025-04-01 08:26:06 +0800,16,count,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda259bf00>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 08:26:11 +0800
+  | 2025-04-01 08:26:16 +0800,2025-04-01 08:26:24 +0800,7,count,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda259bf00>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 08:26:32 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\type_summary.csv
+size=1805 bytes  lines=29  enc=utf-8-sig
+  | type,short_name,count
+  | HKQuantityTypeIdentifierStepCount,steps,11882
+  | HKQuantityTypeIdentifierPhysicalEffort,physicaleffort,8297
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\vo2max.csv
+size=598 bytes  lines=5  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-07 09:33:59 +0800,2025-04-07 09:33:59 +0800,36.39,mL/min·kg,孟歌的Apple Watch,2886.1.2.4,,2025-04-07 09:34:01 +0800
+  | 2025-04-10 10:34:49 +0800,2025-04-10 10:34:49 +0800,35.89,mL/min·kg,孟歌的Apple Watch,2886.1.2.4,,2025-04-10 10:34:49 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\walking_asymmetry.csv
+size=178108 bytes  lines=671  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:28:50 +0800,2025-04-01 08:30:09 +0800,0,%,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda2598420>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 08:52:13 +0800
+  | 2025-04-01 08:35:11 +0800,2025-04-01 08:35:33 +0800,0,%,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda2598420>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 08:52:13 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\walking_double_support.csv
+size=328407 bytes  lines=1222  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:28:50 +0800,2025-04-01 08:30:09 +0800,0.251,%,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda2599560>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 08:52:13 +0800
+  | 2025-04-01 08:35:11 +0800,2025-04-01 08:35:33 +0800,0.235,%,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda2599560>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 08:52:13 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\walking_heart_rate_avg.csv
+size=2528 bytes  lines=21  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:24:46 +0800,2025-04-01 11:02:22 +0800,101,count/min,孟歌的Apple Watch,10.0.1,,2025-04-01 11:03:04 +0800
+  | 2025-04-02 08:27:25 +0800,2025-04-02 14:16:45 +0800,83.5,count/min,孟歌的Apple Watch,10.0.1,,2025-04-02 14:16:52 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\walking_speed.csv
+size=386036 bytes  lines=1416  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:28:50 +0800,2025-04-01 08:30:09 +0800,4.356,km/hr,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda2599b60>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 08:52:13 +0800
+  | 2025-04-01 08:35:11 +0800,2025-04-01 08:35:33 +0800,5.544,km/hr,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda2599b60>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 08:52:13 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\walking_step_length.csv
+size=377892 bytes  lines=1416  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2025-04-01 08:28:50 +0800,2025-04-01 08:30:09 +0800,58,cm,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda2598300>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 08:52:13 +0800
+  | 2025-04-01 08:35:11 +0800,2025-04-01 08:35:33 +0800,72,cm,孟歌的iPhone,17.6.1,"<<HKDevice: 0xda2598300>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone15,2, software:17.6.1, creation date:2024-09-02 19:04:09 +0000>",2025-04-01 08:52:13 +0800
+
+### 数据\健康数据分析\mg-2025-04\extract_2025-04\workouts.csv
+size=2038 bytes  lines=7  enc=utf-8-sig
+  | startDate,endDate,activityType,duration,durationUnit,distance,distanceUnit,energyBurned,energyUnit,sourceName,sourceVersion,device
+  | 2025-04-08 20:01:23 +0800,2025-04-08 21:22:46 +0800,HKWorkoutActivityTypeHighIntensityIntervalTraining,81.38667806784312,min,,,,,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda19843c0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>"
+  | 2025-04-11 20:48:41 +0800,2025-04-11 21:44:22 +0800,HKWorkoutActivityTypeHighIntensityIntervalTraining,55.69412118395169,min,,,,,孟歌的Apple Watch,10.0.1,"<<HKDevice: 0xda19843c0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch5,10, software:10.0.1, creation date:2024-04-17 11:14:06 +0000>"
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBBloodOxygenSaturation.csv
+size=175 bytes  lines=1  enc=utf-8-sig
+  | _id,client_data_id,ssoid,device_unique_id,data_created_timestamp,blood_oxygen_saturation_type,blood_oxygen_saturation_value,display,sync_status,modified_timestamp,updated
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBBloodOxygenSaturationDataStat.csv
+size=1668 bytes  lines=15  enc=utf-8-sig
+  | _id,client_data_id,ssoid,device_unique_id,date,timezone,max_blood_oxygen_saturation,min_blood_oxygen_saturation,average_blood_oxygen_saturation,blood_oxygen_saturation_drop,low_blood_oxygen_saturation_total_time,low_blood_oxygen_saturation_day,metadata,sync_status,modified_timestamp,updated
+  | 123,0082e95b36a54bebab06609f84a2a36b,994052844,,20260928,+0800,95,93,94,0,0,0,,1,1790579281170,0
+  | 124,14902a48136c48899d8a7944cdd5ae9d,994052844,,20260922,+0800,99,94,95,0,0,0,,1,1790055064793,0
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBBreathRateStat.csv
+size=649 bytes  lines=11  enc=utf-8-sig
+  | ssoid,data_client,date,min,max,reasonable_range_low,reasonable_range_high,sync_status,modified_timestamp
+  | 994052844,A8:C5:6F:08:96:AA,20260928,145,145,0,0,0,0
+  | 994052844,A8:C5:6F:08:96:AA,20260922,140,140,0,0,0,0
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBECGRecord.csv
+size=37626 bytes  lines=2  enc=utf-8-sig
+  | _id,client_data_id,ssoid,device_unique_id,start_time_stamp,end_time_stamp,ecg_id,hand,data,ppg_data,aac_data,ecg_start_timestamp,aac_start_timestamp,version,avg_heart_rate,max_heart_rate,device_version,expert_interpretation,algorithmsAnalyzeResult,expertState,reportId,serviceApplyId,personState,ecg_app_version,app_version,user_info,ecg_result_id,ecg_result_name,symptoms,source,display,sync_status,
+  | 15,bfdaa712c14942cbb36190ff2c7dd77a,994052844,A8:C5:6F:08:96:AA,1790760236000,1790760266000,8c8439421d7b491bb5e97bc7484d4c14,2,H4sIAAAAAAAA/2y9Sc4lO5Clt5ccx8DZk1qGdlAoJKSxUDNtXnbOd+6fKUjvBRAe1xuSRus7/t//8X/+5//4v/7X//4//td//sf/9h/t39+//n3/7f/9/VvPf+6/df7ff/b/58/5//3zH//+4z//5//hQervf/2bY31f18W8wxdrttM//XJfG7oYc7x766K32d7WRV+r6WJ9c/Xr19f9ph7eH6+P9n1DHxz999Yao/vi9OexxveuXx/z6wyxZn1UH6wfmj449zwea+5vL
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBHeartRate.csv
+size=173 bytes  lines=1  enc=utf-8-sig
+  | _id,client_data_id,ssoid,device_type,device_unique_id,data_created_timestamp,heart_rate_type,heart_rate_value,reliability,display,sync_status,modified_timestamp,updated
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBHeartRateDataStatTable.csv
+size=3838 bytes  lines=31  enc=utf-8-sig
+  | _id,client_data_id,ssoid,device_unique_id,date,timezone,max_hr,min_hr,average_hr,rest_hr,walk_avg_hr,sleep_base_hr,metadata,sync_status,modified_timestamp,updated
+  | 1316,379fdf3faea746caba3e28c2ee20814c,994052844,,20260930,+0800,118,49,70,50,96,0,"{""walkAvgHR"":""96""}",1,1790823347897,0
+  | 1317,40e8da2e06d94476ace47258cc8bd381,994052844,,20260929,+0800,106,54,74,55,94,0,"{""walkAvgHR"":""94""}",1,1790728492819,0
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBOneTimeSport.csv
+size=52314 bytes  lines=29  enc=utf-8-sig
+  | _id,client_data_id,ssoid,device_unique_id,device_category,start_time,end_time,sport_mode,app_source,data,data_version,meta_data,display,sync_status,timezone,modified_time,updated,included_rhr
+  | 53,dd47928b8ddf440eb023da622ac71d38,994052844,A8:C5:6F:08:96:AA,WATCH4PRO,1790680529000,1790682777000,41,0,/data/user/0/com.heytap.health/files/sport_record/encryption/41_6abb9dd1_6abba699.pbce,100,"{""dataSource"":0,""difficultyLevel"":0,""exerciseLoad"":0,""fatigue"":0,""finishNumber"":0,""fitSourceType"":0,""physicalFitness"":0,""theoryCalorie"":0,""theoryDuration"":0,""trainedActNum"":0,""trai
+  | 54,a0971f93c65147c49bec87de219bfb5e,994052844,A8:C5:6F:08:96:AA,WATCH4PRO,1790594833000,1790596995000,41,0,/data/user/0/com.heytap.health/files/sport_record/encryption/41_6aba4f11_6aba5783.pbce,100,"{""dataSource"":0,""difficultyLevel"":0,""exerciseLoad"":0,""fatigue"":0,""finishNumber"":0,""fitSourceType"":0,""physicalFitness"":0,""theoryCalorie"":0,""theoryDuration"":0,""trainedActNum"":0,""trai
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBOneTimeSportStat.csv
+size=8378 bytes  lines=51  enc=utf-8-sig
+  | _id,client_data_id,ssoid,device_unique_id,start_time,end_time,date,sport_mode,total_steps,total_distance,total_calories,total_duration,max_duration,total_altitude_offset,total_counts,total_abnormal_counts,fastest_pace,longest_distance,ox_max,british_fastest_pace,display,sync_status,timezone,modified_time,updated
+  | 93,93ae28c98b214ff5a9452362556628ab,994052844,,1790611200000,1790697599999,20260929,41,2749,2167,129000,2062000,2062000,0,1,0,954,2167,0,0,1,1,,1790687889132,0
+  | 94,0037fed2c7b147e0b3a6b2f4d6f73580,994052844,,1790611200000,1790697599999,20260929,-2,2749,2167,129000,2062000,2062000,0,1,0,954,2167,0,0,1,1,,1790687889132,0
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBOsaResult.csv
+size=9315 bytes  lines=15  enc=utf-8-sig
+  | ssoid,date,timezone,first_sleep_time,last_sleep_time,first_spo2_time,last_spo2_time,first_hrv_time,last_hrv_time,first_snore_info_time,last_snore_info_time,record_time_interval,osa_level,snore_result_bean,typical_fragment,typical_fragment_num,osa_feature,sleep_breath_type,invalid_spo2_ratio,snore_ratio,extension,sync_status,modified_timestamp,updated,version,snore_file_id_list,ahi,from_type,silenc
+  | 994052844,20260928,Asia/Shanghai,1790571960000,1790573160000,1790572931000,1790573219000,1790572980000,1790573220000,0,1790524800000,[],-1,H4sIAAAAAAAA/6tWSkksSVWyMjIwMjOwNLLQUSrOyy9KdUlyKk1L80nNU7IygAr5Jla4JAG5enCB1MQ8VJHg0ly/0lyEFiA/JDM31bcYIlScn5miZKVkaWliYGpkYWKipKNUApSuys8DOkDJsTgzUT84IzEvPSMxU6kWANnnNMWZAAAA,H4sIAAAAAAAA/4uOBQApu0wNAgAAAA==,0,"[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+  | 994052844,20260922,Asia/Shanghai,1790053380000,1790054940000,1790054345000,1790054999000,1790054400000,1790055060000,0,1790006400000,[],-1,H4sIAAAAAAAA/6tWSkksSVWyMjIwMjOwNDLSUSrOyy9KdUlyKk1L80nNU7IygAr5Jla4JAG5enCB1MQ8VJHg0ly/0lyEFiA/JDM31bcYIlScn5miZKVkaWliYGpkYWKipKNUApSuys8DOkDJsTgzUT84IzEvPSMxU6kWACrDY7CZAAAA,H4sIAAAAAAAA/4uOBQApu0wNAgAAAA==,0,"[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBPhysicalMentalStat.csv
+size=375 bytes  lines=1  enc=utf-8-sig
+  | ssoid,date,data_client,client_model,avg_hrv,min_hrv,max_hrv,avg_stress,min_stress,min_stress_timestamp,max_stress,max_stress_timestamp,stress_state,baseline_low,baseline_middle,baseline_high,base_hrv,avg_sleep_hrv,min_sleep_hrv,max_sleep_hrv,hrv_reasonable_range_low,hrv_reasonable_range_high,avg_resting_heart_rate,stress_reminder,display,sync_status,modified_timestamp
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBSedentary.csv
+size=89 bytes  lines=1  enc=utf-8-sig
+  | ssoid,start_timestamp,end_timestamp,data_client,value,sync_status,modified_timestamp
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBSleepDayFrgStat.csv
+size=1419 bytes  lines=15  enc=utf-8-sig
+  | ssoid,device_unique_id,date,sleep_in_timestamp,sleep_out_timestamp,total_sleep_time,total_deep_sleep_time,total_lightly_sleep_time,total_rem_time,total_wake_up_time,wake_count,device_type,sleep_unit_data,source
+  | 994052844,A8:C5:6F:08:96:AA,20260928,1790571960000,1790573160000,20,0,20,0,0,0,,[],1
+  | 994052844,A8:C5:6F:08:96:AA,20260922,1790053380000,1790054940000,26,0,26,0,0,0,,[],1
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBSleepDayStat.csv
+size=6868 bytes  lines=15  enc=utf-8-sig
+  | ssoid,device_unique_id,date,sleep_in_timestamp,sleep_out_timestamp,total_sleep_time,total_deep_sleep_time,total_lightly_sleep_time,total_rem_time,total_wake_up_time,wake_count,calibrated,sleep_score,sleep_main_data,sleep_frg_data,data_version,source,standard_time,rest_in_timestamp,rest_out_timestamp,sync_status,modified_timestamp,updated
+  | 994052844,A8:C5:6F:08:96:AA,20260928,1790571960000,1790573160000,20,0,20,0,0,0,0,0,null,"[{""date"":20260928,""deviceUniqueId"":""A8:C5:6F:08:96:AA"",""sleepInTime"":1790571960000,""sleepOutTime"":1790573160000,""sleepUnitDataList"":[],""source"":1,""ssoid"":""994052844"",""totalDeepSleepTime"":0,""totalLightlySleepTime"":20,""totalREMSleepTime"":0,""totalSleepTime"":20,""totalWakeTime"":0,""wakeC
+  | 994052844,A8:C5:6F:08:96:AA,20260921,1789967580000,1789968540000,16,0,16,0,0,0,0,0,null,"[{""date"":20260921,""deviceUniqueId"":""A8:C5:6F:08:96:AA"",""sleepInTime"":1789967580000,""sleepOutTime"":1789968540000,""sleepUnitDataList"":[],""source"":1,""ssoid"":""994052844"",""totalDeepSleepTime"":0,""totalLightlySleepTime"":16,""totalREMSleepTime"":0,""totalSleepTime"":16,""totalWakeTime"":0,""wakeC
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBSleepHeartRateStat.csv
+size=839 bytes  lines=15  enc=utf-8-sig
+  | ssoid,date,min_hr,max_hr,reasonable_range_low,reasonable_range_high,warning_number,avg_sleep_heart_rate,sync_status,modified_timestamp
+  | 994052844,20260928,55,58,0,0,0,0,1,1790642806754
+  | 994052844,20260922,55,58,0,0,0,0,1,1790118783044
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBSleepIndex.csv
+size=3151 bytes  lines=15  enc=utf-8-sig
+  | ssoid,device_unique_id,device_name,data_created_timestamp,avg_sleep_spo2,avg_sleep_heart_rate,sleep_heart_rate_range_low,sleep_heart_rate_range_high,avg_sleep_breath_range_low,avg_sleep_breath_range_high,has_heart_rate_warning,heart_rate_warning_label,sleep_bed_time_data,basal_hrv,hrv_reasonable_range_low,hrv_reasonable_range_high,min_hrv,max_hrv,basal_breathe,breathe_reasonable_range_low,breathe_
+  | 994052844,A8:C5:6F:08:96:AA,,1790553600000,94,,55,58,145,145,0,,"[{""dataTimestamp"":1790571660000,""type"":1},{""dataTimestamp"":1790573280000,""type"":2}]",,,,,,,,,,,,,1,1797502743666,0
+  | 994052844,A8:C5:6F:08:96:AA,,1790035200000,95,,55,58,140,140,0,,"[{""dataTimestamp"":1790053020000,""type"":1},{""dataTimestamp"":1790055120000,""type"":2}]",,,,,,,,,,,,,1,1797502743666,0
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBSleepMainStat.csv
+size=256 bytes  lines=1  enc=utf-8-sig
+  | ssoid,device_unique_id,date,sleep_3_hours_befor,sleep_in_timestamp,sleep_out_timestamp,sleep_in_minute,sleep_out_minute,total_sleep_time,total_deep_sleep_time,total_lightly_sleep_time,total_rem_time,total_wake_up_time,wake_count,sleep_unit_data,source
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBSnoreResult.csv
+size=850 bytes  lines=15  enc=utf-8-sig
+  | ssoid,date,timezone,snore_db_buff,snore_db_buff_len,snore_mean_db,snore_max_db,snore_sum_time,snore_sum_num,extension
+  | 994052844,20260928,Asia/Shanghai,[],0,0.0,0.0,0,0,
+  | 994052844,20260922,Asia/Shanghai,[],0,0.0,0.0,0,0,
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBSportDataStat.csv
+size=688 bytes  lines=1  enc=utf-8-sig
+  | _id,client_data_id,ssoid,device_unique_id,start_time,end_time,date,sport_mode,total_steps,total_distance,total_calories,total_altitude_offset,total_duration,total_workout_minutes,total_fragmented_workout_count,total_move_about_times,display,sync_status,timezone,modified_time,current_day_steps_goal,steps_goal_complete,current_day_calories_goal,calories_goal_complete,current_day_workout_goal,workout
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBStressDataStatTable.csv
+size=3894 bytes  lines=31  enc=utf-8-sig
+  | _id,client_data_id,ssoid,device_unique_id,date,timezone,max_hr,min_hr,average_hr,max_stress_timestamp,relax_stress_total_time,normal_stress_total_time,middle_stress_total_time,high_stress_total_time,metadata,sync_status,modified_timestamp,updated
+  | 690,176fa8cadf1745bf98af4a13d94d1316,994052844,A8:C5:6F:08:96:AA,20260930,+0800,50,24,35,0,87,358,0,0,,1,1790843519819,0
+  | 691,20ff3aa206e24ee9bde7f7d55fcc6ab5,994052844,A8:C5:6F:08:96:AA,20260929,+0800,52,23,38,0,31,307,0,0,,1,1790752998244,0
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBStressTable.csv
+size=164 bytes  lines=1  enc=utf-8-sig
+  | _id,client_data_id,ssoid,device_unique_id,device_name,data_created_timestamp,stress_type,stress_value,display,sync_status,modified_timestamp,updated,sdnn,rmssd
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBWeightBodyFatTable.csv
+size=355 bytes  lines=1  enc=utf-8-sig
+  | ssoid,device_unique_id,sn,open_id,bind_channel,resistance,measurement_timestamp,sub_account,user_tag_id,old_user_tag_id,deleted,weight,weight_id,bmi,weight_status,body_style_text,body_advice_text,metadata,modified_timestamp,body_fat_rate,muscle_rate,body_composition_detail,standard_version,height,gender,age,heart_rate,source,device_name,sync_status
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\DBWristTemperatureStat.csv
+size=1458 bytes  lines=15  enc=utf-8-sig
+  | ssoid,data_client,client_model,date,timezone,day_baseline_value,confidence,value,min_value,max_value,symptoms,actions,update_timestamp,sync_status,modified_timestamp
+  | 994052844,A8:C5:6F:08:96:AA,WATCH4PRO,20260928,+0000,0,1,0,3414,3443,0,0,0,1,1790579281211
+  | 994052844,A8:C5:6F:08:96:AA,WATCH4PRO,20260922,+0000,0,1,0,3463,3516,0,0,0,1,1790055841564
+
+### 数据\健康数据分析\tm-2026-09\tm-2026-09\extract_summary.csv
+size=584 bytes  lines=23  enc=utf-8-sig
+  | table,rows_2026-09
+  | DBHeartRateDataStatTable.csv,30
+  | DBSleepDayStat.csv,14
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_abnormal_environment_history.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_center_aggregated_fitness_data.csv
+size=76417 bytes  lines=436  enc=utf-8-sig
+  | Uid,Sid,Tag,Key,Time,Value,UpdateTime
+  | 1480162102,default,daily_report,valid_stand,1756684800,"{""count"":8}",1756749761
+  | 1480162102,default,daily_report,valid_stand,1756771200,"{""count"":10}",1758092712
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_center_data_source.csv
+size=1849 bytes  lines=13  enc=utf-8-sig
+  | Uid,Sid,Identifier,Model,Name,Alias,Status,CreateTime,UpdateTime
+  | 1480162102,hlth.gen_153189940728864,8588794bd474bdc6,mihlth.xiaomi.fitness.phone,Xiaomi 17 Ultra by Leica,25128PNA1C,2,1772976512645899474,1797487263001559161
+  | 1480162102,xiaomiwear_app_manually,xiaomiwear_app_manually,mihlth.xiaomi.fitness.manually,手动添加,,2,1637929758173280508,1797487263000847995
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_center_diet_record.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_center_diet_user_food.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_center_fitness_data.csv
+size=13828203 bytes  lines=126781  enc=utf-8-sig
+  | Uid,Sid,Key,Time,Value,UpdateTime
+  | 1480162102,hlth.gen_77603826307443,headset,1759247944,"{""start_time"":1759247944,""end_time"":1759248004,""high"":false}",1759253003
+  | 1480162102,968972020,light_sensitivity_value,1759247940,"{""time"":1759247940,""light_sensitivity_value"":0}",1759253094
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_center_running_route_record.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_center_sport_record.csv
+size=1983 bytes  lines=3  enc=utf-8-sig
+  | Uid,Sid,Key,Time,Category,Value,UpdateTime
+  | 1480162102,968972020,pool_swimming,1757767278,swimming,"{""anaerobic_train_effect"":1.8,""anaerobic_train_effect_level"":0,""avg_hrm"":158,""avg_pace"":121,""avg_stroke_frequency"":20,""avg_swolf"":80,""best_swolf"":61,""calories"":315,""distance"":1500,""duration"":1818,""end_time"":1757769097,""energy_consume"":0,""hrm_aerobic_duration"":263,""hrm_anaerobic_duration"":866,""hrm_extreme_duration"
+  | 1480162102,968972020,pool_swimming,1758957815,swimming,"{""anaerobic_train_effect"":1.3,""anaerobic_train_effect_level"":0,""avg_hrm"":152,""avg_pace"":131,""avg_stroke_frequency"":18,""avg_swolf"":85,""best_swolf"":60,""calories"":331,""distance"":1600,""duration"":2103,""end_time"":1758959919,""energy_consume"":0,""hrm_aerobic_duration"":552,""hrm_anaerobic_duration"":747,""hrm_extreme_duration"
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_center_sport_track_data.csv
+size=32 bytes  lines=1  enc=utf-8-sig
+  | Uid,Did,Key,Time,UpdateTime,GPX
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_center_statistics_data.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_center_user_fitness_state_data.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_sleep_intervention_plan.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_sport_just_dance.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_sport_static_data.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_user_plan.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_user_plan_report.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_user_plan_scan.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_user_plan_user_course.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_hlth_user_route.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_tws_user_privacy_history.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_device_setting.csv
+size=727 bytes  lines=7  enc=utf-8-sig
+  | Uid,Did,Module,Key,Value,CreateTime,UpdateTime
+  | 1480162102,xiaomiwear_app,device_setting,curse,"{""estimatedMenstrualDays"":5,""menstrualCycle"":28,""intelligentPrediction"":1}",1640259943,1640259943
+  | 1480162102,xiaomiwear_app,device_setting,selectMode,"{""selectMode"":2}",1640770876,1730406279
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_fitness_data_records.csv
+size=9709 bytes  lines=40  enc=utf-8-sig
+  | uid,tag,key,time,did,value,metric,last_modify
+  | 1480162102,weekly_statistics,update_hlthcenter_records,1758470400,default_did,,0,1759081340
+  | 1480162102,weekly_statistics,start_calculate,1758470400,default_did,,0,1759138353
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_fitness_profile.csv
+size=366 bytes  lines=2  enc=utf-8-sig
+  | Uid,Vo2Max,MaximalMet,MaxHrm,MinHrm,RecordMaxHrm,DailyCalGoal,DailyStepGoal,InitialWeight,ChildAuth,InitialTime,DailyStandGoal,DailySleepGoal,RegularGoalList
+  | 1480162102,0,0,0,0,"{""hrm"":196,""source"":""auto""}",400,6000,"{""weight"":65,""timestamp"":1751081727}",0,0,0,480,"[{""field"":2,""target"":400},{""field"":1,""target"":6000},{""field"":4,""target"":30}]"
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_fitness_with_uuid_data_records.csv
+size=49 bytes  lines=1  enc=utf-8-sig
+  | uid,did,tag,key,record_id,time,value,last_modify
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_health_plan_records.csv
+size=64 bytes  lines=1  enc=utf-8-sig
+  | uid,plan_type,status,timestamp,plan_info,value,desc,last_modify
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_member_profile.csv
+size=140 bytes  lines=2  enc=utf-8-sig
+  | Uid,Name,Sex,Birth,Height,Weight,Relation,XiaomiId,Region,SpecialMark,Icon
+  | 1480162102,1480162102,male,1999-07-16,169,65,cn,1480162102,cn,0,
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_pk_invite_record.csv
+size=62 bytes  lines=1  enc=utf-8-sig
+  | Id,Inviter,Invitee,PkId,PkType,IStatus,ZoneOffset,CTime,UTime
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_pk_record.csv
+size=143 bytes  lines=1  enc=utf-8-sig
+  | Id,Uid,PkUid,PkId,PkType,PkStatus,PkUidPrivacy,PkStartTime,PkEndTime,UserZoneOffset,PkUserZoneOffset,PkSettleTime,PkScore,PkResult,CTime,UTime
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_pk_result_statistics.csv
+size=42 bytes  lines=1  enc=utf-8-sig
+  | Id,Uid,PkUid,StatisticsResult,CTime,UTime
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_privacy_info_collect_record.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiFitness_user_privacy_info_collect_statistics.csv
+size=0 bytes  lines=0  enc=utf-8-sig
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiWear_hlth_user_course_train_record.csv
+size=29 bytes  lines=1  enc=utf-8-sig
+  | Uid,CourseName,TrainDateTime
+
+### 数据\健康数据分析\zlc-2026-09\MiFitness_c3_data\20261217_1480162102_MiWear_hlth_user_course_train_statistics.csv
+size=40 bytes  lines=1  enc=utf-8-sig
+  | Uid,CourseName,TrainTimes,LastTrainTime
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\active_energy.csv
+size=5249752 bytes  lines=18820  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:15:01 +0800,2026-09-01 07:23:12 +0800,3.452,kcal,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fad9200>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 07:25:13 +0800
+  | 2026-09-01 07:25:15 +0800,2026-09-01 07:31:03 +0800,0.651,kcal,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fad9200>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 07:43:46 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\activity_summary.csv
+size=1490 bytes  lines=31  enc=utf-8-sig
+  | date,activeEnergyBurned,activeEnergyBurnedGoal,activeEnergyBurnedUnit,appleMoveTime,appleMoveTimeGoal,appleExerciseTime,appleExerciseTimeGoal,appleStandHours,appleStandHoursGoal
+  | 2026-09-01,89.061,500,kcal,0,0,0,30,6,12
+  | 2026-09-02,426.026,500,kcal,0,0,13,30,14,12
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\applestandhour.csv
+size=129142 bytes  lines=426  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:00:00 +0800,2026-09-01 08:00:00 +0800,HKCategoryValueAppleStandHourStood,,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fd42700>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 07:25:29 +0800
+  | 2026-09-01 08:00:00 +0800,2026-09-01 09:00:00 +0800,HKCategoryValueAppleStandHourStood,,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fd42700>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 08:54:30 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\applewalkingsteadiness.csv
+size=1142 bytes  lines=5  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-03 08:00:00 +0800,2026-09-10 08:00:00 +0800,0.852797,%,ZZH (2),3077.0.4,"<<HKDevice: 0xb5fad89c0>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6.1, creation date:2026-09-03 17:33:27 +0000>",2026-09-12 22:16:50 +0800
+  | 2026-09-10 08:00:00 +0800,2026-09-17 08:00:00 +0800,0.912133,%,ZZH (2),3077.0.4,"<<HKDevice: 0xb5fad89c0>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6.1, creation date:2026-09-03 17:33:27 +0000>",2026-09-18 07:06:38 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\audio_exposure.csv
+size=228656 bytes  lines=809  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:16:54 +0800,2026-09-01 07:46:49 +0800,68.1045,dBASPL,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fadabe0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 07:57:40 +0800
+  | 2026-09-01 07:46:49 +0800,2026-09-01 08:16:49 +0800,68.9218,dBASPL,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fadabe0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 08:25:32 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\audioexposureevent.csv
+size=3675 bytes  lines=12  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-02 13:15:02 +0800,2026-09-02 13:17:43 +0800,HKCategoryValueEnvironmentalAudioExposureEventMomentaryLimit,,张志浩的Apple Watch,1,"<<HKDevice: 0xb60fcdd40>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-02 13:17:43 +0800
+  | 2026-09-03 19:43:53 +0800,2026-09-03 19:46:37 +0800,HKCategoryValueEnvironmentalAudioExposureEventMomentaryLimit,,张志浩的Apple Watch,1,"<<HKDevice: 0xb60fcdd40>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-03 19:46:38 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\basal_energy.csv
+size=5282963 bytes  lines=18933  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 00:36:26 +0800,2026-09-01 01:36:26 +0800,69.3,kcal,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fadbc60>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 07:15:37 +0800
+  | 2026-09-01 01:36:26 +0800,2026-09-01 02:36:26 +0800,69.3,kcal,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fadbc60>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 07:15:37 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\distance_walk_run.csv
+size=2466246 bytes  lines=8820  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:08:29 +0800,2026-09-01 07:18:23 +0800,0.0261211,km,ZZH (2),26.6,"<<HKDevice: 0xb5fad8360>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 07:18:32 +0800
+  | 2026-09-01 07:18:23 +0800,2026-09-01 07:19:39 +0800,0.0306454,km,ZZH (2),26.6,"<<HKDevice: 0xb5fad8360>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 07:28:39 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\environmentalsoundreduction.csv
+size=1493 bytes  lines=6  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-07 23:26:52 +0800,2026-09-07 23:53:12 +0800,21.1832,dBASPL,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fad8900>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-08 00:02:36 +0800
+  | 2026-09-07 23:57:23 +0800,2026-09-08 00:22:10 +0800,13.2244,dBASPL,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fad8900>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-08 00:27:43 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\exercise_minutes.csv
+size=213250 bytes  lines=779  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-02 13:32:00 +0800,2026-09-02 13:33:00 +0800,1,min,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fada580>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-02 13:33:58 +0800
+  | 2026-09-02 13:39:00 +0800,2026-09-02 13:40:00 +0800,1,min,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fada580>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-02 13:43:46 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\flights_climbed.csv
+size=10754 bytes  lines=41  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-03 19:58:20 +0800,2026-09-03 19:58:23 +0800,1,count,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fadb0c0>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-03 20:02:19 +0800
+  | 2026-09-03 19:58:20 +0800,2026-09-03 19:58:23 +0800,1,count,ZZH (2),26.6,"<<HKDevice: 0xb5fada700>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-03 20:16:09 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\headphone_audio.csv
+size=116189 bytes  lines=424  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 00:18:58 +0800,2026-09-01 00:20:43 +0800,51.1045,dBASPL,ZZH (2),26.6,"<<HKDevice: 0xb5fadab80>, name:AirPods Pro, manufacturer:Apple Inc., model:0x2024, localIdentifier:40:B3:FA:3B:63:F5-tacl, creation date:2025-06-20 23:55:24 +0000>",2026-09-01 03:34:53 +0800
+  | 2026-09-01 00:20:43 +0800,2026-09-01 00:20:46 +0800,46.458,dBASPL,ZZH (2),26.6,"<<HKDevice: 0xb5fadab80>, name:AirPods Pro, manufacturer:Apple Inc., model:0x2024, localIdentifier:40:B3:FA:3B:63:F5-tacl, creation date:2025-06-20 23:55:24 +0000>",2026-09-01 03:34:53 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\heart_rate.csv
+size=4979154 bytes  lines=17691  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:17:55 +0800,2026-09-01 07:17:55 +0800,88,count/min,张志浩的Apple Watch,31.2,"<<HKDevice: 0xb5fada700>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 07:21:36 +0800
+  | 2026-09-01 07:22:51 +0800,2026-09-01 07:22:51 +0800,74,count/min,张志浩的Apple Watch,31.2,"<<HKDevice: 0xb5fada700>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 07:26:59 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\hrv_sdnn.csv
+size=55023 bytes  lines=198  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:26:51 +0800,2026-09-01 07:27:51 +0800,29.1768,ms,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb601ba760>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 07:27:52 +0800
+  | 2026-09-01 07:29:20 +0800,2026-09-01 07:30:20 +0800,51.6101,ms,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb601ba760>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 07:30:21 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\physicaleffort.csv
+size=954081 bytes  lines=7080  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 00:34:00 +0800,2026-09-01 01:33:59 +0800,1,kcal/hr·kg,张志浩的Apple Watch,3072.0.46.1.1,,2026-09-01 01:36:59 +0800
+  | 2026-09-01 01:33:59 +0800,2026-09-01 02:33:59 +0800,1,kcal/hr·kg,张志浩的Apple Watch,3072.0.46.1.1,,2026-09-01 02:34:08 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\respiratory_rate.csv
+size=193464 bytes  lines=687  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-07 23:50:17 +0800,2026-09-07 23:50:17 +0800,21,count/min,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fada640>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-08 08:02:48 +0800
+  | 2026-09-08 00:03:17 +0800,2026-09-08 00:03:17 +0800,17.5,count/min,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fada640>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-08 08:02:48 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\resting_heart_rate.csv
+size=3276 bytes  lines=27  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:17:55 +0800,2026-09-01 19:50:24 +0800,63,count/min,张志浩的Apple Watch,26.4,,2026-09-02 07:11:10 +0800
+  | 2026-09-02 07:09:43 +0800,2026-09-02 17:34:42 +0800,64,count/min,张志浩的Apple Watch,26.4,,2026-09-02 17:38:34 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\six_min_walk.csv
+size=387 bytes  lines=4  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-15 03:55:51 +0800,2026-09-15 03:55:51 +0800,482,m,ZZH (2),3077.0.4,,2026-09-15 03:55:52 +0800
+  | 2026-09-22 07:00:52 +0800,2026-09-22 07:00:52 +0800,477,m,ZZH (2),3077.0.4,,2026-09-22 07:00:54 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\sleep.csv
+size=47075 bytes  lines=316  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-08 00:02:17 +0800,2026-09-08 00:18:16 +0800,HKCategoryValueSleepAnalysisAsleepCore,,张志浩的Apple Watch,26.4,,2026-09-08 08:02:47 +0800
+  | 2026-09-08 00:18:16 +0800,2026-09-08 00:24:46 +0800,HKCategoryValueSleepAnalysisAsleepDeep,,张志浩的Apple Watch,26.4,,2026-09-08 08:02:47 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\spo2.csv
+size=66880 bytes  lines=244  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 19:23:04 +0800,2026-09-01 19:23:04 +0800,0.98,%,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb601b8540>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-01 19:23:05 +0800
+  | 2026-09-02 08:03:45 +0800,2026-09-02 08:03:45 +0800,0.92,%,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb601b8540>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-02 08:03:46 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\stairascentspeed.csv
+size=1793 bytes  lines=14  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-06 09:01:14 +0800,2026-09-06 09:01:35 +0800,0.209287,m/s,张志浩的Apple Watch,3072.0.46.1.1,,2026-09-06 09:02:03 +0800
+  | 2026-09-08 18:58:13 +0800,2026-09-08 18:58:20 +0800,0.212278,m/s,张志浩的Apple Watch,3072.0.46.1.1,,2026-09-08 18:59:15 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\stairdescentspeed.csv
+size=1131 bytes  lines=9  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-10 18:06:31 +0800,2026-09-10 18:06:42 +0800,0.207323,m/s,张志浩的Apple Watch,3072.0.46.1.1,,2026-09-10 18:07:42 +0800
+  | 2026-09-19 11:49:23 +0800,2026-09-19 11:49:30 +0800,0.200226,m/s,张志浩的Apple Watch,3072.0.46.1.1,,2026-09-19 11:49:55 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\stand_minutes.csv
+size=141953 bytes  lines=1136  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:15:00 +0800,2026-09-01 07:20:00 +0800,2,min,张志浩的Apple Watch,3072.0.46.1.1,,2026-09-01 07:20:08 +0800
+  | 2026-09-01 08:50:00 +0800,2026-09-01 08:55:00 +0800,1,min,张志浩的Apple Watch,3072.0.46.1.1,,2026-09-01 08:55:03 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\steps.csv
+size=601170 bytes  lines=2228  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:08:29 +0800,2026-09-01 07:18:23 +0800,55,count,ZZH (2),26.6,"<<HKDevice: 0xb601bb120>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 07:18:32 +0800
+  | 2026-09-01 07:18:23 +0800,2026-09-01 07:19:39 +0800,60,count,ZZH (2),26.6,"<<HKDevice: 0xb601bb120>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 07:28:39 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\time_in_daylight.csv
+size=84744 bytes  lines=310  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-02 16:00:00 +0800,2026-09-02 16:05:00 +0800,2,min,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fadb180>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-02 16:39:16 +0800
+  | 2026-09-02 16:39:54 +0800,2026-09-02 16:44:54 +0800,5,min,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5fadb180>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>",2026-09-02 16:52:24 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\type_summary.csv
+size=1923 bytes  lines=31  enc=utf-8-sig
+  | type,short_name,count
+  | HKQuantityTypeIdentifierBasalEnergyBurned,basal_energy,18932
+  | HKQuantityTypeIdentifierActiveEnergyBurned,active_energy,18819
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\vo2max.csv
+size=486 bytes  lines=4  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-09 13:06:35 +0800,2026-09-09 13:06:35 +0800,38.22,mL/min·kg,张志浩的Apple Watch,3072.0.46.1.1,,2026-09-09 13:06:41 +0800
+  | 2026-09-16 13:01:08 +0800,2026-09-16 13:01:08 +0800,38.89,mL/min·kg,张志浩的Apple Watch,3072.0.46.1.1,,2026-09-16 13:01:09 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\walking_asymmetry.csv
+size=182124 bytes  lines=709  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 08:57:19 +0800,2026-09-01 08:57:31 +0800,0,%,ZZH (2),26.6,"<<HKDevice: 0xb5fada760>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 09:46:26 +0800
+  | 2026-09-01 10:38:36 +0800,2026-09-01 10:38:48 +0800,0,%,ZZH (2),26.6,"<<HKDevice: 0xb5fada760>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 11:23:46 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\walking_double_support.csv
+size=346966 bytes  lines=1333  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:19:24 +0800,2026-09-01 07:19:30 +0800,0.287,%,ZZH (2),26.6,"<<HKDevice: 0xb5fada460>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 07:29:24 +0800
+  | 2026-09-01 08:57:19 +0800,2026-09-01 08:57:31 +0800,0.303,%,ZZH (2),26.6,"<<HKDevice: 0xb5fada460>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 09:46:26 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\walking_heart_rate_avg.csv
+size=3291 bytes  lines=27  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:17:55 +0800,2026-09-01 19:46:02 +0800,80,count/min,张志浩的Apple Watch,26.4,,2026-09-01 19:46:03 +0800
+  | 2026-09-02 07:09:43 +0800,2026-09-02 17:34:42 +0800,84,count/min,张志浩的Apple Watch,26.4,,2026-09-02 17:34:42 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\walking_speed.csv
+size=370870 bytes  lines=1404  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:19:24 +0800,2026-09-01 07:19:30 +0800,4.14,km/hr,ZZH (2),26.6,"<<HKDevice: 0xb5fad91a0>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 07:29:24 +0800
+  | 2026-09-01 08:57:19 +0800,2026-09-01 08:57:31 +0800,3.384,km/hr,ZZH (2),26.6,"<<HKDevice: 0xb5fad91a0>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 09:46:26 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\walking_step_length.csv
+size=362793 bytes  lines=1404  enc=utf-8-sig
+  | startDate,endDate,value,unit,sourceName,sourceVersion,device,creationDate
+  | 2026-09-01 07:19:24 +0800,2026-09-01 07:19:30 +0800,68,cm,ZZH (2),26.6,"<<HKDevice: 0xb5fada460>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 07:29:24 +0800
+  | 2026-09-01 08:57:19 +0800,2026-09-01 08:57:31 +0800,54,cm,ZZH (2),26.6,"<<HKDevice: 0xb5fada460>, name:iPhone, manufacturer:Apple Inc., model:iPhone, hardware:iPhone17,1, software:26.6, creation date:2026-08-08 18:32:34 +0000>",2026-09-01 09:46:26 +0800
+
+### 数据\健康数据分析\zzh-2026-09\extract_2026-09\workouts.csv
+size=2504 bytes  lines=9  enc=utf-8-sig
+  | startDate,endDate,activityType,duration,durationUnit,distance,distanceUnit,energyBurned,energyUnit,sourceName,sourceVersion,device
+  | 2026-09-03 20:15:31 +0800,2026-09-03 21:17:11 +0800,HKWorkoutActivityTypeTennis,61.66677846709887,min,,,,,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5edf3900>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>"
+  | 2026-09-07 20:05:37 +0800,2026-09-07 22:10:32 +0800,HKWorkoutActivityTypeTennis,124.9160790840785,min,,,,,张志浩的Apple Watch,26.4,"<<HKDevice: 0xb5edf3900>, name:Apple Watch, manufacturer:Apple Inc., model:Watch, hardware:Watch6,7, software:26.4, creation date:2026-05-10 02:13:31 +0000>"
