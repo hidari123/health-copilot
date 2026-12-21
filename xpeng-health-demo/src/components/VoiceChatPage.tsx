@@ -713,11 +713,13 @@ export function VoiceChatPage({
                                 {Math.round(msg.traceability.rate * 100)}%）
                               </span>
                             )}
-                            {msg.safetyGates && msg.safetyGates.some((g) => g.status === 'unverified') && (
-                              <span className="text-amber-600 dark:text-amber-400">
-                                {msg.safetyGates.filter((g) => g.status === 'unverified').length} 道门控未验证
-                              </span>
-                            )}
+                            {msg.safetyGates &&
+                              msg.safetyGates.some((g) => g.status === 'unverified') && (
+                                <span className="text-amber-600 dark:text-amber-400">
+                                  {msg.safetyGates.filter((g) => g.status === 'unverified').length}{' '}
+                                  道门控未验证
+                                </span>
+                              )}
                           </div>
                         </div>
                       )}

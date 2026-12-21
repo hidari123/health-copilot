@@ -652,7 +652,10 @@ export function TripReportPage({
               />
             </div>
             <span className="text-[11px] text-ink-muted">
-              HealthCopilot 端侧合规报告 · 六类医疗安全门控已全量通过
+              HealthCopilot 端侧合规报告 ·{' '}
+              {activeReport.safetyAudit.unverifiedGates.length > 0
+                ? `六类医疗安全门控未验证（${activeReport.safetyAudit.unverifiedGates.length} 道）`
+                : '六类医疗安全门控已全量通过'}
             </span>
           </div>
         </div>

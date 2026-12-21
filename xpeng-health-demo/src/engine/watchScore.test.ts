@@ -140,7 +140,14 @@ describe('buildPersonScore — 扣分因子', () => {
       makePerson({
         dims: [
           dim('cardio', 'notice', {
-            rows: [{ field: 'rhr', label: '静息心率 (bpm)', value: 53.6, note: '低于成人静息心率常见区间（60–100 bpm）' }],
+            rows: [
+              {
+                field: 'rhr',
+                label: '静息心率 (bpm)',
+                value: 53.6,
+                note: '低于成人静息心率常见区间（60–100 bpm）',
+              },
+            ],
           }),
         ],
       }),
@@ -152,11 +159,7 @@ describe('buildPersonScore — 扣分因子', () => {
   it('扣分因子按影响从大到小排序', () => {
     const s = buildPersonScore(
       makePerson({
-        dims: [
-          dim('cardio', 'attention'),
-          dim('sleep', 'notice'),
-          dim('activity', 'ok'),
-        ],
+        dims: [dim('cardio', 'attention'), dim('sleep', 'notice'), dim('activity', 'ok')],
       }),
     );
     const impacts = s.factors.map((f) => f.impact);
@@ -178,7 +181,9 @@ describe('buildPersonScore — 趋势与极性', () => {
 
   it('变化幅度低于阈值时不计入', () => {
     const s = buildPersonScore(
-      makePerson({ dims: [dim('sleep', 'ok', { trends: [trend('sleepMin', TREND_THRESHOLD_PCT - 1)] })] }),
+      makePerson({
+        dims: [dim('sleep', 'ok', { trends: [trend('sleepMin', TREND_THRESHOLD_PCT - 1)] })],
+      }),
     );
     expect(s.factors).toHaveLength(0);
   });
@@ -241,7 +246,14 @@ describe('buildPersonScore — 数据质量不扣健康分', () => {
       makePerson({
         dims: [dim('cardio', 'ok')],
         anomalies: [
-          { field: 'spo2', label: '血氧', count: 3, issue: '单日低于 90%', firstDate: '2026-09-05', lastDate: '2026-09-20' },
+          {
+            field: 'spo2',
+            label: '血氧',
+            count: 3,
+            issue: '单日低于 90%',
+            firstDate: '2026-09-05',
+            lastDate: '2026-09-20',
+          },
         ],
         excluded: [{ field: 'respRate', reason: '原始值 130–145，疑似单位放大 10 倍' }],
         notes: ['睡眠时长为在床时长，不等于实际睡眠时长'],

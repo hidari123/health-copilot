@@ -38,40 +38,70 @@
 ## 目录结构
 
 ```text
-HealthCopilot_gemini/
-├── README.md                  # 项目说明与部署指南
+.
+├── README.md                  # 本文件
+├── CONTRIBUTING.md            # 开发约定与口径纪律
+├── CHANGELOG.md               # 变更记录与已知问题
 ├── web_demo_prd.md            # Web 交互演示原型需求文档（PRD）
-├── example.csv                # 小鹏车端实测 3 分钟 rPPG 原始数据（181 行）
+├── example.csv                # 车端实测 3 分钟 rPPG 原始数据（181 行）
 ├── 研究所Logo/                 # 研究所与智慧医疗中心官方 Logo 资源
-└── xpeng-health-demo/         # Vite + React 18 + TypeScript + Tailwind + ECharts 前端工程
+├── 1220/数据/                 # 原始健康数据（不入库，见其 README）
+├── _build/                    # 数据管线：_ingest → _rules → _mkdata
+├── subjects-viz/              # 四位受试者周期评分可视化（独立静态页）
+└── xpeng-health-demo/         # Vite + React 18 + TypeScript + Tailwind + ECharts
+    ├── .nvmrc                 # Node 版本
+    ├── eslint.config.js       # ESLint 9 flat config
+    ├── .prettierrc.json       # Prettier
+    ├── vitest.config.ts       # Vitest
     ├── public/                # 静态 Logo 资源
     ├── scripts/convertCsv.mjs # example.csv 自动解析转换脚本
     └── src/
-        ├── data/              # 真实 CSV 数据、S1–S4 剧本、家庭成员隔离档案、VIP Doctor 指南库
-        ├── engine/            # signalProcessor / consistencyScorer / safetyGuard 核心引擎
+        ├── data/              # S1–S4 剧本、家庭成员隔离档案、VIP Doctor 指南库、生成数据
+        ├── engine/            # signalProcessor / consistencyScorer / watchScore / safetyGuard
         ├── services/          # llmService 国产大模型流式适配器与兜底引擎
-        └── components/        # 双视口框架、4 大主页面、工程透视抽屉、API 设置弹窗
+        ├── components/        # 双视口框架、主页面、工程透视抽屉、API 设置弹窗
+        └── types/             # 类型定义
 ```
+
+`engine/` 是纯逻辑，不依赖 React，由单测覆盖。
+`src/data/watchReports.ts` 与 `src/data/exampleCsvData.ts` 是生成物，勿手改。
 
 ---
 
 ## 本地快速启动
 
-需要 Node.js 18+ 环境：
+需要 Node.js（版本见 `xpeng-health-demo/.nvmrc`）与 pnpm 11+：
 
 ```bash
 cd xpeng-health-demo
-npm install
+pnpm install
 
 # 本地开发模式（默认 http://localhost:5173）
-npm run dev
+pnpm run dev
 
-# 类型检查与生产打包（产物位于 xpeng-health-demo/dist）
-npx tsc -b && npm run build
+# 提交前全量校验：类型 / 规范 / 格式 / 测试 / 构建
+pnpm run verify
 
-# 本地预览生产构建包（默认 http://localhost:4173）
-npm run preview
+# 单独跑某一项
+pnpm run typecheck
+pnpm run lint
+pnpm run test
+pnpm run build        # 产物位于 xpeng-health-demo/dist
+pnpm run preview      # 预览生产构建（默认 http://localhost:4173）
 ```
+
+> 包管理器是 pnpm。`package-lock.json` 已移除 —— 两个 lockfile 并存会让
+> `npm ci` 和 `pnpm install` 装出不同的依赖树。
+
+## 原始数据不在版本库里
+
+`1220/数据/` 已被 `.gitignore` 排除：原始导出含个人标识（账号 ID、出生日期、
+性别、身高体重）。
+
+**前端不依赖原始数据** —— `src/data/watchReports.ts` 已固化脱敏后的周期聚合结果，
+没有原始数据时前端照常运行，只是无法重跑管线。
+
+数据结构、放置位置与 11 项口径陷阱见 [`1220/数据/README.md`](1220/数据/README.md)。
 
 ---
 
@@ -89,6 +119,29 @@ location /xpeng-health-demo/ {
 
 ---
 
+## 工程状态
+
+| 项 | 状态 |
+|---|---|
+| TypeScript 严格模式 | ✅ 0 错误 |
+| ESLint | ✅ 0 错误 10 警告 |
+| Prettier | ✅ 已统一 |
+| 测试 | ✅ 66 条（集中在 `engine/`） |
+| CI | ✅ GitHub Actions |
+
+已知技术债见 [CHANGELOG 的「已知问题」](CHANGELOG.md#已知问题)。
+
+---
+
 ## 医疗合规声明
 
 本项目为智能座舱健康管理演示原型，所有生理指标解读与趋势分析仅用于个人纵向健康参考，**不构成临床疾病诊断、医学处方或药物剂量调整依据**。如出现胸痛、持续心悸、呼吸困难等不适症状，请及时前往正规医疗机构就诊。
+
+### 关于演示数据
+
+- **周期报告数据**（`src/data/watchReports.ts`）来自 4 位真实受试者的穿戴设备导出，
+  经脱敏与周期聚合。
+- **行程数据**（S2/S3/S4 波形与历史行程）是合成数据，用于演示聚合口径。
+  代码与界面均标注「合成数据，非实测」。
+- **安全门控状态**如实显示：静态演示数据未经门控审计，界面显示
+  「门控未验证」而非「已通过」。

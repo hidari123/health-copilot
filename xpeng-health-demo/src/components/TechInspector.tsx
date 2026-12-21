@@ -473,7 +473,9 @@ export function TechInspector({
                 5. 报告质量评测指标卡
               </span>
               <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
-                {activeReport.safetyAudit.unverifiedGates.length > 0 ? '静态数据 · 未评测' : '已评测'}
+                {activeReport.safetyAudit.unverifiedGates.length > 0
+                  ? '静态数据 · 未评测'
+                  : '已评测'}
               </span>
             </div>
 
