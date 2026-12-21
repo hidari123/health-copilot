@@ -17,6 +17,7 @@ import {
   Navigation,
   Volume2,
   CheckCircle2,
+  UserRound,
   Zap,
   X,
 } from 'lucide-react';
@@ -66,7 +67,7 @@ interface DeviceFrameProps {
  * - 行程报告：车端 rPPG 单次行程分析，PDF 只要周期报告，真实用户看周期报告
  * - RFI 专项评测：面向主机厂的对标工具，不是产品功能
  *
- * 真实模式只留 4 个：总览 / 报告 / 趋势 / 问答。
+ * 真实模式只留 5 个：总览 / 报告 / 趋势 / 问小P / 我。
  */
 const NAV_ITEMS: {
   id: NavTab;
@@ -79,6 +80,7 @@ const NAV_ITEMS: {
   { id: 'health_report', label: '健康报告', shortLabel: '报告', icon: CalendarRange },
   { id: 'trends_sources', label: '趋势与多源', shortLabel: '趋势', icon: TrendingUp },
   { id: 'voice_chat', label: '健康问答', shortLabel: '问小P', icon: MessageSquareHeart },
+  { id: 'me', label: '我', shortLabel: '我', icon: UserRound },
   { id: 'trip_report', label: '行程报告', shortLabel: '行程', icon: FileHeart, reviewOnly: true },
   {
     id: 'rfi_eval',

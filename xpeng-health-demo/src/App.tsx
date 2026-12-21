@@ -20,6 +20,7 @@ import { buildVerdictSpeech, isSpeechSupported, speak, stopSpeaking } from './se
 import { PresenterBar } from './components/PresenterBar';
 import { DeviceFrame, type SocActionRecord } from './components/DeviceFrame';
 import { OverviewPage } from './components/OverviewPage';
+import { MePage } from './components/MePage';
 import { DesignSystemPreview } from './components/DesignSystemPreview';
 import { DrivingMinimalView } from './components/DrivingMinimalView';
 import { DrivingVoicePanel } from './components/DrivingVoicePanel';
@@ -965,6 +966,17 @@ export default function App() {
                     onStopSpeak={handleStopSpeak}
                   />
                 ))}
+
+              {activeTab === 'me' && (
+                <MePage
+                  person={exportPerson}
+                  theme={theme}
+                  viewport={viewport}
+                  onOpenReport={() => setActiveTab('health_report')}
+                  onOpenExport={() => setHealthExportOpen(true)}
+                  onOpenPrint={() => setHealthExportOpen(true)}
+                />
+              )}
 
               {activeTab === 'rfi_eval' && (
                 <RfiEvaluationPage

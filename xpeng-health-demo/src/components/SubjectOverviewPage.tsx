@@ -18,6 +18,7 @@ import {
 import { CompletenessGrid, type CompletenessRow } from './ReportVisuals';
 import { MetricOverviewCard } from './MetricOverviewCard';
 import { CoverageBar, Headline, ScoreRing } from '../design';
+import { Collapsible, InfoTip } from '../design';
 import { DemoNote } from '../design/ReviewMode';
 import type { HcStatus } from '../design';
 import { fieldSource } from '../data/watchSources';
@@ -411,42 +412,51 @@ export function SubjectOverviewPage({
             ))}
           </div>
         </div>
-        <p className={`mt-1.5 text-tag ${subText}`}>
-          卡片下方为逐日趋势，底色带是个人周期参考带（P25–P75），不是临床参考区间；标「不判定」的指标本周期不参与结论。
-        </p>
+        {/* 口径说明收进 tooltip —— 这段话占一整行，但只在用户想深究时才有意义。 */}
+        <div className="mt-1.5 flex items-center gap-1.5">
+          <InfoTip text="卡片下方为逐日趋势，底色带是个人周期参考带（P25–P75），不是临床参考区间；标「不判定」的指标本周期不参与结论。" />
+          <span className={`text-tag ${subText}`}>卡片下为逐日趋势，参考带非临床区间</span>
+        </div>
       </section>
 
-      {/* 需要关注：最多 3 条 */}
+      {/* 需要关注：默认收起，只显示计数。
+          渐进披露的核心 —— 每屏一个焦点，默认只让 L1 结论露脸。 */}
       {topFactors.length > 0 && (
-        <section>
-          <div className="mb-2 flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-amber-600" />
-            <h3 className="text-title font-bold">需要你关注（{score.factors.length}）</h3>
-          </div>
-          <div className="space-y-2">
-            {topFactors.map((f) => (
-              <div
-                key={f.key}
-                className={`flex items-start justify-between gap-3 rounded-card border px-3 py-2.5 ${card}`}
-              >
-                <div className="min-w-0">
-                  <div className="text-body font-semibold">{f.label}</div>
-                  {/* 依据允许换行：这是结论的理由，截断等于把理由藏起来
-                      （实测 463px 内容挤在 259px 里被切掉）。 */}
-                  <div className={`hc-reason mt-0.5 text-tag ${subText}`}>依据：{f.basis}</div>
-                </div>
-                <span
-                  className={`shrink-0 rounded-pill border px-2 py-0.5 text-tag font-semibold ${
-                    f.kind === 'watch'
-                      ? 'border-slate-300 bg-slate-100 text-slate-600'
-                      : 'border-amber-300 bg-amber-50 text-amber-700'
-                  }`}
+        <section className={`rounded-card border p-3.5 ${card}`}>
+          <Collapsible
+            title={
+              <span className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-hc-notice" aria-hidden="true" />
+                需要你关注
+              </span>
+            }
+            hint={`${score.factors.length} 项`}
+          >
+            <div className="mt-2 space-y-2">
+              {topFactors.map((f) => (
+                <div
+                  key={f.key}
+                  className="flex items-start justify-between gap-3 rounded-[12px] border border-[var(--cockpit-border)] px-3 py-2.5"
                 >
-                  {f.kind === 'watch' ? '观察' : `−${f.impact} 分`}
-                </span>
-              </div>
-            ))}
-          </div>
+                  <div className="min-w-0">
+                    <div className="text-body font-semibold">{f.label}</div>
+                    {/* 依据允许换行：这是结论的理由，截断等于把理由藏起来
+                        （实测 463px 内容挤在 259px 里被切掉）。 */}
+                    <div className={`hc-reason mt-0.5 text-tag ${subText}`}>依据：{f.basis}</div>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-pill border px-2 py-0.5 text-tag font-semibold ${
+                      f.kind === 'watch'
+                        ? 'border-slate-300 bg-slate-100 text-slate-600'
+                        : 'border-amber-300 bg-amber-50 text-amber-700'
+                    }`}
+                  >
+                    {f.kind === 'watch' ? '观察' : `−${f.impact} 分`}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </Collapsible>
         </section>
       )}
 

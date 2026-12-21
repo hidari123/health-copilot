@@ -6,7 +6,13 @@ export type DrivingMode = 'normal_cruise' | 'high_load' | 'extreme_hr';
 export type FaceProfileMode = 'primary_driver' | 'family_member';
 export type ThemeMode = 'light' | 'dark';
 export type NavTab =
-  'overview' | 'health_report' | 'trip_report' | 'trends_sources' | 'voice_chat' | 'rfi_eval';
+  | 'overview'
+  | 'health_report'
+  | 'trip_report'
+  | 'trends_sources'
+  | 'voice_chat'
+  | 'rfi_eval'
+  | 'me';
 export type ScenarioId = 'S1' | 'S2' | 'S3' | 'S4';
 
 /** 单秒或采样生理时序数据点（完全兼容 example.csv） */

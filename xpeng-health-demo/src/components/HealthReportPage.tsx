@@ -19,6 +19,7 @@ import {
   Users,
 } from 'lucide-react';
 import { EChartsBox } from './EChartsBox';
+import { Collapsible, InfoTip } from '../design';
 import { DemoOnly } from '../design/ReviewMode';
 import {
   CoachAvatar,
@@ -869,88 +870,103 @@ export function HealthReportPage({
         </div>
       </section>
 
-      {/* 屏 4 · 数据趋势对比（个人基线带） */}
+      {/* 屏 4 · 数据趋势对比（个人基线带）
+          默认收起 —— 三张趋势图是 L2 明细，展开后会把首屏结论挤下去。 */}
       <section className={`rounded-2xl border p-4 ${card}`}>
-        <div className="flex flex-wrap items-center gap-2">
-          <MoonStar className="h-4 w-4 text-indigo-500" />
-          <h3 className="text-sm font-semibold">数据趋势对比</h3>
-          <span className={`text-xs ${subText}`}>
-            蓝色带为个人周期参考带（P25–P75），虚线为中位数；不是临床参考区间
-          </span>
-        </div>
-        <div className={`mt-3 grid gap-3 ${isMobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
-          {TREND_METRICS.map((m) => {
-            const opt = buildOption(m.field, m.label, m.unit);
-            const t = findTrend(m.field as string);
-            const values = person.daily
-              .filter((d) => d[m.field] != null)
-              .map((d) => d[m.field] as number);
-            return (
-              <div
-                key={m.field as string}
-                className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
-              >
-                <div className="text-xs font-semibold">
-                  {m.label} <span className={subText}>({m.unit})</span>
+        <Collapsible
+          title={
+            <span className="flex items-center gap-2">
+              <MoonStar className="h-4 w-4 text-indigo-500" aria-hidden="true" />
+              数据趋势对比
+            </span>
+          }
+          hint="3 项"
+        >
+          <div className={`mt-1.5 flex items-center gap-1.5 text-xs ${subText}`}>
+            <InfoTip text="蓝色带为个人周期参考带（P25–P75），虚线为中位数；不是临床参考区间。" />
+            <span>参考带为个人周期区间，非临床区间</span>
+          </div>
+          <div className={`mt-3 grid gap-3 ${isMobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
+            {TREND_METRICS.map((m) => {
+              const opt = buildOption(m.field, m.label, m.unit);
+              const t = findTrend(m.field as string);
+              const values = person.daily
+                .filter((d) => d[m.field] != null)
+                .map((d) => d[m.field] as number);
+              return (
+                <div
+                  key={m.field as string}
+                  className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
+                >
+                  <div className="text-xs font-semibold">
+                    {m.label} <span className={subText}>({m.unit})</span>
+                  </div>
+                  {opt ? (
+                    <>
+                      <div className="mt-2">
+                        <StatTrio values={values} unit={m.unit} />
+                      </div>
+                      <EChartsBox option={opt} className="mt-2 h-36 w-full" />
+                      {t && <p className={`mt-1 text-xs ${subText}`}>{trendText(t)}</p>}
+                    </>
+                  ) : (
+                    <p className={`mt-3 text-xs ${subText}`}>本次未接入，逐日数据不足 2 天</p>
+                  )}
                 </div>
-                {opt ? (
-                  <>
-                    <div className="mt-2">
-                      <StatTrio values={values} unit={m.unit} />
-                    </div>
-                    <EChartsBox option={opt} className="mt-2 h-36 w-full" />
-                    {t && <p className={`mt-1 text-xs ${subText}`}>{trendText(t)}</p>}
-                  </>
-                ) : (
-                  <p className={`mt-3 text-xs ${subText}`}>本次未接入，逐日数据不足 2 天</p>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        <p className={`mt-3 text-xs leading-relaxed ${subText}`}>
-          环比 /
-          同比：本对象只有一个周期数据，缺少上一周期，无法计算，报告中不给出该类结论；趋势对比一律为「前半段
-          → 后半段」。
-        </p>
+              );
+            })}
+          </div>
+          <p className={`mt-3 text-xs leading-relaxed ${subText}`}>
+            环比 /
+            同比：本对象只有一个周期数据，缺少上一周期，无法计算，报告中不给出该类结论；趋势对比一律为「前半段
+            → 后半段」。
+          </p>
+        </Collapsible>
       </section>
 
       {/* 屏 5 · 健康模块趋势对比 */}
+      {/* 屏 5 · 健康模块趋势对比（默认收起） */}
       <section className={`rounded-2xl border p-4 ${card}`}>
-        <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-          <h3 className="text-sm font-semibold">健康模块趋势对比</h3>
-        </div>
-        <div className={`mt-3 grid gap-3 ${isMobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
-          {MODULE_METRICS.map((m) => {
-            const opt = buildOption(m.field, m.label, m.unit);
-            const t = findTrend(m.field as string);
-            const values = person.daily
-              .filter((d) => d[m.field] != null)
-              .map((d) => d[m.field] as number);
-            return (
-              <div
-                key={m.field as string}
-                className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
-              >
-                <div className="text-xs font-semibold">
-                  {m.label} <span className={subText}>({m.unit})</span>
+        <Collapsible
+          title={
+            <span className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+              健康模块趋势对比
+            </span>
+          }
+          hint={`${MODULE_METRICS.length} 项`}
+        >
+          <div className={`mt-3 grid gap-3 ${isMobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
+            {MODULE_METRICS.map((m) => {
+              const opt = buildOption(m.field, m.label, m.unit);
+              const t = findTrend(m.field as string);
+              const values = person.daily
+                .filter((d) => d[m.field] != null)
+                .map((d) => d[m.field] as number);
+              return (
+                <div
+                  key={m.field as string}
+                  className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
+                >
+                  <div className="text-xs font-semibold">
+                    {m.label} <span className={subText}>({m.unit})</span>
+                  </div>
+                  {opt ? (
+                    <>
+                      <div className="mt-2">
+                        <StatTrio values={values} unit={m.unit} />
+                      </div>
+                      <EChartsBox option={opt} className="mt-2 h-32 w-full" />
+                      {t && <p className={`mt-1 text-xs ${subText}`}>{trendText(t)}</p>}
+                    </>
+                  ) : (
+                    <p className={`mt-3 text-xs ${subText}`}>本次未接入</p>
+                  )}
                 </div>
-                {opt ? (
-                  <>
-                    <div className="mt-2">
-                      <StatTrio values={values} unit={m.unit} />
-                    </div>
-                    <EChartsBox option={opt} className="mt-2 h-32 w-full" />
-                    {t && <p className={`mt-1 text-xs ${subText}`}>{trendText(t)}</p>}
-                  </>
-                ) : (
-                  <p className={`mt-3 text-xs ${subText}`}>本次未接入</p>
-                )}
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </Collapsible>
       </section>
 
       {/* 屏 6 · 建议与行动 */}
@@ -1214,52 +1230,63 @@ export function HealthReportPage({
         </section>
       )}
 
-      {/* 数据边界与未接入项 + 口径与数据质量 */}
+      {/* 数据边界与未接入项 + 口径与数据质量
+          默认收起 —— 这是 L3 证据层，深究时才看。 */}
       <section className={`rounded-2xl border p-4 ${card}`}>
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          <h3 className="text-sm font-semibold">数据边界与未接入项</h3>
-        </div>
-        <div className="mt-3">
-          <div className="text-xs font-semibold">逐日数据完整度</div>
-          <p className={`mt-0.5 text-xs ${subText}`}>
-            一格一天；整行浅灰表示该指标本次未接入，这正是下面「未接入项」的来源
-          </p>
-          <div className="mt-2">
-            <CompletenessGrid daily={person.daily} rows={COMPLETENESS_ROWS} isDark={isDark} />
+        <Collapsible
+          title={
+            <span className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+              数据边界与未接入项
+            </span>
+          }
+          hint={
+            person.excluded.length > 0 ? `${person.excluded.length} 项未接入` : '口径与数据质量'
+          }
+        >
+          <div className="mt-3">
+            <div className="text-xs font-semibold">逐日数据完整度</div>
+            <p className={`mt-0.5 text-xs ${subText}`}>
+              一格一天；整行浅灰表示该指标本次未接入，这正是下面「未接入项」的来源
+            </p>
+            <div className="mt-2">
+              <CompletenessGrid daily={person.daily} rows={COMPLETENESS_ROWS} isDark={isDark} />
+            </div>
           </div>
-        </div>
-        <ul className="mt-3 space-y-1.5">
-          {person.copy.boundary.map((b) => (
-            <li key={b} className="flex gap-2 text-xs leading-relaxed">
-              <Info className={`mt-0.5 h-3 w-3 shrink-0 ${subText}`} />
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
-        {person.excluded.length > 0 && (
-          <div className="mt-3 space-y-1.5">
-            {person.excluded.map((e) => (
-              <div
-                key={e.field}
-                className={`rounded-lg border px-3 py-2 text-xs ${
-                  isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
-                }`}
-              >
-                <span className="font-semibold">未接入 · {EXCLUDED_LABEL[e.field] ?? e.field}</span>
-                <div className={`mt-0.5 ${subText}`}>{e.reason}</div>
-              </div>
+          <ul className="mt-3 space-y-1.5">
+            {person.copy.boundary.map((b) => (
+              <li key={b} className="flex gap-2 text-xs leading-relaxed">
+                <Info className={`mt-0.5 h-3 w-3 shrink-0 ${subText}`} />
+                <span>{b}</span>
+              </li>
             ))}
-          </div>
-        )}
-        {person.notes.length > 0 && (
-          <div className={`mt-3 space-y-1 text-xs ${subText}`}>
-            <div className="font-semibold text-slate-600 dark:text-slate-300">口径与数据质量</div>
-            {person.notes.map((n) => (
-              <div key={n}>· {n}</div>
-            ))}
-          </div>
-        )}
+          </ul>
+          {person.excluded.length > 0 && (
+            <div className="mt-3 space-y-1.5">
+              {person.excluded.map((e) => (
+                <div
+                  key={e.field}
+                  className={`rounded-lg border px-3 py-2 text-xs ${
+                    isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
+                  }`}
+                >
+                  <span className="font-semibold">
+                    未接入 · {EXCLUDED_LABEL[e.field] ?? e.field}
+                  </span>
+                  <div className={`mt-0.5 ${subText}`}>{e.reason}</div>
+                </div>
+              ))}
+            </div>
+          )}
+          {person.notes.length > 0 && (
+            <div className={`mt-3 space-y-1 text-xs ${subText}`}>
+              <div className="font-semibold text-slate-600 dark:text-slate-300">口径与数据质量</div>
+              {person.notes.map((n) => (
+                <div key={n}>· {n}</div>
+              ))}
+            </div>
+          )}
+        </Collapsible>
       </section>
     </div>
   );

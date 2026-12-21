@@ -1,0 +1,167 @@
+import { useMemo } from 'react';
+import {
+  ChevronRight,
+  Database,
+  Download,
+  FileHeart,
+  Printer,
+  ShieldCheck,
+  Users,
+  Bell,
+} from 'lucide-react';
+import { CoverageBar, DemoOnly, InfoTip } from '../design';
+import type { ThemeMode, ViewportMode } from '../types/health';
+import type { WatchPersonReport } from '../types/watchReport';
+import { buildPersonScore } from '../engine/watchScore';
+
+interface MePageProps {
+  person: WatchPersonReport;
+  theme: ThemeMode;
+  viewport: ViewportMode;
+  onOpenReport: () => void;
+  onOpenExport: () => void;
+  onOpenPrint: () => void;
+}
+
+/**
+ * 「我」页。
+ *
+ * 手机底部 tab 之一 —— 数据完整度、家庭成员、我的关注、数据来源与授权、
+ * 导出/打印都该有个归宿，不能塞在别处。
+ */
+export function MePage({
+  person,
+  theme,
+  viewport,
+  onOpenReport,
+  onOpenExport,
+  onOpenPrint,
+}: MePageProps) {
+  const isDark = theme === 'dark';
+  const isMobile = viewport === 'mobile_portrait';
+  const score = useMemo(() => buildPersonScore(person), [person]);
+
+  const card = isDark
+    ? 'border-[#24324B] bg-[#162033] text-slate-100'
+    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+
+  const rows: {
+    key: string;
+    icon: typeof Database;
+    label: string;
+    value?: string;
+    onClick?: () => void;
+    tip?: string;
+  }[] = [
+    {
+      key: 'family',
+      icon: Users,
+      label: '家庭成员',
+      value: '2 人',
+      onClick: onOpenReport,
+    },
+    {
+      key: 'focus',
+      icon: Bell,
+      label: '我的关注',
+      value: score.factors.length > 0 ? `${score.factors.length} 项` : '暂无',
+      onClick: onOpenReport,
+    },
+    {
+      key: 'source',
+      icon: Database,
+      label: '数据来源与授权',
+      value: person.formatLabel,
+      onClick: onOpenReport,
+      tip: '可穿戴设备的导出数据。断开授权后不再接收新记录，已有数据仍保留在端侧。',
+    },
+    {
+      key: 'export',
+      icon: Download,
+      label: '导出健康报告',
+      onClick: onOpenExport,
+    },
+    {
+      key: 'print',
+      icon: Printer,
+      label: '打印 / 存为 PDF',
+      onClick: onOpenPrint,
+    },
+  ];
+
+  return (
+    <div className={`space-y-3.5 ${isMobile ? 'pb-2' : ''}`}>
+      {/* 档案卡 */}
+      <section className={`rounded-card border p-4 ${card}`}>
+        <div className="flex items-center gap-3">
+          <div
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg font-semibold ${
+              isDark ? 'bg-[#24324B] text-slate-200' : 'bg-[#E6E3DC] text-slate-700'
+            }`}
+          >
+            {person.label.slice(-1)}
+          </div>
+          <div className="min-w-0">
+            <div className="text-title font-bold">{person.label}</div>
+            <div className="mt-0.5 truncate text-note text-ink-muted">
+              {person.period.start} ~ {person.period.end}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <CoverageBar
+            pct={score.coveragePct}
+            covered={person.period.validDays}
+            total={person.period.days}
+            note={score.totalReason}
+          />
+        </div>
+      </section>
+
+      {/* 入口列表 */}
+      <section className={`rounded-card border p-2 ${card}`}>
+        {rows.map((r, i) => {
+          const Icon = r.icon;
+          return (
+            <button
+              key={r.key}
+              type="button"
+              onClick={r.onClick}
+              className={`hc-focus flex w-full items-center gap-3 rounded-[10px] px-3 py-3 text-left transition hover:bg-[var(--cockpit-sunken)] ${
+                i > 0 ? 'border-t border-[var(--cockpit-line)]' : ''
+              }`}
+            >
+              <Icon className="h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />
+              <span className="min-w-0 flex-1 text-body font-medium text-ink">{r.label}</span>
+              {r.value && (
+                <span className="max-w-[45%] truncate text-note text-ink-muted">{r.value}</span>
+              )}
+              {r.tip && <InfoTip text={r.tip} align="right" />}
+              <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+            </button>
+          );
+        })}
+      </section>
+
+      {/* 口径与版本 */}
+      <section className={`rounded-card border p-4 ${card}`}>
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 text-hc-brand" aria-hidden="true" />
+          <span className="text-body font-semibold">关于与口径版本</span>
+        </div>
+        <p className="mt-2 text-note leading-[1.6] text-ink-soft">
+          本结果仅作健康趋势参考，不构成临床诊断。分数是个人纵向相对分，不是健康评级；
+          缺测不按零计入，未参与计算的维度显示「不判定」。
+        </p>
+        <div className="mt-2 flex items-center gap-2 text-note text-ink-muted">
+          <FileHeart className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>HC-W3.0 · D · {person.period.end}</span>
+          <DemoOnly>
+            <span className="ml-auto">演示环境</span>
+          </DemoOnly>
+        </div>
+      </section>
+    </div>
+  );
+}
