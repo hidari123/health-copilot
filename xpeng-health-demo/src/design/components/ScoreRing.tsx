@@ -17,6 +17,7 @@ export function ScoreRing({
   caption,
   reason,
   ariaLabel,
+  size = 'md',
 }: ScoreRingProps) {
   const titleId = useId();
   const R = 52;
@@ -29,11 +30,16 @@ export function ScoreRing({
     neutral: 'var(--cockpit-muted)',
   }[level];
 
+  // 尺寸随容器宽度走：窄容器（手机）用小环，避免整屏只剩一个环；
+  // 宽容器（车机）用大环。
+  const ringBox = size === 'sm' ? 'h-[120px] w-[120px]' : 'h-[168px] w-[168px]';
+  const ringNum = size === 'sm' ? 'text-[2.5rem]' : 'text-[3.5rem]';
+
   if (value === null) {
     return (
       <div className="flex flex-col items-center gap-2" aria-labelledby={titleId}>
         <div
-          className="hc-stripe flex h-[168px] w-[168px] items-center justify-center rounded-full border border-[var(--cockpit-border)] text-center"
+          className={`hc-stripe flex ${ringBox} items-center justify-center rounded-full border border-[var(--cockpit-border)] text-center`}
           role="img"
           aria-label={ariaLabel ?? '本期不给总分'}
         >
@@ -54,7 +60,7 @@ export function ScoreRing({
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="relative h-[168px] w-[168px]" role="img" aria-label={ariaLabel}>
+      <div className={`relative ${ringBox}`} role="img" aria-label={ariaLabel}>
         <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
           <circle
             cx="60"
@@ -77,7 +83,7 @@ export function ScoreRing({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <div className="text-[3.5rem] font-semibold leading-none tracking-[-0.03em] text-ink">
+          <div className={`${ringNum} font-semibold leading-none tracking-[-0.03em] text-ink`}>
             {value}
           </div>
           {ci && (

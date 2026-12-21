@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { EChartsOption } from 'echarts';
 import { EChartsBox } from './EChartsBox';
 import { ResponsiveTable } from '../design/components/ResponsiveTable';
+import { DemoNote } from '../design/ReviewMode';
 import {
   TRIP_HISTORY_BY_FACE,
   buildCurrentTrip,
@@ -294,9 +295,11 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
 
       <EChartsBox option={chart} className={isMobile ? 'h-52 w-full' : 'h-60 w-full'} />
 
-      <p className="mt-1 text-[11px] text-ink-muted">
-        虚线为行程分隔，底色交替区分各段行程；采样粒度 2
-        分钟。历史行程为演示样本（合成数据，非实测），呼吸频率为人群分布合成值。
+      <p className="mt-1 text-note text-ink-muted">
+        虚线为行程分隔，底色交替区分各段行程；采样粒度 2 分钟。
+        <DemoNote as="span">
+          历史行程为演示样本（合成数据，非实测），呼吸频率为人群分布合成值。
+        </DemoNote>
       </p>
 
       {/* 各次行程对比表。

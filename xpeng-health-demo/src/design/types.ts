@@ -50,6 +50,8 @@ export interface ScoreRingProps {
   reason?: string;
   /** 无障碍播报文本。 */
   ariaLabel?: string;
+  /** sm = 窄容器（手机竖屏），md = 宽容器（车机）。 */
+  size?: 'sm' | 'md';
 }
 
 /** 覆盖率。 */

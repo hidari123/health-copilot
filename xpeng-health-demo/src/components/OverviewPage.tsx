@@ -506,28 +506,31 @@ export function OverviewPage({
           </button>
         </div>
 
-        <div
-          className={`grid grid-cols-2 gap-2.5 sm:grid-cols-3 ${
-            cards.length >= 6 ? 'lg:grid-cols-6' : 'lg:grid-cols-5'
-          }`}
-        >
-          {cards.map((c) => (
-            <MetricOverviewCard
-              key={c.key}
-              icon={c.icon}
-              iconColor={c.color}
-              label={c.label}
-              value={c.value}
-              unit={c.unit}
-              series={c.series}
-              trendColor={c.color}
-              bandColor={bandColor}
-              footer={c.footer}
-              note={c.note}
-              isDark={isDark}
-              onClick={() => onNavigate(c.nav)}
-            />
-          ))}
+        {/* 卡片栅格用**容器查询**而不是媒体查询。
+            原来 sm:grid-cols-3 / lg:grid-cols-5 是按浏览器窗口宽度算的，
+            在 1911px 的桌面窗口里看 358px 宽的手机框时会误命中 lg:，
+            5~6 张卡挤进 358px，每张只有 62px，文字与单位全被切掉。
+            hc-grid-auto 按容器实际宽度决定列数。 */}
+        <div className="hc-grid-wrap">
+          <div className={`hc-grid-auto ${cards.length >= 6 ? 'hc-cols-6' : 'hc-cols-5'} gap-2.5`}>
+            {cards.map((c) => (
+              <MetricOverviewCard
+                key={c.key}
+                icon={c.icon}
+                iconColor={c.color}
+                label={c.label}
+                value={c.value}
+                unit={c.unit}
+                series={c.series}
+                trendColor={c.color}
+                bandColor={bandColor}
+                footer={c.footer}
+                note={c.note}
+                isDark={isDark}
+                onClick={() => onNavigate(c.nav)}
+              />
+            ))}
+          </div>
         </div>
         <p className={`mt-1.5 text-tag ${subText}`}>
           卡片下方为本次行程趋势，底色带是个人参考带（P25–P75），不是临床参考区间；PRV

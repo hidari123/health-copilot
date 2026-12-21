@@ -26,6 +26,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { extractSessionMemory } from '../services/llmService';
+import { DemoNote } from '../design/ReviewMode';
 import type {
   ChatMessage,
   DemoScenario,
@@ -269,7 +270,8 @@ export function VoiceChatPage({
       >
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-[#073A78] dark:text-white">
-            Agent 记忆板与演示案例
+            Agent 记忆板
+            <DemoNote as="span">与演示案例</DemoNote>
           </h2>
           <button
             type="button"
@@ -288,12 +290,14 @@ export function VoiceChatPage({
 
         {/* 极简一行乘员与数据源状态 */}
         <div
-          className={`flex flex-wrap items-center justify-between gap-1.5 rounded-xl px-2.5 py-2 text-[11px] ${
+          className={`flex flex-wrap items-center justify-between gap-1.5 rounded-xl px-2.5 py-2 text-note ${
             isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'
           }`}
         >
           <span className="font-semibold text-[#073A78] dark:text-sky-300">
-            {scenario.user.name} · {signalReport.meanHrValid ?? '--'} bpm ·{' '}
+            {/* 「演示乘员」是演示占位名，真实模式不显示 */}
+            <DemoNote as="span">{scenario.user.name} · </DemoNote>
+            {signalReport.meanHrValid ?? '--'} bpm ·{' '}
             {score.isColdStartBuilding ? '建档期' : `${score.finalScore}分`}
           </span>
           <div className="flex items-center gap-1 text-[10px]">
@@ -345,11 +349,15 @@ export function VoiceChatPage({
           </div>
         </div>
 
-        {/* 6 类分层语言案例库 */}
+        {/* 分层语言案例库 */}
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-ink-soft dark:text-ink-muted">
-            <span>精选演示案例（{scenario.presetQuestions.length} 类）</span>
-            <span className="text-[10px] font-normal text-[#0D9488]">点击即问</span>
+          <div className="flex items-center justify-between text-note font-semibold text-ink-soft dark:text-ink-muted">
+            <span>
+              精选
+              <DemoNote as="span">演示</DemoNote>
+              案例（{scenario.presetQuestions.length} 类）
+            </span>
+            <span className="text-note font-normal text-[#0D9488]">点击即问</span>
           </div>
           <div className="max-h-[255px] space-y-1.5 overflow-y-auto pr-1">
             {scenario.presetQuestions.map((q) => (

@@ -18,6 +18,7 @@ import {
 import { CompletenessGrid, type CompletenessRow } from './ReportVisuals';
 import { MetricOverviewCard } from './MetricOverviewCard';
 import { CoverageBar, Headline, ScoreRing } from '../design';
+import { DemoNote } from '../design/ReviewMode';
 import type { HcStatus } from '../design';
 import { fieldSource } from '../data/watchSources';
 import { DIM_WEIGHTS, buildPersonScore } from '../engine/watchScore';
@@ -262,7 +263,8 @@ export function SubjectOverviewPage({
       <div className="flex flex-wrap items-center gap-2 text-tag">
         <span className="inline-flex items-center gap-1.5 rounded-pill bg-[#0D9488]/12 px-2.5 py-1 font-semibold text-[#0D9488]">
           <span className="h-2 w-2 rounded-full bg-[#0D9488]" />
-          可穿戴数据 · {person.formatLabel} · 非车端实测
+          可穿戴数据 · {person.formatLabel}
+          <DemoNote as="span"> · 非车端实测</DemoNote>
         </span>
         <span
           className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-[#2B3A55]' : 'border-[#E6E3DC]'}`}
@@ -336,6 +338,7 @@ export function SubjectOverviewPage({
             level={score.total == null ? 'neutral' : 'ok'}
             caption="个人纵向相对分 · 非健康评级"
             reason={score.totalReason}
+            size={isMobile ? 'sm' : 'md'}
             ariaLabel={
               score.total != null
                 ? `本周总分 ${score.total}，个人纵向相对分，非健康评级`
@@ -386,23 +389,26 @@ export function SubjectOverviewPage({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-          {cards.map((c) => (
-            <MetricOverviewCard
-              key={c.key}
-              icon={c.spec.icon}
-              iconColor={c.spec.color}
-              label={c.spec.label}
-              value={c.valueText}
-              unit={c.spec.unit}
-              series={c.values}
-              trendColor={c.spec.color}
-              bandColor={bandColor}
-              footer={c.footer}
-              isDark={isDark}
-              onClick={onOpenReport}
-            />
-          ))}
+        {/* 容器查询栅格：按内容实际宽度决定列数，而不是浏览器窗口宽度。 */}
+        <div className="hc-grid-wrap">
+          <div className="hc-grid-auto hc-cols-5 gap-2.5">
+            {cards.map((c) => (
+              <MetricOverviewCard
+                key={c.key}
+                icon={c.spec.icon}
+                iconColor={c.spec.color}
+                label={c.spec.label}
+                value={c.valueText}
+                unit={c.spec.unit}
+                series={c.values}
+                trendColor={c.spec.color}
+                bandColor={bandColor}
+                footer={c.footer}
+                isDark={isDark}
+                onClick={onOpenReport}
+              />
+            ))}
+          </div>
         </div>
         <p className={`mt-1.5 text-tag ${subText}`}>
           卡片下方为逐日趋势，底色带是个人周期参考带（P25–P75），不是临床参考区间；标「不判定」的指标本周期不参与结论。

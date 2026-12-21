@@ -93,43 +93,61 @@
 }
 
 /* ── 栅格：按容器宽度而非窗口宽度决定列数 ──────────────────────
-   .hc-grid-auto 声明后，用 .hc-cols-N 指定"容器够宽时的列数"，
-   容器不够宽时自动降为更少列。 */
-.hc-grid-auto {
+   .hc-grid-auto 是**容器**（container-type: inline-size），
+   列数由外层的 .hc-grid-wrap（也是容器）决定 —— 容器不能查询自己，
+   所以断点写在 .hc-grid-wrap 上。
+
+   用法：
+     <div className="hc-grid-wrap">
+       <div className="hc-grid-auto hc-cols-5"> ... </div>
+     </div>
+   hc-cols-N 表示「容器够宽时的列数」，不够宽时自动降列。 */
+.hc-grid-wrap {
   container-type: inline-size;
+  container-name: hcgrid;
+}
+
+.hc-grid-auto {
   display: grid;
   gap: 10px;
   grid-template-columns: 1fr;
 }
 
-/* 容器 ≥380px：2 列 */
-@container (min-width: 380px) {
+/* 容器 ≥320px：2 列
+   手机竖屏内容区布局宽 358px，扣掉边距约 340px —— 能放 2 列（每列 ~165px），
+   但放不下 5 列。1 列会把 165px 的卡片拉成 340px，一行只放一张，太散。 */
+@container hcgrid (min-width: 320px) {
   .hc-grid-auto.hc-cols-2,
   .hc-grid-auto.hc-cols-3,
-  .hc-grid-auto.hc-cols-5 {
+  .hc-grid-auto.hc-cols-5,
+  .hc-grid-auto.hc-cols-6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* 容器 ≥640px：3 列 */
-@container (min-width: 640px) {
+@container hcgrid (min-width: 640px) {
   .hc-grid-auto.hc-cols-3,
-  .hc-grid-auto.hc-cols-5 {
+  .hc-grid-auto.hc-cols-5,
+  .hc-grid-auto.hc-cols-6 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* 容器 ≥900px：5 列 */
-@container (min-width: 900px) {
+/* 容器 ≥900px：4 列 */
+@container hcgrid (min-width: 900px) {
+  .hc-grid-auto.hc-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .hc-grid-auto.hc-cols-5 {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
-/* 容器 ≥900px：4 列 */
-@container (min-width: 900px) {
-  .hc-grid-auto.hc-cols-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+/* 容器 ≥1080px：6 列 */
+@container hcgrid (min-width: 1080px) {
+  .hc-grid-auto.hc-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

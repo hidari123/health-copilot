@@ -20,6 +20,7 @@ import {
   Zap,
   X,
 } from 'lucide-react';
+import { DemoNote, useReviewMode } from '../design/ReviewMode';
 import type {
   DrivingMode,
   FaceProfileMode,
@@ -58,15 +59,35 @@ interface DeviceFrameProps {
   children: ReactNode;
 }
 
-const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string; icon: typeof LayoutDashboard }[] =
-  [
-    { id: 'overview', label: '健康总览', shortLabel: '总览', icon: LayoutDashboard },
-    { id: 'health_report', label: '健康报告', shortLabel: '健康', icon: CalendarRange },
-    { id: 'trip_report', label: '行程报告', shortLabel: '行程', icon: FileHeart },
-    { id: 'trends_sources', label: '趋势与多源', shortLabel: '多源', icon: TrendingUp },
-    { id: 'voice_chat', label: '健康问答', shortLabel: '问答', icon: MessageSquareHeart },
-    { id: 'rfi_eval', label: 'RFI 专项评测', shortLabel: 'RFI', icon: ClipboardCheck },
-  ];
+/**
+ * 导航项。
+ *
+ * reviewOnly = true 的只在评审模式出现：
+ * - 行程报告：车端 rPPG 单次行程分析，PDF 只要周期报告，真实用户看周期报告
+ * - RFI 专项评测：面向主机厂的对标工具，不是产品功能
+ *
+ * 真实模式只留 4 个：总览 / 报告 / 趋势 / 问答。
+ */
+const NAV_ITEMS: {
+  id: NavTab;
+  label: string;
+  shortLabel: string;
+  icon: typeof LayoutDashboard;
+  reviewOnly?: boolean;
+}[] = [
+  { id: 'overview', label: '健康总览', shortLabel: '总览', icon: LayoutDashboard },
+  { id: 'health_report', label: '健康报告', shortLabel: '报告', icon: CalendarRange },
+  { id: 'trends_sources', label: '趋势与多源', shortLabel: '趋势', icon: TrendingUp },
+  { id: 'voice_chat', label: '健康问答', shortLabel: '问小P', icon: MessageSquareHeart },
+  { id: 'trip_report', label: '行程报告', shortLabel: '行程', icon: FileHeart, reviewOnly: true },
+  {
+    id: 'rfi_eval',
+    label: 'RFI 专项评测',
+    shortLabel: 'RFI',
+    icon: ClipboardCheck,
+    reviewOnly: true,
+  },
+];
 
 const STAGE_LABEL: Record<TripStage, string> = {
   pre_trip: '上车前',
@@ -136,6 +157,9 @@ export function DeviceFrame({
   children,
 }: DeviceFrameProps) {
   const isDark = theme === 'dark';
+  // 评审模式：行程报告与 RFI 专项评测是评审工具，真实模式不出现。
+  const { review } = useReviewMode();
+  const navItems = review ? NAV_ITEMS : NAV_ITEMS.filter((n) => !n.reviewOnly);
 
   // 屏幕框：固定逻辑尺寸 + 整体等比缩放，页面本身不滚动，内容只在屏幕框内滚动
   const stageRef = useRef<HTMLDivElement>(null);
@@ -316,10 +340,11 @@ export function DeviceFrame({
     </div>
   );
 
-  // FACE ID 乘员隔离切换胶囊（主驾 vs 家庭成员，均为演示乘员）
+  // FACE ID 乘员隔离切换胶囊（主驾 vs 家庭成员）。
+  // 「演示乘员」是演示场景的占位名，真实模式不显示这个名字。
   const faceIdSwitcher = (
     <div
-      className={`flex items-center gap-1 rounded-xl border p-0.5 text-[11px] ${
+      className={`flex items-center gap-1 rounded-xl border p-0.5 text-note ${
         isDark ? 'border-[#24324B] bg-[#0E1525]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
       }`}
     >
@@ -336,7 +361,10 @@ export function DeviceFrame({
         }`}
       >
         <UserCheck className="h-3 w-3" />
-        <span>FACE ID ① 主驾 · {primaryDriverName}</span>
+        <span>
+          FACE ID ① 主驾
+          <DemoNote as="span"> · {primaryDriverName}</DemoNote>
+        </span>
       </button>
       <button
         type="button"
@@ -351,7 +379,10 @@ export function DeviceFrame({
         }`}
       >
         <Lock className="h-3 w-3" />
-        <span>FACE ID ② 家庭成员 · 演示乘员</span>
+        <span>
+          FACE ID ② 家庭成员
+          <DemoNote as="span"> · 演示乘员</DemoNote>
+        </span>
       </button>
     </div>
   );
@@ -412,8 +443,12 @@ export function DeviceFrame({
                         HealthCopilot
                       </span>
                     </div>
-                    <p className="text-[10px] text-ink-muted">
-                      {userName} · {faceId} · 本地 UFS 隔离档案
+                    {/* 档案说明行。「演示乘员」是演示占位名，「本地 UFS 隔离档案」
+                        是演示环境实现细节 —— 两者都只在评审模式显示。 */}
+                    <p className="text-note text-ink-muted">
+                      <DemoNote as="span">{userName} · </DemoNote>
+                      {faceId}
+                      <DemoNote as="span"> · 本地 UFS 隔离档案</DemoNote>
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
@@ -422,7 +457,7 @@ export function DeviceFrame({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-1 text-[10px]">
+                <div className="grid grid-cols-2 gap-1 text-note">
                   <button
                     type="button"
                     onClick={() => onChangeFaceProfile('primary_driver')}
@@ -435,7 +470,8 @@ export function DeviceFrame({
                           : 'bg-[#F3F1EC] text-slate-600'
                     }`}
                   >
-                    ① 主驾 · {primaryDriverName}
+                    ① 主驾
+                    <DemoNote as="span"> · {primaryDriverName}</DemoNote>
                   </button>
                   <button
                     type="button"
@@ -449,7 +485,8 @@ export function DeviceFrame({
                           : 'bg-[#F3F1EC] text-slate-600'
                     }`}
                   >
-                    ② 家庭成员 · 演示乘员
+                    ② 家庭成员
+                    <DemoNote as="span"> · 演示乘员</DemoNote>
                   </button>
                 </div>
               </div>
@@ -472,11 +509,12 @@ export function DeviceFrame({
 
               {/* 手机底部 Tab 栏 */}
               <nav
-                className={`grid grid-cols-6 border-t px-2 pb-4 pt-2 ${
+                className={`grid border-t px-2 pb-4 pt-2 ${
                   isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
                 }`}
+                style={{ gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))` }}
               >
-                {NAV_ITEMS.map((item) => {
+                {navItems.map((item) => {
                   const Icon = item.icon;
                   const active = activeTab === item.id;
                   return (
@@ -485,7 +523,8 @@ export function DeviceFrame({
                       type="button"
                       onClick={() => onChangeTab(item.id)}
                       disabled={drivingLocked}
-                      className={`flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                      data-hc-icon
+                      className={`flex flex-col items-center gap-1 rounded-xl py-1 text-note font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
                         active
                           ? 'text-[#073A78] dark:text-sky-400'
                           : isDark
@@ -563,7 +602,8 @@ export function DeviceFrame({
                 </span>
                 <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
                   <Lock className="h-3 w-3" />
-                  {userName}（UFS 隔离）
+                  <DemoNote as="span">{userName}</DemoNote>
+                  <DemoNote as="span">（UFS 隔离）</DemoNote>
                 </span>
               </div>
             </div>
@@ -576,7 +616,7 @@ export function DeviceFrame({
                 }`}
               >
                 <nav className="space-y-1.5">
-                  {NAV_ITEMS.map((item) => {
+                  {navItems.map((item) => {
                     const Icon = item.icon;
                     const active = activeTab === item.id;
                     return (

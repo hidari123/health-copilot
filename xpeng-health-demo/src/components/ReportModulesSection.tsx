@@ -219,23 +219,26 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
           </button>
         </div>
 
-        <div className={`mt-3 grid gap-2 ${isMobile ? 'grid-cols-1' : 'grid-cols-5'}`}>
-          {data.pipeline.map((p) => (
-            <div
-              key={p.step}
-              className={`rounded-xl border p-2.5 text-[11px] ${
-                p.hit
-                  ? 'border-amber-300 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/30'
-                  : isDark
-                    ? 'border-slate-700/80 bg-slate-900/40'
-                    : 'border-slate-200/80 bg-slate-50/70'
-              }`}
-            >
-              <div className="font-mono text-[10px] text-ink-muted">{p.step}</div>
-              <div className="font-semibold text-[#073A78] dark:text-sky-300">{p.title}</div>
-              <div className={`mt-0.5 ${muted}`}>{p.detail}</div>
-            </div>
-          ))}
+        {/* 容器查询栅格：5 张模块卡在窄容器下会自动降到更少列 */}
+        <div className="hc-grid-wrap mt-3">
+          <div className="hc-grid-auto hc-cols-5 gap-2">
+            {data.pipeline.map((p) => (
+              <div
+                key={p.step}
+                className={`rounded-xl border p-2.5 text-note ${
+                  p.hit
+                    ? 'border-amber-300 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/30'
+                    : isDark
+                      ? 'border-slate-700/80 bg-slate-900/40'
+                      : 'border-slate-200/80 bg-slate-50/70'
+                }`}
+              >
+                <div className="font-mono text-note text-ink-muted">{p.step}</div>
+                <div className="font-semibold text-[#073A78] dark:text-sky-300">{p.title}</div>
+                <div className={`mt-0.5 ${muted}`}>{p.detail}</div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {showRules && (

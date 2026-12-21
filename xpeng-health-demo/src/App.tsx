@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useReviewMode } from './design/ReviewMode';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { DEMO_SCENARIOS } from './data/scenarios';
 import { FAMILY_MEMBER_SCENARIO } from './data/familyMemberScenario';
@@ -73,11 +74,20 @@ function loadFontScale(): FontScaleLevel {
   return 'std';
 }
 
-function createWelcomeMessage(sc: DemoScenario): ChatMessage {
+/**
+ * 欢迎语。
+ *
+ * review=true 时说明这是演示场景；真实模式只讲产品能做什么，
+ * 不提「演示」「挂载档案」这类内部说法。
+ */
+function createWelcomeMessage(sc: DemoScenario, review: boolean): ChatMessage {
+  const content = review
+    ? `您好！我是车端 HealthCopilot 健康管家。当前为车端能力演示：已本地挂载 ${sc.user.faceId} 档案与本次 ${sc.tripDurationMin} 分钟行程数据（全程端侧离线，不上云）。您可以询问本次心率/PRV 趋势原因，或点击左侧「合规红线测试」体验六类医疗安全门控拦截。`
+    : `您好！我是 HealthCopilot 健康管家，已在端侧载入您的 ${sc.tripDurationMin} 分钟行程数据（全程端侧离线，不上云）。您可以询问本次心率/PRV 趋势原因，或体验医疗安全门控拦截。`;
   return {
     id: `welcome_${sc.user.faceId}_${sc.id}`,
     role: 'assistant',
-    content: `您好！我是车端 HealthCopilot 健康管家。当前为车端能力演示：已本地挂载 ${sc.user.faceId} 档案与本次 ${sc.tripDurationMin} 分钟行程数据（全程端侧离线，不上云）。您可以询问本次心率/PRV 趋势原因，或点击左侧「合规红线测试」体验六类医疗安全门控拦截。`,
+    content,
     timestamp: '刚刚',
     modelLabel: 'HealthCopilot 端侧医疗引擎',
     provenance: {
@@ -113,6 +123,15 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [presenterCollapsed, setPresenterCollapsed] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
+  // 评审模式：行程报告与 RFI 专项评测是评审工具，真实模式不出现。
+  const { review } = useReviewMode();
+
+  // 切到真实模式时，如果正停在评审专属页，回落到总览 —— 否则内容区会空着。
+  useEffect(() => {
+    if (!review && (activeTab === 'rfi_eval' || activeTab === 'trip_report')) {
+      setActiveTab('overview');
+    }
+  }, [review, activeTab]);
 
   // 全局视角：四个真实受试者 + 主驾（车端演示）。切视角不跳页，所有页面跟随当前对象
   const [subjectCode, setSubjectCode] = useState<string>('B');
@@ -160,7 +179,7 @@ export default function App() {
   const [rfiAiReview, setRfiAiReview] = useState<string | null>(null);
   const [isReviewGenerating, setIsReviewGenerating] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
-    createWelcomeMessage(DEMO_SCENARIOS.S2),
+    createWelcomeMessage(DEMO_SCENARIOS.S2, review),
   ]);
   const [isSending, setIsSending] = useState(false);
 
@@ -245,7 +264,7 @@ export default function App() {
     setWatchOfflineDays(0);
     setImportedMedicalOverride(nextScenario.user.medicalHistory.length > 0);
     setCabinTempOverride(null);
-    setMessages([createWelcomeMessage(nextScenario)]);
+    setMessages([createWelcomeMessage(nextScenario, review)]);
     setLastTtftMs(nextScenario.aiReportTemplates[modelTier].latencyMs);
     showProfileToast(
       `已切换演示剧本 ${nextScenario.shortTitle}：${nextScenario.user.roleLabel}（${nextScenario.user.faceId}）本地 UFS 隔离档案`,
@@ -267,7 +286,7 @@ export default function App() {
 
     const targetScenario =
       nextFace === 'family_member' ? FAMILY_MEMBER_SCENARIO : DEMO_SCENARIOS[scenarioId];
-    setMessages([createWelcomeMessage(targetScenario)]);
+    setMessages([createWelcomeMessage(targetScenario, review)]);
     if (nextFace === 'family_member') {
       showProfileToast(
         '已切换至 FACE ID ② 家庭成员（独立 UFS 分区，基线 64 bpm / 21 天，与主驾严格隔离）',
@@ -1065,7 +1084,7 @@ export default function App() {
                   onResetChat={() => {
                     chatAbortRef.current?.abort();
                     setIsSending(false);
-                    setMessages([createWelcomeMessage(scenario)]);
+                    setMessages([createWelcomeMessage(scenario, review)]);
                   }}
                   onExecuteAgentTool={handleExecuteAgentTool}
                   viewport={viewport}
