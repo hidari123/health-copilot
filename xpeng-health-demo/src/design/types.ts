@@ -154,3 +154,69 @@ export interface ModuleGridProps {
     action?: { label: string; onClick: () => void };
   }[];
 }
+
+/** 趋势图。 */
+export interface TrendChartProps {
+  series: {
+    label: string;
+    points: (number | null)[];
+    /** solid = 本周；dashed = 上周。灰度相邻差不足时靠线型区分。 */
+    style: 'solid' | 'dashed';
+  }[];
+  /** 个人基线带 P25–P75。 */
+  band?: {
+    low: (number | null)[];
+    high: (number | null)[];
+    label: string;
+  };
+  labels: string[];
+  selectedIndex?: number;
+  onSelect?: (index: number) => void;
+  unit: string;
+  height?: number;
+  emptyText?: string;
+}
+
+/** 分维得分条。 */
+export interface DimBarProps {
+  label: string;
+  /** null = 不判定。 */
+  score: number | null;
+  max?: number;
+  /** 不判定的原因。 */
+  reason?: string;
+  onClick?: () => void;
+}
+
+/** 扣分因子行。 */
+export interface FactorRowProps {
+  /** 正数表示扣了多少分。 */
+  penalty: number;
+  title: string;
+  /** 为什么扣。 */
+  basis: string;
+  /** 数据怎么处理来的（来源表 + 规则）。 */
+  method?: string;
+}
+
+/** 统计表。 */
+export interface StatTableProps {
+  columns: {
+    key: string;
+    label: string;
+    align?: 'left' | 'right';
+    /** null 显示 —，不显示 0。 */
+    format?: 'number' | 'time' | 'text';
+  }[];
+  rows: Record<string, string | number | null>[];
+  footnote?: string;
+}
+
+/** 建议与行动。 */
+export interface ActionBarProps {
+  text: string;
+  /** 主动作：复测 / 贴士 / 问诊。 */
+  actions?: { key: string; label: string; onClick: () => void }[];
+  /** 次动作：关注这项 / 问小P。 */
+  secondary?: { key: string; label: string; onClick: () => void }[];
+}
