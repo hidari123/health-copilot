@@ -64,7 +64,10 @@ export function HealthReportExportModal({
     }
     setStatus({
       kind: 'working',
-      text: kind === 'image' ? '正在端侧生成报告长图并推送至手机…' : '正在端侧生成 PDF 并推送至车主 App…',
+      text:
+        kind === 'image'
+          ? '正在端侧生成报告长图并推送至手机…'
+          : '正在端侧生成 PDF 并推送至车主 App…',
     });
     window.setTimeout(() => {
       setStatus({
@@ -80,7 +83,9 @@ export function HealthReportExportModal({
   return (
     // 屏幕框带 transform，fixed 以屏幕框为包含块：铺满整块车机屏，不随内容区滚动
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-950/60 p-2.5 backdrop-blur-sm sm:p-3">
-      <div className={`flex h-full w-full flex-col overflow-hidden rounded-2xl border shadow-2xl ${surface}`}>
+      <div
+        className={`flex h-full w-full flex-col overflow-hidden rounded-2xl border shadow-2xl ${surface}`}
+      >
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 px-5 py-3 dark:border-slate-800">
           <div className="min-w-0">
             <h3 className="truncate text-sm font-bold text-[#073A78] dark:text-white">{title}</h3>
@@ -130,7 +135,8 @@ export function HealthReportExportModal({
               >
                 <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">报告口径</div>
                 <p className={`mt-1.5 text-[11px] leading-relaxed ${muted}`}>
-                  数据源覆盖 → 时序模型逐类出趋势与异常 → 健康大模型汇总成结论与建议。仅作健康趋势参考，不构成临床诊断。
+                  数据源覆盖 → 时序模型逐类出趋势与异常 →
+                  健康大模型汇总成结论与建议。仅作健康趋势参考，不构成临床诊断。
                 </p>
               </div>
             </aside>

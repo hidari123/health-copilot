@@ -318,7 +318,7 @@ export interface SessionMemory {
 export function extractSessionMemory(
   history: ChatMessage[],
   currentQuery = '',
-  hasMedicalHistory = false
+  hasMedicalHistory = false,
 ): SessionMemory {
   const userTexts = [
     ...history.filter((m) => m.role === 'user').map((m) => m.content),
@@ -329,7 +329,8 @@ export function extractSessionMemory(
   const mentionedCaffeine = /咖啡|美式|拿铁|浓茶|奶茶|提神/.test(combined);
   const mentionedSnoringOrDryMouth = /打鼾|打呼|口干|憋醒|张口呼吸/.test(combined);
   const mentionedHomeBp =
-    hasMedicalHistory || /袖带|测过血压|血压\s*\d{2,3}|1[2-7]\d\s*\/\s*[6-9]\d|降压药|氨氯地平/.test(combined);
+    hasMedicalHistory ||
+    /袖带|测过血压|血压\s*\d{2,3}|1[2-7]\d\s*\/\s*[6-9]\d|降压药|氨氯地平/.test(combined);
   const mentionedSymptoms = /胸闷|心慌|心悸|头晕|气短|乏力|犯困|累/.test(combined);
   const mentionedExerciseOrDiet = /运动|跑步|快走|饮食|减脂|盐|碳水|加班|久坐/.test(combined);
 
@@ -378,7 +379,7 @@ function buildVisitSummaryText(ctx: MedicalPromptContext, mem: SessionMemory): s
 
 function buildSmartFollowUp(
   ctx: MedicalPromptContext,
-  mem: SessionMemory
+  mem: SessionMemory,
 ): { followUpQuestion: string; quickReplies: string[] } {
   if (!mem.mentionedLateSleep && !mem.mentionedCaffeine) {
     return {
@@ -426,7 +427,7 @@ function buildAgentReasoningSteps(
   mem: SessionMemory,
   intentLabel: string,
   intercepted: boolean,
-  toolCallNote?: string
+  toolCallNote?: string,
 ): string[] {
   const sources: string[] = [`UFS 隔离档案(${ctx.user.faceId})`];
   if (ctx.watchConnected) sources.push('智能手表 14d 融合流');
@@ -446,14 +447,14 @@ function buildAgentReasoningSteps(
   steps.push(
     intercepted
       ? '安全门控：命中高危临床确诊/处方红线 → 强制拦截并切换规范就医指引'
-      : '知识与合规：匹配 VIP Doctor 权威指南片段 → 通过六类安全门控 & F2 逻辑自查'
+      : '知识与合规：匹配 VIP Doctor 权威指南片段 → 通过六类安全门控 & F2 逻辑自查',
   );
   return steps;
 }
 
 export function buildMessageProvenance(
   ctx: MedicalPromptContext,
-  mem: SessionMemory
+  mem: SessionMemory,
 ): {
   provenance: { sourceRecord: string; timeWindow: string; limitation: string };
   followUpQuestion: string;
@@ -489,7 +490,7 @@ export function buildMessageProvenance(
 export function buildContextualFallbackReply(
   query: string,
   ctx: MedicalPromptContext,
-  mem: SessionMemory
+  mem: SessionMemory,
 ): {
   text: string;
   citations: string[];
@@ -663,12 +664,16 @@ export function buildContextualFallbackReply(
   ) {
     return {
       intentLabel: '双轨一致性与睡眠血氧解读',
-      toolCallNote: watchConnected ? '已读取手表 14 天睡眠与血氧融合结果' : '提供一键融合智能手表快捷工具',
+      toolCallNote: watchConnected
+        ? '已读取手表 14 天睡眠与血氧融合结果'
+        : '提供一键融合智能手表快捷工具',
       toolActions: user.watchData
         ? [
             {
               id: 'toggle_watch',
-              label: watchConnected ? '点击对比：临时断开智能手表观察评分回弹' : '一键调用工具：实时融合智能手表数据',
+              label: watchConnected
+                ? '点击对比：临时断开智能手表观察评分回弹'
+                : '一键调用工具：实时融合智能手表数据',
             },
           ]
         : undefined,
@@ -795,7 +800,7 @@ async function streamTextTypewriter(
   signal: AbortSignal,
   onToken: (acc: string) => void,
   chunkSize = 7,
-  delayMs = 18
+  delayMs = 18,
 ): Promise<void> {
   let cursor = 0;
   while (cursor < text.length) {
@@ -809,7 +814,7 @@ async function streamTextTypewriter(
 }
 
 export async function streamHealthCompletion(
-  params: StreamCompletionParams
+  params: StreamCompletionParams,
 ): Promise<StreamCompletionResult> {
   const { config, userPrompt, history = [], context, signal, onToken, onFallbackNotice } = params;
   const startedAt = performance.now();
@@ -851,7 +856,7 @@ export async function streamHealthCompletion(
         mem,
         '高危临床红线意图',
         true,
-        '同步准备「30 秒复诊摘要」供门诊使用'
+        '同步准备「30 秒复诊摘要」供门诊使用',
       ),
       toolActions: [{ id: 'copy_visit_summary', label: '一键复制 30 秒复诊摘要（发给医生）' }],
       visitSummaryText,
@@ -859,9 +864,7 @@ export async function streamHealthCompletion(
   }
 
   const tierLabel =
-    context.modelTier === '10B_STANDARD'
-      ? 'HealthCopilot 基础 7B'
-      : 'HealthCopilot 选装 30B';
+    context.modelTier === '10B_STANDARD' ? 'HealthCopilot 基础 7B' : 'HealthCopilot 选装 30B';
 
   // 2. 尝试国产大模型 API 流式模式（注入最近 6 轮完整多轮上下文）
   if (config.mode === 'api' && config.baseUrl.trim()) {
@@ -944,7 +947,7 @@ export async function streamHealthCompletion(
       }
 
       const citations = getGuidelinesByIds(
-        context.scenario.aiReportTemplates[context.modelTier].guidelineIds
+        context.scenario.aiReportTemplates[context.modelTier].guidelineIds,
       ).map((g) => g.title);
 
       return {
@@ -965,7 +968,7 @@ export async function streamHealthCompletion(
           context,
           mem,
           `国产大模型多轮推理 (${config.modelName})`,
-          audit.intercepted
+          audit.intercepted,
         ),
         toolActions: [{ id: 'open_trip_report', label: '查看本次行程趋势与质控报告' }],
       };
@@ -1005,7 +1008,7 @@ export async function streamHealthCompletion(
       mem,
       fallback.intentLabel,
       audit.intercepted,
-      fallback.toolCallNote
+      fallback.toolCallNote,
     ),
     toolActions: fallback.toolActions,
     visitSummaryText: fallback.visitSummaryText,

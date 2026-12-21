@@ -114,7 +114,11 @@ export function RfiConsistencySwitcher({
               type="button"
               disabled={disabled}
               onClick={() => onSelectCombo(item.key)}
-              title={disabled ? '当前档案不含手表导出数据，可切至 S2/S3/S4 体验完整四组合' : `切换至 ${item.title}`}
+              title={
+                disabled
+                  ? '当前档案不含手表导出数据，可切至 S2/S3/S4 体验完整四组合'
+                  : `切换至 ${item.title}`
+              }
               className={`group flex flex-col justify-between rounded-xl border p-3 text-left transition-all ${
                 disabled
                   ? isDark

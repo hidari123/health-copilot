@@ -14,13 +14,7 @@ import type { SignalPoint } from '../types/health';
 
 export type RespAgeBand = '18-29' | '30-44' | '45-59' | '60-74' | '75+';
 export type RespSex = 'male' | 'female';
-export type RespState =
-  | 'rest'
-  | 'cruise'
-  | 'congestion'
-  | 'fatigue'
-  | 'stress'
-  | 'post_exercise';
+export type RespState = 'rest' | 'cruise' | 'congestion' | 'fatigue' | 'stress' | 'post_exercise';
 
 export interface RespSynthParams {
   ageBand: RespAgeBand;
@@ -216,8 +210,7 @@ export function synthesizeRespiration(
   const rand = mulberry32(hashParams(params));
 
   const maxSec = points.length ? Math.max(...points.map((p) => p.sec)) : 0;
-  const stepSec =
-    points.length > 1 ? Math.max(1, points[1].sec - points[0].sec) : 1;
+  const stepSec = points.length > 1 ? Math.max(1, points[1].sec - points[0].sec) : 1;
   const durationSec = Math.max(1, maxSec);
 
   // 慢漂移（数分钟周期）与抖动相位
@@ -233,10 +226,7 @@ export function synthesizeRespiration(
   const sighAt = new Map<number, number>();
   for (let i = 0; i < sighCount; i++) {
     const sec = Math.floor(rand() * durationSec);
-    const idx = Math.min(
-      points.length - 1,
-      Math.max(0, Math.round(sec / stepSec)),
-    );
+    const idx = Math.min(points.length - 1, Math.max(0, Math.round(sec / stepSec)));
     sighAt.set(idx, 2.4 + rand() * 1.6);
   }
 
@@ -271,8 +261,7 @@ export function synthesizeRespiration(
     let runStart: number | null = null;
     let runEnd: number;
     for (const p of merged) {
-      const hit =
-        p.hr !== null && p.rr !== null && p.hr > hrStart * 1.1 && p.rr > rrStart * 1.1;
+      const hit = p.hr !== null && p.rr !== null && p.hr > hrStart * 1.1 && p.rr > rrStart * 1.1;
       if (hit) {
         if (runStart === null) runStart = p.sec;
         runEnd = p.sec;

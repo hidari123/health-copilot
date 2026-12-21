@@ -183,7 +183,8 @@ export function buildPersonScore(person: WatchPersonReport): PersonScore {
       const label = `${t.label}后半段较前半段${direction === 'up' ? '上升' : '下降'} ${Math.abs(t.diffPct).toFixed(1)}%`;
 
       // 方向明确不利 → 扣分；方向含义需结合场景 → 只列为观察项
-      const unfavorable = polarity === 'up' ? direction === 'up' : polarity === 'down' ? direction === 'down' : false;
+      const unfavorable =
+        polarity === 'up' ? direction === 'up' : polarity === 'down' ? direction === 'down' : false;
 
       if (polarity !== 'none' && !unfavorable) continue; // 反方向视为改善，不列入清单
 

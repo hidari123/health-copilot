@@ -385,7 +385,9 @@ export function OverviewPage({
             </div>
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-body font-bold text-red-700 dark:text-red-300">{alert.title}</h3>
+                <h3 className="text-body font-bold text-red-700 dark:text-red-300">
+                  {alert.title}
+                </h3>
                 <span className="rounded-pill bg-red-600/15 px-2 py-0.5 text-tag font-semibold text-red-700 dark:text-red-300">
                   显式透传 · 不受平滑算法掩盖
                 </span>
@@ -528,7 +530,8 @@ export function OverviewPage({
           ))}
         </div>
         <p className={`mt-1.5 text-tag ${subText}`}>
-          卡片下方为本次行程趋势，底色带是个人参考带（P25–P75），不是临床参考区间；PRV 为短窗值，不直接对标心电图常模。
+          卡片下方为本次行程趋势，底色带是个人参考带（P25–P75），不是临床参考区间；PRV
+          为短窗值，不直接对标心电图常模。
         </p>
       </section>
 
@@ -562,7 +565,8 @@ export function OverviewPage({
               </span>
             </div>
             <p className="text-note leading-relaxed text-amber-900/90 dark:text-amber-200/90">
-              识别到高速变道 / 复杂路况等高驾驶负荷场景，非紧急环境健康贴士已暂缓推送，待驻车或低负荷巡航后释放。
+              识别到高速变道 /
+              复杂路况等高驾驶负荷场景，非紧急环境健康贴士已暂缓推送，待驻车或低负荷巡航后释放。
             </p>
           </div>
         ) : (
@@ -590,7 +594,9 @@ export function OverviewPage({
           <h3 className="text-title font-bold">
             健康模块（{score.coverageUnlocked}/{score.coverageTotal} 已接入）
           </h3>
-          <span className={`text-tag ${subText}`}>无病史默认聚焦高发具象模块；接入穿戴或体检后按需解锁专项</span>
+          <span className={`text-tag ${subText}`}>
+            无病史默认聚焦高发具象模块；接入穿戴或体检后按需解锁专项
+          </span>
         </div>
 
         <div className={`grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-3'}`}>
@@ -679,7 +685,9 @@ export function OverviewPage({
                     )}
                   </div>
 
-                  <p className="line-clamp-2 text-note leading-relaxed text-ink-soft">{mod.summary}</p>
+                  <p className="line-clamp-2 text-note leading-relaxed text-ink-soft">
+                    {mod.summary}
+                  </p>
                 </div>
 
                 {/* 未接入：虚线框 + 锁图标 + 可读文字 + 明确的接入动作按钮 */}

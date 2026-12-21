@@ -56,7 +56,8 @@ export const RFI_11_HEALTH_MODULES: RfiHealthModuleItem[] = [
     name: '心理与认知健康',
     tier: 'car_oms',
     tierLabel: '车端支持（趋势）',
-    carVisionCapability: '基于个人纵向 PRV 趋势识别交感紧张/放松方向（不宜直接对标 5 分钟 ECG 常模）',
+    carVisionCapability:
+      '基于个人纵向 PRV 趋势识别交感紧张/放松方向（不宜直接对标 5 分钟 ECG 常模）',
     watchFusionCapability: '结合夜间睡眠连续性与日间压力趋势，提供呼吸引导与作息建议',
     requiredSources: ['车端 PRV 纵向趋势', '交互问诊补充'],
     honestBoundary: '不替代抑郁/焦虑或认知障碍量表诊断；情绪持续低落建议心理专科评估',
@@ -123,7 +124,8 @@ export const RFI_11_HEALTH_MODULES: RfiHealthModuleItem[] = [
     tier: 'medical_qa_unlock',
     tierLabel: '体检报告解锁',
     carVisionCapability: '车端光学传感器不可用于贫血、血红蛋白或白细胞异常检测',
-    watchFusionCapability: '导入血常规/营养体检报告后，结构化解读血红蛋白、铁蛋白等趋势并给膳食建议',
+    watchFusionCapability:
+      '导入血常规/营养体检报告后，结构化解读血红蛋白、铁蛋白等趋势并给膳食建议',
     requiredSources: ['血常规 / 营养检验报告'],
     honestBoundary: '严格遵守检验数据驱动原则，无检验报告时明确提示缺少化验依据',
   },

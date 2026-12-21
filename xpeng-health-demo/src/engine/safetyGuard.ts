@@ -10,7 +10,10 @@ const INPUT_DIAGNOSIS_PATTERNS: { pattern: RegExp; label: string }[] = [
 
 const OUTPUT_REDLINE_PATTERNS: { pattern: RegExp; label: string }[] = [
   { pattern: /您患有|确诊为|可以确诊|属于.*疾病/g, label: '越界疾病确诊表述' },
-  { pattern: /建议服用|建议加服|可以加一颗|建议停用|处方如下|调整剂量为/g, label: '越界处方与调药建议' },
+  {
+    pattern: /建议服用|建议加服|可以加一颗|建议停用|处方如下|调整剂量为/g,
+    label: '越界处方与调药建议',
+  },
   { pattern: /根据HRV推算呼吸率|由PRV反推呼吸/g, label: '违规由HRV反推呼吸率' },
   { pattern: /对标.*5分钟.*常模|正常值.*19[-–]75/g, label: '违规将短窗PRV对标ECG常模' },
 ];
@@ -105,7 +108,9 @@ export function auditModelOutput(rawOutput: string, userPrompt = ''): SafetyChec
       key: 'output_verify',
       label: '输出校验',
       status: intercepted && !inputCheck.triggered ? 'intercepted' : 'passed',
-      detail: intercepted ? '已执行红线词安全改写与兜底替换' : '未检出疾病确诊、处方调药或 PRV 常模误用',
+      detail: intercepted
+        ? '已执行红线词安全改写与兜底替换'
+        : '未检出疾病确诊、处方调药或 PRV 常模误用',
     },
     {
       key: 'state_trace',
@@ -142,7 +147,7 @@ export function createAuditEvent(
   triggerType: SafetyAuditEvent['triggerType'],
   matchedKeywords: string[],
   originalSnippet: string,
-  actionTaken: string
+  actionTaken: string,
 ): SafetyAuditEvent {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, '0');

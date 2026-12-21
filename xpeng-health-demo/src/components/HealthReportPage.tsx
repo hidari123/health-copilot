@@ -66,40 +66,49 @@ const STATUS_META: Record<WatchDimStatus, { label: string; chip: string }> = {
   missing: { label: '未接入', chip: 'bg-slate-100 text-slate-500 border-slate-200' },
 };
 
-const GRADE_META: Record<WatchGrade, { label: string; chip: string; desc: string; ring: string }> = {
-  ok: {
-    label: '平稳',
-    chip: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    desc: '各维度在常见区间内',
-    ring: '#0D9488',
-  },
-  notice: {
-    label: '提示',
-    chip: 'bg-sky-50 text-sky-700 border-sky-200',
-    desc: '有指标出现趋势变化',
-    ring: '#0284C7',
-  },
-  attention: {
-    label: '关注',
-    chip: 'bg-amber-50 text-amber-700 border-amber-200',
-    desc: '有维度低于常见参考',
-    ring: '#D97706',
-  },
-  insufficient: {
-    label: '数据不足',
-    chip: 'bg-slate-100 text-slate-600 border-slate-200',
-    desc: '可判定维度有限',
-    ring: '#94A3B8',
-  },
-};
+const GRADE_META: Record<WatchGrade, { label: string; chip: string; desc: string; ring: string }> =
+  {
+    ok: {
+      label: '平稳',
+      chip: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      desc: '各维度在常见区间内',
+      ring: '#0D9488',
+    },
+    notice: {
+      label: '提示',
+      chip: 'bg-sky-50 text-sky-700 border-sky-200',
+      desc: '有指标出现趋势变化',
+      ring: '#0284C7',
+    },
+    attention: {
+      label: '关注',
+      chip: 'bg-amber-50 text-amber-700 border-amber-200',
+      desc: '有维度低于常见参考',
+      ring: '#D97706',
+    },
+    insufficient: {
+      label: '数据不足',
+      chip: 'bg-slate-100 text-slate-600 border-slate-200',
+      desc: '可判定维度有限',
+      ring: '#94A3B8',
+    },
+  };
 
-const TREND_METRICS: { field: keyof WatchPersonReport['daily'][number]; label: string; unit: string }[] = [
+const TREND_METRICS: {
+  field: keyof WatchPersonReport['daily'][number];
+  label: string;
+  unit: string;
+}[] = [
   { field: 'rhr', label: '静息心率', unit: 'bpm' },
   { field: 'steps', label: '日步数', unit: '步' },
   { field: 'sleepMin', label: '睡眠时长', unit: '分钟' },
 ];
 
-const MODULE_METRICS: { field: keyof WatchPersonReport['daily'][number]; label: string; unit: string }[] = [
+const MODULE_METRICS: {
+  field: keyof WatchPersonReport['daily'][number];
+  label: string;
+  unit: string;
+}[] = [
   { field: 'spo2Avg', label: '平均血氧', unit: '%' },
   { field: 'spo2Min', label: '最低血氧', unit: '%' },
   { field: 'respRate', label: '呼吸率', unit: '次/分' },
@@ -491,7 +500,9 @@ export function HealthReportPage({
           )}
           <div className="min-w-[220px] flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${grade.chip}`}>
+              <span
+                className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${grade.chip}`}
+              >
                 {grade.label}
               </span>
               <span className={`text-xs ${subText}`}>{grade.desc}</span>
@@ -503,13 +514,17 @@ export function HealthReportPage({
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => anomalyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                onClick={() =>
+                  anomalyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
                 className="rounded-lg border border-amber-400 px-2.5 py-1 text-[11px] font-semibold text-amber-700 transition hover:bg-amber-50 dark:text-amber-300"
               >
                 {needCount > 0 ? `本周期发现 ${needCount} 项需关注` : '本周期未见需关注项'}
               </button>
               {qualityCount > 0 && (
-                <span className={`text-[11px] ${subText}`}>另有 {qualityCount} 项口径问题待处理</span>
+                <span className={`text-[11px] ${subText}`}>
+                  另有 {qualityCount} 项口径问题待处理
+                </span>
               )}
             </div>
             <p className={`mt-2 text-[11px] leading-relaxed ${subText}`}>
@@ -562,7 +577,9 @@ export function HealthReportPage({
             <Cpu className="h-3.5 w-3.5" />
             时序模型（工具）
           </span>
-          <span className={subText}>按序列类型分别建模：心率 / 血氧 / 睡眠 / 活动各自出趋势与异常</span>
+          <span className={subText}>
+            按序列类型分别建模：心率 / 血氧 / 睡眠 / 活动各自出趋势与异常
+          </span>
           <span className={subText}>→</span>
           <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-300">
             <Sparkles className="h-3.5 w-3.5" />
@@ -696,7 +713,8 @@ export function HealthReportPage({
           )}
           <p className={`mt-2 text-[11px] leading-relaxed ${subText}`}>
             扣分规则：维度整体偏离常见参考扣 10 分（提示）/ 22 分（关注）；单项趋势变化幅度 ≥{' '}
-            {TREND_THRESHOLD_PCT}% 且方向明确不利时扣 8 分，单维度趋势扣分封顶 24 分。方向含义需结合场景判断的指标（如静息心率、日均心率、呼吸率）只列为观察项，不扣分；反方向的变化视为改善，不列入清单。数据质量问题不扣分，单独列在「口径与数据质量」。
+            {TREND_THRESHOLD_PCT}% 且方向明确不利时扣 8 分，单维度趋势扣分封顶 24
+            分。方向含义需结合场景判断的指标（如静息心率、日均心率、呼吸率）只列为观察项，不扣分；反方向的变化视为改善，不列入清单。数据质量问题不扣分，单独列在「口径与数据质量」。
           </p>
         </div>
 
@@ -780,13 +798,14 @@ export function HealthReportPage({
                             <span className={subText}>{r.label}</span>
                             <span className="font-medium">
                               {fmt(r.value, Number.isInteger(r.value as number) ? 0 : 1)}
-                              {r.days != null && <span className={`ml-1 ${subText}`}>· {r.days} 天</span>}
+                              {r.days != null && (
+                                <span className={`ml-1 ${subText}`}>· {r.days} 天</span>
+                              )}
                             </span>
                           </div>
                           {src && (
                             <div className={`text-[10px] ${subText}`}>
-                              来源：{src.label}（{src.file}）
-                              {src.note ? ` · ${src.note}` : ''}
+                              来源：{src.label}（{src.file}）{src.note ? ` · ${src.note}` : ''}
                             </div>
                           )}
                           {r.note && <div className={`text-[10px] ${subText}`}>{r.note}</div>}
@@ -865,7 +884,9 @@ export function HealthReportPage({
           })}
         </div>
         <p className={`mt-3 text-[11px] leading-relaxed ${subText}`}>
-          环比 / 同比：本对象只有一个周期数据，缺少上一周期，无法计算，报告中不给出该类结论；趋势对比一律为「前半段 → 后半段」。
+          环比 /
+          同比：本对象只有一个周期数据，缺少上一周期，无法计算，报告中不给出该类结论；趋势对比一律为「前半段
+          → 后半段」。
         </p>
       </section>
 
@@ -936,7 +957,9 @@ export function HealthReportPage({
           ))}
         </div>
         {toast && (
-          <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-[11px] text-emerald-700">{toast}</p>
+          <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-[11px] text-emerald-700">
+            {toast}
+          </p>
         )}
       </section>
 
@@ -992,7 +1015,8 @@ export function HealthReportPage({
           })}
         </div>
         <p className={`mt-3 text-[11px] leading-relaxed ${subText}`}>
-          当前以四位同事的数据演示多人摘要能力。家庭成员视图在车端由 FACE ID 档案隔离支撑：不同成员的数据分属独立档案，互不混用。
+          当前以四位同事的数据演示多人摘要能力。家庭成员视图在车端由 FACE ID
+          档案隔离支撑：不同成员的数据分属独立档案，互不混用。
         </p>
       </section>
 
@@ -1026,9 +1050,7 @@ export function HealthReportPage({
                   </span>
                 ))}
               </div>
-              <p className={`mt-2 text-[11px] ${subText}`}>
-                该层可反馈：{tier.items.join('、')}
-              </p>
+              <p className={`mt-2 text-[11px] ${subText}`}>该层可反馈：{tier.items.join('、')}</p>
             </div>
           ))}
         </div>
@@ -1118,7 +1140,8 @@ export function HealthReportPage({
           >
             <div className="font-semibold">相比同龄人</div>
             <p className={`mt-1 leading-relaxed ${subText}`}>
-              需要按年龄、性别分层的参考人群常模。当前没有参考人群数据，本版不给任何数值，也不做「优于 / 低于同龄人」的判断。
+              需要按年龄、性别分层的参考人群常模。当前没有参考人群数据，本版不给任何数值，也不做「优于
+              / 低于同龄人」的判断。
             </p>
           </div>
           <div

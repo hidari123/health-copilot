@@ -75,7 +75,10 @@ export function ReportExportModal({
   const deliver = (kind: 'image' | 'pdf') => {
     setStatus({
       kind: 'working',
-      text: kind === 'image' ? '正在端侧生成报告长图并推送至手机…' : '正在端侧生成 PDF 并推送至车主 App…',
+      text:
+        kind === 'image'
+          ? '正在端侧生成报告长图并推送至手机…'
+          : '正在端侧生成 PDF 并推送至车主 App…',
     });
     window.setTimeout(() => {
       setStatus({
@@ -91,7 +94,9 @@ export function ReportExportModal({
   return (
     // 屏幕框带 transform，fixed 以屏幕框为包含块：铺满整块车机屏，不随内容区滚动
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-950/60 p-2.5 backdrop-blur-sm sm:p-3">
-      <div className={`flex h-full w-full flex-col overflow-hidden rounded-2xl border shadow-2xl ${surface}`}>
+      <div
+        className={`flex h-full w-full flex-col overflow-hidden rounded-2xl border shadow-2xl ${surface}`}
+      >
         {/* 头部 */}
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 px-5 py-3 dark:border-slate-800">
           <div className="min-w-0">
@@ -171,7 +176,9 @@ export function ReportExportModal({
                     )}
                   </div>
                 ) : (
-                  <div className={`rounded-xl px-3 py-4 text-center text-[11px] ${subSurface} ${muted}`}>
+                  <div
+                    className={`rounded-xl px-3 py-4 text-center text-[11px] ${subSurface} ${muted}`}
+                  >
                     正在渲染趋势总览图…
                   </div>
                 )}
@@ -182,7 +189,9 @@ export function ReportExportModal({
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {data.keyStats.map((s) => (
                   <div key={s.label} className={`rounded-xl px-3 py-2 ${subSurface}`}>
-                    <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">{s.value}</div>
+                    <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+                      {s.value}
+                    </div>
                     <div className="text-[10px] text-ink-muted">{s.label}</div>
                   </div>
                 ))}
@@ -190,7 +199,9 @@ export function ReportExportModal({
 
               {data.directions.length > 0 && (
                 <div className="mt-3">
-                  <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">命中方向</div>
+                  <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+                    命中方向
+                  </div>
                   <ul className={`space-y-0.5 text-xs ${muted}`}>
                     {data.directions.map((d) => (
                       <li key={d}>· {d}</li>
@@ -258,10 +269,15 @@ export function ReportExportModal({
               </div>
 
               <div className="mt-3">
-                <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">需就医三条条件</div>
+                <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+                  需就医三条条件
+                </div>
                 <div className="space-y-1">
                   {data.conditions.map((c) => (
-                    <div key={c.name} className="flex flex-wrap items-baseline justify-between gap-2 text-[11px]">
+                    <div
+                      key={c.name}
+                      className="flex flex-wrap items-baseline justify-between gap-2 text-[11px]"
+                    >
                       <span className={muted}>{c.name}</span>
                       <span
                         className={`font-semibold ${
@@ -280,20 +296,30 @@ export function ReportExportModal({
               </div>
 
               <div className="mt-3">
-                <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">三层建议</div>
+                <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+                  三层建议
+                </div>
                 <div className="space-y-1.5">
                   {data.advice.map((a, i) => (
                     <div key={i} className="flex items-start gap-2 text-[11px]">
                       <span
                         className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold text-white ${
-                          a.level === '就医级' ? 'bg-red-600' : a.level === '自测级' ? 'bg-[#0D9488]' : 'bg-[#073A78]'
+                          a.level === '就医级'
+                            ? 'bg-red-600'
+                            : a.level === '自测级'
+                              ? 'bg-[#0D9488]'
+                              : 'bg-[#073A78]'
                         }`}
                       >
                         {a.level}
                       </span>
                       <span className={muted}>
                         {a.text}
-                        {a.source && <em className="block not-italic text-[10px] text-ink-muted">{a.source}</em>}
+                        {a.source && (
+                          <em className="block not-italic text-[10px] text-ink-muted">
+                            {a.source}
+                          </em>
+                        )}
                       </span>
                     </div>
                   ))}
@@ -309,7 +335,9 @@ export function ReportExportModal({
           {/* 车机宽屏：交付方式与报告结构说明 */}
           {isCar && (
             <aside className="flex w-[320px] shrink-0 flex-col gap-2.5 overflow-y-auto">
-              <div className={`rounded-2xl border p-3 ${isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-slate-50'}`}>
+              <div
+                className={`rounded-2xl border p-3 ${isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-slate-50'}`}
+              >
                 <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">交付方式</div>
                 <ul className={`mt-1.5 space-y-1 text-[11px] leading-relaxed ${muted}`}>
                   <li>· 图片：报告长图保存到用户手机</li>
@@ -318,7 +346,9 @@ export function ReportExportModal({
                 </ul>
               </div>
 
-              <div className={`rounded-2xl border p-3 ${isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-slate-50'}`}>
+              <div
+                className={`rounded-2xl border p-3 ${isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-slate-50'}`}
+              >
                 <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">报告结构</div>
                 <p className={`mt-1.5 text-[11px] leading-relaxed ${muted}`}>
                   总览趋势图 → RFI 11 大健康模块分节 → 需就医条件 → 三层建议 → 数据与边界。

@@ -110,7 +110,13 @@ export function RespirationSynthPanel({
 
     return {
       backgroundColor: 'transparent',
-      legend: { top: 0, left: 0, textStyle: { color: textColor, fontSize: 11 }, itemWidth: 14, itemHeight: 8 },
+      legend: {
+        top: 0,
+        left: 0,
+        textStyle: { color: textColor, fontSize: 11 },
+        itemWidth: 14,
+        itemHeight: 8,
+      },
       grid: { left: isMobile ? 38 : 44, right: isMobile ? 38 : 46, top: 34, bottom: 26 },
       tooltip: { trigger: 'axis' },
       xAxis: {
@@ -193,15 +199,19 @@ export function RespirationSynthPanel({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-          className={`inline-flex items-center gap-1 rounded-btn border px-3 py-1.5 text-tag font-semibold transition ${
-            isDark
-              ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[#0D9488]'
-              : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50'
-          }`}
-        >
-          {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-          {expanded ? '收起' : '展开合成器'}
-        </button>
+            className={`inline-flex items-center gap-1 rounded-btn border px-3 py-1.5 text-tag font-semibold transition ${
+              isDark
+                ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[#0D9488]'
+                : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50'
+            }`}
+          >
+            {expanded ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
+            {expanded ? '收起' : '展开合成器'}
+          </button>
         </div>
       </div>
 
@@ -284,7 +294,9 @@ export function RespirationSynthPanel({
               <div className="font-mono text-body font-bold text-[#073A78] dark:text-white">
                 {fmt(preview.meanRr)} 次/分
               </div>
-              <div className="text-tag text-ink-muted">本次均值（{fmt(preview.minRr)}–{fmt(preview.maxRr)}）</div>
+              <div className="text-tag text-ink-muted">
+                本次均值（{fmt(preview.minRr)}–{fmt(preview.maxRr)}）
+              </div>
             </div>
             <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
               <div className="font-mono text-body font-bold text-[#0D9488]">
@@ -333,7 +345,8 @@ export function RespirationSynthPanel({
 
           <p className={`text-tag leading-relaxed ${muted}`}>
             口径：全部为合成数据，非实测。基线与状态偏移为演示用经验参数，不是临床常模，不得用于任何医学判断；
-            呼吸通道按独立通道处理，不由 HRV / PRV 反推；心率为空的点不编造呼吸值，前 30 秒按冷启动爬坡处理。
+            呼吸通道按独立通道处理，不由 HRV / PRV 反推；心率为空的点不编造呼吸值，前 30
+            秒按冷启动爬坡处理。
             注入后报告与页面会标注「呼吸通道：合成数据」，可用「恢复剧本原数据」一键还原。
           </p>
         </div>

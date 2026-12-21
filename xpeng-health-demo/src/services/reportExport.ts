@@ -191,7 +191,10 @@ export async function exportReportLongImage(
     });
   }
 
-  push({ k: 'stat', y: 0, items: data.keyStats }, Math.ceil(data.keyStats.length / 3) * (96 + 14) + 8);
+  push(
+    { k: 'stat', y: 0, items: data.keyStats },
+    Math.ceil(data.keyStats.length / 3) * (96 + 14) + 8,
+  );
 
   if (data.directions.length) {
     push({ k: 'head', y: 0, v: '命中方向' }, 50);
@@ -251,24 +254,14 @@ export async function exportReportLongImage(
 
   push({ k: 'head', y: 0, v: '数据与边界' }, 50);
   data.dataBoundary.forEach((r) => {
-    pushLines(
-      { k: 'para', y: 0 },
-      wrapText(meas, `${r.label}：${r.value}`, F.para, CW),
-      30,
-      6,
-    );
+    pushLines({ k: 'para', y: 0 }, wrapText(meas, `${r.label}：${r.value}`, F.para, CW), 30, 6);
   });
 
   const quality = data.modules[0];
   if (quality) {
     push({ k: 'head', y: 0, v: '附录 · 本次行程数据质量' }, 50);
     quality.rows.forEach((r) =>
-      pushLines(
-        { k: 'small', y: 0 },
-        wrapText(meas, `${r.label}：${r.value}`, F.small, CW),
-        26,
-        2,
-      ),
+      pushLines({ k: 'small', y: 0 }, wrapText(meas, `${r.label}：${r.value}`, F.small, CW), 26, 2),
     );
   }
 
@@ -304,9 +297,21 @@ export async function exportReportLongImage(
       const text = op.v ?? '';
       const w = c.measureText(text).width + 36;
       const bg =
-        text === '需就医' ? '#FEE2E2' : text === '关注' ? '#FEF3C7' : text === '无法判定' ? '#E2E8F0' : '#DCFCE7';
+        text === '需就医'
+          ? '#FEE2E2'
+          : text === '关注'
+            ? '#FEF3C7'
+            : text === '无法判定'
+              ? '#E2E8F0'
+              : '#DCFCE7';
       const fg =
-        text === '需就医' ? '#B91C1C' : text === '关注' ? '#B45309' : text === '无法判定' ? '#475569' : '#15803D';
+        text === '需就医'
+          ? '#B91C1C'
+          : text === '关注'
+            ? '#B45309'
+            : text === '无法判定'
+              ? '#475569'
+              : '#15803D';
       c.fillStyle = bg;
       c.fillRect(PAD, op.y, w, 46);
       c.fillStyle = fg;
@@ -418,10 +423,7 @@ export function exportReportHtml(data: TripReportData, charts?: ReportChartImage
 
   const rows = (items: { label: string; value: string }[]) =>
     items
-      .map(
-        (r) =>
-          `<tr><th>${escapeHtml(r.label)}</th><td>${escapeHtml(r.value)}</td></tr>`,
-      )
+      .map((r) => `<tr><th>${escapeHtml(r.label)}</th><td>${escapeHtml(r.value)}</td></tr>`)
       .join('');
 
   const figureHtml = (src: string | undefined, caption: string) =>

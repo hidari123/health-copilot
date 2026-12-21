@@ -59,7 +59,13 @@ export function MetricOverviewCard({
 
       <div className="mt-1.5 h-8 overflow-hidden">
         {series && series.length >= 2 ? (
-          <MiniTrend values={series} color={trendColor} bandColor={bandColor} width={150} height={32} />
+          <MiniTrend
+            values={series}
+            color={trendColor}
+            bandColor={bandColor}
+            width={150}
+            height={32}
+          />
         ) : (
           note && <p className="line-clamp-2 text-tag leading-snug text-ink-soft">{note}</p>
         )}

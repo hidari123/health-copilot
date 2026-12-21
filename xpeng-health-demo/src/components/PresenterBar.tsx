@@ -296,7 +296,11 @@ export function PresenterBar({
                 : 'border-[#E6E3DC] bg-white text-slate-600 hover:bg-[#F7F6F2]'
             }`}
           >
-            {isDark ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5 text-amber-500" />}
+            {isDark ? (
+              <Moon className="h-3.5 w-3.5" />
+            ) : (
+              <Sun className="h-3.5 w-3.5 text-amber-500" />
+            )}
           </button>
 
           <button

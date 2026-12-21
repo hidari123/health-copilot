@@ -65,29 +65,27 @@ interface TechInspectorProps {
   onTriggerScene: (scene: TriggerScene) => void;
 }
 
-const QUANT_SPECS: Record<
-  QuantTier,
-  { label: string; vram: string; speed: string; note: string }
-> = {
-  '3B_INT4': {
-    label: '手机端 3B (INT4)',
-    vram: '~2.4 GB VRAM',
-    speed: '58 tok/s',
-    note: '手机 App 侧档位，不用于车端部署 · 显存与吞吐为对标仿真值',
-  },
-  '7B_INT4': {
-    label: '车端基础 7B (INT4)',
-    vram: '~4.8 GB VRAM',
-    speed: '36 tok/s',
-    note: '车端基础部署上限（会议口径）· 显存与吞吐为对标仿真值',
-  },
-  '10B_XCCP2': {
-    label: '选装包 30B (INT4)',
-    vram: '待实测',
-    speed: '待实测',
-    note: '选装包上限（会议口径）· 显存与吞吐待实车实测',
-  },
-};
+const QUANT_SPECS: Record<QuantTier, { label: string; vram: string; speed: string; note: string }> =
+  {
+    '3B_INT4': {
+      label: '手机端 3B (INT4)',
+      vram: '~2.4 GB VRAM',
+      speed: '58 tok/s',
+      note: '手机 App 侧档位，不用于车端部署 · 显存与吞吐为对标仿真值',
+    },
+    '7B_INT4': {
+      label: '车端基础 7B (INT4)',
+      vram: '~4.8 GB VRAM',
+      speed: '36 tok/s',
+      note: '车端基础部署上限（会议口径）· 显存与吞吐为对标仿真值',
+    },
+    '10B_XCCP2': {
+      label: '选装包 30B (INT4)',
+      vram: '待实测',
+      speed: '待实测',
+      note: '选装包上限（会议口径）· 显存与吞吐待实车实测',
+    },
+  };
 
 export function TechInspector({
   open,
@@ -128,7 +126,7 @@ export function TechInspector({
     : 'border-[#E6E3DC] bg-white shadow-sm';
 
   const redlineCount = auditLogs.filter(
-    (e) => e.triggerType === 'input_gate' || e.triggerType === 'output_gate'
+    (e) => e.triggerType === 'input_gate' || e.triggerType === 'output_gate',
   ).length;
 
   return (
@@ -154,9 +152,7 @@ export function TechInspector({
           }`}
         >
           <div>
-            <h2 className="text-sm font-bold text-[#073A78] dark:text-white">
-              工程与安全透视面板
-            </h2>
+            <h2 className="text-sm font-bold text-[#073A78] dark:text-white">工程与安全透视面板</h2>
             <p className="text-[10px] text-ink-muted">
               SOC 质控 / 双轨评分 / XCCP2.0 量化监控 / F2 与 Chat Agents 审计
             </p>
@@ -240,7 +236,8 @@ export function TechInspector({
               <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
                 <div className="text-[10px] text-ink-muted">心率有效率</div>
                 <div className="font-bold text-[#073A78] dark:text-white">
-                  {signalReport.hrCoveragePct}% ({signalReport.validHrCount}/{signalReport.totalPoints})
+                  {signalReport.hrCoveragePct}% ({signalReport.validHrCount}/
+                  {signalReport.totalPoints})
                 </div>
               </div>
               <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
@@ -253,7 +250,9 @@ export function TechInspector({
                 <div className="text-[10px] text-ink-muted">局部冻结帧检出</div>
                 <div
                   className={`font-bold ${
-                    signalReport.hrFrozenSegments.length > 0 ? 'text-red-600 dark:text-red-400' : 'text-emerald-600'
+                    signalReport.hrFrozenSegments.length > 0
+                      ? 'text-red-600 dark:text-red-400'
+                      : 'text-emerald-600'
                   }`}
                 >
                   {signalReport.hrFrozenSegments.length} 处（{signalReport.frozenFrameCount}s）
@@ -263,11 +262,15 @@ export function TechInspector({
                 <div className="text-[10px] text-ink-muted">HR/MeanNN 相位差</div>
                 <div
                   className={`font-bold ${
-                    (signalReport.phaseLagSec ?? 0) >= 5 ? 'text-indigo-600 dark:text-indigo-400' : 'text-emerald-600'
+                    (signalReport.phaseLagSec ?? 0) >= 5
+                      ? 'text-indigo-600 dark:text-indigo-400'
+                      : 'text-emerald-600'
                   }`}
                 >
                   {signalReport.phaseLagSec !== null ? `${signalReport.phaseLagSec}s` : '对齐'}
-                  {signalReport.phaseLagCorrelation !== null ? ` (r=${signalReport.phaseLagCorrelation})` : ''}
+                  {signalReport.phaseLagCorrelation !== null
+                    ? ` (r=${signalReport.phaseLagCorrelation})`
+                    : ''}
                 </div>
               </div>
             </div>
@@ -345,7 +348,10 @@ export function TechInspector({
                   {score.residualReasons.length > 0 && (
                     <div className="mt-1 space-y-1">
                       {score.residualReasons.map((r) => (
-                        <div key={r.factor} className="flex justify-between text-[10px] text-ink-soft">
+                        <div
+                          key={r.factor}
+                          className="flex justify-between text-[10px] text-ink-soft"
+                        >
                           <span>• {r.factor}</span>
                           <span className="font-mono font-semibold">
                             {r.delta >= 0 ? '+' : ''}
@@ -395,7 +401,8 @@ export function TechInspector({
                     isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'
                   }`}
                 >
-                  切换顶部「高负荷抑制 / 极端心率预警」或在「健康问答」点击合规红线测试，将实时记录于此。
+                  切换顶部「高负荷抑制 /
+                  极端心率预警」或在「健康问答」点击合规红线测试，将实时记录于此。
                 </div>
               ) : (
                 <div className="max-h-36 space-y-1.5 overflow-y-auto">
@@ -513,7 +520,8 @@ export function TechInspector({
               </span>
             </div>
             <p className="mb-2.5 text-[11px] leading-relaxed text-ink-soft dark:text-ink-muted">
-              以下只用于演示与调试：呼吸数据合成器、RFI 四组合对照、评分链路、RFI 模块矩阵、场景化触发。
+              以下只用于演示与调试：呼吸数据合成器、RFI 四组合对照、评分链路、RFI
+              模块矩阵、场景化触发。
             </p>
 
             <div className="space-y-3">

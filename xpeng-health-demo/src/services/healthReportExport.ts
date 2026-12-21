@@ -113,11 +113,7 @@ function ringSvg(value: number | null, label: string, sub: string, color: string
 }
 
 /** 折线图（内联 SVG）：折线 + 个人周期参考带（P25–P75）+ 中位数虚线 */
-function lineSvg(
-  values: number[],
-  labels: string[],
-  opt: { unit: string; color: string },
-): string {
+function lineSvg(values: number[], labels: string[], opt: { unit: string; color: string }): string {
   if (values.length < 2) return '';
   const w = 320;
   const h = 150;
@@ -164,7 +160,11 @@ function stats(values: number[]): string {
   return `均值 ${mean.toFixed(1)} · 最低 ${Math.min(...values).toFixed(1)} · 最高 ${Math.max(...values).toFixed(1)} · 有效 ${values.length} 天`;
 }
 
-const WATCH_CHART_FIELDS: { field: keyof WatchPersonReport['daily'][number]; label: string; unit: string }[] = [
+const WATCH_CHART_FIELDS: {
+  field: keyof WatchPersonReport['daily'][number];
+  label: string;
+  unit: string;
+}[] = [
   { field: 'rhr', label: '静息心率', unit: 'bpm' },
   { field: 'hrAvg', label: '日均心率', unit: 'bpm' },
   { field: 'steps', label: '日步数', unit: '步' },

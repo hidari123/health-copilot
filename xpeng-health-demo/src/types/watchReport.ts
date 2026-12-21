@@ -1,12 +1,7 @@
 /** 周期健康报告（手表导出数据）的数据结构。与车端行程报告完全独立。 */
 
 export type WatchDimStatus =
-  | 'ok'
-  | 'attention'
-  | 'notice'
-  | 'not_judged'
-  | 'insufficient'
-  | 'missing';
+  'ok' | 'attention' | 'notice' | 'not_judged' | 'insufficient' | 'missing';
 
 export type WatchGrade = 'ok' | 'notice' | 'attention' | 'insufficient';
 

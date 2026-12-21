@@ -120,7 +120,9 @@ export function DriverHealthReport({
             <Cpu className="h-3.5 w-3.5" />
             时序模型（工具）
           </span>
-          <span className={subText}>按序列类型分别建模：心率 / PRV / 呼吸 / 睡眠各自出趋势与异常</span>
+          <span className={subText}>
+            按序列类型分别建模：心率 / PRV / 呼吸 / 睡眠各自出趋势与异常
+          </span>
           <span className={subText}>→</span>
           <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-300">
             <Sparkles className="h-3.5 w-3.5" />
@@ -135,7 +137,8 @@ export function DriverHealthReport({
             <div className="mt-2 flex flex-wrap gap-3 text-[11px]">
               {verdict.evidence.map((e) => (
                 <span key={e.label} className={subText}>
-                  {e.label}：<span className="font-medium text-ink dark:text-slate-200">{e.value}</span>
+                  {e.label}：
+                  <span className="font-medium text-ink dark:text-slate-200">{e.value}</span>
                 </span>
               ))}
             </div>
@@ -162,7 +165,9 @@ export function DriverHealthReport({
             { label: '数据覆盖', value: score.coverageText },
           ].map((k) => (
             <div key={k.label} className={`rounded-xl border px-3 py-2 ${inner}`}>
-              <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">{k.value}</div>
+              <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+                {k.value}
+              </div>
               <div className={`text-[11px] ${subText}`}>{k.label}</div>
             </div>
           ))}
@@ -203,7 +208,9 @@ export function DriverHealthReport({
           {activeReport.actionableAdvice.map((a, i) => (
             <li key={i} className="text-xs leading-relaxed">
               · {a.text}
-              {a.citation && <span className={`block text-[11px] ${subText}`}>依据：{a.citation}</span>}
+              {a.citation && (
+                <span className={`block text-[11px] ${subText}`}>依据：{a.citation}</span>
+              )}
             </li>
           ))}
         </ul>

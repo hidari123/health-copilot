@@ -129,7 +129,9 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
                     {score.effectiveWatchDelta >= 0 ? '+' : ''}
                     {score.effectiveWatchDelta.toFixed(1)}
                   </div>
-                  <div className="text-tag text-ink-muted">α={score.alphaConfidence.toFixed(2)}</div>
+                  <div className="text-tag text-ink-muted">
+                    α={score.alphaConfidence.toFixed(2)}
+                  </div>
                 </div>
                 <div className="rounded-btn border border-[#E6E3DC] px-3 py-2 dark:border-[#2B3A55]">
                   <div className="text-tag text-ink-muted">终分 S_total</div>

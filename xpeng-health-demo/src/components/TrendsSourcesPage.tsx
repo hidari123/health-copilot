@@ -310,7 +310,10 @@ export function TrendsSourcesPage({
               {scenario.user.watchData.avgSleepHours}h
             </span>
           </div>
-          <EChartsBox option={circadianOption} className={isMobile ? 'h-48 w-full' : 'h-52 w-full'} />
+          <EChartsBox
+            option={circadianOption}
+            className={isMobile ? 'h-48 w-full' : 'h-52 w-full'}
+          />
         </div>
       )}
 
@@ -372,7 +375,9 @@ export function TrendsSourcesPage({
                 {/* 断流衰减模拟器（实时调用 alpha(t) = exp(-lambda * t)） */}
                 <div
                   className={`rounded-xl border p-3 ${
-                    isDark ? 'border-slate-700/80 bg-slate-900/40' : 'border-slate-200/80 bg-slate-50/70'
+                    isDark
+                      ? 'border-slate-700/80 bg-slate-900/40'
+                      : 'border-slate-200/80 bg-slate-50/70'
                   }`}
                 >
                   <div className="mb-2 flex items-center justify-between">
@@ -415,7 +420,10 @@ export function TrendsSourcesPage({
 
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-soft dark:text-ink-muted">
                     <span>
-                      置信度 α = <strong className="text-[#073A78] dark:text-white">{score.alphaConfidence.toFixed(2)}</strong>
+                      置信度 α ={' '}
+                      <strong className="text-[#073A78] dark:text-white">
+                        {score.alphaConfidence.toFixed(2)}
+                      </strong>
                     </span>
                     <span>
                       有效残差 ={' '}
@@ -426,7 +434,8 @@ export function TrendsSourcesPage({
                     </span>
                   </div>
                   <p className="mt-1 text-[10px] text-ink-muted">
-                    手表断流后残差权重按指数平滑衰减回落至核心骨架分（{score.baseSkeletonScore ?? '--'}），杜绝分数瞬间弹跳。
+                    手表断流后残差权重按指数平滑衰减回落至核心骨架分（
+                    {score.baseSkeletonScore ?? '--'}），杜绝分数瞬间弹跳。
                   </p>
                 </div>
 
@@ -531,7 +540,7 @@ export function TrendsSourcesPage({
                             {f.value}
                           </span>
                         </div>
-                      )
+                      ),
                     )}
                   </div>
                 </div>
@@ -539,7 +548,9 @@ export function TrendsSourcesPage({
             ) : (
               <div
                 className={`rounded-xl border border-dashed p-4 text-center text-xs ${
-                  isDark ? 'border-slate-700 bg-slate-900/30 text-ink-muted' : 'border-slate-300 bg-slate-50/60 text-ink-soft'
+                  isDark
+                    ? 'border-slate-700 bg-slate-900/30 text-ink-muted'
+                    : 'border-slate-300 bg-slate-50/60 text-ink-soft'
                 }`}
               >
                 当前用户无已导入的体检报告，系统保持 3–4 个基础微体检模块收敛展示。
@@ -582,53 +593,59 @@ export function TrendsSourcesPage({
             }`}
           >
             <span>{showDeviceMatrix ? '收起设备清单' : '展开设备矩阵'}</span>
-            {showDeviceMatrix ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+            {showDeviceMatrix ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
           </button>
         </div>
 
         {showDeviceMatrix && (
-        <div className={`mt-3.5 grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-4'}`}>
-          {RFI_DEVICE_ECOSYSTEM.map((dev) => {
-            const isDemo = dev.status === 'connected_demo';
-            return (
-              <div
-                key={dev.id}
-                className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
-                  isDemo
-                    ? isDark
-                      ? 'border-[#0D9488]/50 bg-[#0E1525]/80'
-                      : 'border-[#0D9488]/40 bg-[#F2FBF9]'
-                    : isDark
-                      ? 'border-[#24324B] bg-[#0E1525]/50'
-                      : 'border-[#E6E3DC] bg-[#FAF9F6]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-1.5">
-                    <span className="font-bold text-[#073A78] dark:text-white">{dev.name}</span>
-                    <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                        isDemo
-                          ? 'bg-[#0D9488] text-white'
-                          : isDark
-                            ? 'bg-slate-800 text-sky-300'
-                            : 'bg-[#073A78]/10 text-[#073A78]'
-                      }`}
-                    >
-                      {dev.statusLabel}
-                    </span>
+          <div
+            className={`mt-3.5 grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-4'}`}
+          >
+            {RFI_DEVICE_ECOSYSTEM.map((dev) => {
+              const isDemo = dev.status === 'connected_demo';
+              return (
+                <div
+                  key={dev.id}
+                  className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
+                    isDemo
+                      ? isDark
+                        ? 'border-[#0D9488]/50 bg-[#0E1525]/80'
+                        : 'border-[#0D9488]/40 bg-[#F2FBF9]'
+                      : isDark
+                        ? 'border-[#24324B] bg-[#0E1525]/50'
+                        : 'border-[#E6E3DC] bg-[#FAF9F6]'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-1.5">
+                      <span className="font-bold text-[#073A78] dark:text-white">{dev.name}</span>
+                      <span
+                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          isDemo
+                            ? 'bg-[#0D9488] text-white'
+                            : isDark
+                              ? 'bg-slate-800 text-sky-300'
+                              : 'bg-[#073A78]/10 text-[#073A78]'
+                        }`}
+                      >
+                        {dev.statusLabel}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-[10px] leading-relaxed text-ink-soft dark:text-ink-muted">
+                      {dev.signals}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-[10px] leading-relaxed text-ink-soft dark:text-ink-muted">
-                    {dev.signals}
-                  </p>
+                  <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-[10px] text-ink-muted dark:border-[#24324B]">
+                    通道：{dev.protocol}
+                  </div>
                 </div>
-                <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-[10px] text-ink-muted dark:border-[#24324B]">
-                  通道：{dev.protocol}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
         )}
       </section>
 
@@ -637,7 +654,9 @@ export function TrendsSourcesPage({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
           <div
             className={`w-full max-w-lg rounded-2xl border p-5 shadow-2xl ${
-              isDark ? 'border-slate-700 bg-[#0F172A] text-slate-100' : 'border-slate-200 bg-white text-slate-900'
+              isDark
+                ? 'border-slate-700 bg-[#0F172A] text-slate-100'
+                : 'border-slate-200 bg-white text-slate-900'
             }`}
           >
             <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-slate-800">

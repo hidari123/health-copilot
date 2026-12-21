@@ -23,7 +23,9 @@ export function DrivingMinimalView({ verdict, theme, autoSpoken }: DrivingMinima
   return (
     <div className="space-y-4">
       {/* 状态条：行驶中唯一允许更新的界面元素 */}
-      <div className={`flex flex-wrap items-center justify-between gap-2 rounded-card border p-3.5 ${surface}`}>
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2 rounded-card border p-3.5 ${surface}`}
+      >
         <span className="inline-flex items-center gap-2 rounded-pill bg-[#0D9488]/12 px-3 py-1 text-tag font-semibold text-[#0D9488]">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0D9488] opacity-75" />

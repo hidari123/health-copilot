@@ -60,7 +60,7 @@ export function LLMSettingsModal({
 }: LLMSettingsModalProps) {
   const [draft, setDraft] = useState<LLMConfig>(config);
   const [savedProfiles, setSavedProfiles] = useState<SavedLLMProfile[]>(() =>
-    loadSavedLLMProfiles()
+    loadSavedLLMProfiles(),
   );
   const [showKey, setShowKey] = useState(false);
   const [testing, setTesting] = useState(false);
@@ -241,7 +241,9 @@ export function LLMSettingsModal({
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#073A78] dark:text-white">国产大模型 API 模式</span>
+                <span className="font-bold text-[#073A78] dark:text-white">
+                  国产大模型 API 模式
+                </span>
                 <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-[10px] font-semibold text-indigo-600 dark:text-indigo-300">
                   7 大厂商预设
                 </span>

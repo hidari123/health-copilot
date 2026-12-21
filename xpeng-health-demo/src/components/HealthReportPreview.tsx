@@ -67,7 +67,8 @@ export function SubjectReportPreview({
 
       <p className="text-[11px] text-ink-muted">
         周期 {person.period.start} ~ {person.period.end}（{person.period.days} 天，有效{' '}
-        {person.period.validDays} 天）· 数据源：可穿戴（{person.formatLabel}）；车端行程、体检报告未接入
+        {person.period.validDays} 天）· 数据源：可穿戴（{person.formatLabel}
+        ）；车端行程、体检报告未接入
       </p>
 
       <p className="text-sm font-semibold leading-relaxed">{person.copy.headline}</p>
@@ -144,7 +145,13 @@ export function SubjectReportPreview({
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold">{m.label}</span>
-                  <MiniTrend values={values} color={color} bandColor={bandColor} width={96} height={30} />
+                  <MiniTrend
+                    values={values}
+                    color={color}
+                    bandColor={bandColor}
+                    width={96}
+                    height={30}
+                  />
                 </div>
                 <div className="mt-1 text-[10px] text-ink-muted">
                   均值 {mean.toFixed(1)} {m.unit} · 有效 {values.length} 天
@@ -157,7 +164,9 @@ export function SubjectReportPreview({
 
       {score.factors.length > 0 && (
         <div>
-          <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">扣分因子清单</div>
+          <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+            扣分因子清单
+          </div>
           <ul className="space-y-1 text-[11px] leading-relaxed text-ink-soft dark:text-ink-muted">
             {score.factors.map((f) => (
               <li key={f.key}>
@@ -221,7 +230,8 @@ export function DriverReportPreview({
       </div>
 
       <p className="text-[11px] text-ink-muted">
-        行程 {scenario.tripDate} {scenario.tripTimeRange}（{scenario.tripDurationMin} 分钟）· 数据源：车端行程
+        行程 {scenario.tripDate} {scenario.tripTimeRange}（{scenario.tripDurationMin} 分钟）·
+        数据源：车端行程
         {scenario.user.watchConnected ? ' + 可穿戴' : ''}
         {scenario.user.medicalHistory.length > 0 ? ' + 体检报告' : ''}
       </p>
@@ -238,7 +248,9 @@ export function DriverReportPreview({
           },
         ].map((k) => (
           <div key={k.label} className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
-            <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">{k.value}</div>
+            <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+              {k.value}
+            </div>
             <div className="text-[10px] text-ink-muted">{k.label}</div>
           </div>
         ))}

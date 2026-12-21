@@ -99,7 +99,9 @@ export function computeDualTrackScore(input: ConsistencyScoringInput): DualTrack
       finalScore: null,
       coverageUnlocked: signalReport.hasRespiratoryChannel ? 4 : 3,
       coverageTotal,
-      coverageText: signalReport.hasRespiratoryChannel ? '4/6 核心模块' : '3/6 基础模块（缺呼吸通道）',
+      coverageText: signalReport.hasRespiratoryChannel
+        ? '4/6 核心模块'
+        : '3/6 基础模块（缺呼吸通道）',
       baseComponents: [
         {
           label: '心血管稳态（建档中）',
@@ -117,7 +119,9 @@ export function computeDualTrackScore(input: ConsistencyScoringInput): DualTrack
           label: '呼吸监测通道',
           score: 0,
           weight: 0.2,
-          detail: signalReport.hasRespiratoryChannel ? '独立呼吸通道在线' : '当前样本未接入独立呼吸通道',
+          detail: signalReport.hasRespiratoryChannel
+            ? '独立呼吸通道在线'
+            : '当前样本未接入独立呼吸通道',
         },
       ],
       residualReasons: [],
@@ -232,7 +236,11 @@ export function computeDualTrackScore(input: ConsistencyScoringInput): DualTrack
     }
 
     // 家庭袖带血压（L3 高风险显式透传）
-    if (wd.homeBpSystolic && wd.homeBpDiastolic && (wd.homeBpSystolic >= 135 || wd.homeBpDiastolic >= 85)) {
+    if (
+      wd.homeBpSystolic &&
+      wd.homeBpDiastolic &&
+      (wd.homeBpSystolic >= 135 || wd.homeBpDiastolic >= 85)
+    ) {
       rawWatchResidual -= 3.2;
       residualReasons.push({
         factor: '家庭晨起血压偏高波动',
@@ -243,7 +251,8 @@ export function computeDualTrackScore(input: ConsistencyScoringInput): DualTrack
         title: '高风险显式透传：晨起家庭血压偏高',
         level: 'high',
         detail: `近期家庭袖带晨起均值 ${wd.homeBpSystolic}/${wd.homeBpDiastolic} mmHg，叠加早高峰心率较个人基线升高 ${hrDeltaPct !== null ? `+${hrDeltaPct}%` : ''}。`,
-        action: '高优先级风险不受评分平滑算法掩盖：建议规范记录早晚血压并携记录复诊，切勿自行调整降压药量。',
+        action:
+          '高优先级风险不受评分平滑算法掩盖：建议规范记录早晚血压并携记录复诊，切勿自行调整降压药量。',
       });
     }
   }
@@ -304,7 +313,7 @@ export function buildHealthModuleCards(
   signalReport: SignalQualityReport,
   score: DualTrackScoreBreakdown,
   watchConnected: boolean,
-  hasMedicalHistory: boolean
+  hasMedicalHistory: boolean,
 ): HealthModuleCard[] {
   const isBuilding = score.isColdStartBuilding;
   const meanHr = signalReport.meanHrValid;
@@ -325,9 +334,7 @@ export function buildHealthModuleCards(
         : Math.abs(score.hrDeltaPct ?? 0) >= 6
           ? 'normal'
           : 'optimal',
-    primaryMetric: isBuilding
-      ? `${meanHr ?? '--'} bpm`
-      : `${meanHr ?? '--'} bpm (${hrDeltaStr})`,
+    primaryMetric: isBuilding ? `${meanHr ?? '--'} bpm` : `${meanHr ?? '--'} bpm (${hrDeltaStr})`,
     secondaryMetric: isBuilding
       ? `个人基线建档中 ${user.baselineDays}/7 天`
       : `个人基线 ${user.baselineHR} bpm · 平稳带 ±10%`,
@@ -358,9 +365,7 @@ export function buildHealthModuleCards(
         : score.recoveryDirection === 'improving'
           ? '恢复向好'
           : '平稳观察',
-    secondaryMetric: isBuilding
-      ? '需 ≥7 天基线执行同向收敛判定'
-      : '规则：心率降 + PRV 升同向收敛',
+    secondaryMetric: isBuilding ? '需 ≥7 天基线执行同向收敛判定' : '规则：心率降 + PRV 升同向收敛',
     summary: isBuilding
       ? '首日采样不输出绝对疲劳等级，待 7 日基线建立后评估恢复方向。'
       : score.recoveryDirection === 'needs_rest'
@@ -375,11 +380,7 @@ export function buildHealthModuleCards(
     title: '自主神经与压力',
     unlocked: true,
     tierSource: '车端 OMS',
-    status: isBuilding
-      ? 'building'
-      : (score.rmssdDeltaPct ?? 0) <= -12
-        ? 'attention'
-        : 'normal',
+    status: isBuilding ? 'building' : (score.rmssdDeltaPct ?? 0) <= -12 ? 'attention' : 'normal',
     primaryMetric: isBuilding
       ? `PRV 均值 ${meanRmssd ?? '--'} ms`
       : (score.rmssdDeltaPct ?? 0) <= -12

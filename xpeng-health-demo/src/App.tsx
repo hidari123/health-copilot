@@ -29,10 +29,7 @@ import { HealthReportPage } from './components/HealthReportPage';
 import { SubjectOverviewPage } from './components/SubjectOverviewPage';
 import { DriverHealthReport } from './components/DriverHealthReport';
 import { HealthReportExportModal } from './components/HealthReportExportModal';
-import {
-  DriverReportPreview,
-  SubjectReportPreview,
-} from './components/HealthReportPreview';
+import { DriverReportPreview, SubjectReportPreview } from './components/HealthReportPreview';
 import { CarDemoBanner } from './components/CarDemoBanner';
 import { DRIVER_CODE, getSubject } from './data/subjects';
 import { WATCH_PERSON_REPORTS } from './data/watchReports';
@@ -131,7 +128,9 @@ export default function App() {
   const [actionNotice, setActionNotice] = useState<string | null>(null);
 
   // 动态交互状态：主驾手表开关、断流模拟天数、体检报告导入覆盖（与家庭成员完全隔离）
-  const [watchConnected, setWatchConnected] = useState<boolean>(DEMO_SCENARIOS.S2.user.watchConnected);
+  const [watchConnected, setWatchConnected] = useState<boolean>(
+    DEMO_SCENARIOS.S2.user.watchConnected,
+  );
   const [watchOfflineDays, setWatchOfflineDays] = useState<number>(0);
   const [importedMedicalOverride, setImportedMedicalOverride] = useState<boolean>(false);
   const [profileSwitchToast, setProfileSwitchToast] = useState<string | null>(null);
@@ -245,7 +244,7 @@ export default function App() {
     setMessages([createWelcomeMessage(nextScenario)]);
     setLastTtftMs(nextScenario.aiReportTemplates[modelTier].latencyMs);
     showProfileToast(
-      `已切换演示剧本 ${nextScenario.shortTitle}：${nextScenario.user.roleLabel}（${nextScenario.user.faceId}）本地 UFS 隔离档案`
+      `已切换演示剧本 ${nextScenario.shortTitle}：${nextScenario.user.roleLabel}（${nextScenario.user.faceId}）本地 UFS 隔离档案`,
     );
   };
 
@@ -262,15 +261,16 @@ export default function App() {
     setRfiAiReview(null);
     setFaceProfile(nextFace);
 
-    const targetScenario = nextFace === 'family_member' ? FAMILY_MEMBER_SCENARIO : DEMO_SCENARIOS[scenarioId];
+    const targetScenario =
+      nextFace === 'family_member' ? FAMILY_MEMBER_SCENARIO : DEMO_SCENARIOS[scenarioId];
     setMessages([createWelcomeMessage(targetScenario)]);
     if (nextFace === 'family_member') {
       showProfileToast(
-        '已切换至 FACE ID ② 家庭成员（独立 UFS 分区，基线 64 bpm / 21 天，与主驾严格隔离）'
+        '已切换至 FACE ID ② 家庭成员（独立 UFS 分区，基线 64 bpm / 21 天，与主驾严格隔离）',
       );
     } else {
       showProfileToast(
-        `已切回 FACE ID ① 主驾（${DEMO_SCENARIOS[scenarioId].user.roleLabel}，主驾历史与配置完好无污染）`
+        `已切回 FACE ID ① 主驾（${DEMO_SCENARIOS[scenarioId].user.roleLabel}，主驾历史与配置完好无污染）`,
       );
     }
   };
@@ -284,7 +284,7 @@ export default function App() {
           'chat_agents',
           ['Chat Agents 负荷抑制'],
           '高负荷驾驶工况（高速变道/复杂路况）',
-          '[Chat Agents] 识别为高驾驶负荷场景，已暂缓非紧急环境健康贴士推送（待驻车/低负荷释放）'
+          '[Chat Agents] 识别为高驾驶负荷场景，已暂缓非紧急环境健康贴士推送（待驻车/低负荷释放）',
         ),
         ...prev,
       ]);
@@ -295,7 +295,7 @@ export default function App() {
           'soc_fast_path',
           ['SOC 快路径预警 · 12ms'],
           '心率 128 bpm 持续 >10 分钟',
-          '[SOC 快路径] 绕过大模型推理，毫秒级触发座舱极端心率安全预警浮层'
+          '[SOC 快路径] 绕过大模型推理，毫秒级触发座舱极端心率安全预警浮层',
         ),
         ...prev,
       ]);
@@ -315,7 +315,7 @@ export default function App() {
         'soc_fast_path',
         ['SOC 座舱联动恢复'],
         action.label,
-        `[SOC 快路径联动] ${action.feedback}`
+        `[SOC 快路径联动] ${action.feedback}`,
       ),
       ...prev,
     ]);
@@ -372,7 +372,7 @@ export default function App() {
       isFamilyMode,
       watchOfflineDays,
       effectiveHasMedical,
-    ]
+    ],
   );
 
   const moduleCards = useMemo(
@@ -382,15 +382,21 @@ export default function App() {
         processedResult.report,
         scoreBreakdown,
         effectiveWatchConnected,
-        effectiveHasMedical
+        effectiveHasMedical,
       ),
-    [effectiveUser, processedResult.report, scoreBreakdown, effectiveWatchConnected, effectiveHasMedical]
+    [
+      effectiveUser,
+      processedResult.report,
+      scoreBreakdown,
+      effectiveWatchConnected,
+      effectiveHasMedical,
+    ],
   );
 
   // 教练式结论：1 句结论 + 2 项依据 + 1 个动作
   const verdict = useMemo(
     () => buildCoachVerdict(scoreBreakdown, moduleCards),
-    [scoreBreakdown, moduleCards]
+    [scoreBreakdown, moduleCards],
   );
 
   // 行驶中零认知负荷：车机端锁定一切非安全级交互；手机端不锁定（手机承担 L1–L3）
@@ -449,7 +455,7 @@ export default function App() {
       watchOfflineDays,
       effectiveHasMedical,
       modelTier,
-    ]
+    ],
   );
 
   // 内部评审用：本机导出一份自包含 HTML（图表为内联 SVG，可直接打开或打印为 PDF）
@@ -499,7 +505,7 @@ export default function App() {
             'output_gate',
             result.matchedRedLines,
             prompt,
-            '行程报告输出校验触发红线改写'
+            '行程报告输出校验触发红线改写',
           ),
           ...prev,
         ]);
@@ -543,7 +549,7 @@ export default function App() {
             'output_gate',
             result.matchedRedLines,
             'RFI B46 一致性交叉评估',
-            'RFI 交叉评估输出触发合规校验改写'
+            'RFI 交叉评估输出触发合规校验改写',
           ),
           ...prev,
         ]);
@@ -600,7 +606,7 @@ export default function App() {
         signal: controller.signal,
         onToken: (acc) => {
           setMessages((prev) =>
-            prev.map((m) => (m.id === assistantId ? { ...m, content: acc } : m))
+            prev.map((m) => (m.id === assistantId ? { ...m, content: acc } : m)),
           );
         },
         onFallbackNotice: showFallbackToast,
@@ -615,7 +621,7 @@ export default function App() {
             'input_gate',
             result.matchedRedLines,
             text,
-            '拦截高危确诊/处方请求并替换为合规就医指引'
+            '拦截高危确诊/处方请求并替换为合规就医指引',
           ),
           ...prev,
         ]);
@@ -644,8 +650,8 @@ export default function App() {
                 toolActions: result.toolActions,
                 visitSummaryText: result.visitSummaryText,
               }
-            : m
-        )
+            : m,
+        ),
       );
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
@@ -659,8 +665,8 @@ export default function App() {
                 content: '当前推理连接已中断，请重试或切换回内置演示兜底模式。',
                 isStreaming: false,
               }
-            : m
-        )
+            : m,
+        ),
       );
     } finally {
       if (chatAbortRef.current === controller) {
@@ -710,7 +716,7 @@ export default function App() {
           'soc_fast_path',
           ['Agent 座舱工具调用'],
           '空调降温与通风联动',
-          '[HealthCopilot Agent] 已自动将座舱空调调低至 22.0°C 并开启外循环新风'
+          '[HealthCopilot Agent] 已自动将座舱空调调低至 22.0°C 并开启外循环新风',
         ),
         ...prev,
       ]);
@@ -771,7 +777,7 @@ export default function App() {
         'chat_agents',
         ['教练式一键执行'],
         action.label,
-        `[教练动作] ${action.detail}`
+        `[教练动作] ${action.detail}`,
       ),
       ...prev,
     ]);
@@ -870,196 +876,196 @@ export default function App() {
             )
           ) : (
             <>
-          {activeTab !== 'health_report' && !(activeTab === 'overview' && !isDriverView) && (
-            <CarDemoBanner
-              subjectLabel={subject.label}
-              isDemo={isDriverView}
-              theme={theme}
-              onOpenHealthReport={() => setActiveTab('health_report')}
-            />
-          )}
-          {activeTab === 'overview' &&
-            (isDriverView ? (
-              <OverviewPage
-                scenario={scenario}
-                score={scoreBreakdown}
-                modules={moduleCards}
-                watchConnected={effectiveWatchConnected}
-                drivingMode={drivingMode}
-                faceProfile={faceProfile}
-                cabinTempC={effectiveCabinTemp}
-                viewport={viewport}
-                theme={theme}
-                profileSwitchToast={profileSwitchToast}
-                onNavigate={setActiveTab}
-                stage={stage}
-                drivingLocked={drivingLocked}
-                verdict={verdict}
-                executedActions={executedCoachActions}
-                onExecuteAction={handleExecuteCoachAction}
-                speechSupported={speechSupported}
-                speaking={speaking}
-                autoSpoken={autoSpoken}
-                onSpeak={handleSpeak}
-                onStopSpeak={handleStopSpeak}
-                signalReport={processedResult.report}
-                points={processedResult.points}
-                watchAvailable={watchAvailable}
-                onToggleWatch={() => {
-                  setWatchConnected((v) => !v);
-                  setWatchOfflineDays(0);
-                }}
-              />
-            ) : (
-              /* 受试者视角的总览页：本页数据全部来自该对象的可穿戴导出，不再是主驾车端演示 */
-              <SubjectOverviewPage
-                person={exportPerson}
-                viewport={viewport}
-                theme={theme}
-                onOpenReport={() => setActiveTab('health_report')}
-                onOpenExport={() => setHealthExportOpen(true)}
-                speechSupported={speechSupported}
-                speaking={speaking}
-                onSpeak={handleSpeakSubject}
-                onStopSpeak={handleStopSpeak}
-              />
-            ))}
+              {activeTab !== 'health_report' && !(activeTab === 'overview' && !isDriverView) && (
+                <CarDemoBanner
+                  subjectLabel={subject.label}
+                  isDemo={isDriverView}
+                  theme={theme}
+                  onOpenHealthReport={() => setActiveTab('health_report')}
+                />
+              )}
+              {activeTab === 'overview' &&
+                (isDriverView ? (
+                  <OverviewPage
+                    scenario={scenario}
+                    score={scoreBreakdown}
+                    modules={moduleCards}
+                    watchConnected={effectiveWatchConnected}
+                    drivingMode={drivingMode}
+                    faceProfile={faceProfile}
+                    cabinTempC={effectiveCabinTemp}
+                    viewport={viewport}
+                    theme={theme}
+                    profileSwitchToast={profileSwitchToast}
+                    onNavigate={setActiveTab}
+                    stage={stage}
+                    drivingLocked={drivingLocked}
+                    verdict={verdict}
+                    executedActions={executedCoachActions}
+                    onExecuteAction={handleExecuteCoachAction}
+                    speechSupported={speechSupported}
+                    speaking={speaking}
+                    autoSpoken={autoSpoken}
+                    onSpeak={handleSpeak}
+                    onStopSpeak={handleStopSpeak}
+                    signalReport={processedResult.report}
+                    points={processedResult.points}
+                    watchAvailable={watchAvailable}
+                    onToggleWatch={() => {
+                      setWatchConnected((v) => !v);
+                      setWatchOfflineDays(0);
+                    }}
+                  />
+                ) : (
+                  /* 受试者视角的总览页：本页数据全部来自该对象的可穿戴导出，不再是主驾车端演示 */
+                  <SubjectOverviewPage
+                    person={exportPerson}
+                    viewport={viewport}
+                    theme={theme}
+                    onOpenReport={() => setActiveTab('health_report')}
+                    onOpenExport={() => setHealthExportOpen(true)}
+                    speechSupported={speechSupported}
+                    speaking={speaking}
+                    onSpeak={handleSpeakSubject}
+                    onStopSpeak={handleStopSpeak}
+                  />
+                ))}
 
-          {activeTab === 'rfi_eval' && (
-            <RfiEvaluationPage
-              user={effectiveUser}
-              signalReport={processedResult.report}
-              watchAvailable={watchAvailable}
-              watchConnected={effectiveWatchConnected}
-              hasMedicalHistory={effectiveHasMedical}
-              modelTier={modelTier}
-              llmConfig={llmConfig}
-              rfiAiReview={rfiAiReview}
-              isReviewGenerating={isReviewGenerating}
-              onGenerateRfiReview={handleGenerateRfiReview}
-              onSelectRfiCombo={handleSelectRfiCombo}
-              onTriggerExtremeHrDemo={() => handleChangeDrivingMode('extreme_hr')}
-              onOpenLlmSettings={() => setLlmSettingsOpen(true)}
-              viewport={viewport}
-              theme={theme}
-            />
-          )}
+              {activeTab === 'rfi_eval' && (
+                <RfiEvaluationPage
+                  user={effectiveUser}
+                  signalReport={processedResult.report}
+                  watchAvailable={watchAvailable}
+                  watchConnected={effectiveWatchConnected}
+                  hasMedicalHistory={effectiveHasMedical}
+                  modelTier={modelTier}
+                  llmConfig={llmConfig}
+                  rfiAiReview={rfiAiReview}
+                  isReviewGenerating={isReviewGenerating}
+                  onGenerateRfiReview={handleGenerateRfiReview}
+                  onSelectRfiCombo={handleSelectRfiCombo}
+                  onTriggerExtremeHrDemo={() => handleChangeDrivingMode('extreme_hr')}
+                  onOpenLlmSettings={() => setLlmSettingsOpen(true)}
+                  viewport={viewport}
+                  theme={theme}
+                />
+              )}
 
-          {activeTab === 'trip_report' && (
-            <TripReportPage
-              scenario={effectiveScenario}
-              processedPoints={processedResult.points}
-              signalReport={processedResult.report}
-              activeReport={activeReport}
-              modelTier={modelTier}
-              watchConnected={effectiveWatchConnected}
-              respSynthNote={respSynthNote}
-              isRegenerating={isRegenerating}
-              streamingFactsPreview={streamingFactsPreview}
-              onRegenerateReport={handleRegenerateReport}
-              viewport={viewport}
-              theme={theme}
-            />
-          )}
+              {activeTab === 'trip_report' && (
+                <TripReportPage
+                  scenario={effectiveScenario}
+                  processedPoints={processedResult.points}
+                  signalReport={processedResult.report}
+                  activeReport={activeReport}
+                  modelTier={modelTier}
+                  watchConnected={effectiveWatchConnected}
+                  respSynthNote={respSynthNote}
+                  isRegenerating={isRegenerating}
+                  streamingFactsPreview={streamingFactsPreview}
+                  onRegenerateReport={handleRegenerateReport}
+                  viewport={viewport}
+                  theme={theme}
+                />
+              )}
 
-          {activeTab === 'health_report' &&
-            (isDriverView ? (
-              <DriverHealthReport
-                scenario={effectiveScenario}
-                score={scoreBreakdown}
-                modules={moduleCards}
-                verdict={verdict}
-                activeReport={activeReport}
-                signalReport={processedResult.report}
-                watchConnected={effectiveWatchConnected}
-                hasMedicalHistory={effectiveHasMedical}
-                viewport={viewport}
+              {activeTab === 'health_report' &&
+                (isDriverView ? (
+                  <DriverHealthReport
+                    scenario={effectiveScenario}
+                    score={scoreBreakdown}
+                    modules={moduleCards}
+                    verdict={verdict}
+                    activeReport={activeReport}
+                    signalReport={processedResult.report}
+                    watchConnected={effectiveWatchConnected}
+                    hasMedicalHistory={effectiveHasMedical}
+                    viewport={viewport}
+                    theme={theme}
+                    onExport={() => setHealthExportOpen(true)}
+                  />
+                ) : (
+                  <HealthReportPage
+                    viewport={viewport}
+                    theme={theme}
+                    subjectCode={subjectCode}
+                    onChangeSubject={handleChangeSubject}
+                    onExport={() => setHealthExportOpen(true)}
+                  />
+                ))}
+
+              {/* 健康报告文件导出：渲染在屏幕框内，铺满车机屏；总览页与报告页都可打开 */}
+              <HealthReportExportModal
+                open={healthExportOpen}
+                title={isDriverView ? '主驾 · 健康报告' : `${exportPerson.label} · 健康报告`}
+                subtitle={
+                  isDriverView
+                    ? `${effectiveScenario.tripDate} · ${effectiveScenario.tripDurationMin} 分钟行程`
+                    : `${exportPerson.period.start} ~ ${exportPerson.period.end} · 可穿戴`
+                }
+                reportNo={
+                  isDriverView
+                    ? `HR-DRIVER-${effectiveScenario.tripDate.replace(/-/g, '')}`
+                    : `HR-${exportPerson.code}-${exportPerson.period.end.replace(/-/g, '')}`
+                }
                 theme={theme}
-                onExport={() => setHealthExportOpen(true)}
-              />
-            ) : (
-              <HealthReportPage
                 viewport={viewport}
-                theme={theme}
-                subjectCode={subjectCode}
-                onChangeSubject={handleChangeSubject}
-                onExport={() => setHealthExportOpen(true)}
-              />
-            ))}
+                onClose={() => setHealthExportOpen(false)}
+                onLocalExport={handleLocalExport}
+              >
+                {isDriverView ? (
+                  <DriverReportPreview
+                    scenario={effectiveScenario}
+                    score={scoreBreakdown}
+                    verdict={verdict}
+                    activeReport={activeReport}
+                    signalReport={processedResult.report}
+                  />
+                ) : (
+                  <SubjectReportPreview person={exportPerson} isDark={theme === 'dark'} />
+                )}
+              </HealthReportExportModal>
 
-          {/* 健康报告文件导出：渲染在屏幕框内，铺满车机屏；总览页与报告页都可打开 */}
-          <HealthReportExportModal
-            open={healthExportOpen}
-              title={isDriverView ? '主驾 · 健康报告' : `${exportPerson.label} · 健康报告`}
-              subtitle={
-                isDriverView
-                  ? `${effectiveScenario.tripDate} · ${effectiveScenario.tripDurationMin} 分钟行程`
-                  : `${exportPerson.period.start} ~ ${exportPerson.period.end} · 可穿戴`
-              }
-              reportNo={
-                isDriverView
-                  ? `HR-DRIVER-${effectiveScenario.tripDate.replace(/-/g, '')}`
-                  : `HR-${exportPerson.code}-${exportPerson.period.end.replace(/-/g, '')}`
-              }
-              theme={theme}
-              viewport={viewport}
-              onClose={() => setHealthExportOpen(false)}
-              onLocalExport={handleLocalExport}
-            >
-              {isDriverView ? (
-                <DriverReportPreview
+              {activeTab === 'trends_sources' && (
+                <TrendsSourcesPage
                   scenario={effectiveScenario}
                   score={scoreBreakdown}
-                  verdict={verdict}
-                  activeReport={activeReport}
-                  signalReport={processedResult.report}
+                  watchConnected={effectiveWatchConnected}
+                  watchAvailable={watchAvailable}
+                  watchOfflineDays={isFamilyMode ? 0 : watchOfflineDays}
+                  hasMedicalHistory={effectiveHasMedical}
+                  onToggleWatch={() => {
+                    setWatchConnected((v) => !v);
+                    setWatchOfflineDays(0);
+                  }}
+                  onChangeOfflineDays={setWatchOfflineDays}
+                  onImportCheckup={handleImportCheckup}
+                  viewport={viewport}
+                  theme={theme}
                 />
-              ) : (
-                <SubjectReportPreview person={exportPerson} isDark={theme === 'dark'} />
               )}
-            </HealthReportExportModal>
 
-          {activeTab === 'trends_sources' && (
-            <TrendsSourcesPage
-              scenario={effectiveScenario}
-              score={scoreBreakdown}
-              watchConnected={effectiveWatchConnected}
-              watchAvailable={watchAvailable}
-              watchOfflineDays={isFamilyMode ? 0 : watchOfflineDays}
-              hasMedicalHistory={effectiveHasMedical}
-              onToggleWatch={() => {
-                setWatchConnected((v) => !v);
-                setWatchOfflineDays(0);
-              }}
-              onChangeOfflineDays={setWatchOfflineDays}
-              onImportCheckup={handleImportCheckup}
-              viewport={viewport}
-              theme={theme}
-            />
-          )}
-
-          {activeTab === 'voice_chat' && (
-            <VoiceChatPage
-              scenario={effectiveScenario}
-              signalReport={processedResult.report}
-              score={scoreBreakdown}
-              watchConnected={effectiveWatchConnected}
-              hasMedicalHistory={effectiveHasMedical}
-              modelTier={modelTier}
-              llmConfig={llmConfig}
-              messages={messages}
-              isSending={isSending}
-              onSendMessage={handleSendChat}
-              onResetChat={() => {
-                chatAbortRef.current?.abort();
-                setIsSending(false);
-                setMessages([createWelcomeMessage(scenario)]);
-              }}
-              onExecuteAgentTool={handleExecuteAgentTool}
-              viewport={viewport}
-              theme={theme}
-            />
-          )}
+              {activeTab === 'voice_chat' && (
+                <VoiceChatPage
+                  scenario={effectiveScenario}
+                  signalReport={processedResult.report}
+                  score={scoreBreakdown}
+                  watchConnected={effectiveWatchConnected}
+                  hasMedicalHistory={effectiveHasMedical}
+                  modelTier={modelTier}
+                  llmConfig={llmConfig}
+                  messages={messages}
+                  isSending={isSending}
+                  onSendMessage={handleSendChat}
+                  onResetChat={() => {
+                    chatAbortRef.current?.abort();
+                    setIsSending(false);
+                    setMessages([createWelcomeMessage(scenario)]);
+                  }}
+                  onExecuteAgentTool={handleExecuteAgentTool}
+                  viewport={viewport}
+                  theme={theme}
+                />
+              )}
             </>
           )}
         </DeviceFrame>

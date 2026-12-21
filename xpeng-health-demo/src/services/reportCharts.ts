@@ -45,13 +45,23 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
   const markAreaData: unknown[] = [];
   if (timestamps.length > 1) {
     markAreaData.push([
-      { name: '冷启动过滤区', xAxis: timestamps[0], itemStyle: { color: 'rgba(148,163,184,0.18)' }, label: { color: '#64748B', fontSize: 11, position: 'insideTop' } },
+      {
+        name: '冷启动过滤区',
+        xAxis: timestamps[0],
+        itemStyle: { color: 'rgba(148,163,184,0.18)' },
+        label: { color: '#64748B', fontSize: 11, position: 'insideTop' },
+      },
       { xAxis: coldEnd },
     ]);
   }
   if (hasBaseline) {
     markAreaData.push([
-      { name: `个人基线 ±10% (${baseLow}–${baseHigh})`, yAxis: baseLow, itemStyle: { color: 'rgba(13,148,136,0.12)' }, label: { color: '#0D9488', fontSize: 11, position: 'insideTopRight' } },
+      {
+        name: `个人基线 ±10% (${baseLow}–${baseHigh})`,
+        yAxis: baseLow,
+        itemStyle: { color: 'rgba(13,148,136,0.12)' },
+        label: { color: '#0D9488', fontSize: 11, position: 'insideTopRight' },
+      },
       { yAxis: baseHigh },
     ]);
   }
@@ -101,7 +111,13 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
       top: 0,
       textStyle: { fontSize: 15, color: '#073A78', fontWeight: 600 },
     },
-    legend: { top: 2, right: 0, textStyle: { color: '#64748B', fontSize: 11 }, itemWidth: 14, itemHeight: 8 },
+    legend: {
+      top: 2,
+      right: 0,
+      textStyle: { color: '#64748B', fontSize: 11 },
+      itemWidth: 14,
+      itemHeight: 8,
+    },
     grid: { left: 46, right: 48, top: 44, bottom: 28 },
     tooltip: { trigger: 'axis' },
     xAxis: {
@@ -112,8 +128,20 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
       axisLabel: { color: '#64748B', fontSize: 10 },
     },
     yAxis: [
-      { type: 'value', name: 'bpm', nameTextStyle: { color: '#64748B', fontSize: 10 }, splitLine: { lineStyle: { color: '#E2E8F0', type: 'dashed' } }, axisLabel: { color: '#64748B', fontSize: 10 } },
-      { type: 'value', name: 'ms / 次分', nameTextStyle: { color: '#64748B', fontSize: 10 }, splitLine: { show: false }, axisLabel: { color: '#64748B', fontSize: 10 } },
+      {
+        type: 'value',
+        name: 'bpm',
+        nameTextStyle: { color: '#64748B', fontSize: 10 },
+        splitLine: { lineStyle: { color: '#E2E8F0', type: 'dashed' } },
+        axisLabel: { color: '#64748B', fontSize: 10 },
+      },
+      {
+        type: 'value',
+        name: 'ms / 次分',
+        nameTextStyle: { color: '#64748B', fontSize: 10 },
+        splitLine: { show: false },
+        axisLabel: { color: '#64748B', fontSize: 10 },
+      },
     ],
     series,
   };
@@ -132,7 +160,13 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
       top: 0,
       textStyle: { fontSize: 15, color: '#073A78', fontWeight: 600 },
     },
-    legend: { top: 2, right: 0, textStyle: { color: '#64748B', fontSize: 11 }, itemWidth: 14, itemHeight: 8 },
+    legend: {
+      top: 2,
+      right: 0,
+      textStyle: { color: '#64748B', fontSize: 11 },
+      itemWidth: 14,
+      itemHeight: 8,
+    },
     grid: { left: 46, right: 48, top: 44, bottom: 28 },
     tooltip: { trigger: 'axis' },
     xAxis: {
@@ -142,8 +176,21 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
       axisLabel: { color: '#64748B', fontSize: 10 },
     },
     yAxis: [
-      { type: 'value', name: 'bpm', nameTextStyle: { color: '#64748B', fontSize: 10 }, splitLine: { lineStyle: { color: '#E2E8F0', type: 'dashed' } }, axisLabel: { color: '#64748B', fontSize: 10 }, scale: true },
-      { type: 'value', name: 'ms', nameTextStyle: { color: '#64748B', fontSize: 10 }, splitLine: { show: false }, axisLabel: { color: '#64748B', fontSize: 10 } },
+      {
+        type: 'value',
+        name: 'bpm',
+        nameTextStyle: { color: '#64748B', fontSize: 10 },
+        splitLine: { lineStyle: { color: '#E2E8F0', type: 'dashed' } },
+        axisLabel: { color: '#64748B', fontSize: 10 },
+        scale: true,
+      },
+      {
+        type: 'value',
+        name: 'ms',
+        nameTextStyle: { color: '#64748B', fontSize: 10 },
+        splitLine: { show: false },
+        axisLabel: { color: '#64748B', fontSize: 10 },
+      },
     ],
     series: [
       {
@@ -171,7 +218,12 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
         yAxisIndex: 1,
         barMaxWidth: 22,
         data: dataset.map((d) => d.rmssd),
-        itemStyle: { color: 'rgba(13,148,136,0.28)', borderColor: '#0D9488', borderWidth: 1, borderRadius: [6, 6, 0, 0] },
+        itemStyle: {
+          color: 'rgba(13,148,136,0.28)',
+          borderColor: '#0D9488',
+          borderWidth: 1,
+          borderRadius: [6, 6, 0, 0],
+        },
       },
     ],
   };

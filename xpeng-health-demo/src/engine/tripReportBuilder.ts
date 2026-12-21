@@ -168,19 +168,40 @@ function buildRfiSections(
         : `行程后段 PRV 较前段上升（${prvFirst.toFixed(0)} → ${prvSecond.toFixed(0)} ms）`
       : '数据不足';
 
-  const byId: Record<string, { status: RfiReportSection['status']; statusText: string; rows: ReportRow[] }> = {
+  const byId: Record<
+    string,
+    { status: RfiReportSection['status']; statusText: string; rows: ReportRow[] }
+  > = {
     cardio: {
       status: 'covered',
       statusText: '本次车端已覆盖',
       rows: [
-        { label: '个人基线区间', value: baseline.building ? '建档中（<7 天）' : `${lo.toFixed(0)}–${hi.toFixed(0)} bpm` },
-        { label: '本次心率均值', value: `${fmt(signalReport.meanHrValid)} bpm（${j.hrMean != null && (j.hrMean < lo || j.hrMean > hi) ? '区间外' : '区间内'}）` },
+        {
+          label: '个人基线区间',
+          value: baseline.building ? '建档中（<7 天）' : `${lo.toFixed(0)}–${hi.toFixed(0)} bpm`,
+        },
+        {
+          label: '本次心率均值',
+          value: `${fmt(signalReport.meanHrValid)} bpm（${j.hrMean != null && (j.hrMean < lo || j.hrMean > hi) ? '区间外' : '区间内'}）`,
+        },
         { label: '较基线偏离', value: pct(signalReport.meanHrValid, u.baselineHR) },
         { label: '不规则事件', value: '0 次（演示剧本未接入事件检测）' },
-        { label: '冻结帧', value: signalReport.frozenFrameCount > 0 ? `${signalReport.frozenFrameCount} 秒` : '未检出' },
-        { label: 'HR / MeanNN 相位差', value: signalReport.phaseLagSec != null ? `${signalReport.phaseLagSec}s` : '—' },
+        {
+          label: '冻结帧',
+          value:
+            signalReport.frozenFrameCount > 0 ? `${signalReport.frozenFrameCount} 秒` : '未检出',
+        },
+        {
+          label: 'HR / MeanNN 相位差',
+          value: signalReport.phaseLagSec != null ? `${signalReport.phaseLagSec}s` : '—',
+        },
         ...(u.watchData?.homeBpSystolic != null
-          ? [{ label: '家庭袖带晨起血压', value: `${u.watchData.homeBpSystolic}/${u.watchData.homeBpDiastolic} mmHg` }]
+          ? [
+              {
+                label: '家庭袖带晨起血压',
+                value: `${u.watchData.homeBpSystolic}/${u.watchData.homeBpDiastolic} mmHg`,
+              },
+            ]
           : []),
         ...pick(['血压']).map((f) => ({ label: f.item, value: f.value })),
       ],
@@ -195,7 +216,10 @@ function buildRfiSections(
       rows: signalReport.hasRespiratoryChannel
         ? [
             { label: '呼吸频率均值', value: `${fmt(signalReport.meanRrValid)} 次/分` },
-            { label: '个人呼吸基线', value: u.baselineRR != null ? `${u.baselineRR} 次/分` : '未建立' },
+            {
+              label: '个人呼吸基线',
+              value: u.baselineRR != null ? `${u.baselineRR} 次/分` : '未建立',
+            },
             { label: '与心率同向共现', value: j.conditions[2].why },
           ]
         : [],
@@ -242,7 +266,10 @@ function buildRfiSections(
     metabolic: {
       status: hasCheckup ? 'covered' : 'locked',
       statusText: hasCheckup ? '已导入体检报告' : '本次未激活 · 需体检报告或家用血糖仪',
-      rows: pick(['血糖', '甘油三酯', '血脂', '糖化']).map((f) => ({ label: f.item, value: f.value })),
+      rows: pick(['血糖', '甘油三酯', '血脂', '糖化']).map((f) => ({
+        label: f.item,
+        value: f.value,
+      })),
     },
     digestive: {
       status: hasCheckup ? 'covered' : 'locked',
@@ -251,7 +278,9 @@ function buildRfiSections(
     },
     blood_nutrition: {
       status: 'locked',
-      statusText: hasCheckup ? '本次体检未含血常规 / 营养检验' : '本次未激活 · 需血常规 / 营养检验报告',
+      statusText: hasCheckup
+        ? '本次体检未含血常规 / 营养检验'
+        : '本次未激活 · 需血常规 / 营养检验报告',
       rows: pick(['血红蛋白', '铁蛋白', '血常规']).map((f) => ({ label: f.item, value: f.value })),
     },
     tcm: {
@@ -311,7 +340,9 @@ export function buildTripReport(
     .sort((a, b) => a - b);
   const hrPct =
     hrSamples.length >= 3 && j.hrMean != null
-      ? Math.round((hrSamples.filter((v) => v < (j.hrMean as number)).length / (hrSamples.length - 1)) * 100)
+      ? Math.round(
+          (hrSamples.filter((v) => v < (j.hrMean as number)).length / (hrSamples.length - 1)) * 100,
+        )
       : null;
 
   const lo = u.baselineHR * 0.9;
@@ -332,7 +363,9 @@ export function buildTripReport(
     { label: 'PRV 较基线', value: pct(signalReport.meanRmssdValid, u.baselineRMSSD) },
     {
       label: '呼吸频率',
-      value: signalReport.hasRespiratoryChannel ? `${fmt(signalReport.meanRrValid)} 次/分` : '无通道',
+      value: signalReport.hasRespiratoryChannel
+        ? `${fmt(signalReport.meanRrValid)} 次/分`
+        : '无通道',
     },
     { label: '命中方向', value: `${j.directions.length} 个` },
   ];
@@ -344,15 +377,27 @@ export function buildTripReport(
       title: '基础健康检测（数据页）',
       rows: [
         { label: '逐拍记录', value: `${signalReport.totalPoints} 点（每 30 秒采样）` },
-        { label: '心率有效覆盖率', value: `${signalReport.hrCoveragePct}%（${signalReport.validHrCount}/${signalReport.totalPoints}）` },
-        { label: 'PRV 有效覆盖率', value: `${signalReport.rmssdCoveragePct}%（${signalReport.validRmssdCount}/${signalReport.totalPoints}）` },
-        { label: '有效心率区间', value: `${fmt(signalReport.minHrValid)}–${fmt(signalReport.maxHrValid)} bpm` },
+        {
+          label: '心率有效覆盖率',
+          value: `${signalReport.hrCoveragePct}%（${signalReport.validHrCount}/${signalReport.totalPoints}）`,
+        },
+        {
+          label: 'PRV 有效覆盖率',
+          value: `${signalReport.rmssdCoveragePct}%（${signalReport.validRmssdCount}/${signalReport.totalPoints}）`,
+        },
+        {
+          label: '有效心率区间',
+          value: `${fmt(signalReport.minHrValid)}–${fmt(signalReport.maxHrValid)} bpm`,
+        },
         { label: 'SDNN 均值', value: `${fmt(signalReport.meanSdnnValid, 0)} ms` },
         { label: '信号质量 SQI', value: `${Math.round(signalReport.avgSqi * 100)}%` },
         { label: '冷启动过滤', value: `前 ${signalReport.coldStartFilterSec}s 不计入统计` },
         {
           label: '在本人行程样本中的位置',
-          value: hrPct != null ? `P${hrPct}（近 ${hrSamples.length} 段）` : `样本 ${hrSamples.length} 段，需 ≥3 段才给分位`,
+          value:
+            hrPct != null
+              ? `P${hrPct}（近 ${hrSamples.length} 段）`
+              : `样本 ${hrSamples.length} 段，需 ≥3 段才给分位`,
         },
       ],
       notes: signalReport.rmssdExceedsEcgNorm
@@ -367,11 +412,34 @@ export function buildTripReport(
       title: '心血管与心律',
       grade: j.directions.includes('驾驶负荷与紧张') ? '关注' : '正常',
       rows: [
-        { label: '个人基线区间', value: baseline.building ? '建档中（<7 天），不做纵向判定' : `${lo.toFixed(0)}–${hi.toFixed(0)} bpm（基线 ${u.baselineHR} ±10%）` },
-        { label: '本次心率均值', value: `${fmt(signalReport.meanHrValid)} bpm（${j.outOfBaseline ? '区间外' : '区间内'}）` },
-        { label: '不规则事件', value: `${currentTrip.eventCount} 次（演示剧本未接入事件检测，按 0 次计）` },
-        { label: '冻结帧', value: signalReport.frozenFrameCount > 0 ? `${signalReport.frozenFrameCount} 秒（${signalReport.frozenFramePct}%）` : '未检出' },
-        { label: 'HR / MeanNN 相位差', value: signalReport.phaseLagSec != null ? `${signalReport.phaseLagSec}s（相关 ${fmt(signalReport.phaseLagCorrelation, 2)}）` : '—' },
+        {
+          label: '个人基线区间',
+          value: baseline.building
+            ? '建档中（<7 天），不做纵向判定'
+            : `${lo.toFixed(0)}–${hi.toFixed(0)} bpm（基线 ${u.baselineHR} ±10%）`,
+        },
+        {
+          label: '本次心率均值',
+          value: `${fmt(signalReport.meanHrValid)} bpm（${j.outOfBaseline ? '区间外' : '区间内'}）`,
+        },
+        {
+          label: '不规则事件',
+          value: `${currentTrip.eventCount} 次（演示剧本未接入事件检测，按 0 次计）`,
+        },
+        {
+          label: '冻结帧',
+          value:
+            signalReport.frozenFrameCount > 0
+              ? `${signalReport.frozenFrameCount} 秒（${signalReport.frozenFramePct}%）`
+              : '未检出',
+        },
+        {
+          label: 'HR / MeanNN 相位差',
+          value:
+            signalReport.phaseLagSec != null
+              ? `${signalReport.phaseLagSec}s（相关 ${fmt(signalReport.phaseLagCorrelation, 2)}）`
+              : '—',
+        },
       ],
       notes: j.directions.includes('驾驶负荷与紧张')
         ? ['行程后段心率较前段抬升，提示驾驶负荷累积；属常见非病理诱因，先按行为级建议处理。']
@@ -381,10 +449,24 @@ export function buildTripReport(
       id: 'respiration',
       index: '03',
       title: '呼吸健康检测',
-      grade: signalReport.hasRespiratoryChannel ? (j.conditions[2].state === 'hit' ? '关注' : '正常') : '本次不出方向',
+      grade: signalReport.hasRespiratoryChannel
+        ? j.conditions[2].state === 'hit'
+          ? '关注'
+          : '正常'
+        : '本次不出方向',
       rows: [
-        { label: '独立呼吸通道', value: signalReport.hasRespiratoryChannel ? `已接入（覆盖率 ${signalReport.rrCoveragePct}%）` : '未接入（严禁由 HRV 反推呼吸频率）' },
-        { label: '呼吸频率均值', value: signalReport.hasRespiratoryChannel ? `${fmt(signalReport.meanRrValid)} 次/分` : '—' },
+        {
+          label: '独立呼吸通道',
+          value: signalReport.hasRespiratoryChannel
+            ? `已接入（覆盖率 ${signalReport.rrCoveragePct}%）`
+            : '未接入（严禁由 HRV 反推呼吸频率）',
+        },
+        {
+          label: '呼吸频率均值',
+          value: signalReport.hasRespiratoryChannel
+            ? `${fmt(signalReport.meanRrValid)} 次/分`
+            : '—',
+        },
         { label: '个人呼吸基线', value: u.baselineRR != null ? `${u.baselineRR} 次/分` : '未建立' },
         { label: '与心率同向共现', value: j.conditions[2].why },
       ],
@@ -395,9 +477,15 @@ export function buildTripReport(
       title: '自主神经与内分泌',
       grade: j.directions.some((d) => d.startsWith('睡眠不足')) ? '关注' : '正常',
       rows: [
-        { label: 'PRV (RMSSD) 均值', value: `${fmt(signalReport.meanRmssdValid, 0)} ms（个人基线 ${u.baselineRMSSD} ms）` },
+        {
+          label: 'PRV (RMSSD) 均值',
+          value: `${fmt(signalReport.meanRmssdValid, 0)} ms（个人基线 ${u.baselineRMSSD} ms）`,
+        },
         { label: '较基线偏离', value: pct(signalReport.meanRmssdValid, u.baselineRMSSD) },
-        { label: '睡眠时长', value: hasWatch ? `${u.watchData!.avgSleepHours} 小时（穿戴来源）` : '未接入夜间数据' },
+        {
+          label: '睡眠时长',
+          value: hasWatch ? `${u.watchData!.avgSleepHours} 小时（穿戴来源）` : '未接入夜间数据',
+        },
         { label: '夜间最低血氧', value: hasWatch ? `${u.watchData!.minSpo2Pct}%` : '—' },
       ],
       notes: ['车端仅覆盖行车时段，不含夜间睡眠；PRV 只作个人纵向比较，不做情绪与压力判定。'],
@@ -410,7 +498,10 @@ export function buildTripReport(
       rows: [
         { label: '报告级档位', value: j.undecidable ? '无法判定（三条条件均不可判定）' : j.grade },
         { label: '命中方向', value: j.directions.length ? j.directions.join('、') : '无' },
-        { label: '需就医条件', value: `命中 ${j.conditions.filter((c) => c.state === 'hit').length} 条 · 无法判定 ${j.conditions.filter((c) => c.state === 'na').length} 条（明细见下表）` },
+        {
+          label: '需就医条件',
+          value: `命中 ${j.conditions.filter((c) => c.state === 'hit').length} 条 · 无法判定 ${j.conditions.filter((c) => c.state === 'na').length} 条（明细见下表）`,
+        },
       ],
       notes: [
         '报告级档位取各模块最高档；三条需就医条件逐条给出状态，数据不足时标「无法判定」而非「未命中」。',
@@ -440,10 +531,14 @@ export function buildTripReport(
 
   const dataBoundary: ReportRow[] = [
     { label: '采集方式', value: `车端非接触 rPPG，${signalReport.totalPoints} 点逐拍记录` },
-    { label: '基线累计天数', value: `${u.baselineDays} 天${baseline.building ? '（建档中，<7 天不强行打分）' : ''}` },
+    {
+      label: '基线累计天数',
+      value: `${u.baselineDays} 天${baseline.building ? '（建档中，<7 天不强行打分）' : ''}`,
+    },
     {
       label: '误差说明',
-      value: '车端为脉搏率变异性，与心电图心率变异不等效，只作个人纵向比较；无静息锚点时以低负荷片段心率替代静息心率',
+      value:
+        '车端为脉搏率变异性，与心电图心率变异不等效，只作个人纵向比较；无静息锚点时以低负荷片段心率替代静息心率',
     },
     {
       label: '数据源参与范围',
@@ -478,23 +573,44 @@ export function buildTripReport(
     },
     {
       rule: '心率持续 > 120 或 < 40 超过 600 秒',
-      result: j.conditions[0].state === 'hit' ? '命中' : j.conditions[0].state === 'na' ? '无法判定' : '未命中',
+      result:
+        j.conditions[0].state === 'hit'
+          ? '命中'
+          : j.conditions[0].state === 'na'
+            ? '无法判定'
+            : '未命中',
       detail: j.conditions[0].why,
     },
     {
       rule: '心率绝对不规则反复出现 ≥ 3 次且持续偏离基线',
-      result: j.conditions[1].state === 'hit' ? '命中' : j.conditions[1].state === 'na' ? '无法判定' : '未命中',
+      result:
+        j.conditions[1].state === 'hit'
+          ? '命中'
+          : j.conditions[1].state === 'na'
+            ? '无法判定'
+            : '未命中',
       detail: j.conditions[1].why,
     },
     {
       rule: '呼吸频率持续高于起始段 10% 且与心率同向共现 ≥ 300 秒',
-      result: j.conditions[2].state === 'hit' ? '命中' : j.conditions[2].state === 'na' ? '无法判定' : '未命中',
+      result:
+        j.conditions[2].state === 'hit'
+          ? '命中'
+          : j.conditions[2].state === 'na'
+            ? '无法判定'
+            : '未命中',
       detail: j.conditions[2].why,
     },
     {
       rule: '睡眠不足（< 6 小时，知情输入 / 穿戴来源）',
-      result: currentTrip.sleepHours == null ? '无法判定' : currentTrip.sleepHours < 6 ? '命中' : '未命中',
-      detail: currentTrip.sleepHours != null ? `睡眠 ${currentTrip.sleepHours} 小时` : '未接入夜间数据',
+      result:
+        currentTrip.sleepHours == null
+          ? '无法判定'
+          : currentTrip.sleepHours < 6
+            ? '命中'
+            : '未命中',
+      detail:
+        currentTrip.sleepHours != null ? `睡眠 ${currentTrip.sleepHours} 小时` : '未接入夜间数据',
     },
     {
       rule: '个人基线建档 ≥ 7 天（纵向对比前提）',
@@ -505,10 +621,28 @@ export function buildTripReport(
 
   const pipeline: ReportPipelineStep[] = [
     { step: 'STEP 1', title: '逐拍数据', detail: `${signalReport.totalPoints} 点，缺失值不插补` },
-    { step: 'STEP 2', title: '信号质控', detail: `冷启动过滤 ${signalReport.coldStartFilterSec}s · 冻结帧 ${signalReport.frozenFrameCount}s · SQI ${Math.round(signalReport.avgSqi * 100)}%` },
-    { step: 'STEP 3', title: '统计量与方向判定', detail: `心率 / PRV / 呼吸统计量，命中 ${j.directions.length} 条方向`, hit: j.directions.length > 0 },
-    { step: 'STEP 4', title: '分级与建议', detail: `取各模块最高档 → ${j.undecidable ? '无法判定' : j.grade}；出三层建议`, hit: j.grade !== '正常' },
-    { step: 'STEP 5', title: '受控大模型措辞', detail: '只把既定结论转成可读文案，不参与数值计算与方向判定' },
+    {
+      step: 'STEP 2',
+      title: '信号质控',
+      detail: `冷启动过滤 ${signalReport.coldStartFilterSec}s · 冻结帧 ${signalReport.frozenFrameCount}s · SQI ${Math.round(signalReport.avgSqi * 100)}%`,
+    },
+    {
+      step: 'STEP 3',
+      title: '统计量与方向判定',
+      detail: `心率 / PRV / 呼吸统计量，命中 ${j.directions.length} 条方向`,
+      hit: j.directions.length > 0,
+    },
+    {
+      step: 'STEP 4',
+      title: '分级与建议',
+      detail: `取各模块最高档 → ${j.undecidable ? '无法判定' : j.grade}；出三层建议`,
+      hit: j.grade !== '正常',
+    },
+    {
+      step: 'STEP 5',
+      title: '受控大模型措辞',
+      detail: '只把既定结论转成可读文案，不参与数值计算与方向判定',
+    },
   ];
 
   const bottomLines = [
@@ -530,7 +664,8 @@ export function buildTripReport(
 
   return {
     reportNo: `HC-${dateCompact}-${u.faceId.replace(/[^A-Z0-9]/gi, '').slice(-4) || '0001'}`,
-    generatedAt: `${scenario.tripDate} ${scenario.tripTimeRange.split('–')[1]?.trim() ?? ''}`.trim(),
+    generatedAt:
+      `${scenario.tripDate} ${scenario.tripTimeRange.split('–')[1]?.trim() ?? ''}`.trim(),
     user: {
       name: u.name,
       faceId: u.faceId,
@@ -560,7 +695,8 @@ export function buildTripReport(
     pipeline,
     rules,
     bottomLines,
-    disclaimer: '本报告全部结论只作风险参考，不作疾病诊断与用药建议；测量结果来自演示数据，不代表任何真实个体。',
+    disclaimer:
+      '本报告全部结论只作风险参考，不作疾病诊断与用药建议；测量结果来自演示数据，不代表任何真实个体。',
     modelLabel: modelTier === '10B_STANDARD' ? '基础 7B 蒸馏版' : '选装 30B 增强版',
   };
 }

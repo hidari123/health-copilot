@@ -55,15 +55,88 @@ interface CardSpec {
 
 /** 概览卡优先级：按此顺序取前 5 个有逐日数据的指标。 */
 const CARD_SPECS: CardSpec[] = [
-  { field: 'rhr', dimKey: 'cardio', label: '静息心率', unit: 'bpm', digits: 0, icon: HeartPulse, color: '#E11D48' },
-  { field: 'sleepMin', dimKey: 'sleep', label: '睡眠时长', unit: '小时', digits: 1, icon: MoonStar, color: '#6366F1', scale: 1 / 60 },
-  { field: 'steps', dimKey: 'activity', label: '日步数', unit: '步', digits: 0, icon: Footprints, color: '#0D9488' },
-  { field: 'spo2Avg', dimKey: 'spo2', label: '平均血氧', unit: '%', digits: 1, icon: Droplets, color: '#0EA5E9' },
-  { field: 'sdnn', dimKey: 'hrv', label: 'SDNN', unit: 'ms', digits: 1, icon: Activity, color: '#8B5CF6' },
-  { field: 'respRate', dimKey: 'respiration', label: '呼吸率', unit: '次/分', digits: 1, icon: Wind, color: '#14B8A6' },
-  { field: 'hrAvg', dimKey: 'cardio', label: '日均心率', unit: 'bpm', digits: 0, icon: HeartPulse, color: '#F43F5E' },
-  { field: 'exerciseMin', dimKey: 'activity', label: '锻炼时长', unit: '分钟', digits: 0, icon: Timer, color: '#F59E0B' },
-  { field: 'spo2Min', dimKey: 'spo2', label: '最低血氧', unit: '%', digits: 1, icon: Droplets, color: '#0284C7' },
+  {
+    field: 'rhr',
+    dimKey: 'cardio',
+    label: '静息心率',
+    unit: 'bpm',
+    digits: 0,
+    icon: HeartPulse,
+    color: '#E11D48',
+  },
+  {
+    field: 'sleepMin',
+    dimKey: 'sleep',
+    label: '睡眠时长',
+    unit: '小时',
+    digits: 1,
+    icon: MoonStar,
+    color: '#6366F1',
+    scale: 1 / 60,
+  },
+  {
+    field: 'steps',
+    dimKey: 'activity',
+    label: '日步数',
+    unit: '步',
+    digits: 0,
+    icon: Footprints,
+    color: '#0D9488',
+  },
+  {
+    field: 'spo2Avg',
+    dimKey: 'spo2',
+    label: '平均血氧',
+    unit: '%',
+    digits: 1,
+    icon: Droplets,
+    color: '#0EA5E9',
+  },
+  {
+    field: 'sdnn',
+    dimKey: 'hrv',
+    label: 'SDNN',
+    unit: 'ms',
+    digits: 1,
+    icon: Activity,
+    color: '#8B5CF6',
+  },
+  {
+    field: 'respRate',
+    dimKey: 'respiration',
+    label: '呼吸率',
+    unit: '次/分',
+    digits: 1,
+    icon: Wind,
+    color: '#14B8A6',
+  },
+  {
+    field: 'hrAvg',
+    dimKey: 'cardio',
+    label: '日均心率',
+    unit: 'bpm',
+    digits: 0,
+    icon: HeartPulse,
+    color: '#F43F5E',
+  },
+  {
+    field: 'exerciseMin',
+    dimKey: 'activity',
+    label: '锻炼时长',
+    unit: '分钟',
+    digits: 0,
+    icon: Timer,
+    color: '#F59E0B',
+  },
+  {
+    field: 'spo2Min',
+    dimKey: 'spo2',
+    label: '最低血氧',
+    unit: '%',
+    digits: 1,
+    icon: Droplets,
+    color: '#0284C7',
+  },
 ];
 
 const COMPLETENESS_ROWS: CompletenessRow[] = [
@@ -145,10 +218,14 @@ export function SubjectOverviewPage({
           <span className="h-2 w-2 rounded-full bg-[#0D9488]" />
           可穿戴数据 · {person.formatLabel} · 非车端实测
         </span>
-        <span className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-[#2B3A55]' : 'border-[#E6E3DC]'}`}>
+        <span
+          className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-[#2B3A55]' : 'border-[#E6E3DC]'}`}
+        >
           周期 {person.period.start} ~ {person.period.end}
         </span>
-        <span className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-[#2B3A55]' : 'border-[#E6E3DC]'}`}>
+        <span
+          className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-[#2B3A55]' : 'border-[#E6E3DC]'}`}
+        >
           可判定 {score.countedDims}/{score.dimCount} 维度 · 覆盖 {score.coveragePct}%
         </span>
       </div>
@@ -161,7 +238,9 @@ export function SubjectOverviewPage({
               <h2 className="text-2xl font-bold leading-tight">
                 {greetingOf()}，{person.label}
               </h2>
-              <span className={`rounded-pill border px-2 py-0.5 text-tag font-semibold ${grade.chip}`}>
+              <span
+                className={`rounded-pill border px-2 py-0.5 text-tag font-semibold ${grade.chip}`}
+              >
                 {grade.label}
               </span>
               <span className={`text-tag ${subText}`}>
@@ -293,7 +372,9 @@ export function SubjectOverviewPage({
             <h3 className="text-body font-bold">今日贴士</h3>
           </div>
           <p className="mt-1.5 text-body font-semibold">{person.copy.advice[0].title}</p>
-          <p className={`mt-0.5 text-note leading-relaxed ${subText}`}>{person.copy.advice[0].text}</p>
+          <p className={`mt-0.5 text-note leading-relaxed ${subText}`}>
+            {person.copy.advice[0].text}
+          </p>
           <p className={`mt-1 text-tag ${subText}`}>依据：{person.copy.advice[0].basis}</p>
         </section>
       )}
@@ -359,7 +440,10 @@ export function SubjectOverviewPage({
             <p className={`text-tag ${subText}`}>
               维度权重：
               {Object.entries(DIM_WEIGHTS)
-                .map(([k, w]) => `${person.dims.find((d) => d.key === k)?.title ?? k} ${Math.round(w * 100)}%`)
+                .map(
+                  ([k, w]) =>
+                    `${person.dims.find((d) => d.key === k)?.title ?? k} ${Math.round(w * 100)}%`,
+                )
                 .join(' · ')}
             </p>
           </div>

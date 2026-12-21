@@ -100,13 +100,13 @@ export function CoachHeroCard({
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-tag font-semibold ${level.tag}`}>
+            <span
+              className={`inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-tag font-semibold ${level.tag}`}
+            >
               <LevelIcon className="h-3.5 w-3.5" />
               {level.label}
             </span>
-            <span className="text-tag text-ink-muted">
-              今日结论 · 行程后推送
-            </span>
+            <span className="text-tag text-ink-muted">今日结论 · 行程后推送</span>
           </div>
 
           {/* 一句话结论：结论优先，不是数字 */}
@@ -142,9 +142,7 @@ export function CoachHeroCard({
           type="button"
           onClick={() => onExecuteAction(verdict.primaryAction)}
           className={`inline-flex h-12 items-center justify-center gap-2 rounded-btn px-5 text-body font-semibold text-white transition ${
-            primaryDone
-              ? 'bg-emerald-600 hover:bg-emerald-700'
-              : 'bg-[#073A78] hover:bg-[#0E4F9E]'
+            primaryDone ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-[#073A78] hover:bg-[#0E4F9E]'
           } ${isMobile ? 'w-full' : ''}`}
         >
           {primaryDone ? '已执行 · ' : ''}

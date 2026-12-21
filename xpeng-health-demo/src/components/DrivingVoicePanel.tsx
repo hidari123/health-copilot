@@ -52,7 +52,7 @@ export function DrivingVoicePanel({ verdict, theme }: DrivingVoicePanelProps) {
       (message) => {
         setListening(false);
         setError(message);
-      }
+      },
     );
 
     if (!handle) {
@@ -70,11 +70,10 @@ export function DrivingVoicePanel({ verdict, theme }: DrivingVoicePanelProps) {
   return (
     <div className="space-y-4">
       <div className={`rounded-card border p-5 ${surface}`}>
-        <h2 className="text-title font-bold text-[#073A78] dark:text-white">
-          行车中 · 语音问答
-        </h2>
+        <h2 className="text-title font-bold text-[#073A78] dark:text-white">行车中 · 语音问答</h2>
         <p className="mt-2 text-note leading-relaxed text-ink-soft">
-          行驶中不提供文本输入与长内容浏览，可直接语音询问，例如「我今天状态怎么样」。回答控制在 25 字内，只给结论。
+          行驶中不提供文本输入与长内容浏览，可直接语音询问，例如「我今天状态怎么样」。回答控制在 25
+          字内，只给结论。
         </p>
 
         <button

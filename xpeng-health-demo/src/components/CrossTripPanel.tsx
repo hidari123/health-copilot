@@ -184,7 +184,11 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
       .sort((a, b) => a - b);
     const pct =
       hrSamples.length >= 3
-        ? Math.round((hrSamples.filter((v) => v < (selected.j.hrMean as number)).length / (hrSamples.length - 1)) * 100)
+        ? Math.round(
+            (hrSamples.filter((v) => v < (selected.j.hrMean as number)).length /
+              (hrSamples.length - 1)) *
+              100,
+          )
         : null;
 
     return { lo, hi, pos, bandLeft, bandWidth, pct, sampleCount: hrSamples.length };
@@ -274,7 +278,9 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
       {judged.length < 2 && (
         <div
           className={`mb-3 rounded-xl border border-dashed p-3 text-xs ${
-            isDark ? 'border-slate-700 bg-slate-900/30 text-ink-muted' : 'border-slate-300 bg-slate-50/60 text-ink-soft'
+            isDark
+              ? 'border-slate-700 bg-slate-900/30 text-ink-muted'
+              : 'border-slate-300 bg-slate-50/60 text-ink-soft'
           }`}
         >
           当前档案仅 1 段行程，跨行程比较需 ≥2 段；本页暂只展示本次行程。
@@ -284,7 +290,8 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
       <EChartsBox option={chart} className={isMobile ? 'h-52 w-full' : 'h-60 w-full'} />
 
       <p className="mt-1 text-[11px] text-ink-muted">
-        虚线为行程分隔，底色交替区分各段行程；采样粒度 2 分钟。历史行程为演示样本（合成数据，非实测），呼吸频率为人群分布合成值。
+        虚线为行程分隔，底色交替区分各段行程；采样粒度 2
+        分钟。历史行程为演示样本（合成数据，非实测），呼吸频率为人群分布合成值。
       </p>
 
       {/* 各次行程对比表 */}
@@ -347,7 +354,9 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                         无法判定
                       </span>
                     ) : (
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${gradeClass(j.grade)}`}>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${gradeClass(j.grade)}`}
+                      >
                         {j.grade}
                       </span>
                     )}
@@ -399,8 +408,8 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                 <span>{scale.hi.toFixed(0)}</span>
               </div>
               <p className="mt-1.5 text-[11px] text-ink-soft dark:text-ink-muted">
-                本段心率均值 {fmt(selected.j.hrMean)} bpm，落在个人基线区间 {scale.lo.toFixed(0)}–{scale.hi.toFixed(0)} bpm{' '}
-                {selected.j.outOfBaseline ? '之外' : '之内'}
+                本段心率均值 {fmt(selected.j.hrMean)} bpm，落在个人基线区间 {scale.lo.toFixed(0)}–
+                {scale.hi.toFixed(0)} bpm {selected.j.outOfBaseline ? '之外' : '之内'}
                 {scale.pct != null
                   ? `；在本人近 ${scale.sampleCount} 段行程样本中的分位为 P${scale.pct}`
                   : `；本人行程样本仅 ${scale.sampleCount} 段（需 ≥3 段），不给分位`}
@@ -414,7 +423,10 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
           {/* 需就医条件逐条状态 */}
           <div className="mt-2.5 space-y-1">
             {selected.j.conditions.map((c) => (
-              <div key={c.name} className="flex flex-wrap items-baseline justify-between gap-2 text-[11px]">
+              <div
+                key={c.name}
+                className="flex flex-wrap items-baseline justify-between gap-2 text-[11px]"
+              >
                 <span className="text-ink-soft dark:text-ink-muted">{c.name}</span>
                 <span
                   className={`font-semibold ${
@@ -464,22 +476,31 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
           <p className="text-xs text-ink-muted">本周期暂无行程数据。</p>
         ) : (
           <>
-            <div className={`grid gap-2 ${isMobile ? 'grid-cols-2' : 'grid-cols-3 lg:grid-cols-6'}`}>
+            <div
+              className={`grid gap-2 ${isMobile ? 'grid-cols-2' : 'grid-cols-3 lg:grid-cols-6'}`}
+            >
               {[
                 { v: String(summary.count), l: '行程段数' },
                 { v: String(summary.totalMin), l: '累计分钟' },
                 { v: fmt(summary.hrAvg), l: '心率跨行程均值' },
-                { v: summary.rmssdAvg == null ? '—' : fmt(summary.rmssdAvg, 0), l: 'PRV 跨行程均值' },
+                {
+                  v: summary.rmssdAvg == null ? '—' : fmt(summary.rmssdAvg, 0),
+                  l: 'PRV 跨行程均值',
+                },
                 { v: String(summary.careTrips), l: '需就医行程' },
                 { v: String(summary.outOfBase), l: '心率越出基线区间' },
               ].map((it) => (
                 <div
                   key={it.l}
                   className={`rounded-xl border px-3 py-2 ${
-                    isDark ? 'border-slate-700/80 bg-slate-900/40' : 'border-slate-200/80 bg-slate-50/70'
+                    isDark
+                      ? 'border-slate-700/80 bg-slate-900/40'
+                      : 'border-slate-200/80 bg-slate-50/70'
                   }`}
                 >
-                  <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">{it.v}</div>
+                  <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+                    {it.v}
+                  </div>
                   <div className="text-[10px] text-ink-muted">{it.l}</div>
                 </div>
               ))}
@@ -502,10 +523,14 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
             <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
               <div
                 className={`rounded-xl border p-3 text-[11px] ${
-                  isDark ? 'border-slate-700/80 bg-slate-900/40' : 'border-slate-200/80 bg-slate-50/70'
+                  isDark
+                    ? 'border-slate-700/80 bg-slate-900/40'
+                    : 'border-slate-200/80 bg-slate-50/70'
                 }`}
               >
-                <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">命中方向频次</div>
+                <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">
+                  命中方向频次
+                </div>
                 {Object.keys(summary.dirCount).length ? (
                   <ul className="space-y-0.5 text-ink-soft dark:text-ink-muted">
                     {Object.entries(summary.dirCount).map(([k, v]) => (
@@ -521,10 +546,14 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
 
               <div
                 className={`rounded-xl border p-3 text-[11px] ${
-                  isDark ? 'border-slate-700/80 bg-slate-900/40' : 'border-slate-200/80 bg-slate-50/70'
+                  isDark
+                    ? 'border-slate-700/80 bg-slate-900/40'
+                    : 'border-slate-200/80 bg-slate-50/70'
                 }`}
               >
-                <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">需就医条件命中频次</div>
+                <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">
+                  需就医条件命中频次
+                </div>
                 {Object.keys(summary.condCount).length ? (
                   <ul className="space-y-0.5 text-ink-soft dark:text-ink-muted">
                     {Object.entries(summary.condCount).map(([k, v]) => (
@@ -540,7 +569,10 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                 )}
                 {Object.keys(summary.naCount).length > 0 && (
                   <p className="mt-1 text-ink-muted">
-                    无法判定：{Object.entries(summary.naCount).map(([k, v]) => `${k}（${v} 段）`).join('；')}
+                    无法判定：
+                    {Object.entries(summary.naCount)
+                      .map(([k, v]) => `${k}（${v} 段）`)
+                      .join('；')}
                   </p>
                 )}
               </div>
@@ -552,11 +584,14 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
       {/* 口径边界 */}
       <div
         className={`mt-3 rounded-xl border p-3 text-[11px] leading-relaxed ${
-          isDark ? 'border-slate-700/80 bg-slate-900/40 text-ink-muted' : 'border-slate-200/80 bg-slate-50/70 text-ink-soft'
+          isDark
+            ? 'border-slate-700/80 bg-slate-900/40 text-ink-muted'
+            : 'border-slate-200/80 bg-slate-50/70 text-ink-soft'
         }`}
       >
         <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">跨行程口径与边界</div>
-        跨行程比较只在同一指标、同一测量口径下成立；逐拍数据来自不同通道或不同标定方式时，绝对值不可直接相减。HRV 为短窗指标，跨行程不可拼接求均值，本汇总只做逐行程判定后的频次与分布统计。需就医条件按行程分别判定后再累计次数，档位取各段行程的最高档。呼吸与心率同向共现条件命中时，仅在已知呼吸系统慢病史下升为需就医，否则按关注级处理；条件命中状态如实展示。结论只作风险参考，不作疾病诊断与用药建议。
+        跨行程比较只在同一指标、同一测量口径下成立；逐拍数据来自不同通道或不同标定方式时，绝对值不可直接相减。HRV
+        为短窗指标，跨行程不可拼接求均值，本汇总只做逐行程判定后的频次与分布统计。需就医条件按行程分别判定后再累计次数，档位取各段行程的最高档。呼吸与心率同向共现条件命中时，仅在已知呼吸系统慢病史下升为需就医，否则按关注级处理；条件命中状态如实展示。结论只作风险参考，不作疾病诊断与用药建议。
       </div>
     </section>
   );

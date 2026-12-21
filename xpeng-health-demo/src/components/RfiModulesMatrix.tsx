@@ -64,7 +64,8 @@ export function RfiModulesMatrix({
             </h3>
           </div>
           <p className="text-[11px] text-ink-soft dark:text-ink-muted">
-            完整回应 RFI 表格 E21–E44 全部 11 类健康模块：明确区分「车端视觉直接支持」与「需穿戴 / 体检报告解锁」的物理与临床边界
+            完整回应 RFI 表格 E21–E44 全部 11 类健康模块：明确区分「车端视觉直接支持」与「需穿戴 /
+            体检报告解锁」的物理与临床边界
           </p>
         </div>
 
@@ -78,7 +79,11 @@ export function RfiModulesMatrix({
           }`}
         >
           <span>{expanded ? '收起矩阵' : '展开 11 大模块矩阵'}</span>
-          {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          {expanded ? (
+            <ChevronUp className="h-3.5 w-3.5" />
+          ) : (
+            <ChevronDown className="h-3.5 w-3.5" />
+          )}
         </button>
       </div>
 
@@ -108,7 +113,9 @@ export function RfiModulesMatrix({
           </div>
 
           {/* 11 模块卡片网格 */}
-          <div className={`grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-3'}`}>
+          <div
+            className={`grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-3'}`}
+          >
             {visibleModules.map((mod) => {
               const activeNow = isModuleActiveNow(mod.tier);
               const badgeColor =
@@ -141,7 +148,9 @@ export function RfiModulesMatrix({
                         </span>
                         <span>{mod.name}</span>
                       </div>
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${badgeColor}`}>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${badgeColor}`}
+                      >
                         {mod.tierLabel}
                       </span>
                     </div>
@@ -158,7 +167,9 @@ export function RfiModulesMatrix({
 
                   <div className="mt-2.5 space-y-1 border-t border-slate-200/60 pt-2 dark:border-[#24324B]">
                     <div className="flex items-center justify-between text-[10px]">
-                      <span className="text-ink-muted">依赖：{mod.requiredSources.join(' / ')}</span>
+                      <span className="text-ink-muted">
+                        依赖：{mod.requiredSources.join(' / ')}
+                      </span>
                       {activeNow ? (
                         <span className="inline-flex items-center gap-0.5 font-semibold text-emerald-600 dark:text-emerald-400">
                           <CheckCircle2 className="h-3 w-3" />

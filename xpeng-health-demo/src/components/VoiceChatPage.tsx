@@ -105,7 +105,7 @@ export function VoiceChatPage({
 
   const liveMemory = useMemo(
     () => extractSessionMemory(messages, '', hasMedicalHistory),
-    [messages, hasMedicalHistory]
+    [messages, hasMedicalHistory],
   );
 
   const memorySlots = useMemo(
@@ -113,7 +113,9 @@ export function VoiceChatPage({
       {
         label: '作息与睡眠',
         filled: liveMemory.mentionedLateSleep || !!liveMemory.extractedSleepHours,
-        value: liveMemory.extractedSleepHours ?? (liveMemory.mentionedLateSleep ? '熬夜/晚睡' : '待采集'),
+        value:
+          liveMemory.extractedSleepHours ??
+          (liveMemory.mentionedLateSleep ? '熬夜/晚睡' : '待采集'),
       },
       {
         label: '咖啡与饮食',
@@ -132,7 +134,8 @@ export function VoiceChatPage({
       {
         label: '血压与用药',
         filled: liveMemory.mentionedHomeBp || !!liveMemory.extractedBpReading,
-        value: liveMemory.extractedBpReading ?? (liveMemory.mentionedHomeBp ? '已有记录' : '待采集'),
+        value:
+          liveMemory.extractedBpReading ?? (liveMemory.mentionedHomeBp ? '已有记录' : '待采集'),
       },
       {
         label: '主观不适症状',
@@ -140,7 +143,7 @@ export function VoiceChatPage({
         value: liveMemory.mentionedSymptoms ? '已记录线索' : '待采集',
       },
     ],
-    [liveMemory]
+    [liveMemory],
   );
 
   const filledSlotCount = memorySlots.filter((s) => s.filled).length;
@@ -188,8 +191,8 @@ export function VoiceChatPage({
 
     const SpeechRecCtor =
       typeof window !== 'undefined'
-        ? ((window as unknown as Record<string, unknown>).SpeechRecognition ||
-            (window as unknown as Record<string, unknown>).webkitSpeechRecognition)
+        ? (window as unknown as Record<string, unknown>).SpeechRecognition ||
+          (window as unknown as Record<string, unknown>).webkitSpeechRecognition
         : null;
 
     if (typeof SpeechRecCtor === 'function') {
@@ -241,7 +244,12 @@ export function VoiceChatPage({
   const handleRunToolAction = (msgId: string, actionId: AgentToolActionId, payload?: string) => {
     const key = `${msgId}_${actionId}`;
     setExecutedActionKeys((prev) => (prev.includes(key) ? prev : [...prev, key]));
-    if (actionId === 'copy_visit_summary' && payload && typeof navigator !== 'undefined' && navigator.clipboard) {
+    if (
+      actionId === 'copy_visit_summary' &&
+      payload &&
+      typeof navigator !== 'undefined' &&
+      navigator.clipboard
+    ) {
       navigator.clipboard.writeText(payload).catch(() => {});
     }
     onExecuteAgentTool(actionId, payload);
@@ -249,14 +257,16 @@ export function VoiceChatPage({
 
   const toggleAuditExpanded = (id: string) => {
     setExpandedAuditIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
 
   return (
     <div className={`grid gap-4 ${isMobile ? 'grid-cols-1' : 'grid-cols-12'}`}>
       {/* 左侧精简栏：一行状态 + Agent 5 槽位记忆画像板 + 6 类演示案例 */}
-      <div className={`space-y-3 rounded-2xl border p-4 ${cardSurface} ${isMobile ? '' : 'col-span-4'}`}>
+      <div
+        className={`space-y-3 rounded-2xl border p-4 ${cardSurface} ${isMobile ? '' : 'col-span-4'}`}
+      >
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-[#073A78] dark:text-white">
             Agent 记忆板与演示案例
@@ -301,9 +311,7 @@ export function VoiceChatPage({
         {/* Agent 实时多轮问诊记忆画像板 */}
         <div
           className={`rounded-xl border p-2.5 text-xs ${
-            isDark
-              ? 'border-[#0D9488]/35 bg-[#0E1525]/70'
-              : 'border-[#0D9488]/25 bg-[#F4FBF9]'
+            isDark ? 'border-[#0D9488]/35 bg-[#0E1525]/70' : 'border-[#0D9488]/25 bg-[#F4FBF9]'
           }`}
         >
           <div className="mb-1.5 flex items-center justify-between">
@@ -327,9 +335,7 @@ export function VoiceChatPage({
                 <span className="text-ink-soft dark:text-ink-muted">{slot.label}</span>
                 <span
                   className={`rounded px-1.5 py-0.5 font-medium ${
-                    slot.filled
-                      ? 'bg-[#0D9488]/15 font-semibold text-[#0D9488]'
-                      : 'text-ink-muted'
+                    slot.filled ? 'bg-[#0D9488]/15 font-semibold text-[#0D9488]' : 'text-ink-muted'
                   }`}
                 >
                   {slot.value}
@@ -424,7 +430,10 @@ export function VoiceChatPage({
                 (msg.citations && msg.citations.length > 0));
 
             return (
-              <div key={msg.id} className={`flex gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}>
+              <div
+                key={msg.id}
+                className={`flex gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
+              >
                 {!isUser && (
                   <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#073A78] text-white">
                     <Bot className="h-3.5 w-3.5" />
@@ -638,7 +647,9 @@ export function VoiceChatPage({
                               </div>
                               {msg.agentSteps.map((step, idx) => (
                                 <div key={idx} className="flex items-start gap-1.5 leading-snug">
-                                  <span className="font-mono font-bold text-[#0D9488]">{idx + 1}.</span>
+                                  <span className="font-mono font-bold text-[#0D9488]">
+                                    {idx + 1}.
+                                  </span>
                                   <span>{step}</span>
                                 </div>
                               ))}
@@ -655,7 +666,9 @@ export function VoiceChatPage({
                             >
                               <div className="flex items-center gap-1.5">
                                 <Database className="h-3 w-3 shrink-0 text-[#073A78] dark:text-sky-400" />
-                                <strong className="text-[#073A78] dark:text-sky-300">来源记录：</strong>
+                                <strong className="text-[#073A78] dark:text-sky-300">
+                                  来源记录：
+                                </strong>
                                 <span>{msg.provenance.sourceRecord}</span>
                               </div>
                               <div className="flex items-center gap-1.5">
@@ -689,7 +702,9 @@ export function VoiceChatPage({
 
                           <div className="flex flex-wrap items-center gap-2 text-ink-muted">
                             {msg.modelLabel && <span>{msg.modelLabel}</span>}
-                            {msg.latencyMs && <span className="font-mono">TTFT {msg.latencyMs}ms</span>}
+                            {msg.latencyMs && (
+                              <span className="font-mono">TTFT {msg.latencyMs}ms</span>
+                            )}
                             {msg.f2Score && (
                               <span className="text-emerald-600 dark:text-emerald-400">
                                 F2 事实 {msg.f2Score.factuality}% / 忠实 {msg.f2Score.faithfulness}%

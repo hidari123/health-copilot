@@ -108,7 +108,7 @@ export function speak(text: string, options: SpeakOptions = {}): boolean {
 export function buildVerdictSpeech(
   headline: string,
   evidence: { label: string; value: string }[],
-  driving: boolean
+  driving: boolean,
 ): string {
   if (driving) return headline;
   if (evidence.length === 0) return headline;
@@ -146,7 +146,7 @@ export function isRecognitionSupported(): boolean {
 
 export function startListening(
   onResult: (text: string) => void,
-  onError?: (message: string) => void
+  onError?: (message: string) => void,
 ): { stop: () => void } | null {
   const Ctor = getRecognitionCtor();
   if (!Ctor) return null;

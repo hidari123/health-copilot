@@ -36,7 +36,7 @@
 
 @layer base {
   html {
-    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
     /* rem 基准随字号档位缩放，Tailwind 的 rem 字号与间距一并放大 */
     font-size: calc(16px * var(--fs));
     background-color: var(--cockpit-canvas);

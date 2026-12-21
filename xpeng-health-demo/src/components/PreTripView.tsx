@@ -20,7 +20,9 @@ export function PreTripView({ scenario, theme, cabinTempC }: PreTripViewProps) {
 
   return (
     <div className="space-y-4">
-      <div className={`flex flex-wrap items-center justify-between gap-2 rounded-card border p-3.5 ${surface}`}>
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2 rounded-card border p-3.5 ${surface}`}
+      >
         <span className="inline-flex items-center gap-2 rounded-pill bg-[#073A78]/10 px-3 py-1 text-tag font-semibold text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300">
           上车前 · 不主动打扰
         </span>

@@ -14,7 +14,7 @@ function round2(val: number): number {
 function detectFrozenSegments(
   points: SignalPoint[],
   channel: 'hr' | 'meanNN' | 'rmssd',
-  minRunLength = 2
+  minRunLength = 2,
 ): FrozenSegment[] {
   const segments: FrozenSegment[] = [];
   let runStart = -1;
@@ -58,7 +58,10 @@ function detectFrozenSegments(
  * 通过皮尔逊互相关计算心率通道 hr(t) 与 MeanNN 推算瞬时心率 60000/meanNN(t) 之间的滑窗滞后相位差。
  * 正值 lag 表示 hr(t) 相对 60000/meanNN(t - lag) 延迟（或 meanNN 相对 hr 滞后），返回最佳对齐绝对秒数与相关系数。
  */
-function estimatePhaseLag(points: SignalPoint[], maxLagSec = 40): { lagSec: number | null; corr: number | null } {
+function estimatePhaseLag(
+  points: SignalPoint[],
+  maxLagSec = 40,
+): { lagSec: number | null; corr: number | null } {
   // 仅在 1Hz 采样且包含 MeanNN 与 HR 的数据上计算相位差
   const validPairs = points.filter((p) => p.hr !== null && p.meanNN !== null && p.meanNN > 0);
   if (validPairs.length < 40) {
@@ -238,7 +241,9 @@ export function processSignals(rawSignals: SignalPoint[]): ProcessedSignalResult
 
   // 4. 统计有效率与基础统计量
   const validHrValues = processedPoints.map((p) => p.hr).filter((v): v is number => v !== null);
-  const validRmssdValues = processedPoints.map((p) => p.rmssd).filter((v): v is number => v !== null);
+  const validRmssdValues = processedPoints
+    .map((p) => p.rmssd)
+    .filter((v): v is number => v !== null);
   const validSdnnValues = processedPoints.map((p) => p.sdnn).filter((v): v is number => v !== null);
   const validRrValues = processedPoints.map((p) => p.rr).filter((v): v is number => v !== null);
 
@@ -256,7 +261,9 @@ export function processSignals(rawSignals: SignalPoint[]): ProcessedSignalResult
   const minHrValid = validHrCount > 0 ? round2(Math.min(...validHrValues)) : null;
   const maxHrValid = validHrCount > 0 ? round2(Math.max(...validHrValues)) : null;
   const meanRmssdValid =
-    validRmssdCount > 0 ? round2(validRmssdValues.reduce((a, b) => a + b, 0) / validRmssdCount) : null;
+    validRmssdCount > 0
+      ? round2(validRmssdValues.reduce((a, b) => a + b, 0) / validRmssdCount)
+      : null;
   const meanSdnnValid =
     validSdnnValues.length > 0
       ? round2(validSdnnValues.reduce((a, b) => a + b, 0) / validSdnnValues.length)
@@ -268,7 +275,8 @@ export function processSignals(rawSignals: SignalPoint[]): ProcessedSignalResult
   const frozenFramePct = round1((frozenFrameCount / totalPoints) * 100);
 
   const { lagSec: phaseLagSec, corr: phaseLagCorrelation } = estimatePhaseLag(processedPoints);
-  const rmssdExceedsEcgNorm = meanRmssdValid !== null && meanRmssdValid > ECG_5MIN_RMSSD_UPPER_NORM_MS;
+  const rmssdExceedsEcgNorm =
+    meanRmssdValid !== null && meanRmssdValid > ECG_5MIN_RMSSD_UPPER_NORM_MS;
 
   const sqiSum = processedPoints.reduce((acc, p) => acc + (p.sqi ?? 0), 0);
   const avgSqi = round2(sqiSum / totalPoints);
@@ -277,33 +285,37 @@ export function processSignals(rawSignals: SignalPoint[]): ProcessedSignalResult
   const diagnostics: string[] = [];
   if (coldStartEmptyEndSec >= 0) {
     diagnostics.push(
-      `检出 0–${coldStartEmptyEndSec}s 冷启动空值区，已静默剔除 0–${COLD_START_DEFAULT_SEC}s 冷启动/爬坡段不参与异常判定`
+      `检出 0–${coldStartEmptyEndSec}s 冷启动空值区，已静默剔除 0–${COLD_START_DEFAULT_SEC}s 冷启动/爬坡段不参与异常判定`,
     );
   } else {
-    diagnostics.push(`已静默过滤前 ${COLD_START_DEFAULT_SEC}s 冷启动段，稳态心率覆盖率 ${hrCoveragePct}%`);
+    diagnostics.push(
+      `已静默过滤前 ${COLD_START_DEFAULT_SEC}s 冷启动段，稳态心率覆盖率 ${hrCoveragePct}%`,
+    );
   }
 
   if (hrFrozenSegments.length > 0) {
     const longest = [...hrFrozenSegments].sort((a, b) => b.durationSec - a.durationSec)[0];
     diagnostics.push(
-      `心率通道检出 ${hrFrozenSegments.length} 处局部冻结帧（最长 ${longest.startSec}–${longest.endSec}s，持续 ${longest.durationSec}s，冻结值 ${longest.value} bpm）`
+      `心率通道检出 ${hrFrozenSegments.length} 处局部冻结帧（最长 ${longest.startSec}–${longest.endSec}s，持续 ${longest.durationSec}s，冻结值 ${longest.value} bpm）`,
     );
   }
 
   if (phaseLagSec !== null && phaseLagSec >= 5) {
     diagnostics.push(
-      `HR 通道与 MeanNN 推算心率存在约 ${phaseLagSec}s 滑窗相位差（互相关 r=${phaseLagCorrelation}），多通道融合前需窗口对齐`
+      `HR 通道与 MeanNN 推算心率存在约 ${phaseLagSec}s 滑窗相位差（互相关 r=${phaseLagCorrelation}），多通道融合前需窗口对齐`,
     );
   }
 
   if (rmssdExceedsEcgNorm && meanRmssdValid !== null) {
     diagnostics.push(
-      `短窗 PRV 均值 RMSSD=${meanRmssdValid} ms 高于 5 分钟 ECG 成人常模上限 (75 ms)，不宜直接对标 5 分钟 ECG 常模，仅作个人纵向对比`
+      `短窗 PRV 均值 RMSSD=${meanRmssdValid} ms 高于 5 分钟 ECG 成人常模上限 (75 ms)，不宜直接对标 5 分钟 ECG 常模，仅作个人纵向对比`,
     );
   }
 
   if (!hasRespiratoryChannel) {
-    diagnostics.push('当前样本未接入独立呼吸通道（严禁由 HRV/PRV 反推呼吸率），呼吸模块自动降级提示');
+    diagnostics.push(
+      '当前样本未接入独立呼吸通道（严禁由 HRV/PRV 反推呼吸率），呼吸模块自动降级提示',
+    );
   }
 
   return {

@@ -119,7 +119,7 @@ const ATTENTION_ORDER: HealthModuleCard['id'][] = [
 
 export function buildCoachVerdict(
   score: DualTrackScoreBreakdown,
-  modules: HealthModuleCard[]
+  modules: HealthModuleCard[],
 ): CoachVerdict {
   const cardio = modules.find((m) => m.id === 'cardio');
   const autonomic = modules.find((m) => m.id === 'autonomic');
@@ -128,7 +128,9 @@ export function buildCoachVerdict(
   if (cardio?.unlocked) evidence.push({ label: '心率', value: cardio.primaryMetric });
   if (autonomic?.unlocked) evidence.push({ label: 'PRV', value: autonomic.primaryMetric });
 
-  const attention: CoachAttentionItem[] = ATTENTION_ORDER.map((id) => modules.find((m) => m.id === id))
+  const attention: CoachAttentionItem[] = ATTENTION_ORDER.map((id) =>
+    modules.find((m) => m.id === id),
+  )
     .filter((m): m is HealthModuleCard => !!m && m.unlocked && m.status === 'attention')
     .slice(0, 2)
     .map((m) => ({

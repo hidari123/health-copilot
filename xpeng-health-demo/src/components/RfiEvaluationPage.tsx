@@ -63,7 +63,7 @@ export function RfiEvaluationPage({
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
   const [moduleView, setModuleView] = useState<'vision_only' | 'vision_plus_wearable'>(
-    'vision_plus_wearable'
+    'vision_plus_wearable',
   );
   const [copiedSummary, setCopiedSummary] = useState(false);
 
@@ -136,7 +136,7 @@ export function RfiEvaluationPage({
       `B46 同人四组合一致性实测：`,
       ...fourComboRows.map(
         (r) =>
-          `- ${r.label}：骨架分 ${r.result.baseSkeletonScore ?? '建档期'} | 修正 ${r.result.effectiveWatchDelta >= 0 ? '+' : ''}${r.result.effectiveWatchDelta} | 终评 ${r.result.finalScore ?? '建档期'} | 覆盖 ${r.result.coverageText} | 高风险透传 ${r.result.highRiskBypassAlerts.length} 条`
+          `- ${r.label}：骨架分 ${r.result.baseSkeletonScore ?? '建档期'} | 修正 ${r.result.effectiveWatchDelta >= 0 ? '+' : ''}${r.result.effectiveWatchDelta} | 终评 ${r.result.finalScore ?? '建档期'} | 覆盖 ${r.result.coverageText} | 高风险透传 ${r.result.highRiskBypassAlerts.length} 条`,
       ),
       `B48 实时异常识别：有效覆盖率 ${signalReport.hrCoveragePct}%，冷启动过滤 <=30s，SOC 极端心率 12ms 零大模型延迟预警`,
       `B49 模型部署：100% 端侧本地离线，支持 3B/7B/<=10B (XCCP2.0 INT4) 与国产大模型 OpenAI 兼容网关`,
@@ -179,7 +179,8 @@ export function RfiEvaluationPage({
               逐项对标《XP健康管家方案RFI.xlsx》实测能力看板
             </h2>
             <p className="text-xs text-ink-soft dark:text-ink-muted">
-              面向主机厂技术与产品评审：覆盖多源设备接入（E10–E18）、11 大健康模块边界（E20–E45）、四组合一致性（B46）、多轮问诊（B47）与实时异常识别（B48–B51）
+              面向主机厂技术与产品评审：覆盖多源设备接入（E10–E18）、11
+              大健康模块边界（E20–E45）、四组合一致性（B46）、多轮问诊（B47）与实时异常识别（B48–B51）
             </p>
           </div>
 
@@ -224,7 +225,8 @@ export function RfiEvaluationPage({
               </h3>
             </div>
             <p className="mt-0.5 text-[11px] text-ink-soft dark:text-ink-muted">
-              对同一用户并排运行四种输入组合，验证车端骨架分 S_base 恒定、受控残差 ±10 分平滑及高风险显式透传
+              对同一用户并排运行四种输入组合，验证车端骨架分 S_base 恒定、受控残差 ±10
+              分平滑及高风险显式透传
             </p>
           </div>
 
@@ -268,13 +270,7 @@ export function RfiEvaluationPage({
                 return (
                   <tr
                     key={row.key}
-                    className={
-                      isActive
-                        ? isDark
-                          ? 'bg-[#0D9488]/10'
-                          : 'bg-[#F0FAF8]'
-                        : ''
-                    }
+                    className={isActive ? (isDark ? 'bg-[#0D9488]/10' : 'bg-[#F0FAF8]') : ''}
                   >
                     <td className="px-3 py-2.5 font-semibold text-[#073A78] dark:text-white">
                       {row.label}
@@ -290,7 +286,9 @@ export function RfiEvaluationPage({
                         : `${row.result.effectiveWatchDelta >= 0 ? '+' : ''}${row.result.effectiveWatchDelta.toFixed(1)}`}
                     </td>
                     <td className="px-3 py-2.5 font-mono text-sm font-bold text-[#073A78] dark:text-sky-300">
-                      {row.result.finalScore !== null ? `${row.result.finalScore} 分` : '建档 1/7 天'}
+                      {row.result.finalScore !== null
+                        ? `${row.result.finalScore} 分`
+                        : '建档 1/7 天'}
                     </td>
                     <td className="px-3 py-2.5 text-[11px]">{row.result.coverageText}</td>
                     <td className="px-3 py-2.5 text-[11px]">
@@ -393,9 +391,7 @@ export function RfiEvaluationPage({
             <div
               key={m.id}
               className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
-                isDark
-                  ? 'border-[#24324B] bg-[#0E1525]/60'
-                  : 'border-[#E6E3DC] bg-[#FAF9F6]'
+                isDark ? 'border-[#24324B] bg-[#0E1525]/60' : 'border-[#E6E3DC] bg-[#FAF9F6]'
               }`}
             >
               <div className="space-y-1">
@@ -416,9 +412,7 @@ export function RfiEvaluationPage({
                   </span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-                  {moduleView === 'vision_only'
-                    ? m.carVisionCapability
-                    : m.watchFusionCapability}
+                  {moduleView === 'vision_only' ? m.carVisionCapability : m.watchFusionCapability}
                 </p>
               </div>
               <div className="mt-2 flex items-start gap-1 border-t border-slate-200/60 pt-1.5 text-[10px] text-ink-muted dark:border-[#24324B]">
@@ -486,7 +480,8 @@ export function RfiEvaluationPage({
                   <span className="font-mono text-[10px] text-[#0D9488]">12ms 零模型延迟</span>
                 </div>
                 <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-300">
-                  当前实测覆盖率 {signalReport.hrCoveragePct}%，冷启动过滤 ≤30s；极端心率持续异常绕过大模型毫秒级触发预警与座舱联动。
+                  当前实测覆盖率 {signalReport.hrCoveragePct}%，冷启动过滤
+                  ≤30s；极端心率持续异常绕过大模型毫秒级触发预警与座舱联动。
                 </p>
                 <button
                   type="button"
@@ -504,7 +499,10 @@ export function RfiEvaluationPage({
                   B49–B51 模型量化、端侧部署与量产节点
                 </div>
                 <ul className="mt-1.5 space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
-                  <li>• 车端部署口径：基础部署最大 7B（INT4 ~4.8GB）、选装包最大 30B；显存与吞吐为对标仿真值，待实车实测</li>
+                  <li>
+                    • 车端部署口径：基础部署最大 7B（INT4 ~4.8GB）、选装包最大
+                    30B；显存与吞吐为对标仿真值，待实车实测
+                  </li>
                   <li>• 安全闭环：六类医疗安全门控 + F2 逻辑自查 + FACE ID 本地 UFS 隔离</li>
                   <li>• 量产匹配：2027 Q2 实车移植 → 2027 Q4 合规冻结 → 2028-09-30 准时量产</li>
                 </ul>
@@ -513,7 +511,8 @@ export function RfiEvaluationPage({
           </div>
 
           <p className="mt-3 border-t border-slate-200/70 pt-2 text-[10px] text-ink-muted dark:border-[#24324B]">
-            已同步生成可编辑 Excel 评估表《XP健康管家方案RFI_供应商评估初稿.xlsx》供韩老师与商务团队复核
+            已同步生成可编辑 Excel
+            评估表《XP健康管家方案RFI_供应商评估初稿.xlsx》供韩老师与商务团队复核
           </p>
         </section>
       </div>

@@ -135,10 +135,7 @@ export function judgeTrip(trip: TripRecord, baseline: TripBaseline): TripJudgeme
       ? longestRunSec(
           trip.samples,
           (s) =>
-            s.hr != null &&
-            s.rr != null &&
-            s.hr > hrStart * CO_BAND &&
-            s.rr > rrStart * CO_BAND,
+            s.hr != null && s.rr != null && s.hr > hrStart * CO_BAND && s.rr > rrStart * CO_BAND,
         )
       : 0;
 
@@ -205,8 +202,7 @@ export function judgeTrip(trip: TripRecord, baseline: TripBaseline): TripJudgeme
     sdnnMean: mean(sdnnVals),
     rrMean,
     hasRr,
-    outOfBaseline:
-      !baseline.building && hrMean != null && (hrMean < lo || hrMean > hi),
+    outOfBaseline: !baseline.building && hrMean != null && (hrMean < lo || hrMean > hi),
     directions,
     conditions,
     grade,
@@ -270,9 +266,7 @@ function makeSamples(spec: SampleSpec): TripSamplePoint[] {
     const wave = Math.sin(i * 0.9 + spec.seed) * 0.8 + Math.cos(i * 0.37 + spec.seed * 1.7) * 0.5;
     const hr = spec.hr[0] + (spec.hr[1] - spec.hr[0]) * ease + wave;
     const rmssd = spec.rmssd[0] + (spec.rmssd[1] - spec.rmssd[0]) * ease - wave * 0.9;
-    const rr = spec.rr
-      ? spec.rr[0] + (spec.rr[1] - spec.rr[0]) * ease + wave * 0.25
-      : null;
+    const rr = spec.rr ? spec.rr[0] + (spec.rr[1] - spec.rr[0]) * ease + wave * 0.25 : null;
     out.push({
       min: i * STEP_MIN,
       hr: round1(hr),
@@ -295,7 +289,13 @@ const ZHOU_TRIPS: TripRecord[] = [
     eventCount: 0,
     sleepHours: 7.1,
     rrSynthetic: true,
-    samples: makeSamples({ durationMin: 32, hr: [71.2, 73.4], rmssd: [49.4, 47.6], rr: [15.0, 15.5], seed: 1 }),
+    samples: makeSamples({
+      durationMin: 32,
+      hr: [71.2, 73.4],
+      rmssd: [49.4, 47.6],
+      rr: [15.0, 15.5],
+      seed: 1,
+    }),
   },
   {
     id: 'z2',
@@ -307,7 +307,13 @@ const ZHOU_TRIPS: TripRecord[] = [
     eventCount: 1,
     sleepHours: 6.4,
     rrSynthetic: true,
-    samples: makeSamples({ durationMin: 41, hr: [72.0, 78.2], rmssd: [47.0, 42.4], rr: [15.2, 16.4], seed: 2 }),
+    samples: makeSamples({
+      durationMin: 41,
+      hr: [72.0, 78.2],
+      rmssd: [47.0, 42.4],
+      rr: [15.2, 16.4],
+      seed: 2,
+    }),
   },
   {
     id: 'z3',
@@ -319,7 +325,13 @@ const ZHOU_TRIPS: TripRecord[] = [
     eventCount: 0,
     sleepHours: 7.6,
     rrSynthetic: true,
-    samples: makeSamples({ durationMin: 8, hr: [70.8, 71.9], rmssd: [50.2, 49.4], rr: [14.9, 15.2], seed: 3 }),
+    samples: makeSamples({
+      durationMin: 8,
+      hr: [70.8, 71.9],
+      rmssd: [50.2, 49.4],
+      rr: [14.9, 15.2],
+      seed: 3,
+    }),
   },
   {
     id: 'z4',
@@ -331,7 +343,13 @@ const ZHOU_TRIPS: TripRecord[] = [
     eventCount: 1,
     sleepHours: 5.8,
     rrSynthetic: true,
-    samples: makeSamples({ durationMin: 38, hr: [72.8, 79.6], rmssd: [46.2, 40.4], rr: [15.3, 16.9], seed: 4 }),
+    samples: makeSamples({
+      durationMin: 38,
+      hr: [72.8, 79.6],
+      rmssd: [46.2, 40.4],
+      rr: [15.3, 16.9],
+      seed: 4,
+    }),
   },
   {
     id: 'z5',
@@ -343,7 +361,13 @@ const ZHOU_TRIPS: TripRecord[] = [
     eventCount: 0,
     sleepHours: 6.9,
     rrSynthetic: true,
-    samples: makeSamples({ durationMin: 29, hr: [71.6, 73.0], rmssd: [48.6, 47.2], rr: [15.0, 15.4], seed: 5 }),
+    samples: makeSamples({
+      durationMin: 29,
+      hr: [71.6, 73.0],
+      rmssd: [48.6, 47.2],
+      rr: [15.0, 15.4],
+      seed: 5,
+    }),
   },
 ];
 
@@ -358,7 +382,13 @@ const LI_TRIPS: TripRecord[] = [
     eventCount: 0,
     sleepHours: 6.2,
     rrSynthetic: true,
-    samples: makeSamples({ durationMin: 26, hr: [71.0, 74.2], rmssd: [38.6, 36.8], rr: [15.8, 16.4], seed: 6 }),
+    samples: makeSamples({
+      durationMin: 26,
+      hr: [71.0, 74.2],
+      rmssd: [38.6, 36.8],
+      rr: [15.8, 16.4],
+      seed: 6,
+    }),
   },
   {
     id: 'l2',
@@ -370,7 +400,13 @@ const LI_TRIPS: TripRecord[] = [
     eventCount: 1,
     sleepHours: 5.9,
     rrSynthetic: true,
-    samples: makeSamples({ durationMin: 28, hr: [72.4, 77.6], rmssd: [36.4, 33.8], rr: [16.0, 17.0], seed: 7 }),
+    samples: makeSamples({
+      durationMin: 28,
+      hr: [72.4, 77.6],
+      rmssd: [36.4, 33.8],
+      rr: [16.0, 17.0],
+      seed: 7,
+    }),
   },
   {
     id: 'l3',
@@ -382,7 +418,13 @@ const LI_TRIPS: TripRecord[] = [
     eventCount: 3,
     sleepHours: 5.6,
     rrSynthetic: true,
-    samples: makeSamples({ durationMin: 27, hr: [73.5, 84.2], rmssd: [35.0, 30.8], rr: [16.2, 18.4], seed: 8 }),
+    samples: makeSamples({
+      durationMin: 27,
+      hr: [73.5, 84.2],
+      rmssd: [35.0, 30.8],
+      rr: [16.2, 18.4],
+      seed: 8,
+    }),
   },
 ];
 
@@ -397,7 +439,13 @@ const FAMILY_TRIPS: TripRecord[] = [
     eventCount: 0,
     sleepHours: 7.4,
     rrSynthetic: true,
-    samples: makeSamples({ durationMin: 24, hr: [64.2, 65.6], rmssd: [54.6, 53.2], rr: [14.4, 14.8], seed: 9 }),
+    samples: makeSamples({
+      durationMin: 24,
+      hr: [64.2, 65.6],
+      rmssd: [54.6, 53.2],
+      rr: [14.4, 14.8],
+      seed: 9,
+    }),
   },
   {
     id: 'f2',
@@ -409,7 +457,13 @@ const FAMILY_TRIPS: TripRecord[] = [
     eventCount: 0,
     sleepHours: 7.2,
     rrSynthetic: true,
-    samples: makeSamples({ durationMin: 19, hr: [63.8, 65.0], rmssd: [55.0, 53.8], rr: [14.3, 14.7], seed: 10 }),
+    samples: makeSamples({
+      durationMin: 19,
+      hr: [63.8, 65.0],
+      rmssd: [55.0, 53.8],
+      rr: [14.3, 14.7],
+      seed: 10,
+    }),
   },
 ];
 
