@@ -38,14 +38,32 @@ const STATUS_COLOR: Record<HcStatus, string> = {
  * 存在的理由：4 位受试者里只有 1 位能出总分。
  * 先说「你的数据够不够」，比先给一个误导性的低分更有用。
  */
-export function CoverageBar({ covered, total, items, note, actions }: CoverageBarProps) {
-  const pct = total > 0 ? Math.round((covered / total) * 100) : 0;
-  const short = total - covered;
+export function CoverageBar({
+  pct,
+  covered,
+  total,
+  items,
+  note,
+  actions,
+  expanded = true,
+  onToggle,
+}: CoverageBarProps) {
+  const short = covered != null && total != null ? total - covered : 0;
 
   return (
     <div>
       <div className="mb-2 flex items-baseline gap-2">
         <span className="text-[1.0625rem] font-semibold text-ink">数据完整度</span>
+        {onToggle && (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={expanded}
+            className="hc-focus ml-1 text-[0.8125rem] font-medium text-hc-brand hover:underline"
+          >
+            {expanded ? '收起明细' : '看明细'}
+          </button>
+        )}
         <span className="ml-auto font-mono text-[1.375rem] font-semibold text-ink">{pct}%</span>
       </div>
 
@@ -55,7 +73,7 @@ export function CoverageBar({ covered, total, items, note, actions }: CoverageBa
         aria-valuenow={pct}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label={`数据覆盖率 ${pct}%（${covered}/${total}）`}
+        aria-label={`可判定维度权重覆盖率 ${pct}%`}
       >
         <div
           className="h-full rounded-full bg-hc-brand transition-[width] duration-500"
@@ -63,14 +81,16 @@ export function CoverageBar({ covered, total, items, note, actions }: CoverageBa
         />
       </div>
 
-      <div className="mt-1.5 flex items-baseline gap-2 text-[0.8125rem] text-ink-muted">
-        <span className="font-mono">
-          {covered}/{total}
-        </span>
-        <span>{short > 0 ? `缺 ${short} 天` : '本期每天均有记录'}</span>
-      </div>
+      {covered != null && total != null && (
+        <div className="mt-1.5 flex items-baseline gap-2 text-[0.8125rem] text-ink-muted">
+          <span className="font-mono">
+            {covered}/{total}
+          </span>
+          <span>{short > 0 ? `天，缺 ${short} 天记录` : '天，本期每天均有记录'}</span>
+        </div>
+      )}
 
-      {items && items.length > 0 && (
+      {expanded && items && items.length > 0 && (
         <ul className="mt-3 space-y-1.5">
           {items.map((it) => {
             const Icon = STATUS_ICON[it.status];

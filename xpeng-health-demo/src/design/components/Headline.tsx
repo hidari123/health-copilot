@@ -8,10 +8,13 @@ import type { HeadlineProps } from '../types';
  * - level 决定整体色：ok 正常 / notice 需关注 / risk 需就医。
  * - 文案约束在调用方（≤40 字、必须含具体数值或明确说「暂不判断」），
  *   本组件只负责排版与高亮。
+ * - size 决定字号。'hero' 用于报告页首屏，'lead' 用于卡片内（更紧凑）。
  */
-export function Headline({ text, emphasis = [], level = 'ok' }: HeadlineProps) {
+export function Headline({ text, emphasis = [], level = 'ok', size = 'hero' }: HeadlineProps) {
   const color =
     level === 'risk' ? 'text-hc-risk' : level === 'notice' ? 'text-hc-notice' : 'text-ink';
+  const sizeClass =
+    size === 'hero' ? 'text-[1.625rem] leading-[1.35]' : 'text-[1.125rem] leading-[1.45]';
 
   // 按 emphasis 切分文本：命中的片段高亮，其余保持正文色。
   const parts: { text: string; hot: boolean }[] = [];
@@ -31,7 +34,7 @@ export function Headline({ text, emphasis = [], level = 'ok' }: HeadlineProps) {
   if (cursor < rest.length) parts.push({ text: rest.slice(cursor), hot: false });
 
   return (
-    <p className={`text-[1.625rem] font-semibold leading-[1.35] tracking-[0.005em] ${color}`}>
+    <p className={`font-semibold tracking-[0.005em] ${sizeClass} ${color}`}>
       {parts.map((p, i) => (
         <span key={i} className={p.hot ? 'text-hc-brand' : undefined}>
           {p.text}

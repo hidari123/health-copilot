@@ -139,6 +139,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
           <div className="grid grid-cols-2 gap-4">
             <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
               <CoverageBar
+                pct={57}
                 covered={17}
                 total={30}
                 items={[
@@ -155,6 +156,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
             </div>
             <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
               <CoverageBar
+                pct={100}
                 covered={30}
                 total={30}
                 items={[

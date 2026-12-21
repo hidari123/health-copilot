@@ -54,8 +54,15 @@ export interface ScoreRingProps {
 
 /** 覆盖率。 */
 export interface CoverageBarProps {
-  covered: number;
-  total: number;
+  /**
+   * 主口径覆盖率（0–100）。
+   * ⚠️ 必须是**维度权重覆盖率**，不是天数覆盖率 ——
+   * 两者数值不同，同屏出现两个「覆盖率」会让用户困惑。
+   */
+  pct: number;
+  /** 天数覆盖，作为次要说明。 */
+  covered?: number;
+  total?: number;
   /** 分项明细。每项独立状态。 */
   items?: {
     label: string;
@@ -66,6 +73,9 @@ export interface CoverageBarProps {
   note?: string;
   /** 补充数据入口。 */
   actions?: { label: string; onClick: () => void }[];
+  /** 分项默认展开。false 时只显示摘要 + 展开按钮。 */
+  expanded?: boolean;
+  onToggle?: () => void;
 }
 
 /** 一句话总评。 */
@@ -74,6 +84,8 @@ export interface HeadlineProps {
   /** 需要高亮的关键片段（如具体数值）。 */
   emphasis?: string[];
   level?: HcLevel;
+  /** hero = 报告首屏；lead = 卡片内，更紧凑。 */
+  size?: 'hero' | 'lead';
 }
 
 /** 异常摘要卡。 */

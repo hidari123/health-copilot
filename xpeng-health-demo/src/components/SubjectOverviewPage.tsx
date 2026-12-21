@@ -17,10 +17,31 @@ import {
 } from 'lucide-react';
 import { CompletenessGrid, type CompletenessRow } from './ReportVisuals';
 import { MetricOverviewCard } from './MetricOverviewCard';
+import { CoverageBar, Headline, ScoreRing } from '../design';
+import type { HcStatus } from '../design';
 import { fieldSource } from '../data/watchSources';
 import { DIM_WEIGHTS, buildPersonScore } from '../engine/watchScore';
 import type { WatchGrade, WatchPersonReport } from '../types/watchReport';
 import type { ThemeMode, ViewportMode } from '../types/health';
+
+/**
+ * 从总评文案里挑出值得高亮的片段。
+ *
+ * 规则：含具体数值的片段优先 —— 「较基线下降 11 次/分」比「整体平稳」信息量大。
+ * 最多取 2 个，避免整句变花。
+ */
+function highlightSpans(text: string): string[] {
+  const out: string[] = [];
+  // 含数字的短片段（含单位）
+  const numeric = /[0-9][^\s，,。；;]{0,10}/g;
+  const hits = text.match(numeric);
+  if (hits) {
+    // 取最长且长度合理的
+    const sorted = hits.filter((h) => h.length >= 3).sort((a, b) => b.length - a.length);
+    out.push(...sorted.slice(0, 2));
+  }
+  return out;
+}
 
 interface SubjectOverviewPageProps {
   person: WatchPersonReport;
@@ -174,9 +195,34 @@ export function SubjectOverviewPage({
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
   const [showDetail, setShowDetail] = useState(false);
+  /** 完整度明细默认收起：明细有 8 行，展开会把焦点卡挤到折叠线以下。 */
+  const [showCompleteness, setShowCompleteness] = useState(false);
 
   const score = useMemo(() => buildPersonScore(person), [person]);
   const grade = GRADE_META[person.grade];
+
+  /** 屏序 0 的分项完整度：每个维度一条，各自独立状态。 */
+  const completenessItems = useMemo(() => {
+    return score.dims.map(
+      (d): { label: string; covered: number; total: number; status: HcStatus } => {
+        // 指标行数与有值的行数来自报告本体（WatchDim.rows）；
+        // 是否参与计算来自评分结果（DimScore.counted）。
+        const src = person.dims.find((w) => w.key === d.key);
+        const rows = src?.rows ?? [];
+        const covered = rows.filter((r) => r.value != null).length;
+        const total = rows.length;
+
+        let status: HcStatus = 'normal';
+        if (!d.counted) {
+          // 不参与计算：区分「无数据」与「不判定」——两件事不能混
+          status = d.status === 'missing' ? 'empty' : 'not-judged';
+        } else if (covered < total) {
+          status = 'partial';
+        }
+        return { label: d.title, covered, total, status };
+      },
+    );
+  }, [score.dims, person.dims]);
 
   const card = isDark
     ? 'border-[#2B3A55] bg-[#162033] text-slate-100'
@@ -230,6 +276,22 @@ export function SubjectOverviewPage({
         </span>
       </div>
 
+      {/* 屏序 0 · 数据完整度体检
+          先说「你的数据够不够」，比先给一个误导性的低分更有用。
+          4 位受试者里只有 1 位能出总分 —— 这个前置说明能避免 3/4 的误导。
+          明细默认收起，避免把焦点卡挤到折叠线以下。 */}
+      <section className={`rounded-card border p-4 ${card}`}>
+        <CoverageBar
+          pct={score.coveragePct}
+          covered={person.period.validDays}
+          total={person.period.days}
+          items={completenessItems}
+          note={score.totalReason}
+          expanded={showCompleteness}
+          onToggle={() => setShowCompleteness((v) => !v)}
+        />
+      </section>
+
       {/* 问候 + 一句话结论 + 两个动作 */}
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -243,13 +305,17 @@ export function SubjectOverviewPage({
               >
                 {grade.label}
               </span>
-              <span className={`text-tag ${subText}`}>
-                {score.total != null ? `${score.total} 分` : `覆盖 ${score.coveragePct}%`}
-              </span>
             </div>
 
-            <div className="mt-1.5 flex items-start gap-2">
-              <p className="text-verdict font-semibold leading-snug">{person.copy.headline}</p>
+            {/* 一句话总评：设计系统 Headline。emphasis 高亮关键变化。
+                口径说明由屏序 0 的完整度块承担，这里不再重复。 */}
+            <div className="mt-2 flex items-start gap-2">
+              <Headline
+                text={person.copy.headline}
+                emphasis={highlightSpans(person.copy.headline)}
+                level={score.total == null ? 'notice' : 'ok'}
+                size="lead"
+              />
               {onSpeak && (
                 <button
                   type="button"
@@ -262,9 +328,20 @@ export function SubjectOverviewPage({
                 </button>
               )}
             </div>
-
-            <p className={`mt-1 text-tag ${subText}`}>{score.totalReason}。</p>
           </div>
+
+          {/* 总分环：设计系统 ScoreRing。value=null 时不画环，改画「不给总分」说明。 */}
+          <ScoreRing
+            value={score.total}
+            level={score.total == null ? 'neutral' : 'ok'}
+            caption="个人纵向相对分 · 非健康评级"
+            reason={score.totalReason}
+            ariaLabel={
+              score.total != null
+                ? `本周总分 ${score.total}，个人纵向相对分，非健康评级`
+                : `本期不给总分，${score.totalReason}`
+            }
+          />
         </div>
 
         <div className={`mt-3 flex flex-wrap gap-2 ${isMobile ? 'flex-col' : 'items-center'}`}>
