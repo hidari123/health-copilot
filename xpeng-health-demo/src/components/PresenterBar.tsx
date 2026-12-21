@@ -290,6 +290,7 @@ export function PresenterBar({
             type="button"
             onClick={onToggleTheme}
             title={isDark ? '切换日间座舱模式' : '切换夜间座舱模式'}
+            aria-label={isDark ? '切换日间座舱模式' : '切换夜间座舱模式'}
             className={`rounded-lg border p-1.5 transition ${
               isDark
                 ? 'border-[#24324B] bg-[#162033] text-amber-300 hover:bg-[#1E2B44]'
