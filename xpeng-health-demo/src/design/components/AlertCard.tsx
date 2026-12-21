@@ -32,17 +32,15 @@ export function AlertCard({ name, value, delta, status, why, limit, action }: Al
       }`}
     >
       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-        <h3 className="text-[1.0625rem] font-semibold text-ink">{name}</h3>
-        <span className={`text-[1.0625rem] font-semibold ${valueColor}`}>{value}</span>
-        {delta && (
-          <span className="ml-auto font-mono text-[0.8125rem] text-ink-muted">{delta}</span>
-        )}
+        <h3 className="text-base font-semibold text-ink">{name}</h3>
+        <span className={`text-base font-semibold ${valueColor}`}>{value}</span>
+        {delta && <span className="ml-auto font-mono text-xs text-ink-muted">{delta}</span>}
       </div>
 
-      <p className="mt-2 text-[0.875rem] leading-[1.55] text-ink-soft">{why}</p>
+      <p className="mt-2 text-sm leading-[1.55] text-ink-soft">{why}</p>
 
       {limit && (
-        <p className="mt-1.5 flex gap-1.5 text-[0.8125rem] leading-[1.55] text-ink-muted">
+        <p className="mt-1.5 flex gap-1.5 text-xs leading-[1.55] text-ink-muted">
           <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{limit}</span>
         </p>
@@ -52,7 +50,7 @@ export function AlertCard({ name, value, delta, status, why, limit, action }: Al
         <button
           type="button"
           onClick={action.onClick}
-          className="hc-focus mt-2.5 inline-flex items-center gap-0.5 text-[0.8125rem] font-medium text-hc-brand hover:underline"
+          className="hc-focus mt-2.5 inline-flex items-center gap-0.5 text-xs font-medium text-hc-brand hover:underline"
         >
           {action.label}
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

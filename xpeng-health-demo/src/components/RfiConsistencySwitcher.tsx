@@ -86,7 +86,7 @@ export function RfiConsistencySwitcher({
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-[#073A78] px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">
+          <span className="rounded-md bg-[#073A78] px-2 py-0.5 text-xs font-bold tracking-wide text-white">
             RFI 核心评测 · B46
           </span>
           <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
@@ -94,7 +94,7 @@ export function RfiConsistencySwitcher({
           </h3>
         </div>
 
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#0D9488]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#0D9488]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#0D9488]/15 px-2.5 py-0.5 text-xs font-semibold text-[#0D9488]">
           <ShieldCheck className="h-3.5 w-3.5" />
           {score.isColdStartBuilding
             ? '冷启动建档期 · 跨组合不强行打分'
@@ -133,7 +133,7 @@ export function RfiConsistencySwitcher({
             >
               <div className="flex items-center justify-between gap-1">
                 <span
-                  className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                  className={`rounded px-1.5 py-0.5 font-mono text-xs font-bold ${
                     active
                       ? 'bg-white/20 text-white'
                       : isDark
@@ -153,7 +153,7 @@ export function RfiConsistencySwitcher({
               <div className="mt-2">
                 <div className="text-xs font-bold leading-tight">{item.title}</div>
                 <div
-                  className={`mt-0.5 text-[10px] leading-snug ${
+                  className={`mt-0.5 text-xs leading-snug ${
                     active ? 'text-sky-100' : 'text-ink-muted'
                   }`}
                 >

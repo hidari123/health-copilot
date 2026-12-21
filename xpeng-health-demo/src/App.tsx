@@ -227,6 +227,15 @@ export default function App() {
     }
   }, [fontScale]);
 
+  // 设备字号系数：车机与手机用两套字号阶梯。
+  // 车机正文 24px、手机正文 16px —— 同一套 rem 阶梯，按视口整体缩放。
+  useEffect(() => {
+    document.documentElement.style.setProperty(
+      '--fs-device',
+      viewport === 'mobile_portrait' ? '0.667' : '1',
+    );
+  }, [viewport]);
+
   const showFallbackToast = (reason: string) => {
     setFallbackNotice(reason);
     window.setTimeout(() => {

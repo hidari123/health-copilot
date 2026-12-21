@@ -37,7 +37,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
         <div className="mb-3">
           <h3 className="text-sm font-bold text-[#073A78] dark:text-white">报告正文 · 模块明细</h3>
-          <p className={`text-[11px] ${muted}`}>
+          <p className={`text-xs ${muted}`}>
             每个模块只写有依据的条目；数据不足时标「无法判定」，不写「正常」
           </p>
         </div>
@@ -46,7 +46,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
           {data.modules.map((m) => (
             <div key={m.id} className={`rounded-xl p-3.5 ${subSurface}`}>
               <div className="mb-2 flex flex-wrap items-center gap-2">
-                <span className="rounded bg-[#073A78] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="rounded bg-[#073A78] px-1.5 py-0.5 text-xs font-bold text-white">
                   {m.index}
                 </span>
                 <span className="text-xs font-bold text-[#073A78] dark:text-sky-300">
@@ -54,7 +54,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
                 </span>
                 {m.grade && (
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${gradeChip(m.grade)}`}
+                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${gradeChip(m.grade)}`}
                   >
                     {m.grade}
                   </span>
@@ -64,7 +64,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
                 {m.rows.map((r) => (
                   <div
                     key={r.label}
-                    className="flex flex-wrap items-baseline justify-between gap-2 text-[11px]"
+                    className="flex flex-wrap items-baseline justify-between gap-2 text-xs"
                   >
                     <dt className={muted}>{r.label}</dt>
                     <dd className="text-right font-medium text-slate-700 dark:text-slate-200">
@@ -76,7 +76,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
               {(m.notes ?? []).map((n, i) => (
                 <p
                   key={i}
-                  className="mt-2 border-l-2 border-[#0D9488] pl-2 text-[10px] leading-relaxed text-ink-muted"
+                  className="mt-2 border-l-2 border-[#0D9488] pl-2 text-xs leading-relaxed text-ink-muted"
                 >
                   {n}
                 </p>
@@ -143,7 +143,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
         <div className="mb-2.5">
           <h3 className="text-sm font-bold text-[#073A78] dark:text-white">原因与三层建议</h3>
-          <p className={`text-[11px] ${muted}`}>
+          <p className={`text-xs ${muted}`}>
             行为级先做、自测级连续观察、就医级只描述生理情形不点名疾病
           </p>
         </div>
@@ -151,7 +151,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
           {data.advice.map((a, i) => (
             <div key={i} className={`flex items-start gap-2.5 rounded-xl p-3 ${subSurface}`}>
               <span
-                className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-[10px] font-semibold text-white ${
+                className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-semibold text-white ${
                   a.level === '就医级'
                     ? 'bg-red-600'
                     : a.level === '自测级'
@@ -164,7 +164,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
               <div className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
                 {a.text}
                 {a.source && (
-                  <div className="mt-1 text-[10px] text-ink-muted">指南出处：{a.source}</div>
+                  <div className="mt-1 text-xs text-ink-muted">指南出处：{a.source}</div>
                 )}
               </div>
             </div>
@@ -176,17 +176,17 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
         <div className="mb-2.5">
           <h3 className="text-sm font-bold text-[#073A78] dark:text-white">数据与边界声明</h3>
-          <p className={`text-[11px] ${muted}`}>全局口径，不依赖任何单一模块</p>
+          <p className={`text-xs ${muted}`}>全局口径，不依赖任何单一模块</p>
         </div>
         <dl className="space-y-1.5">
           {data.dataBoundary.map((r) => (
             <div key={r.label} className="flex flex-wrap items-baseline gap-2 text-xs">
-              <dt className="w-32 shrink-0 text-[11px] text-ink-muted">{r.label}</dt>
+              <dt className="w-32 shrink-0 text-xs text-ink-muted">{r.label}</dt>
               <dd className="flex-1 text-slate-700 dark:text-slate-200">{r.value}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3 text-[11px] text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+        <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
           <strong>免责声明：</strong>
           {data.disclaimer}
         </div>
@@ -302,7 +302,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
               <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
                 {b.title}
               </div>
-              <p className={`text-[11px] leading-relaxed ${muted}`}>{b.text}</p>
+              <p className={`text-xs leading-relaxed ${muted}`}>{b.text}</p>
             </div>
           ))}
         </div>

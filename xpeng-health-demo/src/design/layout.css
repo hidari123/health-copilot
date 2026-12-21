@@ -119,8 +119,10 @@
 @container hcgrid (min-width: 320px) {
   .hc-grid-auto.hc-cols-2,
   .hc-grid-auto.hc-cols-3,
+  .hc-grid-auto.hc-cols-4,
   .hc-grid-auto.hc-cols-5,
-  .hc-grid-auto.hc-cols-6 {
+  .hc-grid-auto.hc-cols-6,
+  .hc-grid-auto.hc-cols-8 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -129,12 +131,15 @@
 @container hcgrid (min-width: 640px) {
   .hc-grid-auto.hc-cols-3,
   .hc-grid-auto.hc-cols-5,
-  .hc-grid-auto.hc-cols-6 {
+  .hc-grid-auto.hc-cols-6,
+  .hc-grid-auto.hc-cols-8 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* 容器 ≥900px：4 列 */
+/* 容器 ≥900px：4 列
+   车机逻辑宽 1200px，扣掉侧栏 224px 与内边距约 950px —— 4 列每列 ~230px，
+   「心血管与心率」在 20px 字号下能完整显示。 */
 @container hcgrid (min-width: 900px) {
   .hc-grid-auto.hc-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -142,12 +147,23 @@
   .hc-grid-auto.hc-cols-5 {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
+  /* 8 维度条在 900–1180px 之间先给 4 列（2 行），标题才放得下 */
+  .hc-grid-auto.hc-cols-8 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* 容器 ≥1080px：6 列 */
 @container hcgrid (min-width: 1080px) {
   .hc-grid-auto.hc-cols-6 {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* 容器 ≥1180px：8 列（维度状态条用的就是这个档） */
+@container hcgrid (min-width: 1180px) {
+  .hc-grid-auto.hc-cols-8 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 }
 

@@ -117,7 +117,7 @@ export function TripReportPage({
           },
           label: {
             color: isDark ? '#94A3B8' : '#64748B',
-            fontSize: 10,
+            fontSize: 16,
             position: 'insideTop',
           },
         },
@@ -135,7 +135,7 @@ export function TripReportPage({
           },
           label: {
             color: '#0D9488',
-            fontSize: 10,
+            fontSize: 16,
             position: 'insideTopRight',
           },
         },
@@ -162,7 +162,7 @@ export function TripReportPage({
               },
               label: {
                 color: '#DC2626',
-                fontSize: 10,
+                fontSize: 16,
                 fontWeight: 'bold',
                 position: 'insideTop',
               },
@@ -265,7 +265,7 @@ export function TripReportPage({
         trigger: 'axis',
         backgroundColor: isDark ? '#162033' : '#FFFFFF',
         borderColor: isDark ? '#24324B' : '#E6E3DC',
-        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 12 },
+        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 18 },
         formatter: (params: unknown) => {
           const items = Array.isArray(params) ? params : [];
           if (items.length === 0) return '';
@@ -310,25 +310,25 @@ export function TripReportPage({
         data: timestamps,
         boundaryGap: false,
         axisLine: { lineStyle: { color: gridLine } },
-        axisLabel: { color: textColor, fontSize: 10 },
+        axisLabel: { color: textColor, fontSize: 16 },
       },
       yAxis: [
         {
           type: 'value',
           name: 'bpm',
-          nameTextStyle: { color: textColor, fontSize: 10 },
+          nameTextStyle: { color: textColor, fontSize: 16 },
           min: (v) => Math.max(45, Math.floor(v.min - 4)),
           max: (v) => Math.ceil(v.max + 4),
           splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
-          axisLabel: { color: textColor, fontSize: 10 },
+          axisLabel: { color: textColor, fontSize: 16 },
         },
         {
           type: 'value',
           name: showRespOverlay && !showPrvOverlay ? '次/分' : 'ms',
           show: showPrvOverlay || (showRespOverlay && signalReport.hasRespiratoryChannel),
-          nameTextStyle: { color: textColor, fontSize: 10 },
+          nameTextStyle: { color: textColor, fontSize: 16 },
           splitLine: { show: false },
-          axisLabel: { color: textColor, fontSize: 10 },
+          axisLabel: { color: textColor, fontSize: 16 },
         },
       ],
       series,
@@ -360,7 +360,7 @@ export function TripReportPage({
                 <h2 className="text-base font-bold text-[#073A78] dark:text-white">
                   单次行程健康报告
                 </h2>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                   <CheckCircle2 className="h-3 w-3" />
                   行车全程静默采集，未弹出干扰提示
                 </span>
@@ -383,7 +383,7 @@ export function TripReportPage({
                   isDark ? 'border-slate-700 bg-slate-900/60' : 'border-slate-200 bg-slate-50'
                 }`}
               >
-                <div className="text-[10px] text-ink-muted">心率有效覆盖率</div>
+                <div className="text-xs text-ink-muted">心率有效覆盖率</div>
                 <div className="font-mono text-sm font-bold text-[#073A78] dark:text-sky-300">
                   {signalReport.hrCoveragePct}%（{signalReport.validHrCount}/
                   {signalReport.totalPoints}）
@@ -394,7 +394,7 @@ export function TripReportPage({
                   isDark ? 'border-slate-700 bg-slate-900/60' : 'border-slate-200 bg-slate-50'
                 }`}
               >
-                <div className="text-[10px] text-ink-muted">有效心率均值</div>
+                <div className="text-xs text-ink-muted">有效心率均值</div>
                 <div className="font-mono text-sm font-bold text-[#0D9488]">
                   {signalReport.meanHrValid ?? '--'} bpm
                 </div>
@@ -419,13 +419,13 @@ export function TripReportPage({
               <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                 行程多通道生命体征趋势
               </h3>
-              <p className="text-[11px] text-ink-soft dark:text-ink-muted">
+              <p className="text-xs text-ink-soft dark:text-ink-muted">
                 {isS1
                   ? '真实加载 example.csv（181s）：已自动标注 0–30s 冷启动区、69–73s 冻结帧与 22s 滑窗相位差'
                   : '绿色阴影为个人静息心率 ±10% 安全带，浅灰区为前 30s 冷启动过滤区'}
               </p>
               {respSynthNote && (
-                <p className="mt-1 inline-block rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
+                <p className="mt-1 inline-block rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
                   呼吸通道：{respSynthNote}
                 </p>
               )}
@@ -493,7 +493,7 @@ export function TripReportPage({
           <EChartsBox option={chartOption} className={isMobile ? 'h-64 w-full' : 'h-72 w-full'} />
 
           {signalReport.rmssdExceedsEcgNorm && (
-            <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-amber-500/10 px-3 py-2 text-[11px] text-amber-800 dark:text-amber-300">
+            <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>
                 <strong>PRV 口径提示：</strong>本样本短窗 PRV 均值 RMSSD ={' '}
@@ -512,12 +512,12 @@ export function TripReportPage({
               <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                 HealthCopilot 四段式受控解读
               </h3>
-              <span className="rounded-full bg-[#073A78]/10 px-2 py-0.5 text-[10px] font-semibold text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300">
+              <span className="rounded-full bg-[#073A78]/10 px-2 py-0.5 text-xs font-semibold text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300">
                 {modelTier === '10B_STANDARD' ? '基础 7B 蒸馏版' : '选装 30B 增强版'} ·{' '}
                 {activeReport.latencyMs}ms
               </span>
               <span
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${
                   activeReport.safetyAudit.unverifiedGates.length > 0
                     ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
                     : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
@@ -595,7 +595,7 @@ export function TripReportPage({
                             onClick={() =>
                               setExpandedCitationId(isExpanded ? null : `${idx}_${adv.citationId}`)
                             }
-                            className="inline-flex items-center gap-1 rounded-full bg-[#0D9488]/10 px-2.5 py-1 text-[11px] font-semibold text-[#0D9488] transition hover:bg-[#0D9488]/20"
+                            className="inline-flex items-center gap-1 rounded-full bg-[#0D9488]/10 px-2.5 py-1 text-xs font-semibold text-[#0D9488] transition hover:bg-[#0D9488]/20"
                           >
                             <BookOpen className="h-3 w-3" />
                             <span>{adv.citation}</span>
@@ -607,7 +607,7 @@ export function TripReportPage({
                           </button>
                           {isExpanded && snippet && (
                             <div
-                              className={`mt-2 rounded-lg border-l-2 border-[#0D9488] px-3 py-2 text-[11px] ${
+                              className={`mt-2 rounded-lg border-l-2 border-[#0D9488] px-3 py-2 text-xs ${
                                 isDark
                                   ? 'bg-slate-800/80 text-slate-300'
                                   : 'bg-teal-50/60 text-slate-600'
@@ -651,7 +651,7 @@ export function TripReportPage({
                 className="h-4 w-auto max-w-[105px] object-contain"
               />
             </div>
-            <span className="text-[11px] text-ink-muted">
+            <span className="text-xs text-ink-muted">
               HealthCopilot 端侧合规报告 ·{' '}
               {activeReport.safetyAudit.unverifiedGates.length > 0
                 ? `六类医疗安全门控未验证（${activeReport.safetyAudit.unverifiedGates.length} 道）`

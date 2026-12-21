@@ -60,12 +60,12 @@ export function SubjectReportPreview({
         <span className="text-xs font-bold text-[#073A78] dark:text-sky-300">
           {person.label} · 健康报告
         </span>
-        <span className="rounded-full bg-[#073A78]/10 px-2 py-0.5 text-[10px] font-semibold text-[#073A78] dark:bg-sky-500/20 dark:text-sky-300">
+        <span className="rounded-full bg-[#073A78]/10 px-2 py-0.5 text-xs font-semibold text-[#073A78] dark:bg-sky-500/20 dark:text-sky-300">
           {GRADE_LABEL[person.grade]}
         </span>
       </div>
 
-      <p className="text-[11px] text-ink-muted">
+      <p className="text-xs text-ink-muted">
         周期 {person.period.start} ~ {person.period.end}（{person.period.days} 天，有效{' '}
         {person.period.validDays} 天）· 数据源：可穿戴（{person.formatLabel}
         ）；车端行程、体检报告未接入
@@ -90,13 +90,13 @@ export function SubjectReportPreview({
             <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
               {score.total != null ? `${score.total} 分` : '不给总分'}
             </div>
-            <div className="text-[10px] text-ink-muted">周期总分（仅作趋势参考）</div>
+            <div className="text-xs text-ink-muted">周期总分（仅作趋势参考）</div>
           </div>
           <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
             <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
               {score.coveragePct}%
             </div>
-            <div className="text-[10px] text-ink-muted">
+            <div className="text-xs text-ink-muted">
               可判定维度覆盖（{score.countedDims}/{score.dimCount}）
             </div>
           </div>
@@ -104,12 +104,12 @@ export function SubjectReportPreview({
             <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
               {score.factors.length} 项
             </div>
-            <div className="text-[10px] text-ink-muted">本周期需关注</div>
+            <div className="text-xs text-ink-muted">本周期需关注</div>
           </div>
         </div>
       </div>
 
-      <p className="text-[10px] leading-relaxed text-ink-muted">
+      <p className="text-xs leading-relaxed text-ink-muted">
         {score.totalReason}。分数只反映偏离幅度，不反映严重程度。
       </p>
 
@@ -131,7 +131,7 @@ export function SubjectReportPreview({
               return (
                 <div
                   key={m.field as string}
-                  className="rounded-xl border border-slate-200/70 p-2 text-[10px] text-ink-muted dark:border-slate-700"
+                  className="rounded-xl border border-slate-200/70 p-2 text-xs text-ink-muted dark:border-slate-700"
                 >
                   {m.label}：本次未接入
                 </div>
@@ -144,7 +144,7 @@ export function SubjectReportPreview({
                 className="rounded-xl border border-slate-200/70 p-2 dark:border-slate-700"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold">{m.label}</span>
+                  <span className="text-xs font-semibold">{m.label}</span>
                   <MiniTrend
                     values={values}
                     color={color}
@@ -153,7 +153,7 @@ export function SubjectReportPreview({
                     height={30}
                   />
                 </div>
-                <div className="mt-1 text-[10px] text-ink-muted">
+                <div className="mt-1 text-xs text-ink-muted">
                   均值 {mean.toFixed(1)} {m.unit} · 有效 {values.length} 天
                 </div>
               </div>
@@ -167,12 +167,12 @@ export function SubjectReportPreview({
           <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
             扣分因子清单
           </div>
-          <ul className="space-y-1 text-[11px] leading-relaxed text-ink-soft dark:text-ink-muted">
+          <ul className="space-y-1 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
             {score.factors.map((f) => (
               <li key={f.key}>
                 · {f.label}
                 {f.kind === 'watch' ? '（观察，不扣分）' : `（−${f.impact} 分）`}
-                <span className="block text-[10px] text-ink-muted">依据：{f.basis}</span>
+                <span className="block text-xs text-ink-muted">依据：{f.basis}</span>
               </li>
             ))}
           </ul>
@@ -181,7 +181,7 @@ export function SubjectReportPreview({
 
       <div>
         <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">异常摘要</div>
-        <ul className="space-y-1 text-[11px] leading-relaxed text-ink-soft dark:text-ink-muted">
+        <ul className="space-y-1 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
           {person.copy.summary.map((s) => (
             <li key={s}>· {s}</li>
           ))}
@@ -190,17 +190,17 @@ export function SubjectReportPreview({
 
       <div>
         <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">建议与行动</div>
-        <ul className="space-y-1.5 text-[11px] leading-relaxed">
+        <ul className="space-y-1.5 text-xs leading-relaxed">
           {person.copy.advice.map((a) => (
             <li key={a.title}>
               <span className="font-semibold">{a.title}</span>：{a.text}
-              <span className="block text-[10px] text-ink-muted">依据：{a.basis}</span>
+              <span className="block text-xs text-ink-muted">依据：{a.basis}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <p className="border-t border-slate-200/70 pt-2 text-[10px] leading-relaxed text-ink-muted dark:border-slate-700">
+      <p className="border-t border-slate-200/70 pt-2 text-xs leading-relaxed text-ink-muted dark:border-slate-700">
         {person.copy.boundary.join(' ')}
       </p>
     </div>
@@ -229,7 +229,7 @@ export function DriverReportPreview({
         </span>
       </div>
 
-      <p className="text-[11px] text-ink-muted">
+      <p className="text-xs text-ink-muted">
         行程 {scenario.tripDate} {scenario.tripTimeRange}（{scenario.tripDurationMin} 分钟）·
         数据源：车端行程
         {scenario.user.watchConnected ? ' + 可穿戴' : ''}
@@ -251,21 +251,21 @@ export function DriverReportPreview({
             <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
               {k.value}
             </div>
-            <div className="text-[10px] text-ink-muted">{k.label}</div>
+            <div className="text-xs text-ink-muted">{k.label}</div>
           </div>
         ))}
       </div>
 
       <div>
         <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">建议与行动</div>
-        <ul className="space-y-1 text-[11px] leading-relaxed text-ink-soft dark:text-ink-muted">
+        <ul className="space-y-1 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
           {activeReport.actionableAdvice.map((a, i) => (
             <li key={i}>· {a.text}</li>
           ))}
         </ul>
       </div>
 
-      <p className="border-t border-slate-200/70 pt-2 text-[10px] leading-relaxed text-ink-muted dark:border-slate-700">
+      <p className="border-t border-slate-200/70 pt-2 text-xs leading-relaxed text-ink-muted dark:border-slate-700">
         {activeReport.medicalBoundary} 本报告数据为车端能力演示数据，不对应任何真实受试者。
       </p>
     </div>

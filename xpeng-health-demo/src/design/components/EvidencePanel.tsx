@@ -25,10 +25,10 @@ export function EvidencePanel({
       }`}
       aria-label="分析依据"
     >
-      <h2 className="text-[0.9375rem] font-semibold text-ink">分析依据</h2>
+      <h2 className="text-sm font-semibold text-ink">分析依据</h2>
 
       {isEmpty ? (
-        <p className="text-[0.8125rem] leading-[1.6] text-ink-muted">
+        <p className="text-xs leading-[1.6] text-ink-muted">
           {emptyText ?? '当前数据不支持，无法说明口径。'}
         </p>
       ) : (
@@ -37,8 +37,8 @@ export function EvidencePanel({
             <div className="flex gap-2">
               <Database className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
               <div className="min-w-0">
-                <div className="text-[0.75rem] text-ink-muted">数据来源</div>
-                <div className="text-[0.875rem] font-medium text-ink">{source}</div>
+                <div className="text-xs text-ink-muted">数据来源</div>
+                <div className="text-sm font-medium text-ink">{source}</div>
               </div>
             </div>
           )}
@@ -47,8 +47,8 @@ export function EvidencePanel({
             <div className="flex gap-2">
               <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
               <div className="min-w-0">
-                <div className="text-[0.75rem] text-ink-muted">统计口径</div>
-                <div className="font-mono text-[0.75rem] leading-[1.6] text-ink-soft">{method}</div>
+                <div className="text-xs text-ink-muted">统计口径</div>
+                <div className="font-mono text-xs leading-[1.6] text-ink-soft">{method}</div>
               </div>
             </div>
           )}
@@ -60,8 +60,8 @@ export function EvidencePanel({
                 aria-hidden="true"
               />
               <div>
-                <div className="text-[0.75rem] text-ink-muted">覆盖率</div>
-                <div className="font-mono text-[0.875rem] text-ink">
+                <div className="text-xs text-ink-muted">覆盖率</div>
+                <div className="font-mono text-sm text-ink">
                   {coverage.covered}/{coverage.total}
                 </div>
               </div>
@@ -74,10 +74,10 @@ export function EvidencePanel({
         <div className="flex gap-2">
           <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
           <div className="min-w-0">
-            <div className="text-[0.75rem] text-ink-muted">文献</div>
+            <div className="text-xs text-ink-muted">文献</div>
             <ul className="mt-1 space-y-1">
               {refs.map((r) => (
-                <li key={r.title} className="text-[0.75rem] leading-[1.55] text-ink-soft">
+                <li key={r.title} className="text-xs leading-[1.55] text-ink-soft">
                   {r.url ? (
                     <a
                       href={r.url}
@@ -98,7 +98,7 @@ export function EvidencePanel({
       )}
 
       {revision && (
-        <div className="mt-auto border-t border-[var(--cockpit-line)] pt-2 font-mono text-[0.75rem] text-ink-muted">
+        <div className="mt-auto border-t border-[var(--cockpit-line)] pt-2 font-mono text-xs text-ink-muted">
           {revision}
         </div>
       )}

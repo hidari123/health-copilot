@@ -13,8 +13,7 @@ import type { HeadlineProps } from '../types';
 export function Headline({ text, emphasis = [], level = 'ok', size = 'hero' }: HeadlineProps) {
   const color =
     level === 'risk' ? 'text-hc-risk' : level === 'notice' ? 'text-hc-notice' : 'text-ink';
-  const sizeClass =
-    size === 'hero' ? 'text-[1.625rem] leading-[1.35]' : 'text-[1.125rem] leading-[1.45]';
+  const sizeClass = size === 'hero' ? 'text-xl leading-[1.35]' : 'text-base leading-[1.45]';
 
   // 按 emphasis 切分文本：命中的片段高亮，其余保持正文色。
   const parts: { text: string; hot: boolean }[] = [];

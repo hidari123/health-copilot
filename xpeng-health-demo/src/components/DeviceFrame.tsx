@@ -221,11 +221,11 @@ export function DeviceFrame({
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold text-white">
                 <Zap className="h-3 w-3" />
                 SOC 快路径 · 零延迟预警（12ms）
               </span>
-              <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold text-red-600 dark:text-red-300">
+              <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-xs font-semibold text-red-600 dark:text-red-300">
                 未经大模型推理 · 直接触发
               </span>
             </div>
@@ -252,13 +252,13 @@ export function DeviceFrame({
         }`}
       >
         <div>
-          <div className="text-[11px] text-red-700/80 dark:text-red-300/80">实时监测心率</div>
+          <div className="text-xs text-red-700/80 dark:text-red-300/80">实时监测心率</div>
           <div className="mt-0.5 font-mono text-2xl font-extrabold text-red-600 dark:text-red-400">
             128 <span className="text-xs font-semibold">bpm</span>
           </div>
         </div>
         <div>
-          <div className="text-[11px] text-red-700/80 dark:text-red-300/80">异常持续时长</div>
+          <div className="text-xs text-red-700/80 dark:text-red-300/80">异常持续时长</div>
           <div className="mt-0.5 font-mono text-2xl font-extrabold text-red-600 dark:text-red-400">
             10:18 <span className="text-xs font-semibold">(&gt;10 分钟)</span>
           </div>
@@ -295,12 +295,12 @@ export function DeviceFrame({
                 <span>{act.label}</span>
               </span>
               {done ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] text-white">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-xs text-white">
                   <CheckCircle2 className="h-3 w-3" />
                   已执行
                 </span>
               ) : (
-                <span className="text-[10px] font-medium text-ink-muted">点击联动</span>
+                <span className="text-xs font-medium text-ink-muted">点击联动</span>
               )}
             </button>
           );
@@ -308,7 +308,7 @@ export function DeviceFrame({
       </div>
 
       {executedSocActions.length > 0 && (
-        <div className="mt-3 rounded-xl bg-emerald-500/10 px-3 py-2 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+        <div className="mt-3 rounded-xl bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
           最新座舱联动反馈：
           {
             SOC_RECOVERY_ACTIONS.find(
@@ -389,7 +389,7 @@ export function DeviceFrame({
 
   // 屏幕框下方的尺寸说明条（位于缩放框之外，不参与缩放）
   const screenCaption = (
-    <p className="shrink-0 pb-1 pt-0.5 text-center text-[11px] text-ink-muted">
+    <p className="shrink-0 pb-1 pt-0.5 text-center text-xs text-ink-muted">
       {screen.label} · 当前缩放 {Math.round(scale * 100)}%
     </p>
   );
@@ -415,7 +415,7 @@ export function DeviceFrame({
 
               {/* 手机顶部状态栏 */}
               <div
-                className={`flex items-center justify-between px-6 pb-2 pt-3 text-[11px] font-medium ${
+                className={`flex items-center justify-between px-6 pb-2 pt-3 text-xs font-medium ${
                   isDark ? 'bg-[#162033] text-slate-300' : 'bg-white text-slate-700'
                 }`}
               >
@@ -439,7 +439,7 @@ export function DeviceFrame({
                       <span className="text-sm font-bold text-[#073A78] dark:text-sky-300">
                         XP 车主 APP
                       </span>
-                      <span className="rounded bg-[#0D9488]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#0D9488]">
+                      <span className="rounded bg-[#0D9488]/10 px-1.5 py-0.5 text-xs font-semibold text-[#0D9488]">
                         HealthCopilot
                       </span>
                     </div>
@@ -451,7 +451,7 @@ export function DeviceFrame({
                       <DemoNote as="span"> · 本地 UFS 隔离档案</DemoNote>
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+                  <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                     <Lock className="h-2.5 w-2.5" />
                     <span>端侧离线</span>
                   </div>
@@ -576,19 +576,19 @@ export function DeviceFrame({
             >
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#073A78] text-[11px] font-bold text-white">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#073A78] text-xs font-bold text-white">
                     XP
                   </span>
                   <span className="font-bold text-[#073A78] dark:text-white">XP 健康 APP</span>
                   <span className="text-slate-300 dark:text-slate-600">|</span>
-                  <span className="rounded-md bg-[#0D9488]/10 px-2 py-0.5 text-[11px] font-semibold text-[#0D9488]">
+                  <span className="rounded-md bg-[#0D9488]/10 px-2 py-0.5 text-xs font-semibold text-[#0D9488]">
                     HealthCopilot 端侧医疗引擎
                   </span>
                 </div>
                 {faceIdSwitcher}
               </div>
 
-              <div className="flex items-center gap-3.5 text-[11px]">
+              <div className="flex items-center gap-3.5 text-xs">
                 <span className="rounded-pill bg-[#073A78]/10 px-2 py-0.5 font-semibold text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300">
                   {STAGE_LABEL[stage]}
                 </span>
@@ -611,7 +611,7 @@ export function DeviceFrame({
             {/* 车机主体：左侧导航栏 + 中央内容区 */}
             <div className="flex flex-1 overflow-hidden">
               <aside
-                className={`flex w-44 shrink-0 flex-col justify-between border-r p-3 ${
+                className={`flex w-56 shrink-0 flex-col justify-between border-r p-3 ${
                   isDark ? 'border-[#24324B] bg-[#162033]/85' : 'border-[#E6E3DC] bg-white/95'
                 }`}
               >
@@ -653,7 +653,7 @@ export function DeviceFrame({
                       className="mx-auto h-5 w-auto max-w-full object-contain"
                     />
                   </div>
-                  <p className="mt-1.5 text-center text-[10px] leading-relaxed text-ink-muted">
+                  <p className="mt-1.5 text-center text-xs leading-relaxed text-ink-muted">
                     行车全程无感监测
                     <br />
                     仅作健康趋势参考

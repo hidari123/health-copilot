@@ -5,6 +5,8 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Cpu,
   FileDown,
   Hourglass,
@@ -214,6 +216,8 @@ export function HealthReportPage({
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
   const [toast, setToast] = useState<string | null>(null);
+  /** 维度状态条默认只显示 4 个，「全部 N 项」展开。 */
+  const [showAllDims, setShowAllDims] = useState(false);
   const anomalyRef = useRef<HTMLDivElement | null>(null);
 
   const person =
@@ -249,13 +253,13 @@ export function HealthReportPage({
       xAxis: {
         type: 'category',
         data: pts.map((d) => d.date.slice(5)),
-        axisLabel: { color: axisColor, fontSize: 10, interval: 4 },
+        axisLabel: { color: axisColor, fontSize: 16, interval: 4 },
         axisLine: { lineStyle: { color: gridColor } },
       },
       yAxis: {
         type: 'value',
         scale: true,
-        axisLabel: { color: axisColor, fontSize: 10 },
+        axisLabel: { color: axisColor, fontSize: 16 },
         splitLine: { lineStyle: { color: gridColor } },
       },
       series: [
@@ -316,7 +320,7 @@ export function HealthReportPage({
         indicator: items.map((d) => ({ name: d.title, max: 100 })),
         radius: '62%',
         center: ['50%', '55%'],
-        axisName: { color: axisColor, fontSize: 11 },
+        axisName: { color: axisColor, fontSize: 18 },
         splitLine: { lineStyle: { color: gridColor } },
         splitArea: {
           areaStyle: { color: isDark ? ['#162033', '#1E293B'] : ['#FFFFFF', '#F8FAFC'] },
@@ -353,13 +357,13 @@ export function HealthReportPage({
       xAxis: {
         type: 'value',
         max: 24,
-        axisLabel: { color: axisColor, fontSize: 10 },
+        axisLabel: { color: axisColor, fontSize: 16 },
         splitLine: { lineStyle: { color: gridColor } },
       },
       yAxis: {
         type: 'category',
         data: items.map((f) => f.label),
-        axisLabel: { color: axisColor, fontSize: 11, width: 200, overflow: 'truncate' },
+        axisLabel: { color: axisColor, fontSize: 18, width: 200, overflow: 'truncate' },
         axisLine: { lineStyle: { color: gridColor } },
         axisTick: { show: false },
       },
@@ -374,7 +378,7 @@ export function HealthReportPage({
             position: 'right',
             formatter: '−{c} 分',
             color: axisColor,
-            fontSize: 11,
+            fontSize: 18,
           },
         },
       ],
@@ -522,28 +526,46 @@ export function HealthReportPage({
                 onClick={() =>
                   anomalyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }
-                className="rounded-lg border border-amber-400 px-2.5 py-1 text-[11px] font-semibold text-amber-700 transition hover:bg-amber-50 dark:text-amber-300"
+                className="rounded-lg border border-amber-400 px-2.5 py-1 text-xs font-semibold text-amber-700 transition hover:bg-amber-50 dark:text-amber-300"
               >
                 {needCount > 0 ? `本周期发现 ${needCount} 项需关注` : '本周期未见需关注项'}
               </button>
               {qualityCount > 0 && (
-                <span className={`text-[11px] ${subText}`}>
-                  另有 {qualityCount} 项口径问题待处理
-                </span>
+                <span className={`text-xs ${subText}`}>另有 {qualityCount} 项口径问题待处理</span>
               )}
             </div>
-            <p className={`mt-2 text-[11px] leading-relaxed ${subText}`}>
+            <p className={`mt-2 text-xs leading-relaxed ${subText}`}>
               {score.totalReason}。分数只反映偏离幅度，不反映严重程度，仅作个人周期内的趋势参考。
             </p>
           </div>
         </div>
 
-        {/* 维度状态条：一屏看清 8 个维度 */}
+        {/* 维度状态条：默认只显示前 4 个维度，「全部 N 项」展开。
+            8 个维度在 1200px 逻辑宽里一字排开，标题会被截断（「心血管...」），
+            而 8 条同时出现也违背「每屏一个焦点」。 */}
         <div className="mt-3">
-          <div className={`mb-1.5 text-[11px] ${subText}`}>
-            维度状态一览：颜色表示状态，条长表示维度得分；未参与计算的维度显示「—」
+          <div className="mb-1.5 flex items-center gap-2">
+            <span className={`text-xs ${subText}`}>维度状态</span>
+            {stripDims.length > 4 && (
+              <button
+                type="button"
+                onClick={() => setShowAllDims((v) => !v)}
+                aria-expanded={showAllDims}
+                className="hc-focus inline-flex items-center gap-0.5 text-xs font-semibold text-hc-brand hover:underline"
+              >
+                {showAllDims ? '收起' : `全部 ${stripDims.length} 项`}
+                {showAllDims ? (
+                  <ChevronUp className="h-3 w-3" />
+                ) : (
+                  <ChevronDown className="h-3 w-3" />
+                )}
+              </button>
+            )}
+            <span className={`ml-auto text-xs ${subText}`}>
+              条长表示维度得分，未参与计算的显示「—」
+            </span>
           </div>
-          <DimStatusStrip dims={stripDims} isDark={isDark} />
+          <DimStatusStrip dims={showAllDims ? stripDims : stripDims.slice(0, 4)} isDark={isDark} />
         </div>
 
         {/* 数据源覆盖：缺哪一路就标未接入，报告照常生成 */}
@@ -551,7 +573,7 @@ export function HealthReportPage({
           {sources.map((s) => (
             <div
               key={s.label}
-              className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-[11px] ${
+              className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs ${
                 isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
               }`}
             >
@@ -560,7 +582,7 @@ export function HealthReportPage({
                 <div className={`truncate ${subText}`}>{s.note}</div>
               </div>
               <span
-                className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] ${
+                className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${
                   s.state === '已接入'
                     ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                     : 'border-slate-200 bg-slate-100 text-slate-500'
@@ -574,7 +596,7 @@ export function HealthReportPage({
 
         {/* 生成链路：时序模型（工具）→ 健康大模型（总结） */}
         <div
-          className={`mt-3 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[11px] ${
+          className={`mt-3 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
             isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
           }`}
         >
@@ -593,7 +615,7 @@ export function HealthReportPage({
           <span className={subText}>汇总多源结果，生成结论、建议与报告文件</span>
         </div>
 
-        <p className={`mt-2 text-[11px] ${subText}`}>{person.copy.sourceNote}</p>
+        <p className={`mt-2 text-xs ${subText}`}>{person.copy.sourceNote}</p>
       </section>
 
       {/* 屏 2 · 异常摘要（置顶，可从首屏跳转） */}
@@ -601,7 +623,7 @@ export function HealthReportPage({
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-amber-600" />
           <h3 className="text-sm font-semibold">异常摘要</h3>
-          <span className={`text-[11px] ${subText}`}>
+          <span className={`text-xs ${subText}`}>
             {needCount > 0 ? `本周期发现 ${needCount} 项需关注` : '本周期未见需关注项'}
           </span>
         </div>
@@ -618,7 +640,7 @@ export function HealthReportPage({
             {person.anomalies.map((a) => (
               <div
                 key={a.field}
-                className={`rounded-lg border px-3 py-2 text-[11px] ${
+                className={`rounded-lg border px-3 py-2 text-xs ${
                   isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
                 }`}
               >
@@ -645,7 +667,7 @@ export function HealthReportPage({
         <div className="flex flex-wrap items-center gap-2">
           <Activity className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">分维与因子</h3>
-          <span className={`text-[11px] ${subText}`}>
+          <span className={`text-xs ${subText}`}>
             得分环 + 扣分因子清单 + 数据来源标识；未参与计算的维度既不加分也不扣分
           </span>
         </div>
@@ -656,13 +678,11 @@ export function HealthReportPage({
             className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
           >
             <div className="text-xs font-semibold">维度得分雷达</div>
-            <p className={`mt-0.5 text-[11px] ${subText}`}>
-              只画可判定的维度；越靠外越接近满分 100
-            </p>
+            <p className={`mt-0.5 text-xs ${subText}`}>只画可判定的维度；越靠外越接近满分 100</p>
             {radarOption ? (
               <EChartsBox option={radarOption} className="mt-2 h-56 w-full" />
             ) : (
-              <p className={`mt-3 text-[11px] ${subText}`}>
+              <p className={`mt-3 text-xs ${subText}`}>
                 可判定维度不足 3 个，不画雷达图（见下方维度卡）
               </p>
             )}
@@ -671,13 +691,13 @@ export function HealthReportPage({
             className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
           >
             <div className="text-xs font-semibold">扣分影响幅度</div>
-            <p className={`mt-0.5 text-[11px] ${subText}`}>
+            <p className={`mt-0.5 text-xs ${subText}`}>
               条长 = 该因子扣了多少分；单维度趋势扣分封顶 24 分
             </p>
             {impactOption ? (
               <EChartsBox option={impactOption} className="mt-2 h-56 w-full" />
             ) : (
-              <p className={`mt-3 text-[11px] ${subText}`}>本周期没有扣分因子</p>
+              <p className={`mt-3 text-xs ${subText}`}>本周期没有扣分因子</p>
             )}
           </div>
         </div>
@@ -686,24 +706,24 @@ export function HealthReportPage({
         <div className="mt-3">
           <div className="text-xs font-semibold">扣分因子清单（{score.factors.length}）</div>
           {score.factors.length === 0 ? (
-            <p className={`mt-2 text-[11px] ${subText}`}>本周期没有达到扣分阈值的因子。</p>
+            <p className={`mt-2 text-xs ${subText}`}>本周期没有达到扣分阈值的因子。</p>
           ) : (
             <div className="mt-2 space-y-1.5">
               {score.factors.map((f) => (
                 <div
                   key={f.key}
-                  className={`rounded-lg border px-3 py-2 text-[11px] ${
+                  className={`rounded-lg border px-3 py-2 text-xs ${
                     isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-semibold">{f.label}</span>
                     {f.kind === 'watch' ? (
-                      <span className="shrink-0 rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                      <span className="shrink-0 rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
                         观察 · 不扣分
                       </span>
                     ) : (
-                      <span className="shrink-0 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
+                      <span className="shrink-0 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
                         −{f.impact} 分
                       </span>
                     )}
@@ -716,7 +736,7 @@ export function HealthReportPage({
               ))}
             </div>
           )}
-          <p className={`mt-2 text-[11px] leading-relaxed ${subText}`}>
+          <p className={`mt-2 text-xs leading-relaxed ${subText}`}>
             扣分规则：维度整体偏离常见参考扣 10 分（提示）/ 22 分（关注）；单项趋势变化幅度 ≥{' '}
             {TREND_THRESHOLD_PCT}% 且方向明确不利时扣 8 分，单维度趋势扣分封顶 24
             分。方向含义需结合场景判断的指标（如静息心率、日均心率、呼吸率）只列为观察项，不扣分；反方向的变化视为改善，不列入清单。数据质量问题不扣分，单独列在「口径与数据质量」。
@@ -748,11 +768,11 @@ export function HealthReportPage({
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold">{d.title}</span>
-                    <span className={`rounded-full border px-2 py-0.5 text-[10px] ${meta.chip}`}>
+                    <span className={`rounded-full border px-2 py-0.5 text-xs ${meta.chip}`}>
                       {meta.label}
                     </span>
                   </div>
-                  <span className={`text-[10px] ${subText}`}>
+                  <span className={`text-xs ${subText}`}>
                     权重 {Math.round((DIM_WEIGHTS[d.key] ?? 0) * 100)}%
                   </span>
                 </div>
@@ -781,15 +801,15 @@ export function HealthReportPage({
                   )}
                   <div className="min-w-0 flex-1">
                     {dimScore?.counted ? (
-                      <p className={`text-[11px] ${subText}`}>
+                      <p className={`text-xs ${subText}`}>
                         参与计算 · 扣分因子 {dimScore.factors.length} 条
                       </p>
                     ) : (
-                      <p className={`text-[11px] ${subText}`}>
+                      <p className={`text-xs ${subText}`}>
                         未参与计算：{dimScore?.skipReason ?? '本维度不判定'}
                       </p>
                     )}
-                    {d.reason && <p className={`mt-1 text-[11px] ${subText}`}>口径：{d.reason}</p>}
+                    {d.reason && <p className={`mt-1 text-xs ${subText}`}>口径：{d.reason}</p>}
                   </div>
                 </div>
 
@@ -798,7 +818,7 @@ export function HealthReportPage({
                     {rows.map((r) => {
                       const src = fieldSource(person.code, r.field);
                       return (
-                        <div key={r.field} className="text-[11px]">
+                        <div key={r.field} className="text-xs">
                           <div className="flex items-baseline justify-between gap-2">
                             <span className={subText}>{r.label}</span>
                             <span className="font-medium">
@@ -809,17 +829,17 @@ export function HealthReportPage({
                             </span>
                           </div>
                           {src && (
-                            <div className={`text-[10px] ${subText}`}>
+                            <div className={`text-xs ${subText}`}>
                               来源：{src.label}（{src.file}）{src.note ? ` · ${src.note}` : ''}
                             </div>
                           )}
-                          {r.note && <div className={`text-[10px] ${subText}`}>{r.note}</div>}
+                          {r.note && <div className={`text-xs ${subText}`}>{r.note}</div>}
                         </div>
                       );
                     })}
                   </div>
                 ) : (
-                  <p className={`mt-2 text-[11px] ${subText}`}>
+                  <p className={`mt-2 text-xs ${subText}`}>
                     {d.status === 'insufficient'
                       ? '有效天数不足 7 天，本维度不判定'
                       : '本次未接入该维度数据'}
@@ -832,7 +852,7 @@ export function HealthReportPage({
                   sleepParts.rem != null &&
                   sleepParts.awake != null && (
                     <div className="mt-2">
-                      <div className={`mb-1 text-[11px] ${subText}`}>
+                      <div className={`mb-1 text-xs ${subText}`}>
                         睡眠结构（周期均值，占睡眠时长比例）
                       </div>
                       <SleepStructureBar
@@ -854,7 +874,7 @@ export function HealthReportPage({
         <div className="flex flex-wrap items-center gap-2">
           <MoonStar className="h-4 w-4 text-indigo-500" />
           <h3 className="text-sm font-semibold">数据趋势对比</h3>
-          <span className={`text-[11px] ${subText}`}>
+          <span className={`text-xs ${subText}`}>
             蓝色带为个人周期参考带（P25–P75），虚线为中位数；不是临床参考区间
           </span>
         </div>
@@ -879,16 +899,16 @@ export function HealthReportPage({
                       <StatTrio values={values} unit={m.unit} />
                     </div>
                     <EChartsBox option={opt} className="mt-2 h-36 w-full" />
-                    {t && <p className={`mt-1 text-[11px] ${subText}`}>{trendText(t)}</p>}
+                    {t && <p className={`mt-1 text-xs ${subText}`}>{trendText(t)}</p>}
                   </>
                 ) : (
-                  <p className={`mt-3 text-[11px] ${subText}`}>本次未接入，逐日数据不足 2 天</p>
+                  <p className={`mt-3 text-xs ${subText}`}>本次未接入，逐日数据不足 2 天</p>
                 )}
               </div>
             );
           })}
         </div>
-        <p className={`mt-3 text-[11px] leading-relaxed ${subText}`}>
+        <p className={`mt-3 text-xs leading-relaxed ${subText}`}>
           环比 /
           同比：本对象只有一个周期数据，缺少上一周期，无法计算，报告中不给出该类结论；趋势对比一律为「前半段
           → 后半段」。
@@ -922,10 +942,10 @@ export function HealthReportPage({
                       <StatTrio values={values} unit={m.unit} />
                     </div>
                     <EChartsBox option={opt} className="mt-2 h-32 w-full" />
-                    {t && <p className={`mt-1 text-[11px] ${subText}`}>{trendText(t)}</p>}
+                    {t && <p className={`mt-1 text-xs ${subText}`}>{trendText(t)}</p>}
                   </>
                 ) : (
-                  <p className={`mt-3 text-[11px] ${subText}`}>本次未接入</p>
+                  <p className={`mt-3 text-xs ${subText}`}>本次未接入</p>
                 )}
               </div>
             );
@@ -938,7 +958,7 @@ export function HealthReportPage({
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">建议与行动</h3>
-          <span className={`text-[11px] ${subText}`}>最多 3 条</span>
+          <span className={`text-xs ${subText}`}>最多 3 条</span>
         </div>
         <div className="mt-3 space-y-2">
           {person.copy.advice.map((a) => (
@@ -951,18 +971,18 @@ export function HealthReportPage({
                 <button
                   type="button"
                   onClick={() => setToast(`已加入待办：${a.title}（演示）`)}
-                  className="rounded-lg border border-emerald-500 px-2.5 py-1 text-[11px] font-medium text-emerald-700 transition hover:bg-emerald-50"
+                  className="rounded-lg border border-emerald-500 px-2.5 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-50"
                 >
                   {a.actionLabel}
                 </button>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed">{a.text}</p>
-              <p className={`mt-1 text-[11px] ${subText}`}>依据：{a.basis}</p>
+              <p className={`mt-1 text-xs ${subText}`}>依据：{a.basis}</p>
             </div>
           ))}
         </div>
         {toast && (
-          <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-[11px] text-emerald-700">
+          <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs text-emerald-700">
             {toast}
           </p>
         )}
@@ -997,13 +1017,13 @@ export function HealthReportPage({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold">{p.label}</span>
-                    <span className={`rounded-full border px-2 py-0.5 text-[10px] ${g.chip}`}>
+                    <span className={`rounded-full border px-2 py-0.5 text-xs ${g.chip}`}>
                       {g.label}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[11px] leading-relaxed">{p.copy.headline}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed">{p.copy.headline}</p>
                   <div className="mt-2">
-                    <div className="flex items-center justify-between text-[10px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className={subText}>维度覆盖</span>
                       <span className="font-mono font-semibold">{s.coveragePct}%</span>
                     </div>
@@ -1014,7 +1034,7 @@ export function HealthReportPage({
                       />
                     </div>
                   </div>
-                  <div className={`mt-1.5 text-[10px] ${subText}`}>
+                  <div className={`mt-1.5 text-xs ${subText}`}>
                     周期 {p.period.start} ~ {p.period.end} · 维度覆盖 {s.coveragePct}% · 需关注{' '}
                     {s.factors.length} 项
                   </div>
@@ -1034,7 +1054,7 @@ export function HealthReportPage({
         <div className="flex flex-wrap items-center gap-2">
           <Layers className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">数据源与可反馈范围</h3>
-          <span className={`text-[11px] ${subText}`}>接了哪一路数据，就能反馈哪一类健康维度</span>
+          <span className={`text-xs ${subText}`}>接了哪一路数据，就能反馈哪一类健康维度</span>
         </div>
         <div className="mt-3 space-y-2">
           {SOURCE_SCOPE_TIERS.map((tier) => (
@@ -1047,7 +1067,7 @@ export function HealthReportPage({
                 {tier.status(person.code).map((it) => (
                   <span
                     key={it.label}
-                    className={`rounded-full border px-2 py-0.5 text-[11px] ${
+                    className={`rounded-full border px-2 py-0.5 text-xs ${
                       it.state === '已覆盖'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                         : it.state === '部分覆盖'
@@ -1059,7 +1079,7 @@ export function HealthReportPage({
                   </span>
                 ))}
               </div>
-              <p className={`mt-2 text-[11px] ${subText}`}>该层可反馈：{tier.items.join('、')}</p>
+              <p className={`mt-2 text-xs ${subText}`}>该层可反馈：{tier.items.join('、')}</p>
             </div>
           ))}
         </div>
@@ -1070,7 +1090,7 @@ export function HealthReportPage({
               {UNUSED_EXPORTS[person.code].map((u) => (
                 <div
                   key={u.file}
-                  className={`rounded-lg border px-3 py-2 text-[11px] ${
+                  className={`rounded-lg border px-3 py-2 text-xs ${
                     isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
                   }`}
                 >
@@ -1089,7 +1109,7 @@ export function HealthReportPage({
         <div className="flex flex-wrap items-center gap-2">
           <ArrowLeftRight className="h-4 w-4 text-[#073A78] dark:text-sky-300" />
           <h3 className="text-sm font-semibold">同一维度，不同数据源</h3>
-          <span className={`text-[11px] ${subText}`}>手表能覆盖车端基础三项到什么程度</span>
+          <span className={`text-xs ${subText}`}>手表能覆盖车端基础三项到什么程度</span>
         </div>
         <div className="mt-3 space-y-2">
           {CROSS_SOURCE_ROWS.map((row) => {
@@ -1097,14 +1117,14 @@ export function HealthReportPage({
             return (
               <div
                 key={row.dim}
-                className={`rounded-xl border p-3 text-[11px] ${
+                className={`rounded-xl border p-3 text-xs ${
                   isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold">{row.dim}</span>
                   <span
-                    className={`rounded-full border px-2 py-0.5 text-[10px] ${
+                    className={`rounded-full border px-2 py-0.5 text-xs ${
                       avail === '有'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                         : avail === '部分'
@@ -1117,11 +1137,11 @@ export function HealthReportPage({
                 </div>
                 <div className="mt-2 grid gap-2 sm:grid-cols-2">
                   <div>
-                    <div className={`text-[10px] font-semibold ${subText}`}>车端 OMS 口径</div>
+                    <div className={`text-xs font-semibold ${subText}`}>车端 OMS 口径</div>
                     <div className="mt-0.5 leading-relaxed">{row.car}</div>
                   </div>
                   <div>
-                    <div className={`text-[10px] font-semibold ${subText}`}>手表导出口径</div>
+                    <div className={`text-xs font-semibold ${subText}`}>手表导出口径</div>
                     <div className="mt-0.5 leading-relaxed">{row.watch}</div>
                   </div>
                 </div>
@@ -1137,13 +1157,13 @@ export function HealthReportPage({
         <div className="flex flex-wrap items-center gap-2">
           <Hourglass className="h-4 w-4 text-slate-500" />
           <h3 className="text-sm font-semibold">同龄人对比与生物年龄</h3>
-          <span className="rounded-full border border-slate-300 px-2 py-0.5 text-[10px] text-slate-500">
+          <span className="rounded-full border border-slate-300 px-2 py-0.5 text-xs text-slate-500">
             待接入
           </span>
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <div
-            className={`rounded-xl border border-dashed p-3 text-[11px] ${
+            className={`rounded-xl border border-dashed p-3 text-xs ${
               isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
             }`}
           >
@@ -1154,7 +1174,7 @@ export function HealthReportPage({
             </p>
           </div>
           <div
-            className={`rounded-xl border border-dashed p-3 text-[11px] ${
+            className={`rounded-xl border border-dashed p-3 text-xs ${
               isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
             }`}
           >
@@ -1164,7 +1184,7 @@ export function HealthReportPage({
             </p>
           </div>
         </div>
-        <p className={`mt-3 text-[11px] leading-relaxed ${subText}`}>
+        <p className={`mt-3 text-xs leading-relaxed ${subText}`}>
           接入后能做什么：把个人周期指标放到同龄同性别分布里定位，并给出趋势方向；在此之前，报告只做个人纵向对比。
         </p>
       </section>
@@ -1175,13 +1195,13 @@ export function HealthReportPage({
           <div className="flex flex-wrap items-center gap-2">
             <ListChecks className="h-4 w-4 text-amber-600" />
             <h3 className="text-sm font-semibold">把这份报告补全</h3>
-            <span className={`text-[11px] ${subText}`}>缺什么 → 怎么补 → 补完能解锁什么</span>
+            <span className={`text-xs ${subText}`}>缺什么 → 怎么补 → 补完能解锁什么</span>
           </div>
           <div className="mt-3 space-y-1.5">
             {fixList.map((f) => (
               <div
                 key={`${f.what}-${f.unlock}`}
-                className={`rounded-lg border px-3 py-2 text-[11px] ${
+                className={`rounded-lg border px-3 py-2 text-xs ${
                   isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
                 }`}
               >
@@ -1202,7 +1222,7 @@ export function HealthReportPage({
         </div>
         <div className="mt-3">
           <div className="text-xs font-semibold">逐日数据完整度</div>
-          <p className={`mt-0.5 text-[11px] ${subText}`}>
+          <p className={`mt-0.5 text-xs ${subText}`}>
             一格一天；整行浅灰表示该指标本次未接入，这正是下面「未接入项」的来源
           </p>
           <div className="mt-2">
@@ -1211,7 +1231,7 @@ export function HealthReportPage({
         </div>
         <ul className="mt-3 space-y-1.5">
           {person.copy.boundary.map((b) => (
-            <li key={b} className="flex gap-2 text-[11px] leading-relaxed">
+            <li key={b} className="flex gap-2 text-xs leading-relaxed">
               <Info className={`mt-0.5 h-3 w-3 shrink-0 ${subText}`} />
               <span>{b}</span>
             </li>
@@ -1222,7 +1242,7 @@ export function HealthReportPage({
             {person.excluded.map((e) => (
               <div
                 key={e.field}
-                className={`rounded-lg border px-3 py-2 text-[11px] ${
+                className={`rounded-lg border px-3 py-2 text-xs ${
                   isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
                 }`}
               >
@@ -1233,7 +1253,7 @@ export function HealthReportPage({
           </div>
         )}
         {person.notes.length > 0 && (
-          <div className={`mt-3 space-y-1 text-[11px] ${subText}`}>
+          <div className={`mt-3 space-y-1 text-xs ${subText}`}>
             <div className="font-semibold text-slate-600 dark:text-slate-300">口径与数据质量</div>
             {person.notes.map((n) => (
               <div key={n}>· {n}</div>

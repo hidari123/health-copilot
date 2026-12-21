@@ -56,14 +56,14 @@ export function RfiModulesMatrix({
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-[#0D9488] px-2 py-0.5 text-[10px] font-bold text-white">
+            <span className="rounded-md bg-[#0D9488] px-2 py-0.5 text-xs font-bold text-white">
               RFI 11 大模块边界矩阵
             </span>
             <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
               医学严谨性声明：分源解锁 · 拒绝无依据硬编
             </h3>
           </div>
-          <p className="text-[11px] text-ink-soft dark:text-ink-muted">
+          <p className="text-xs text-ink-soft dark:text-ink-muted">
             完整回应 RFI 表格 E21–E44 全部 11 类健康模块：明确区分「车端视觉直接支持」与「需穿戴 /
             体检报告解锁」的物理与临床边界
           </p>
@@ -98,7 +98,7 @@ export function RfiModulesMatrix({
                   key={t.key}
                   type="button"
                   onClick={() => setFilter(t.key)}
-                  className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                  className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                     active
                       ? 'bg-[#073A78] text-white shadow-sm'
                       : isDark
@@ -143,19 +143,19 @@ export function RfiModulesMatrix({
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-white">
-                        <span className="font-mono text-[10px] text-ink-muted">
+                        <span className="font-mono text-xs text-ink-muted">
                           {String(mod.index).padStart(2, '0')}
                         </span>
                         <span>{mod.name}</span>
                       </div>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${badgeColor}`}
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${badgeColor}`}
                       >
                         {mod.tierLabel}
                       </span>
                     </div>
 
-                    <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                       <strong className="text-[#073A78] dark:text-sky-300">
                         {watchConnected || hasMedicalHistory ? '多源能力：' : '车端视觉：'}
                       </strong>
@@ -166,7 +166,7 @@ export function RfiModulesMatrix({
                   </div>
 
                   <div className="mt-2.5 space-y-1 border-t border-slate-200/60 pt-2 dark:border-[#24324B]">
-                    <div className="flex items-center justify-between text-[10px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-ink-muted">
                         依赖：{mod.requiredSources.join(' / ')}
                       </span>
@@ -182,7 +182,7 @@ export function RfiModulesMatrix({
                         </span>
                       )}
                     </div>
-                    <div className="flex items-start gap-1 text-[10px] text-ink-muted">
+                    <div className="flex items-start gap-1 text-xs text-ink-muted">
                       <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0 text-amber-500" />
                       <span>{mod.honestBoundary}</span>
                     </div>

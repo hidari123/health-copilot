@@ -33,7 +33,7 @@ export function ScoreRing({
   // 尺寸随容器宽度走：窄容器（手机）用小环，避免整屏只剩一个环；
   // 宽容器（车机）用大环。
   const ringBox = size === 'sm' ? 'h-[120px] w-[120px]' : 'h-[168px] w-[168px]';
-  const ringNum = size === 'sm' ? 'text-[2.5rem]' : 'text-[3.5rem]';
+  const ringNum = size === 'sm' ? 'text-3xl' : 'text-4xl';
 
   if (value === null) {
     return (
@@ -44,13 +44,13 @@ export function ScoreRing({
           aria-label={ariaLabel ?? '本期不给总分'}
         >
           <div className="px-3">
-            <div className="text-[0.8125rem] font-semibold text-ink-muted">不给总分</div>
-            <div className="mt-1 text-[0.75rem] leading-snug text-ink-muted">
+            <div className="text-xs font-semibold text-ink-muted">不给总分</div>
+            <div className="mt-1 text-xs leading-snug text-ink-muted">
               {reason ?? '本期数据不足以判定'}
             </div>
           </div>
         </div>
-        <div className="text-center text-[0.8125rem] leading-[1.5] text-ink-muted">{caption}</div>
+        <div className="text-center text-xs leading-[1.5] text-ink-muted">{caption}</div>
       </div>
     );
   }
@@ -87,13 +87,13 @@ export function ScoreRing({
             {value}
           </div>
           {ci && (
-            <div className="mt-1.5 font-mono text-[0.8125rem] text-ink-muted">
+            <div className="mt-1.5 font-mono text-xs text-ink-muted">
               {ci[0]} – {ci[1]}
             </div>
           )}
         </div>
       </div>
-      <div className="text-center text-[0.8125rem] leading-[1.5] text-ink-muted">{caption}</div>
+      <div className="text-center text-xs leading-[1.5] text-ink-muted">{caption}</div>
     </div>
   );
 }

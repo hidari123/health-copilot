@@ -53,18 +53,18 @@ export function CoverageBar({
   return (
     <div>
       <div className="mb-2 flex items-baseline gap-2">
-        <span className="text-[1.0625rem] font-semibold text-ink">数据完整度</span>
+        <span className="text-base font-semibold text-ink">数据完整度</span>
         {onToggle && (
           <button
             type="button"
             onClick={onToggle}
             aria-expanded={expanded}
-            className="hc-focus ml-1 text-[0.8125rem] font-medium text-hc-brand hover:underline"
+            className="hc-focus ml-1 text-xs font-medium text-hc-brand hover:underline"
           >
             {expanded ? '收起明细' : '看明细'}
           </button>
         )}
-        <span className="ml-auto font-mono text-[1.375rem] font-semibold text-ink">{pct}%</span>
+        <span className="ml-auto font-mono text-lg font-semibold text-ink">{pct}%</span>
       </div>
 
       <div
@@ -82,7 +82,7 @@ export function CoverageBar({
       </div>
 
       {covered != null && total != null && (
-        <div className="mt-1.5 flex items-baseline gap-2 text-[0.8125rem] text-ink-muted">
+        <div className="mt-1.5 flex items-baseline gap-2 text-xs text-ink-muted">
           <span className="font-mono">
             {covered}/{total}
           </span>
@@ -99,25 +99,23 @@ export function CoverageBar({
             return (
               <li
                 key={it.label}
-                className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-[0.875rem] ${
+                className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${
                   isEmpty ? 'hc-stripe' : ''
                 }`}
               >
                 <Icon className={`h-4 w-4 shrink-0 ${color}`} aria-hidden="true" />
                 <span className="font-medium text-ink">{it.label}</span>
-                <span className="font-mono text-[0.8125rem] text-ink-muted">
+                <span className="font-mono text-xs text-ink-muted">
                   {it.total > 0 ? `${it.covered}/${it.total}` : '—'}
                 </span>
-                <span className={`ml-auto text-[0.8125rem] ${color}`}>
-                  {STATUS_TEXT[it.status]}
-                </span>
+                <span className={`ml-auto text-xs ${color}`}>{STATUS_TEXT[it.status]}</span>
               </li>
             );
           })}
         </ul>
       )}
 
-      {note && <p className="mt-3 text-[0.8125rem] leading-[1.6] text-ink-muted">{note}</p>}
+      {note && <p className="mt-3 text-xs leading-[1.6] text-ink-muted">{note}</p>}
 
       {actions && actions.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-3">
@@ -126,7 +124,7 @@ export function CoverageBar({
               key={a.label}
               type="button"
               onClick={a.onClick}
-              className="hc-focus text-[0.8125rem] font-medium text-hc-brand hover:underline"
+              className="hc-focus text-xs font-medium text-hc-brand hover:underline"
             >
               {a.label} →
             </button>

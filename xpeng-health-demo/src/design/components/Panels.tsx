@@ -27,7 +27,7 @@ export function DimBar({ label, score, max = 100, reason, onClick }: DimBarProps
 
   const body = (
     <>
-      <span className="w-[5.5rem] shrink-0 text-[0.875rem] font-medium text-ink">{label}</span>
+      <span className="w-[5.5rem] shrink-0 text-sm font-medium text-ink">{label}</span>
       <span
         className={`h-2.5 flex-1 overflow-hidden rounded-full bg-hc-sunken ${na ? 'hc-stripe' : ''}`}
       >
@@ -46,7 +46,7 @@ export function DimBar({ label, score, max = 100, reason, onClick }: DimBarProps
           />
         )}
       </span>
-      <span className={`w-[3.5rem] shrink-0 text-right text-[0.875rem] font-semibold ${color}`}>
+      <span className={`w-[3.5rem] shrink-0 text-right text-sm font-semibold ${color}`}>
         {na ? '不判定' : score}
       </span>
     </>
@@ -80,14 +80,14 @@ export function DimBar({ label, score, max = 100, reason, onClick }: DimBarProps
 export function FactorRow({ penalty, title, basis, method }: FactorRowProps) {
   return (
     <div className="flex gap-3 border-b border-[var(--cockpit-line)] py-3 last:border-b-0">
-      <span className="w-11 shrink-0 font-mono text-[0.875rem] font-semibold text-hc-notice">
+      <span className="w-11 shrink-0 font-mono text-sm font-semibold text-hc-notice">
         −{penalty}
       </span>
       <div className="min-w-0 flex-1">
-        <div className="text-[0.9375rem] font-semibold text-ink">{title}</div>
-        <div className="mt-0.5 text-[0.8125rem] leading-[1.55] text-ink-soft">{basis}</div>
+        <div className="text-sm font-semibold text-ink">{title}</div>
+        <div className="mt-0.5 text-xs leading-[1.55] text-ink-soft">{basis}</div>
         {method && (
-          <div className="mt-1 font-mono text-[0.75rem] leading-[1.6] text-ink-muted">{method}</div>
+          <div className="mt-1 font-mono text-xs leading-[1.6] text-ink-muted">{method}</div>
         )}
       </div>
     </div>
@@ -122,13 +122,11 @@ export function ModuleGrid({ modules }: ModuleGridProps) {
               isEmpty ? 'hc-stripe' : ''
             }`}
           >
-            <h3 className="text-[0.9375rem] font-semibold text-ink">{m.title}</h3>
-            {m.summary && (
-              <p className="mt-1 text-[0.8125rem] leading-[1.55] text-ink-soft">{m.summary}</p>
-            )}
+            <h3 className="text-sm font-semibold text-ink">{m.title}</h3>
+            {m.summary && <p className="mt-1 text-xs leading-[1.55] text-ink-soft">{m.summary}</p>}
             {isEmpty && (
               <>
-                <p className="mt-1.5 text-[0.8125rem] text-ink-muted">
+                <p className="mt-1.5 text-xs text-ink-muted">
                   {statusText[m.status]}
                   {m.needs && m.needs.length > 0 && (
                     <>
@@ -141,7 +139,7 @@ export function ModuleGrid({ modules }: ModuleGridProps) {
                   <button
                     type="button"
                     onClick={m.action.onClick}
-                    className="hc-focus mt-2 inline-flex items-center gap-1 text-[0.8125rem] font-medium text-hc-brand hover:underline"
+                    className="hc-focus mt-2 inline-flex items-center gap-1 text-xs font-medium text-hc-brand hover:underline"
                   >
                     {m.action.label}
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -150,7 +148,7 @@ export function ModuleGrid({ modules }: ModuleGridProps) {
               </>
             )}
             {!isEmpty && m.status === 'partial' && (
-              <p className="mt-1.5 text-[0.8125rem] text-hc-notice">部分数据</p>
+              <p className="mt-1.5 text-xs text-hc-notice">部分数据</p>
             )}
           </article>
         );
@@ -175,9 +173,9 @@ export function StatTable({ columns, rows, footnote }: StatTableProps) {
 
   return (
     <div>
-      <table className="w-full text-[0.875rem]">
+      <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-[var(--cockpit-line)] text-[0.75rem] text-ink-muted">
+          <tr className="border-b border-[var(--cockpit-line)] text-xs text-ink-muted">
             {columns.map((c) => (
               <th
                 key={c.key}
@@ -214,7 +212,7 @@ export function StatTable({ columns, rows, footnote }: StatTableProps) {
           ))}
         </tbody>
       </table>
-      {footnote && <p className="mt-2 text-[0.75rem] leading-[1.6] text-ink-muted">{footnote}</p>}
+      {footnote && <p className="mt-2 text-xs leading-[1.6] text-ink-muted">{footnote}</p>}
     </div>
   );
 }
@@ -227,14 +225,14 @@ export function StatTable({ columns, rows, footnote }: StatTableProps) {
 export function ActionBar({ text, actions, secondary }: ActionBarProps) {
   return (
     <div>
-      <p className="text-[0.9375rem] leading-[1.6] text-ink">{text}</p>
+      <p className="text-sm leading-[1.6] text-ink">{text}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {actions?.map((a) => (
           <button
             key={a.key}
             type="button"
             onClick={a.onClick}
-            className="hc-focus inline-flex h-9 items-center gap-1.5 rounded-pill bg-hc-brand px-4 text-[0.875rem] font-semibold text-white transition hover:bg-hc-brand-deep"
+            className="hc-focus inline-flex h-9 items-center gap-1.5 rounded-pill bg-hc-brand px-4 text-sm font-semibold text-white transition hover:bg-hc-brand-deep"
           >
             {a.label}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -245,7 +243,7 @@ export function ActionBar({ text, actions, secondary }: ActionBarProps) {
             key={a.key}
             type="button"
             onClick={a.onClick}
-            className="hc-focus inline-flex h-9 items-center gap-1.5 rounded-pill border border-[var(--cockpit-border)] bg-hc-card px-4 text-[0.875rem] font-semibold text-ink-soft transition hover:bg-[var(--cockpit-sunken)]"
+            className="hc-focus inline-flex h-9 items-center gap-1.5 rounded-pill border border-[var(--cockpit-border)] bg-hc-card px-4 text-sm font-semibold text-ink-soft transition hover:bg-[var(--cockpit-sunken)]"
           >
             {a.key === 'ask' ? <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" /> : null}
             {a.key === 'focus' ? <Bookmark className="h-3.5 w-3.5" aria-hidden="true" /> : null}

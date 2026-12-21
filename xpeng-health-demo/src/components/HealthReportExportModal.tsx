@@ -89,7 +89,7 @@ export function HealthReportExportModal({
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 px-5 py-3 dark:border-slate-800">
           <div className="min-w-0">
             <h3 className="truncate text-sm font-bold text-[#073A78] dark:text-white">{title}</h3>
-            <p className={`truncate text-[11px] ${muted}`}>
+            <p className={`truncate text-xs ${muted}`}>
               报告编号 {reportNo} · {subtitle}
             </p>
           </div>
@@ -121,7 +121,7 @@ export function HealthReportExportModal({
                 }`}
               >
                 <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">交付方式</div>
-                <ul className={`mt-1.5 space-y-1 text-[11px] leading-relaxed ${muted}`}>
+                <ul className={`mt-1.5 space-y-1 text-xs leading-relaxed ${muted}`}>
                   <li>· 图片：报告长图保存到手机</li>
                   <li>· PDF：发送到车主 App，可在 App 内查看与保存</li>
                   <li>· 车机端不落盘、不提供本机下载</li>
@@ -134,7 +134,7 @@ export function HealthReportExportModal({
                 }`}
               >
                 <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">报告口径</div>
-                <p className={`mt-1.5 text-[11px] leading-relaxed ${muted}`}>
+                <p className={`mt-1.5 text-xs leading-relaxed ${muted}`}>
                   数据源覆盖 → 时序模型逐类出趋势与异常 →
                   健康大模型汇总成结论与建议。仅作健康趋势参考，不构成临床诊断。
                 </p>
@@ -188,7 +188,7 @@ export function HealthReportExportModal({
 
           {status.kind !== 'idle' && (
             <div
-              className={`mt-2 flex items-start gap-2 rounded-xl px-3 py-2 text-[11px] ${
+              className={`mt-2 flex items-start gap-2 rounded-xl px-3 py-2 text-xs ${
                 status.kind === 'done'
                   ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                   : 'bg-slate-100 text-ink-soft dark:bg-slate-800 dark:text-ink-muted'

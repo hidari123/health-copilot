@@ -168,39 +168,40 @@ export function DimStatusStrip({
   compact?: boolean;
 }) {
   return (
-    <div
-      className={`grid gap-2 ${
-        compact ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2 sm:grid-cols-4 lg:grid-cols-8'
-      }`}
-    >
-      {dims.map((d) => {
-        const color = DIM_STATUS_COLOR[d.status];
-        return (
-          <div
-            key={d.key}
-            className={`rounded-xl border p-2 ${
-              isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50/70'
-            }`}
-          >
-            <div className="h-1 w-full rounded-full" style={{ backgroundColor: color }} />
-            <div className="mt-1.5 truncate text-[11px] font-semibold">{d.title}</div>
-            <div className="mt-0.5 flex items-baseline justify-between gap-1">
-              <span className="font-mono text-sm font-bold" style={{ color }}>
-                {d.score != null ? d.score : '—'}
-              </span>
-              <span className="truncate text-[10px] text-ink-muted">
-                {DIM_STATUS_LABEL[d.status]}
-              </span>
+    /* 容器查询栅格：按容器实际宽度决定列数。
+       原来用 lg:grid-cols-8，桌面窗口（1911px）里看 1200px 逻辑宽的车机框
+       会误命中，8 张卡各占 ~140px，字号翻倍后标题全被截断。 */
+    <div className={`hc-grid-wrap ${compact ? '' : ''}`}>
+      <div className={`hc-grid-auto ${compact ? 'hc-cols-4' : 'hc-cols-8'} gap-2`}>
+        {dims.map((d) => {
+          const color = DIM_STATUS_COLOR[d.status];
+          return (
+            <div
+              key={d.key}
+              className={`rounded-xl border p-2 ${
+                isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50/70'
+              }`}
+            >
+              <div className="h-1 w-full rounded-full" style={{ backgroundColor: color }} />
+              <div className="mt-1.5 truncate text-xs font-semibold">{d.title}</div>
+              <div className="mt-0.5 flex items-baseline justify-between gap-1">
+                <span className="font-mono text-sm font-bold" style={{ color }}>
+                  {d.score != null ? d.score : '—'}
+                </span>
+                <span className="truncate text-xs text-ink-muted">
+                  {DIM_STATUS_LABEL[d.status]}
+                </span>
+              </div>
+              <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-slate-200/70 dark:bg-slate-700/50">
+                <div
+                  className="h-full rounded-full"
+                  style={{ width: `${d.score ?? 0}%`, backgroundColor: color }}
+                />
+              </div>
             </div>
-            <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-slate-200/70 dark:bg-slate-700/50">
-              <div
-                className="h-full rounded-full"
-                style={{ width: `${d.score ?? 0}%`, backgroundColor: color }}
-              />
-            </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -229,7 +230,7 @@ export function CompletenessGrid({
         const present = daily.filter((d) => d[r.field] != null).length;
         return (
           <div key={r.field as string} className="flex items-center gap-2">
-            <span className="w-20 shrink-0 truncate text-[11px]">{r.label}</span>
+            <span className="w-20 shrink-0 truncate text-xs">{r.label}</span>
             <div
               className="grid flex-1 gap-[2px]"
               style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
@@ -245,13 +246,13 @@ export function CompletenessGrid({
                 );
               })}
             </div>
-            <span className="w-14 shrink-0 text-right text-[10px] text-ink-muted">
+            <span className="w-14 shrink-0 text-right text-xs text-ink-muted">
               {present}/{cols}
             </span>
           </div>
         );
       })}
-      <div className="flex items-center gap-2 text-[10px] text-ink-muted">
+      <div className="flex items-center gap-2 text-xs text-ink-muted">
         <span className="w-20 shrink-0" />
         <span className="flex flex-1 justify-between">
           <span>{daily[0].date}</span>
@@ -259,7 +260,7 @@ export function CompletenessGrid({
         </span>
         <span className="w-14 shrink-0" />
       </div>
-      <div className="flex flex-wrap items-center gap-3 text-[10px] text-ink-muted">
+      <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
         <span className="inline-flex items-center gap-1">
           <span className="h-2.5 w-2.5 rounded-[2px] bg-[#0D9488]/75" />
           当天有数据
@@ -307,7 +308,7 @@ export function SleepStructureBar({
           ) : null,
         )}
       </div>
-      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
+      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs">
         {parts.map((p) => (
           <span key={p.key} className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} />
@@ -334,7 +335,7 @@ export function StatTrio({ values, unit }: { values: number[]; unit: string }) {
       {items.map((i) => (
         <div key={i.k} className="rounded-lg bg-slate-100/70 px-1 py-1 dark:bg-slate-800/60">
           <div className="font-mono text-xs font-semibold">{i.v}</div>
-          <div className="truncate text-[10px] text-ink-muted" title={`${i.k}（${unit}）`}>
+          <div className="truncate text-xs text-ink-muted" title={`${i.k}（${unit}）`}>
             {i.k}
           </div>
         </div>

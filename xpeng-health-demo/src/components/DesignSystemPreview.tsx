@@ -56,10 +56,10 @@ function Section({
 }) {
   return (
     <section className="mb-12">
-      <h2 className="border-b border-[var(--cockpit-line)] pb-2 text-[1.1875rem] font-semibold text-ink">
+      <h2 className="border-b border-[var(--cockpit-line)] pb-2 text-base font-semibold text-ink">
         {title}
       </h2>
-      {note && <p className="mt-2 text-[0.8125rem] leading-[1.6] text-ink-muted">{note}</p>}
+      {note && <p className="mt-2 text-xs leading-[1.6] text-ink-muted">{note}</p>}
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -85,10 +85,8 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
       <div className="mx-auto max-w-[1180px]">
         <header className="mb-10 flex flex-wrap items-center gap-4">
           <div>
-            <h1 className="text-[1.75rem] font-semibold tracking-[0.01em]">
-              健康管家 · 设计系统状态预览
-            </h1>
-            <p className="mt-1.5 text-[0.875rem] text-ink-muted">
+            <h1 className="text-xl font-semibold tracking-[0.01em]">健康管家 · 设计系统状态预览</h1>
+            <p className="mt-1.5 text-sm text-ink-muted">
               每个组件的 7 个状态逐一验证。当前应用主题：{theme}
             </p>
           </div>
@@ -99,7 +97,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 type="button"
                 aria-pressed={tone === t}
                 onClick={() => setTone(t)}
-                className={`hc-focus rounded-full px-3.5 py-1.5 text-[0.8125rem] font-medium ${
+                className={`hc-focus rounded-full px-3.5 py-1.5 text-xs font-medium ${
                   tone === t
                     ? 'bg-hc-brand text-white'
                     : 'border border-[var(--cockpit-border)] bg-hc-card text-ink-soft'
@@ -285,7 +283,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 key={s}
                 className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-4"
               >
-                <div className="mb-3 font-mono text-[0.75rem] text-ink-muted">{s}</div>
+                <div className="mb-3 font-mono text-xs text-ink-muted">{s}</div>
                 <DriverCard
                   state={s}
                   metrics={[
@@ -298,7 +296,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
               </div>
             ))}
             <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-4">
-              <div className="mb-3 font-mono text-[0.75rem] text-ink-muted">passengerPresent</div>
+              <div className="mb-3 font-mono text-xs text-ink-muted">passengerPresent</div>
               <DriverCard state="recording" passengerPresent />
             </div>
           </div>
@@ -316,7 +314,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                   s === 'empty' || s === 'not-judged' ? 'hc-stripe' : ''
                 }`}
               >
-                <div className="font-mono text-[0.6875rem] text-ink-muted">{STATUS_LABEL[s]}</div>
+                <div className="font-mono text-xs text-ink-muted">{STATUS_LABEL[s]}</div>
                 <div className="mt-3 flex flex-col gap-1.5">
                   {s === 'loading' ? (
                     <>
@@ -326,32 +324,30 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                     </>
                   ) : s === 'error' ? (
                     <>
-                      <div className="text-[0.9375rem] font-semibold text-hc-risk">读取失败</div>
-                      <div className="text-[0.75rem] text-ink-muted">数据文件未能读取。</div>
-                      <div className="text-[0.75rem] font-medium text-hc-brand">重试 →</div>
+                      <div className="text-sm font-semibold text-hc-risk">读取失败</div>
+                      <div className="text-xs text-ink-muted">数据文件未能读取。</div>
+                      <div className="text-xs font-medium text-hc-brand">重试 →</div>
                     </>
                   ) : s === 'empty' ? (
                     <>
-                      <div className="text-[0.8125rem] text-ink-muted">当前数据不支持</div>
-                      <div className="text-[0.75rem] text-ink-muted">需要：舌象 / 问诊记录</div>
-                      <div className="text-[0.75rem] font-medium text-hc-brand">导入体检报告 →</div>
+                      <div className="text-xs text-ink-muted">当前数据不支持</div>
+                      <div className="text-xs text-ink-muted">需要：舌象 / 问诊记录</div>
+                      <div className="text-xs font-medium text-hc-brand">导入体检报告 →</div>
                     </>
                   ) : s === 'not-judged' ? (
                     <>
-                      <div className="text-[0.9375rem] font-semibold text-ink-muted">不判定</div>
-                      <div className="text-[0.75rem] text-ink-muted">
-                        仅 3 晚有分期，本期不参与结论
-                      </div>
+                      <div className="text-sm font-semibold text-ink-muted">不判定</div>
+                      <div className="text-xs text-ink-muted">仅 3 晚有分期，本期不参与结论</div>
                     </>
                   ) : s === 'missing' ? (
                     <>
-                      <div className="text-[0.9375rem] font-semibold text-ink-muted">缺测</div>
-                      <div className="text-[0.75rem] text-ink-muted">未按零计入</div>
+                      <div className="text-sm font-semibold text-ink-muted">缺测</div>
+                      <div className="text-xs text-ink-muted">未按零计入</div>
                     </>
                   ) : (
                     <>
-                      <div className="text-[1.375rem] font-semibold text-ink">64</div>
-                      <div className="text-[0.75rem] text-ink-muted">
+                      <div className="text-lg font-semibold text-ink">64</div>
+                      <div className="text-xs text-ink-muted">
                         {s === 'partial' ? '22/30 天有记录，缺 8 天' : '30 天有记录'}
                       </div>
                     </>
@@ -382,13 +378,13 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 }}
                 selectedIndex={7}
               />
-              <p className="mt-3 text-[0.75rem] leading-[1.6] text-ink-muted">
+              <p className="mt-3 text-xs leading-[1.6] text-ink-muted">
                 09/05 与 09/07 缺测 —— 断线 + 斜纹柱，不补 0。
               </p>
             </div>
             <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
               <TrendChart unit="次/分" labels={[]} series={[]} emptyText="本期没有可绘制的记录" />
-              <p className="mt-3 text-[0.75rem] leading-[1.6] text-ink-muted">
+              <p className="mt-3 text-xs leading-[1.6] text-ink-muted">
                 全空时用斜纹底 + 说明，不画空坐标系。
               </p>
             </div>
@@ -401,14 +397,14 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
         >
           <div className="grid grid-cols-2 gap-4">
             <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-              <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink">分维得分</h3>
+              <h3 className="mb-2 text-sm font-semibold text-ink">分维得分</h3>
               <DimBar label="心血管" score={90} />
               <DimBar label="睡眠" score={71} />
               <DimBar label="运动" score={65} />
               <DimBar label="呼吸" score={null} reason="无独立呼吸通道" />
             </div>
             <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-              <h3 className="mb-1 text-[0.9375rem] font-semibold text-ink">扣分因子</h3>
+              <h3 className="mb-1 text-sm font-semibold text-ink">扣分因子</h3>
               <FactorRow
                 penalty={22}
                 title="睡眠时长 405 分钟"
@@ -423,7 +419,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
               />
             </div>
             <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-              <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink">健康模块</h3>
+              <h3 className="mb-2 text-sm font-semibold text-ink">健康模块</h3>
               <ModuleGrid
                 modules={[
                   {
@@ -449,7 +445,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
               />
             </div>
             <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-              <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink">统计表</h3>
+              <h3 className="mb-2 text-sm font-semibold text-ink">统计表</h3>
               <StatTable
                 columns={[
                   { key: 'metric', label: '指标' },
@@ -465,7 +461,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 ]}
                 footnote="本月有效日等权统计。中间 50% 为第 25 至第 75 百分位，少于 4 条不展示这个区间。缺测不计为零。"
               />
-              <h3 className="mb-2 mt-5 text-[0.9375rem] font-semibold text-ink">建议与行动</h3>
+              <h3 className="mb-2 mt-5 text-sm font-semibold text-ink">建议与行动</h3>
               <ActionBar
                 text="回看这两周，选一个容易坚持的运动时段，下周再看完成天数。"
                 actions={[
@@ -483,7 +479,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
 
         <Section title="八、对比度实测" note="以下为 WCAG 实测值。设计 token 全部达标。">
           <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
-            <table className="w-full text-[0.8125rem]">
+            <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-[var(--cockpit-line)] text-left text-ink-muted">
                   <th className="py-2 font-medium">组合</th>

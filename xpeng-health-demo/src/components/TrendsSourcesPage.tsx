@@ -101,7 +101,7 @@ export function TrendsSourcesPage({
         trigger: 'axis',
         backgroundColor: isDark ? '#162033' : '#FFFFFF',
         borderColor: isDark ? '#24324B' : '#E6E3DC',
-        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 12 },
+        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 18 },
       },
       legend: {
         // 图例移到图表**下方**。原来放在 top:0 时，3 个系列名（含较长的
@@ -111,20 +111,21 @@ export function TrendsSourcesPage({
         right: 0,
         itemGap: 20,
         itemWidth: 18,
-        textStyle: { color: textColor, fontSize: 12 },
+        textStyle: { color: textColor, fontSize: 18 },
       },
       grid: {
-        left: 42,
-        right: 42,
-        // 顶部留 22px 给左右轴名（bpm / PRV (ms)），否则轴名被切掉一半
-        top: 22,
-        bottom: 44,
+        left: 56,
+        right: 60,
+        // 顶部留 30px 给左右轴名（bpm / PRV (ms)），字号变大后需要更多空间
+        top: 30,
+        // 底部留 58px 给 x 轴标签 + 图例（字号 16–18px 后两行都要放得下）
+        bottom: 58,
       },
       xAxis: {
         type: 'category',
         data: labels,
         axisLine: { lineStyle: { color: gridLine } },
-        axisLabel: { color: textColor, fontSize: 10 },
+        axisLabel: { color: textColor, fontSize: 16 },
       },
       yAxis: [
         {
@@ -135,18 +136,18 @@ export function TrendsSourcesPage({
           nameGap: 12,
           min: (v) => Math.max(50, Math.floor(v.min - 4)),
           max: (v) => Math.ceil(v.max + 4),
-          nameTextStyle: { color: textColor, fontSize: 11, align: 'left' },
+          nameTextStyle: { color: textColor, fontSize: 18, align: 'left' },
           splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
-          axisLabel: { color: textColor, fontSize: 11 },
+          axisLabel: { color: textColor, fontSize: 18 },
         },
         {
           type: 'value',
           name: 'PRV (ms)',
           nameLocation: 'end',
           nameGap: 12,
-          nameTextStyle: { color: textColor, fontSize: 11, align: 'right' },
+          nameTextStyle: { color: textColor, fontSize: 18, align: 'right' },
           splitLine: { show: false },
-          axisLabel: { color: textColor, fontSize: 11 },
+          axisLabel: { color: textColor, fontSize: 18 },
         },
       ],
       series: [
@@ -197,23 +198,23 @@ export function TrendsSourcesPage({
         trigger: 'axis',
         backgroundColor: isDark ? '#162033' : '#FFFFFF',
         borderColor: isDark ? '#24324B' : '#E6E3DC',
-        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 12 },
+        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 18 },
       },
       grid: { left: 40, right: 16, top: 26, bottom: 26 },
       xAxis: {
         type: 'category',
         data: data.map((d) => d.hour),
         axisLine: { lineStyle: { color: gridLine } },
-        axisLabel: { color: textColor, fontSize: 10 },
+        axisLabel: { color: textColor, fontSize: 16 },
       },
       yAxis: {
         type: 'value',
         name: 'bpm',
         min: 50,
         max: 90,
-        nameTextStyle: { color: textColor, fontSize: 10 },
+        nameTextStyle: { color: textColor, fontSize: 16 },
         splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
-        axisLabel: { color: textColor, fontSize: 10 },
+        axisLabel: { color: textColor, fontSize: 16 },
       },
       series: [
         {
@@ -244,7 +245,7 @@ export function TrendsSourcesPage({
                   name: '夜间睡眠恢复窗',
                   xAxis: '00:00',
                   itemStyle: { color: 'rgba(99, 102, 241, 0.09)' },
-                  label: { color: '#6366F1', fontSize: 10, position: 'insideTop' },
+                  label: { color: '#6366F1', fontSize: 16, position: 'insideTop' },
                 },
                 { xAxis: '06:00' },
               ],
@@ -272,7 +273,7 @@ export function TrendsSourcesPage({
             <h2 className="text-sm font-bold text-[#073A78] dark:text-white">
               多周期生理漂移与 PRV 恢复趋势
             </h2>
-            <p className="text-[11px] text-ink-soft dark:text-ink-muted">
+            <p className="text-xs text-ink-soft dark:text-ink-muted">
               基于个人静息基线纵向比对，追踪日 / 周 / 月恢复曲线
             </p>
           </div>
@@ -304,7 +305,7 @@ export function TrendsSourcesPage({
         {/* 图例移到了图表下方，容器高度相应加 24px，否则图例会被裁掉。 */}
         <EChartsBox
           option={trendOption}
-          className={isMobile ? 'h-[15.5rem] w-full' : 'h-[17.5rem] w-full'}
+          className={isMobile ? 'h-[17rem] w-full' : 'h-[19.5rem] w-full'}
         />
       </div>
 
@@ -321,7 +322,7 @@ export function TrendsSourcesPage({
                 24 小时昼夜心率节律（智能手表已解锁）
               </h3>
             </div>
-            <span className="rounded-full bg-[#0D9488]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0D9488]">
+            <span className="rounded-full bg-[#0D9488]/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0D9488]">
               昼夜心率差 {scenario.user.watchData.dayNightHrDiffBpm} bpm · 夜间均睡{' '}
               {scenario.user.watchData.avgSleepHours}h
             </span>
@@ -347,7 +348,7 @@ export function TrendsSourcesPage({
                   <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                     安卓可穿戴融合（智能手表）
                   </h3>
-                  <p className="text-[11px] text-ink-soft dark:text-ink-muted">
+                  <p className="text-xs text-ink-soft dark:text-ink-muted">
                     {scenario.user.watchData
                       ? scenario.user.watchData.deviceName
                       : '当前 S1 样本无关联腕戴设备'}
@@ -420,7 +421,7 @@ export function TrendsSourcesPage({
                             type="button"
                             disabled={!watchConnected}
                             onClick={() => onChangeOfflineDays(opt.days)}
-                            className={`rounded-lg px-2 py-1.5 text-[11px] font-medium transition ${
+                            className={`rounded-lg px-2 py-1.5 text-xs font-medium transition ${
                               !watchConnected
                                 ? 'cursor-not-allowed bg-slate-200/50 text-ink-muted dark:bg-slate-800/50'
                                 : active
@@ -436,7 +437,7 @@ export function TrendsSourcesPage({
                       })}
                     </div>
 
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-soft dark:text-ink-muted">
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink-soft dark:text-ink-muted">
                       <span>
                         置信度 α ={' '}
                         <strong className="text-[#073A78] dark:text-white">
@@ -469,7 +470,7 @@ export function TrendsSourcesPage({
                     <span>{showWatchJson ? '收起手表导出字段结构' : '预览手表导出 JSON 字段'}</span>
                   </button>
                   {showWatchJson && (
-                    <pre className="mt-2 max-h-40 overflow-auto rounded-xl bg-slate-900 p-3 font-mono text-[10px] text-emerald-300">
+                    <pre className="mt-2 max-h-40 overflow-auto rounded-xl bg-slate-900 p-3 font-mono text-xs text-emerald-300">
                       {JSON.stringify(scenario.user.watchData, null, 2)}
                     </pre>
                   )}
@@ -491,13 +492,13 @@ export function TrendsSourcesPage({
                   <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                     体检报告与既往病史档案
                   </h3>
-                  <p className="text-[11px] text-ink-soft dark:text-ink-muted">
+                  <p className="text-xs text-ink-soft dark:text-ink-muted">
                     支持 PDF / 图片端侧结构化解析，动态激活 L3 慢病专项
                   </p>
                 </div>
               </div>
               <span
-                className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                   hasMedicalHistory
                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                     : 'bg-slate-100 text-ink-soft dark:bg-slate-800 dark:text-ink-muted'
@@ -545,7 +546,7 @@ export function TrendsSourcesPage({
                   <div className="space-y-1">
                     {(scenario.user.checkupReport?.extractedFindings ?? SAMPLE_PARSED_FINDINGS).map(
                       (f) => (
-                        <div key={f.item} className="flex items-center justify-between text-[11px]">
+                        <div key={f.item} className="flex items-center justify-between text-xs">
                           <span className="text-ink-soft dark:text-ink-muted">{f.item}</span>
                           <span
                             className={`font-mono font-semibold ${
@@ -648,7 +649,7 @@ export function TrendsSourcesPage({
                       <div className="flex items-start justify-between gap-1.5">
                         <span className="font-bold text-[#073A78] dark:text-white">{dev.name}</span>
                         <span
-                          className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
                             isDemo
                               ? 'bg-[#0D9488] text-white'
                               : isDark
@@ -659,11 +660,11 @@ export function TrendsSourcesPage({
                           {dev.statusLabel}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-[10px] leading-relaxed text-ink-soft dark:text-ink-muted">
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
                         {dev.signals}
                       </p>
                     </div>
-                    <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-[10px] text-ink-muted dark:border-[#24324B]">
+                    <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-[#24324B]">
                       通道：{dev.protocol}
                     </div>
                   </div>
@@ -714,7 +715,7 @@ export function TrendsSourcesPage({
                     <span className="mt-2 text-xs font-semibold">
                       点击选择本地体检 PDF / 图片（仅在本地浏览器解析，不上云）
                     </span>
-                    <span className="mt-1 text-[11px] text-ink-muted">支持 .pdf / .png / .jpg</span>
+                    <span className="mt-1 text-xs text-ink-muted">支持 .pdf / .png / .jpg</span>
                     <input
                       type="file"
                       accept=".pdf,image/*"
@@ -731,7 +732,7 @@ export function TrendsSourcesPage({
                       <div className="font-semibold text-[#073A78] dark:text-sky-300">
                         或一键加载内置脱敏体检样例
                       </div>
-                      <div className="text-[11px] text-ink-soft dark:text-ink-muted">
+                      <div className="text-xs text-ink-soft dark:text-ink-muted">
                         演示乘员_2026年度体检报告_脱敏.pdf（高血压 + 轻度脂肪肝）
                       </div>
                     </div>

@@ -170,14 +170,14 @@ export function RfiEvaluationPage({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-md bg-[#073A78] px-2.5 py-0.5 text-[10px] font-bold text-white">
+              <span className="inline-flex items-center gap-1 rounded-md bg-[#073A78] px-2.5 py-0.5 text-xs font-bold text-white">
                 <ClipboardCheck className="h-3 w-3" />
                 小鹏健康管家 RFI 专业评测版
               </span>
-              <span className="rounded-full bg-[#0D9488]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0D9488]">
+              <span className="rounded-full bg-[#0D9488]/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0D9488]">
                 目标量产：2028-09-30
               </span>
-              <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-indigo-600 dark:text-indigo-300">
+              <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
                 当前引擎：
                 {llmConfig.mode === 'api'
                   ? `国产 API · ${llmConfig.modelName}`
@@ -233,7 +233,7 @@ export function RfiEvaluationPage({
                 一、健康报告一致性实测台（RFI B46 · 同一用户：{user.name}）
               </h3>
             </div>
-            <p className="mt-0.5 text-[11px] text-ink-soft dark:text-ink-muted">
+            <p className="mt-0.5 text-xs text-ink-soft dark:text-ink-muted">
               对同一用户并排运行四种输入组合，验证车端骨架分 S_base 恒定、受控残差 ±10
               分平滑及高风险显式透传
             </p>
@@ -367,7 +367,7 @@ export function RfiEvaluationPage({
                 : 'border-[#0D9488]/30 bg-[#F4FBF9] text-slate-700'
             }`}
           >
-            <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold text-[#0D9488]">
+            <div className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#0D9488]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>
                 大模型 RFI B46 一致性交叉评估结论（
@@ -387,7 +387,7 @@ export function RfiEvaluationPage({
             <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
               二、11 大健康模块能力与医学边界对照（RFI E20–E45）
             </h3>
-            <p className="text-[11px] text-ink-soft dark:text-ink-muted">
+            <p className="text-xs text-ink-soft dark:text-ink-muted">
               清晰区分车端视觉可测能力与光学传感物理边界，杜绝无检验依据的伪医学推断
             </p>
           </div>
@@ -435,7 +435,7 @@ export function RfiEvaluationPage({
                     {String(m.index).padStart(2, '0')} {m.name}
                   </span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                       m.tier === 'car_oms'
                         ? 'bg-[#073A78]/10 text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300'
                         : m.tier === 'watch_unlock'
@@ -446,11 +446,11 @@ export function RfiEvaluationPage({
                     {m.tierLabel}
                   </span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   {moduleView === 'vision_only' ? m.carVisionCapability : m.watchFusionCapability}
                 </p>
               </div>
-              <div className="mt-2 flex items-start gap-1 border-t border-slate-200/60 pt-1.5 text-[10px] text-ink-muted dark:border-[#24324B]">
+              <div className="mt-2 flex items-start gap-1 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-[#24324B]">
                 <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0 text-amber-500" />
                 <span>{m.honestBoundary}</span>
               </div>
@@ -483,7 +483,7 @@ export function RfiEvaluationPage({
                   <div className="hc-reason text-note text-ink-muted">{d.protocol}</div>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
                     d.status === 'connected_demo'
                       ? 'bg-[#0D9488] text-white'
                       : 'bg-[#073A78]/10 text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300'
@@ -512,16 +512,16 @@ export function RfiEvaluationPage({
                     <Activity className="h-3.5 w-3.5 text-[#0D9488]" />
                     B48 实时异常识别与 SOC 快路径
                   </span>
-                  <span className="font-mono text-[10px] text-[#0D9488]">12ms 零模型延迟</span>
+                  <span className="font-mono text-xs text-[#0D9488]">12ms 零模型延迟</span>
                 </div>
-                <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-300">
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
                   当前实测覆盖率 {signalReport.hrCoveragePct}%，冷启动过滤
                   ≤30s；极端心率持续异常绕过大模型毫秒级触发预警与座舱联动。
                 </p>
                 <button
                   type="button"
                   onClick={onTriggerExtremeHrDemo}
-                  className="mt-2 inline-flex items-center gap-1 rounded-lg bg-red-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-red-700"
+                  className="mt-2 inline-flex items-center gap-1 rounded-lg bg-red-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-red-700"
                 >
                   <Zap className="h-3 w-3" />
                   <span>立即演练 SOC 极端心率预警弹窗</span>
@@ -533,7 +533,7 @@ export function RfiEvaluationPage({
                   <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
                   B49–B51 模型量化、端侧部署与量产节点
                 </div>
-                <ul className="mt-1.5 space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
+                <ul className="mt-1.5 space-y-1 text-xs text-slate-600 dark:text-slate-300">
                   <li>
                     • 车端部署口径：基础部署最大 7B（INT4 ~4.8GB）、选装包最大
                     30B；显存与吞吐为对标仿真值，待实车实测
@@ -545,7 +545,7 @@ export function RfiEvaluationPage({
             </div>
           </div>
 
-          <p className="mt-3 border-t border-slate-200/70 pt-2 text-[10px] text-ink-muted dark:border-[#24324B]">
+          <p className="mt-3 border-t border-slate-200/70 pt-2 text-xs text-ink-muted dark:border-[#24324B]">
             已同步生成可编辑 Excel
             评估表《XP健康管家方案RFI_供应商评估初稿.xlsx》供韩老师与商务团队复核
           </p>

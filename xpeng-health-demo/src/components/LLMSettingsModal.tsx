@@ -159,7 +159,7 @@ export function LLMSettingsModal({
               <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                 国产大模型多引擎接入中心（OpenAI 兼容网关）
               </h3>
-              <p className="text-[10px] text-ink-muted">
+              <p className="text-xs text-ink-muted">
                 实时赋能：行程报告 AI 重写 · 智能体多轮问诊 · RFI 四组合一致性交叉评估
               </p>
             </div>
@@ -183,7 +183,7 @@ export function LLMSettingsModal({
               <button
                 type="button"
                 onClick={() => onChangeModelTier('10B_STANDARD')}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${
+                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                   modelTier === '10B_STANDARD'
                     ? 'bg-[#073A78] text-white shadow-sm'
                     : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted'
@@ -194,7 +194,7 @@ export function LLMSettingsModal({
               <button
                 type="button"
                 onClick={() => onChangeModelTier('30B_PRO')}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${
+                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                   modelTier === '30B_PRO'
                     ? 'bg-[#073A78] text-white shadow-sm'
                     : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted'
@@ -220,11 +220,11 @@ export function LLMSettingsModal({
             >
               <div className="flex items-center justify-between">
                 <span className="font-bold text-[#073A78] dark:text-white">内置智能体兜底模式</span>
-                <span className="rounded-full bg-[#0D9488]/15 px-2 py-0.5 text-[10px] font-semibold text-[#0D9488]">
+                <span className="rounded-full bg-[#0D9488]/15 px-2 py-0.5 text-xs font-semibold text-[#0D9488]">
                   零依赖推荐
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-ink-soft dark:text-ink-muted">
+              <p className="mt-1 text-xs text-ink-soft dark:text-ink-muted">
                 离线多轮记忆流式引擎，零网络延迟，保障现场演示 100% 稳定。
               </p>
             </button>
@@ -244,11 +244,11 @@ export function LLMSettingsModal({
                 <span className="font-bold text-[#073A78] dark:text-white">
                   国产大模型 API 模式
                 </span>
-                <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-[10px] font-semibold text-indigo-600 dark:text-indigo-300">
+                <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
                   7 大厂商预设
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-ink-soft dark:text-ink-muted">
+              <p className="mt-1 text-xs text-ink-soft dark:text-ink-muted">
                 支持通义千问 / DeepSeek / 智谱 GLM / Kimi / 豆包 / 硅基流动实时联调与热切换。
               </p>
             </button>
@@ -264,14 +264,14 @@ export function LLMSettingsModal({
               {/* 已保存的多模型档案热切换条 */}
               {savedProfiles.length > 0 && (
                 <div>
-                  <div className="mb-1.5 text-[11px] font-semibold text-ink-soft dark:text-ink-muted">
+                  <div className="mb-1.5 text-xs font-semibold text-ink-soft dark:text-ink-muted">
                     已保存的模型配置（点击一键热切换）：
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {savedProfiles.map((p) => (
                       <div
                         key={p.id}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#0D9488]/40 bg-[#0D9488]/10 px-2 py-1 text-[11px] font-medium text-[#073A78] dark:text-teal-200"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#0D9488]/40 bg-[#0D9488]/10 px-2 py-1 text-xs font-medium text-[#073A78] dark:text-teal-200"
                       >
                         <button
                           type="button"
@@ -305,7 +305,7 @@ export function LLMSettingsModal({
                       key={key}
                       type="button"
                       onClick={() => applyPreset(key)}
-                      className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                      className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
                         draft.provider === key
                           ? 'border-[#073A78] bg-[#073A78] text-white shadow-sm'
                           : isDark
@@ -317,7 +317,7 @@ export function LLMSettingsModal({
                     </button>
                   ))}
                 </div>
-                <p className="mt-1 text-[10px] text-ink-muted">
+                <p className="mt-1 text-xs text-ink-muted">
                   {LLM_PROVIDER_PRESETS[draft.provider].hint}
                 </p>
               </div>
@@ -332,7 +332,7 @@ export function LLMSettingsModal({
                     value={draft.baseUrl}
                     onChange={(e) => setDraft((p) => ({ ...p, baseUrl: e.target.value }))}
                     placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1"
-                    className={`w-full rounded-xl border px-3 py-2 font-mono text-[11px] outline-none focus:border-[#073A78] ${
+                    className={`w-full rounded-xl border px-3 py-2 font-mono text-xs outline-none focus:border-[#073A78] ${
                       isDark
                         ? 'border-[#24324B] bg-[#162033] text-white'
                         : 'border-[#E6E3DC] bg-white text-slate-900'
@@ -349,7 +349,7 @@ export function LLMSettingsModal({
                     value={draft.modelName}
                     onChange={(e) => setDraft((p) => ({ ...p, modelName: e.target.value }))}
                     placeholder="qwen-plus / deepseek-chat / glm-4-plus"
-                    className={`w-full rounded-xl border px-3 py-2 font-mono text-[11px] outline-none focus:border-[#073A78] ${
+                    className={`w-full rounded-xl border px-3 py-2 font-mono text-xs outline-none focus:border-[#073A78] ${
                       isDark
                         ? 'border-[#24324B] bg-[#162033] text-white'
                         : 'border-[#E6E3DC] bg-white text-slate-900'
@@ -369,7 +369,7 @@ export function LLMSettingsModal({
                       <button
                         type="button"
                         onClick={handleClearKey}
-                        className="inline-flex items-center gap-1 text-[10px] font-medium text-red-600 hover:underline dark:text-red-400"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:underline dark:text-red-400"
                       >
                         <Trash2 className="h-3 w-3" />
                         清空
@@ -382,7 +382,7 @@ export function LLMSettingsModal({
                       value={draft.apiKey}
                       onChange={(e) => setDraft((p) => ({ ...p, apiKey: e.target.value }))}
                       placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx"
-                      className={`w-full rounded-xl border py-2 pl-3 pr-9 font-mono text-[11px] outline-none focus:border-[#073A78] ${
+                      className={`w-full rounded-xl border py-2 pl-3 pr-9 font-mono text-xs outline-none focus:border-[#073A78] ${
                         isDark
                           ? 'border-[#24324B] bg-[#162033] text-white'
                           : 'border-[#E6E3DC] bg-white text-slate-900'
@@ -446,7 +446,7 @@ export function LLMSettingsModal({
                   </button>
                 </div>
 
-                <span className="flex items-center gap-1 text-[10px] text-ink-muted">
+                <span className="flex items-center gap-1 text-xs text-ink-muted">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                   所有输出均经六类安全门控后置校验
                 </span>
@@ -454,7 +454,7 @@ export function LLMSettingsModal({
 
               {testResult && (
                 <div
-                  className={`flex items-start gap-2 rounded-xl px-3 py-2 text-[11px] ${
+                  className={`flex items-start gap-2 rounded-xl px-3 py-2 text-xs ${
                     testResult.ok
                       ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                       : 'bg-amber-500/10 text-amber-800 dark:text-amber-300'

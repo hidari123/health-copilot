@@ -78,7 +78,7 @@ export function DriverHealthReport({
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-emerald-600" />
             <h2 className="text-sm font-semibold">健康报告 · 多源汇总</h2>
-            <span className={`text-[11px] ${subText}`}>主驾 · 车端演示数据</span>
+            <span className={`text-xs ${subText}`}>主驾 · 车端演示数据</span>
           </div>
           <button
             type="button"
@@ -94,14 +94,14 @@ export function DriverHealthReport({
           {sources.map((s) => (
             <div
               key={s.label}
-              className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-[11px] ${inner}`}
+              className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs ${inner}`}
             >
               <div className="min-w-0">
                 <div className="font-semibold">{s.label}</div>
                 <div className={`truncate ${subText}`}>{s.note}</div>
               </div>
               <span
-                className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] ${
+                className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${
                   s.state === '已接入'
                     ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                     : 'border-slate-200 bg-slate-100 text-slate-500'
@@ -114,7 +114,7 @@ export function DriverHealthReport({
         </div>
 
         <div
-          className={`mt-3 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-[11px] ${inner}`}
+          className={`mt-3 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-xs ${inner}`}
         >
           <span className="inline-flex items-center gap-1 font-semibold text-[#073A78] dark:text-sky-300">
             <Cpu className="h-3.5 w-3.5" />
@@ -134,7 +134,7 @@ export function DriverHealthReport({
         <div className={`mt-3 rounded-xl border p-3 ${inner}`}>
           <p className="text-sm leading-relaxed">{verdict.headline}</p>
           {verdict.evidence.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-3 text-[11px]">
+            <div className="mt-2 flex flex-wrap gap-3 text-xs">
               {verdict.evidence.map((e) => (
                 <span key={e.label} className={subText}>
                   {e.label}：
@@ -143,7 +143,7 @@ export function DriverHealthReport({
               ))}
             </div>
           )}
-          <p className={`mt-2 text-[11px] ${subText}`}>
+          <p className={`mt-2 text-xs ${subText}`}>
             {score.isColdStartBuilding
               ? `个人基线建档中（${score.baselineDays}/7 天），暂不给综合评分`
               : `综合评分 ${score.finalScore} 分（仅作趋势参考）`}
@@ -168,7 +168,7 @@ export function DriverHealthReport({
               <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
                 {k.value}
               </div>
-              <div className={`text-[11px] ${subText}`}>{k.label}</div>
+              <div className={`text-xs ${subText}`}>{k.label}</div>
             </div>
           ))}
         </div>
@@ -187,12 +187,12 @@ export function DriverHealthReport({
             <div key={m.id} className={`rounded-xl border px-3 py-2 ${inner}`}>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold">{m.title}</span>
-                <span className={`text-[10px] ${subText}`}>{m.tierSource}</span>
+                <span className={`text-xs ${subText}`}>{m.tierSource}</span>
               </div>
               <div className="mt-1 text-verdict font-semibold text-[#073A78] dark:text-white">
                 {m.primaryMetric}
               </div>
-              <p className={`mt-1 text-[11px] leading-relaxed ${subText}`}>{m.summary}</p>
+              <p className={`mt-1 text-xs leading-relaxed ${subText}`}>{m.summary}</p>
             </div>
           ))}
         </div>
@@ -208,9 +208,7 @@ export function DriverHealthReport({
           {activeReport.actionableAdvice.map((a, i) => (
             <li key={i} className="text-xs leading-relaxed">
               · {a.text}
-              {a.citation && (
-                <span className={`block text-[11px] ${subText}`}>依据：{a.citation}</span>
-              )}
+              {a.citation && <span className={`block text-xs ${subText}`}>依据：{a.citation}</span>}
             </li>
           ))}
         </ul>
@@ -223,11 +221,11 @@ export function DriverHealthReport({
           <h3 className="text-sm font-semibold">数据边界</h3>
         </div>
         <ul className="mt-3 space-y-1.5">
-          <li className="flex gap-2 text-[11px] leading-relaxed">
+          <li className="flex gap-2 text-xs leading-relaxed">
             <Info className={`mt-0.5 h-3 w-3 shrink-0 ${subText}`} />
             <span>{activeReport.medicalBoundary}</span>
           </li>
-          <li className="flex gap-2 text-[11px] leading-relaxed">
+          <li className="flex gap-2 text-xs leading-relaxed">
             <Info className={`mt-0.5 h-3 w-3 shrink-0 ${subText}`} />
             <span>本报告的数据为车端能力演示数据，不对应任何真实受试者。</span>
           </li>

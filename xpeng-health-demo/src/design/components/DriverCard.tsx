@@ -58,7 +58,7 @@ export function DriverCard({
         aria-label="健康管家状态（已收起）"
       >
         <Icon className={`h-4 w-4 ${color}`} aria-hidden="true" />
-        <span className="text-[0.8125rem] font-medium text-ink-soft">{text}</span>
+        <span className="text-xs font-medium text-ink-soft">{text}</span>
       </div>
     );
   }
@@ -70,8 +70,8 @@ export function DriverCard({
     >
       <div className="mb-2 flex items-center gap-2">
         <Icon className={`h-4 w-4 shrink-0 ${color}`} aria-hidden="true" />
-        <span className="shrink-0 text-[0.9375rem] font-semibold text-ink">主驾状态</span>
-        <span className={`ml-auto text-right text-[0.75rem] leading-[1.35] ${color}`}>{text}</span>
+        <span className="shrink-0 text-sm font-semibold text-ink">主驾状态</span>
+        <span className={`ml-auto text-right text-xs leading-[1.35] ${color}`}>{text}</span>
       </div>
 
       {showMetrics && metrics && metrics.length > 0 && (
@@ -84,11 +84,11 @@ export function DriverCard({
                   className="h-3.5 w-3.5 shrink-0 self-center text-hc-brand"
                   aria-hidden="true"
                 />
-                <span className="text-[0.8125rem] text-ink-muted">{m.label}</span>
-                <span className="ml-auto font-mono text-[1.375rem] font-semibold leading-none text-ink">
+                <span className="text-xs text-ink-muted">{m.label}</span>
+                <span className="ml-auto font-mono text-lg font-semibold leading-none text-ink">
                   {m.value === null ? '—' : m.value}
                 </span>
-                <span className="text-[0.75rem] text-ink-muted">{m.unit}</span>
+                <span className="text-xs text-ink-muted">{m.unit}</span>
               </div>
             );
           })}
@@ -96,7 +96,7 @@ export function DriverCard({
       )}
 
       <div className="mt-2.5 flex items-center gap-2 border-t border-[var(--cockpit-line)] pt-2.5">
-        <span className="inline-flex items-center gap-1 text-[0.75rem] text-ink-muted">
+        <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
           <Camera className="h-3.5 w-3.5" aria-hidden="true" />
           车内摄像头
         </span>
@@ -104,7 +104,7 @@ export function DriverCard({
           <button
             type="button"
             onClick={state === 'recording' ? onStop : onResume}
-            className="hc-focus ml-auto inline-flex items-center gap-1 text-[0.75rem] font-medium text-hc-brand hover:underline"
+            className="hc-focus ml-auto inline-flex items-center gap-1 text-xs font-medium text-hc-brand hover:underline"
           >
             {state === 'recording' ? (
               <>

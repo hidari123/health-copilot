@@ -103,7 +103,7 @@ export function ReportExportModal({
             <h3 className="truncate text-sm font-bold text-[#073A78] dark:text-white">
               本地生成健康报告并发送到手机
             </h3>
-            <p className={`truncate text-[11px] ${muted}`}>
+            <p className={`truncate text-xs ${muted}`}>
               报告编号 {data.reportNo} · {data.user.name} · {data.trip.date} {data.trip.timeRange}
             </p>
           </div>
@@ -129,7 +129,7 @@ export function ReportExportModal({
                   车载健康管家 · 行程健康报告
                 </span>
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                  className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                     data.undecidable
                       ? 'bg-slate-200/70 text-ink-soft dark:bg-slate-700 dark:text-ink-muted'
                       : data.grade === '需就医'
@@ -157,7 +157,7 @@ export function ReportExportModal({
                           alt="本次行程多通道趋势"
                           className="block h-auto w-full"
                         />
-                        <figcaption className="mt-1 text-[10px] text-ink-muted">
+                        <figcaption className="mt-1 text-xs text-ink-muted">
                           图 1　本次行程多通道趋势（心率 / PRV / 呼吸）
                         </figcaption>
                       </figure>
@@ -169,7 +169,7 @@ export function ReportExportModal({
                           alt="近 7 日心率与 PRV 趋势"
                           className="block h-auto w-full"
                         />
-                        <figcaption className="mt-1 text-[10px] text-ink-muted">
+                        <figcaption className="mt-1 text-xs text-ink-muted">
                           图 2　近 7 日心率与 PRV 趋势（个人纵向）
                         </figcaption>
                       </figure>
@@ -177,7 +177,7 @@ export function ReportExportModal({
                   </div>
                 ) : (
                   <div
-                    className={`rounded-xl px-3 py-4 text-center text-[11px] ${subSurface} ${muted}`}
+                    className={`rounded-xl px-3 py-4 text-center text-xs ${subSurface} ${muted}`}
                   >
                     正在渲染趋势总览图…
                   </div>
@@ -192,7 +192,7 @@ export function ReportExportModal({
                     <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
                       {s.value}
                     </div>
-                    <div className="text-[10px] text-ink-muted">{s.label}</div>
+                    <div className="text-xs text-ink-muted">{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -224,13 +224,13 @@ export function ReportExportModal({
                       }`}
                     >
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded bg-[#073A78] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+                        <span className="rounded bg-[#073A78] px-1.5 py-0.5 font-mono text-xs font-semibold text-white">
                           {String(s.index).padStart(2, '0')}
                         </span>
-                        <span className="text-[11px] font-bold">{s.name}</span>
-                        <span className="text-[10px] text-ink-muted">{s.tierLabel}</span>
+                        <span className="text-xs font-bold">{s.name}</span>
+                        <span className="text-xs text-ink-muted">{s.tierLabel}</span>
                         <span
-                          className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          className={`ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ${
                             s.status === 'covered'
                               ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300'
                               : s.status === 'na'
@@ -242,12 +242,12 @@ export function ReportExportModal({
                         </span>
                       </div>
 
-                      <p className={`mt-1 text-[10px] ${muted}`}>{s.statusText}</p>
+                      <p className={`mt-1 text-xs ${muted}`}>{s.statusText}</p>
 
                       {s.findings.length > 0 && (
                         <dl className="mt-1 space-y-0.5">
                           {s.findings.map((f) => (
-                            <div key={f.label} className="flex flex-wrap gap-x-2 text-[10px]">
+                            <div key={f.label} className="flex flex-wrap gap-x-2 text-xs">
                               <dt className="text-ink-muted">{f.label}</dt>
                               <dd className="font-medium">{f.value}</dd>
                             </div>
@@ -257,7 +257,7 @@ export function ReportExportModal({
 
                       <dl className="mt-1 space-y-0.5">
                         {rfiExtraRows(s).map((f) => (
-                          <div key={f.label} className="flex flex-wrap gap-x-2 text-[10px]">
+                          <div key={f.label} className="flex flex-wrap gap-x-2 text-xs">
                             <dt className="text-ink-muted">{f.label}</dt>
                             <dd className={muted}>{f.value}</dd>
                           </div>
@@ -276,7 +276,7 @@ export function ReportExportModal({
                   {data.conditions.map((c) => (
                     <div
                       key={c.name}
-                      className="flex flex-wrap items-baseline justify-between gap-2 text-[11px]"
+                      className="flex flex-wrap items-baseline justify-between gap-2 text-xs"
                     >
                       <span className={muted}>{c.name}</span>
                       <span
@@ -301,9 +301,9 @@ export function ReportExportModal({
                 </div>
                 <div className="space-y-1.5">
                   {data.advice.map((a, i) => (
-                    <div key={i} className="flex items-start gap-2 text-[11px]">
+                    <div key={i} className="flex items-start gap-2 text-xs">
                       <span
-                        className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold text-white ${
+                        className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold text-white ${
                           a.level === '就医级'
                             ? 'bg-red-600'
                             : a.level === '自测级'
@@ -316,9 +316,7 @@ export function ReportExportModal({
                       <span className={muted}>
                         {a.text}
                         {a.source && (
-                          <em className="block not-italic text-[10px] text-ink-muted">
-                            {a.source}
-                          </em>
+                          <em className="block not-italic text-xs text-ink-muted">{a.source}</em>
                         )}
                       </span>
                     </div>
@@ -326,7 +324,7 @@ export function ReportExportModal({
                 </div>
               </div>
 
-              <p className="mt-3 border-t border-slate-200/70 pt-2 text-[10px] text-ink-muted dark:border-slate-700">
+              <p className="mt-3 border-t border-slate-200/70 pt-2 text-xs text-ink-muted dark:border-slate-700">
                 {data.disclaimer}
               </p>
             </div>
@@ -339,7 +337,7 @@ export function ReportExportModal({
                 className={`rounded-2xl border p-3 ${isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-slate-50'}`}
               >
                 <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">交付方式</div>
-                <ul className={`mt-1.5 space-y-1 text-[11px] leading-relaxed ${muted}`}>
+                <ul className={`mt-1.5 space-y-1 text-xs leading-relaxed ${muted}`}>
                   <li>· 图片：报告长图保存到用户手机</li>
                   <li>· PDF：发送到车主 App，可在 App 内查看与保存</li>
                   <li>· 车机端不落盘、不导出文件，逐拍数据不出端</li>
@@ -350,7 +348,7 @@ export function ReportExportModal({
                 className={`rounded-2xl border p-3 ${isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-slate-50'}`}
               >
                 <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">报告结构</div>
-                <p className={`mt-1.5 text-[11px] leading-relaxed ${muted}`}>
+                <p className={`mt-1.5 text-xs leading-relaxed ${muted}`}>
                   总览趋势图 → RFI 11 大健康模块分节 → 需就医条件 → 三层建议 → 数据与边界。
                 </p>
               </div>
@@ -392,7 +390,7 @@ export function ReportExportModal({
 
           {status.kind !== 'idle' && (
             <div
-              className={`mt-2 flex items-start gap-2 rounded-xl px-3 py-2 text-[11px] ${
+              className={`mt-2 flex items-start gap-2 rounded-xl px-3 py-2 text-xs ${
                 status.kind === 'done'
                   ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                   : 'bg-slate-100 text-ink-soft dark:bg-slate-800 dark:text-ink-muted'

@@ -124,9 +124,7 @@ export function ResponsiveTable({
         ))}
       </ul>
 
-      {footnote && (
-        <div className="mt-2 text-[0.8125rem] leading-[1.6] text-ink-muted">{footnote}</div>
-      )}
+      {footnote && <div className="mt-2 text-xs leading-[1.6] text-ink-muted">{footnote}</div>}
     </div>
   );
 }

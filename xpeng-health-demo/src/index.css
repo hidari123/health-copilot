@@ -5,6 +5,10 @@
 :root {
   /* 全局字号档位：1 = 标准，1.12 = 大，1.25 = 特大（建议文档 4.1 整体放大字号与间距） */
   --fs: 1;
+  /* 设备字号系数：车机 1，手机 0.667。
+     同一套 rem 阶梯（车机正文 24px），按设备整体缩放（手机正文 16px）。
+     由 App 依据 viewport 设置。 */
+  --fs-device: 1;
 
   /* ── 日间座舱色阶：暖白底，避免纯白眩光 ──────────────────────────────
      对比度已实测（WCAG AA 正文 ≥4.5:1，图形 ≥3:1）：
@@ -83,8 +87,8 @@
 @layer base {
   html {
     font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
-    /* rem 基准随字号档位缩放，Tailwind 的 rem 字号与间距一并放大 */
-    font-size: calc(16px * var(--fs));
+    /* rem 基准随字号档位与设备系数缩放，Tailwind 的 rem 字号与间距一并放大 */
+    font-size: calc(16px * var(--fs) * var(--fs-device));
     background-color: var(--cockpit-canvas);
     color: var(--cockpit-text);
   }
@@ -94,13 +98,14 @@
   }
 }
 
-/* 字号硬性下限：任何可见文字 ≥13px（建议文档 4.1）。
-   历史遗留的 9/10/11px 任意值字号类在此统一抬到 13px，并随 --fs 缩放。
+/* 字号硬性下限：任何可见文字 ≥20px（车机）/ 13.3px（手机）。
+   历史遗留的 9/10/11px 任意值字号类在此统一抬到 20px，并随 --fs / --fs-device 缩放。
    层级不再靠字号表达，改由颜色 + 位置 + 图标承担。 */
 .text-\[9px\],
 .text-\[10px\],
+.text-\[10.5px\],
 .text-\[11px\] {
-  font-size: calc(13px * var(--fs));
+  font-size: calc(20px * var(--fs) * var(--fs-device));
 }
 
 /* 细腻滚动条 */

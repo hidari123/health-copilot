@@ -147,7 +147,7 @@ export function PresenterBar({
           <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
           <span className="font-semibold text-[#073A78] dark:text-sky-300">展开演示栏</span>
           <span className="text-ink-muted">·</span>
-          <span className="text-[11px]">{activeSubject.label}</span>
+          <span className="text-xs">{activeSubject.label}</span>
           <ChevronDown className="h-3.5 w-3.5" />
         </button>
       </div>
@@ -595,7 +595,7 @@ export function PresenterBar({
             isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
           }`}
         >
-          <span className="text-[11px] font-medium text-ink-muted">
+          <span className="text-xs font-medium text-ink-muted">
             {activeSubject.isDemo
               ? '车端能力演示 · 主驾演示数据'
               : `车端能力演示（演示数据，非 ${activeSubject.label} 实测）`}
@@ -641,7 +641,7 @@ export function PresenterBar({
                   key={opt.id}
                   type="button"
                   onClick={() => onChangeDrivingMode(opt.id)}
-                  className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                  className={`flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium transition ${
                     active
                       ? opt.activeClass
                       : isDark
@@ -669,7 +669,7 @@ export function PresenterBar({
                   key={opt.id}
                   type="button"
                   onClick={() => onChangeStage(opt.id)}
-                  className={`rounded-lg px-2 py-1 text-[11px] font-medium transition ${
+                  className={`rounded-lg px-2 py-1 text-xs font-medium transition ${
                     active
                       ? opt.activeClass
                       : isDark

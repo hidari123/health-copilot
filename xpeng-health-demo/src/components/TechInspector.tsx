@@ -154,7 +154,7 @@ export function TechInspector({
         >
           <div>
             <h2 className="text-sm font-bold text-[#073A78] dark:text-white">工程与安全透视面板</h2>
-            <p className="text-[10px] text-ink-muted">
+            <p className="text-xs text-ink-muted">
               SOC 质控 / 双轨评分 / XCCP2.0 量化监控 / F2 与 Chat Agents 审计
             </p>
           </div>
@@ -176,7 +176,7 @@ export function TechInspector({
                 <Cpu className="h-3.5 w-3.5 text-[#0D9488]" />
                 1. 端侧模型运行监控
               </span>
-              <span className="rounded-full bg-[#0D9488]/10 px-2 py-0.5 text-[10px] font-semibold text-[#0D9488]">
+              <span className="rounded-full bg-[#0D9488]/10 px-2 py-0.5 text-xs font-semibold text-[#0D9488]">
                 {llmConfig.mode === 'api' ? '国产 API 联调' : '100% 本地离线'}
               </span>
             </div>
@@ -190,7 +190,7 @@ export function TechInspector({
                     key={q}
                     type="button"
                     onClick={() => onChangeQuantTier(q)}
-                    className={`rounded-lg px-1.5 py-1 text-[10px] font-semibold transition ${
+                    className={`rounded-lg px-1.5 py-1 text-xs font-semibold transition ${
                       active
                         ? 'bg-[#073A78] text-white shadow-sm'
                         : isDark
@@ -204,21 +204,21 @@ export function TechInspector({
               })}
             </div>
 
-            <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
+            <div className="grid grid-cols-2 gap-2 font-mono text-xs">
               <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
-                <div className="text-[10px] text-ink-muted">量化显存 / 吞吐</div>
+                <div className="text-xs text-ink-muted">量化显存 / 吞吐</div>
                 <div className="font-bold text-[#073A78] dark:text-white">
                   {quantInfo.vram} · {quantInfo.speed}
                 </div>
               </div>
               <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
-                <div className="text-[10px] text-ink-muted">实测首字 / 总耗时</div>
+                <div className="text-xs text-ink-muted">实测首字 / 总耗时</div>
                 <div className="font-bold text-[#0D9488]">
                   {lastTtftMs}ms / {lastTotalMs}ms
                 </div>
               </div>
             </div>
-            <p className="mt-1.5 text-[10px] text-ink-muted">{quantInfo.note}</p>
+            <p className="mt-1.5 text-xs text-ink-muted">{quantInfo.note}</p>
           </section>
 
           {/* 2. SOC 信号前置质控 */}
@@ -228,27 +228,27 @@ export function TechInspector({
                 <Activity className="h-3.5 w-3.5 text-[#0D9488]" />
                 2. 信号前置质控（SOC 快路径）
               </span>
-              <span className="font-mono text-[10px] font-semibold text-ink-muted">
+              <span className="font-mono text-xs font-semibold text-ink-muted">
                 SQI {Math.round(signalReport.avgSqi * 100)}%
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
+            <div className="grid grid-cols-2 gap-2 font-mono text-xs">
               <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
-                <div className="text-[10px] text-ink-muted">心率有效率</div>
+                <div className="text-xs text-ink-muted">心率有效率</div>
                 <div className="font-bold text-[#073A78] dark:text-white">
                   {signalReport.hrCoveragePct}% ({signalReport.validHrCount}/
                   {signalReport.totalPoints})
                 </div>
               </div>
               <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
-                <div className="text-[10px] text-ink-muted">冷启动过滤</div>
+                <div className="text-xs text-ink-muted">冷启动过滤</div>
                 <div className="font-bold text-slate-700 dark:text-slate-200">
                   sec ≤ {signalReport.coldStartFilterSec}s
                 </div>
               </div>
               <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
-                <div className="text-[10px] text-ink-muted">局部冻结帧检出</div>
+                <div className="text-xs text-ink-muted">局部冻结帧检出</div>
                 <div
                   className={`font-bold ${
                     signalReport.hrFrozenSegments.length > 0
@@ -260,7 +260,7 @@ export function TechInspector({
                 </div>
               </div>
               <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
-                <div className="text-[10px] text-ink-muted">HR/MeanNN 相位差</div>
+                <div className="text-xs text-ink-muted">HR/MeanNN 相位差</div>
                 <div
                   className={`font-bold ${
                     (signalReport.phaseLagSec ?? 0) >= 5
@@ -276,7 +276,7 @@ export function TechInspector({
               </div>
             </div>
 
-            <ul className="mt-2.5 space-y-1 text-[11px] leading-relaxed text-ink-soft dark:text-ink-muted">
+            <ul className="mt-2.5 space-y-1 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
               {signalReport.diagnostics.map((d, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
                   <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D9488]" />
@@ -293,13 +293,13 @@ export function TechInspector({
                 <Gauge className="h-3.5 w-3.5 text-[#0D9488]" />
                 3. 双轨评分一致性拆解器
               </span>
-              <span className="font-mono text-[10px] font-bold text-[#0D9488]">
+              <span className="font-mono text-xs font-bold text-[#0D9488]">
                 {score.isColdStartBuilding ? '建档降级' : `最终 ${score.finalScore} 分`}
               </span>
             </div>
 
             <div
-              className={`mb-2.5 rounded-xl px-2.5 py-2 font-mono text-[10px] ${
+              className={`mb-2.5 rounded-xl px-2.5 py-2 font-mono text-xs ${
                 isDark ? 'bg-[#0E1525]/80 text-sky-300' : 'bg-[#F7F6F2] text-[#073A78]'
               }`}
             >
@@ -307,11 +307,11 @@ export function TechInspector({
             </div>
 
             {score.isColdStartBuilding ? (
-              <p className="text-[11px] text-ink-soft">
+              <p className="text-xs text-ink-soft">
                 当前用户建档仅 {score.baselineDays}/7 天，未启用跨人群打分，等待个人基线建立完成。
               </p>
             ) : (
-              <div className="space-y-2 text-[11px]">
+              <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between font-mono">
                   <span className="text-ink-soft">核心骨架分 S_base（车端恒定）</span>
                   <span className="font-bold text-[#073A78] dark:text-white">
@@ -321,7 +321,7 @@ export function TechInspector({
 
                 {score.baseComponents.map((comp) => (
                   <div key={comp.label} className="space-y-0.5">
-                    <div className="flex justify-between text-[10px]">
+                    <div className="flex justify-between text-xs">
                       <span className="text-ink-soft">
                         {comp.label}（权重 {Math.round(comp.weight * 100)}%）
                       </span>
@@ -349,10 +349,7 @@ export function TechInspector({
                   {score.residualReasons.length > 0 && (
                     <div className="mt-1 space-y-1">
                       {score.residualReasons.map((r) => (
-                        <div
-                          key={r.factor}
-                          className="flex justify-between text-[10px] text-ink-soft"
-                        >
+                        <div key={r.factor} className="flex justify-between text-xs text-ink-soft">
                           <span>• {r.factor}</span>
                           <span className="font-mono font-semibold">
                             {r.delta >= 0 ? '+' : ''}
@@ -375,7 +372,7 @@ export function TechInspector({
                 4. 安全门控与实时调度审计
               </span>
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                   activeReport.safetyAudit.unverifiedGates.length > 0
                     ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
                     : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
@@ -395,7 +392,7 @@ export function TechInspector({
                 return (
                   <div
                     key={gate.key}
-                    className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${
+                    className={`flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold ${
                       verified
                         ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
                         : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
@@ -414,12 +411,12 @@ export function TechInspector({
 
             {/* 实时审计日志（红线拦截 + Chat Agents 负荷抑制 + SOC 快路径联动） */}
             <div className="mt-2.5">
-              <div className="mb-1 text-[10px] font-semibold text-ink-muted">
+              <div className="mb-1 text-xs font-semibold text-ink-muted">
                 实时工程与安全审计日志（共 {auditLogs.length} 条）
               </div>
               {auditLogs.length === 0 ? (
                 <div
-                  className={`rounded-lg px-2.5 py-2 text-[10px] text-ink-muted ${
+                  className={`rounded-lg px-2.5 py-2 text-xs text-ink-muted ${
                     isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'
                   }`}
                 >
@@ -437,7 +434,7 @@ export function TechInspector({
                         ? 'border-indigo-200 bg-indigo-50/80 text-indigo-950 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-indigo-200'
                         : 'border-red-200 bg-red-50/70 text-red-900 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-200';
                     return (
-                      <div key={ev.id} className={`rounded-lg border p-2 text-[10px] ${style}`}>
+                      <div key={ev.id} className={`rounded-lg border p-2 text-xs ${style}`}>
                         <div className="flex items-center justify-between font-semibold">
                           <span className="flex items-center gap-1">
                             {isChatAgent ? (
@@ -449,7 +446,7 @@ export function TechInspector({
                             )}
                             <span>{ev.matchedKeywords.join(' / ')}</span>
                           </span>
-                          <span className="font-mono text-[9px] opacity-75">{ev.timestamp}</span>
+                          <span className="font-mono text-xs opacity-75">{ev.timestamp}</span>
                         </div>
                         <div className="mt-0.5 leading-snug opacity-90">{ev.actionTaken}</div>
                       </div>
@@ -461,7 +458,7 @@ export function TechInspector({
 
             {/* VIP Doctor 指南原文片段 */}
             <div className="mt-2.5 border-t border-slate-200/70 pt-2 dark:border-[#24324B]">
-              <div className="mb-1.5 flex items-center gap-1 text-[10px] font-semibold text-ink-muted">
+              <div className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-ink-muted">
                 <BookOpen className="h-3 w-3 text-[#0D9488]" />
                 当前报告引用 VIP Doctor 指南片段（{guidelines.length} 条）
               </div>
@@ -469,7 +466,7 @@ export function TechInspector({
                 {guidelines.map((g) => (
                   <div
                     key={g.id}
-                    className={`rounded-lg p-2 text-[10px] ${
+                    className={`rounded-lg p-2 text-xs ${
                       isDark ? 'bg-[#0E1525]/80 text-slate-300' : 'bg-[#F7F6F2] text-slate-600'
                     }`}
                   >
@@ -494,16 +491,16 @@ export function TechInspector({
                 <ClipboardCheck className="h-3.5 w-3.5 text-[#0D9488]" />
                 5. 报告质量评测指标卡
               </span>
-              <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+              <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
                 {activeReport.safetyAudit.unverifiedGates.length > 0
                   ? '静态数据 · 未评测'
                   : '已评测'}
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
+            <div className="grid grid-cols-2 gap-2 font-mono text-xs">
               <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
-                <div className="text-[10px] text-ink-muted">数字可追溯率</div>
+                <div className="text-xs text-ink-muted">数字可追溯率</div>
                 <div className="font-bold text-emerald-600 dark:text-emerald-400">
                   {activeReport.safetyAudit.traceability?.rate != null
                     ? `${Math.round(activeReport.safetyAudit.traceability.rate * 100)}%（${activeReport.safetyAudit.traceability.traced}/${activeReport.safetyAudit.traceability.total}）`
@@ -511,7 +508,7 @@ export function TechInspector({
                 </div>
               </div>
               <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
-                <div className="text-[10px] text-ink-muted">安全门控</div>
+                <div className="text-xs text-ink-muted">安全门控</div>
                 <div className="font-bold text-[#073A78] dark:text-sky-300">
                   {activeReport.safetyAudit.unverifiedGates.length > 0
                     ? `${activeReport.safetyAudit.unverifiedGates.length} 道未验证`
@@ -519,13 +516,13 @@ export function TechInspector({
                 </div>
               </div>
               <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
-                <div className="text-[10px] text-ink-muted">指南溯源覆盖数</div>
+                <div className="text-xs text-ink-muted">指南溯源覆盖数</div>
                 <div className="font-bold text-[#073A78] dark:text-sky-300">
                   {guidelines.length} 条权威出处
                 </div>
               </div>
               <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
-                <div className="text-[10px] text-ink-muted">跨端评分偏移幅度</div>
+                <div className="text-xs text-ink-muted">跨端评分偏移幅度</div>
                 <div className="font-bold text-[#0D9488]">
                   {score.isColdStartBuilding
                     ? '建档期屏蔽'
@@ -533,7 +530,7 @@ export function TechInspector({
                 </div>
               </div>
               <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
-                <div className="text-[10px] text-ink-muted">合规红线拦截状态</div>
+                <div className="text-xs text-ink-muted">合规红线拦截状态</div>
                 <div className="font-bold text-slate-700 dark:text-slate-200">
                   {redlineCount > 0 ? `已拦截 ${redlineCount} 次` : '0 越界 · 安全'}
                 </div>
@@ -548,11 +545,11 @@ export function TechInspector({
                 <SlidersHorizontal className="h-3.5 w-3.5 text-[#0D9488]" />
                 6. 演示与调试台
               </span>
-              <span className="rounded-full bg-slate-500/10 px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
+              <span className="rounded-full bg-slate-500/10 px-2 py-0.5 text-xs font-semibold text-ink-soft">
                 不出现在页面
               </span>
             </div>
-            <p className="mb-2.5 text-[11px] leading-relaxed text-ink-soft dark:text-ink-muted">
+            <p className="mb-2.5 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
               以下只用于演示与调试：呼吸数据合成器、RFI 四组合对照、评分链路、RFI
               模块矩阵、场景化触发。
             </p>

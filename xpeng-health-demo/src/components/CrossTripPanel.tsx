@@ -104,7 +104,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
           name: `${trip.name} ${trip.date.slice(5)}`,
           xAxis: start,
           itemStyle: { color: ti % 2 ? 'rgba(148,163,184,0.16)' : 'rgba(148,163,184,0.05)' },
-          label: { color: textColor, fontSize: 10, position: 'insideTop' },
+          label: { color: textColor, fontSize: 16, position: 'insideTop' },
         },
         { xAxis: end },
       ]);
@@ -116,7 +116,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
         trigger: 'axis',
         backgroundColor: isDark ? '#162033' : '#FFFFFF',
         borderColor: isDark ? '#24324B' : '#E6E3DC',
-        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 12 },
+        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 18 },
         formatter: (params: any) => {
           const arr = Array.isArray(params) ? params : [params];
           const idx = arr[0]?.dataIndex ?? 0;
@@ -131,15 +131,15 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
         type: 'category',
         data: cats,
         axisLine: { lineStyle: { color: gridLine } },
-        axisLabel: { color: textColor, fontSize: 10, interval: 3 },
+        axisLabel: { color: textColor, fontSize: 16, interval: 3 },
         axisTick: { show: false },
       },
       yAxis: {
         type: 'value',
         name: metricMeta.unit,
-        nameTextStyle: { color: textColor, fontSize: 10 },
+        nameTextStyle: { color: textColor, fontSize: 16 },
         splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
-        axisLabel: { color: textColor, fontSize: 10 },
+        axisLabel: { color: textColor, fontSize: 16 },
         scale: true,
       },
       series: [
@@ -255,7 +255,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
           <h2 className="text-sm font-bold text-[#073A78] dark:text-white">
             全部行程横向比较（跨行程）
           </h2>
-          <p className="text-[11px] text-ink-soft dark:text-ink-muted">
+          <p className="text-xs text-ink-soft dark:text-ink-muted">
             把各段行程按时间顺序横向拼接比较；逐行程先判定，再在行程之间做频次与分布汇总，不把多段行程的样本拼在一起计算
           </p>
         </div>
@@ -430,14 +430,14 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
               纵向基线对比 · {selected.trip.name}（{selected.trip.date}）
             </span>
             {selected.j.directions.length > 0 && (
-              <span className="text-[11px] text-ink-soft dark:text-ink-muted">
+              <span className="text-xs text-ink-soft dark:text-ink-muted">
                 命中方向：{selected.j.directions.join('、')}
               </span>
             )}
           </div>
 
           {baseline.building ? (
-            <p className="text-[11px] text-ink-muted">
+            <p className="text-xs text-ink-muted">
               个人基线建档中（已累计 {baseline.days} 天，不足 7 天），本段不做纵向对比。
             </p>
           ) : scale ? (
@@ -452,12 +452,12 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                   style={{ left: `${scale.pos}%` }}
                 />
               </div>
-              <div className="mt-1 flex justify-between font-mono text-[10px] text-ink-muted">
+              <div className="mt-1 flex justify-between font-mono text-xs text-ink-muted">
                 <span>{scale.lo.toFixed(0)}</span>
                 <span>基线 {baseline.hr} bpm ±10%</span>
                 <span>{scale.hi.toFixed(0)}</span>
               </div>
-              <p className="mt-1.5 text-[11px] text-ink-soft dark:text-ink-muted">
+              <p className="mt-1.5 text-xs text-ink-soft dark:text-ink-muted">
                 本段心率均值 {fmt(selected.j.hrMean)} bpm，落在个人基线区间 {scale.lo.toFixed(0)}–
                 {scale.hi.toFixed(0)} bpm {selected.j.outOfBaseline ? '之外' : '之内'}
                 {scale.pct != null
@@ -467,7 +467,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
               </p>
             </>
           ) : (
-            <p className="text-[11px] text-ink-muted">本段无心率有效数据，无法做纵向对比。</p>
+            <p className="text-xs text-ink-muted">本段无心率有效数据，无法做纵向对比。</p>
           )}
 
           {/* 需就医条件逐条状态 */}
@@ -475,7 +475,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
             {selected.j.conditions.map((c) => (
               <div
                 key={c.name}
-                className="flex flex-wrap items-baseline justify-between gap-2 text-[11px]"
+                className="flex flex-wrap items-baseline justify-between gap-2 text-xs"
               >
                 <span className="text-ink-soft dark:text-ink-muted">{c.name}</span>
                 <span
@@ -551,12 +551,12 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                   <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
                     {it.v}
                   </div>
-                  <div className="text-[10px] text-ink-muted">{it.l}</div>
+                  <div className="text-xs text-ink-muted">{it.l}</div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
               <span className="text-ink-muted">档位分布</span>
               {(['正常', '关注', '需就医'] as const).map((g) => (
                 <span key={g} className={`rounded-full px-2 py-0.5 font-semibold ${gradeClass(g)}`}>
@@ -572,7 +572,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
 
             <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
               <div
-                className={`rounded-xl border p-3 text-[11px] ${
+                className={`rounded-xl border p-3 text-xs ${
                   isDark
                     ? 'border-slate-700/80 bg-slate-900/40'
                     : 'border-slate-200/80 bg-slate-50/70'
@@ -595,7 +595,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
               </div>
 
               <div
-                className={`rounded-xl border p-3 text-[11px] ${
+                className={`rounded-xl border p-3 text-xs ${
                   isDark
                     ? 'border-slate-700/80 bg-slate-900/40'
                     : 'border-slate-200/80 bg-slate-50/70'
@@ -633,7 +633,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
 
       {/* 口径边界 */}
       <div
-        className={`mt-3 rounded-xl border p-3 text-[11px] leading-relaxed ${
+        className={`mt-3 rounded-xl border p-3 text-xs leading-relaxed ${
           isDark
             ? 'border-slate-700/80 bg-slate-900/40 text-ink-muted'
             : 'border-slate-200/80 bg-slate-50/70 text-ink-soft'
