@@ -16,7 +16,7 @@ export function PreTripView({ scenario, theme, cabinTempC }: PreTripViewProps) {
 
   const surface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
 
   return (
     <div className="space-y-4">
@@ -46,13 +46,13 @@ export function PreTripView({ scenario, theme, cabinTempC }: PreTripViewProps) {
         <div className="mt-3 grid grid-cols-2 gap-2">
           <div className="rounded-btn bg-hc-canvas px-3 py-2 dark:bg-hc-d-canvas">
             <div className="text-tag text-ink-muted">外部天气</div>
-            <div className="text-body font-semibold text-slate-900 dark:text-slate-100">
+            <div className="text-body font-semibold text-hc-ink dark:text-slate-100">
               {scenario.outsideWeather}
             </div>
           </div>
           <div className="rounded-btn bg-hc-canvas px-3 py-2 dark:bg-hc-d-canvas">
             <div className="text-tag text-ink-muted">座舱温度</div>
-            <div className="font-mono text-body font-semibold text-slate-900 dark:text-slate-100">
+            <div className="font-mono text-body font-semibold text-hc-ink dark:text-slate-100">
               {cabinTempC.toFixed(1)}°C
             </div>
           </div>

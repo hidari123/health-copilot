@@ -61,7 +61,10 @@ const GRADE_META: Record<WatchGrade, { label: string; chip: string }> = {
   ok: { label: '平稳', chip: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
   notice: { label: '提示', chip: 'bg-sky-50 text-sky-700 border-sky-200' },
   attention: { label: '关注', chip: 'bg-amber-50 text-amber-700 border-amber-200' },
-  insufficient: { label: '数据不足', chip: 'bg-slate-100 text-slate-600 border-slate-200' },
+  insufficient: {
+    label: '数据不足',
+    chip: 'bg-slate-100 text-hc-ink-soft dark:text-hc-d-ink-soft border-slate-200',
+  },
 };
 
 interface CardSpec {
@@ -94,7 +97,7 @@ const CARD_SPECS: CardSpec[] = [
     unit: '小时',
     digits: 1,
     icon: MoonStar,
-    color: '#6366F1',
+    color: '#7B6FE8',
     scale: 1 / 60,
   },
   {
@@ -113,7 +116,7 @@ const CARD_SPECS: CardSpec[] = [
     unit: '%',
     digits: 1,
     icon: Droplets,
-    color: '#0EA5E9',
+    color: '#208EB6',
   },
   {
     field: 'sdnn',
@@ -158,7 +161,7 @@ const CARD_SPECS: CardSpec[] = [
     unit: '%',
     digits: 1,
     icon: Droplets,
-    color: '#0284C7',
+    color: '#1A6089',
   },
 ];
 
@@ -228,9 +231,10 @@ export function SubjectOverviewPage({
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
-  const subText = 'text-ink-muted';
-  const bandColor = isDark ? '#38BDF8' : '#0EA5E9';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+  // L2 次要正文（比 muted 深一档）；真正的元数据另用 text-ink-muted
+  const subText = 'text-ink-soft dark:text-hc-d-ink-soft';
+  const bandColor = isDark ? '#38BDF8' : '#208EB6';
 
   // 健康概览：按优先级取前 5 个有逐日数据的指标
   const cards = useMemo(() => {
@@ -260,22 +264,30 @@ export function SubjectOverviewPage({
 
   return (
     <div className="space-y-3.5">
-      {/* 状态条：数据源 / 周期 / 覆盖 */}
+      {/* 状态条：数据源 / 周期 / 覆盖
+          ⚠️ 三个胶囊必须排在一行 —— 字号提到 22px 后第三个会掉到第二行，
+          首屏就少了一屏信息。做法是**缩短文案**，不是缩字号：
+            「可判定 6/8 维度 · 覆盖 92%」→「6/8 维度 · 覆盖 92%」
+          （「可判定」这个词在下方维度状态区已经出现过，这里是冗余的） */}
       <div className="flex flex-wrap items-center gap-2 text-tag">
-        <span className="inline-flex items-center gap-1.5 rounded-pill bg-hc-brand/12 px-2.5 py-1 font-semibold text-hc-brand-ink">
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill bg-hc-brand/12 px-2.5 py-1 font-semibold text-hc-brand-ink">
           <span className="h-2 w-2 rounded-full bg-hc-brand" />
-          可穿戴数据 · {person.formatLabel}
+          可穿戴 · {person.formatLabel}
           <DemoNote as="span"> · 非车端实测</DemoNote>
         </span>
         <span
-          className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
+          className={`whitespace-nowrap rounded-pill border px-2.5 py-1 ${
+            isDark ? 'border-hc-d-line' : 'border-hc-line'
+          }`}
         >
           周期 {person.period.start} ~ {person.period.end}
         </span>
         <span
-          className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
+          className={`whitespace-nowrap rounded-pill border px-2.5 py-1 ${
+            isDark ? 'border-hc-d-line' : 'border-hc-line'
+          }`}
         >
-          可判定 {score.countedDims}/{score.dimCount} 维度 · 覆盖 {score.coveragePct}%
+          {score.countedDims}/{score.dimCount} 维度 · 覆盖 {score.coveragePct}%
         </span>
       </div>
 
@@ -299,7 +311,10 @@ export function SubjectOverviewPage({
 
       {/* 问候 + 一句话结论 + 两个动作 */}
       <section className={`rounded-card border p-4 ${card}`}>
-        <div className="flex flex-wrap items-start justify-between gap-3">
+        {/* 评分环独立成列（不再和文字抢宽度）。
+            144px 的环在 1200×600 的屏上才抓得住视线 ——
+            104px 时实测 92 分的环在首屏几乎看不见。 */}
+        <div className="flex items-start gap-4">
           <div className="min-w-[240px] flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-2xl font-bold leading-tight">
@@ -334,6 +349,30 @@ export function SubjectOverviewPage({
                 </button>
               )}
             </div>
+            {/* 动作按钮放在**左列**（结论文本下方），不是整个卡片的下方 ——
+                环变成 144px 之后，卡片高度由环决定；
+                按钮如果另起一行，会被推出首屏（实测按钮被底部裁掉）。 */}
+            <div className={`mt-3 flex flex-wrap gap-2 ${isMobile ? 'flex-col' : 'items-center'}`}>
+              <button
+                type="button"
+                onClick={onOpenReport}
+                className={`inline-flex h-10 items-center justify-center rounded-pill bg-hc-brand px-4 text-body font-semibold text-white transition hover:bg-hc-brand-hover ${
+                  isMobile ? 'w-full' : ''
+                }`}
+              >
+                查看健康报告
+              </button>
+              <button
+                type="button"
+                onClick={onOpenExport}
+                className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-pill border border-hc-brand-ink px-4 text-body font-semibold text-hc-brand-ink transition hover:bg-hc-brand/10 ${
+                  isMobile ? 'w-full' : ''
+                }`}
+              >
+                <FileDown className="h-3.5 w-3.5" />
+                生成健康报告文件
+              </button>
+            </div>
           </div>
 
           {/* 总分环：设计系统 ScoreRing。value=null 时不画环，改画「不给总分」说明。 */}
@@ -349,28 +388,6 @@ export function SubjectOverviewPage({
                 : `本期不给总分，${score.totalReason}`
             }
           />
-        </div>
-
-        <div className={`mt-3 flex flex-wrap gap-2 ${isMobile ? 'flex-col' : 'items-center'}`}>
-          <button
-            type="button"
-            onClick={onOpenReport}
-            className={`inline-flex h-10 items-center justify-center rounded-pill bg-hc-brand px-4 text-body font-semibold text-white transition hover:bg-hc-brand-hover ${
-              isMobile ? 'w-full' : ''
-            }`}
-          >
-            查看健康报告
-          </button>
-          <button
-            type="button"
-            onClick={onOpenExport}
-            className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-pill border border-hc-brand-ink px-4 text-body font-semibold text-hc-brand-ink transition hover:bg-hc-brand/10 ${
-              isMobile ? 'w-full' : ''
-            }`}
-          >
-            <FileDown className="h-3.5 w-3.5" />
-            生成健康报告文件
-          </button>
         </div>
       </section>
 
@@ -449,7 +466,7 @@ export function SubjectOverviewPage({
                   <span
                     className={`shrink-0 rounded-pill border px-2 py-0.5 text-tag font-semibold ${
                       f.kind === 'watch'
-                        ? 'border-slate-300 bg-slate-100 text-slate-600'
+                        ? 'border-slate-300 bg-slate-100 text-hc-ink-soft dark:text-hc-d-ink-soft'
                         : 'border-amber-300 bg-amber-50 text-amber-700'
                     }`}
                   >

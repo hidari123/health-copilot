@@ -49,7 +49,7 @@ export function RfiModulesMatrix({
       className={`rounded-2xl border p-4 transition-colors ${
         isDark
           ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-          : 'border-hc-line bg-white text-slate-900 shadow-sm'
+          : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm'
       }`}
     >
       {/* 标题与能力分层概览 */}
@@ -103,7 +103,7 @@ export function RfiModulesMatrix({
                       ? 'bg-hc-brand text-white shadow-sm'
                       : isDark
                         ? 'bg-hc-d-canvas text-slate-300 hover:bg-slate-800'
-                        : 'bg-hc-sunken text-slate-600 hover:bg-slate-200/70'
+                        : 'bg-hc-sunken text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-slate-200/70'
                   }`}
                 >
                   {t.label}
@@ -125,7 +125,7 @@ export function RfiModulesMatrix({
                     ? 'bg-hc-brand/15 text-hc-brand-ink'
                     : mod.tier === 'medical_qa_unlock'
                       ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
-                      : 'bg-slate-200/70 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+                      : 'bg-slate-200/70 text-hc-ink-soft dark:bg-slate-800 dark:text-slate-300';
 
               return (
                 <div
@@ -143,19 +143,19 @@ export function RfiModulesMatrix({
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-white">
-                        <span className="font-mono text-xs text-ink-muted">
+                        <span className="font-mono text-meta text-ink-muted">
                           {String(mod.index).padStart(2, '0')}
                         </span>
                         <span>{mod.name}</span>
                       </div>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${badgeColor}`}
+                        className={`rounded-full px-2 py-0.5 text-tag font-semibold ${badgeColor}`}
                       >
                         {mod.tierLabel}
                       </span>
                     </div>
 
-                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="text-xs leading-relaxed text-hc-ink-soft dark:text-slate-300">
                       <strong className="text-hc-brand dark:text-sky-300">
                         {watchConnected || hasMedicalHistory ? '多源能力：' : '车端视觉：'}
                       </strong>

@@ -293,10 +293,10 @@ export function SleepStructureBar({
 }) {
   const rest = Math.max(0, total - deep - rem - awake);
   const parts = [
-    { key: 'deep', label: '深睡', value: deep, color: '#4F46E5' },
-    { key: 'rem', label: 'REM', value: rem, color: '#0EA5E9' },
+    { key: 'deep', label: '深睡', value: deep, color: '#1A6089' },
+    { key: 'rem', label: 'REM', value: rem, color: '#208EB6' },
     { key: 'rest', label: '其余时段', value: rest, color: 'var(--hc-ink-mute)' },
-    { key: 'awake', label: '睡眠中清醒', value: awake, color: '#F59E0B' },
+    { key: 'awake', label: '睡眠中清醒', value: awake, color: '#8FB8D4' },
   ];
   const sum = parts.reduce((s, p) => s + p.value, 0) || 1;
   return (
@@ -338,8 +338,8 @@ export function StatTrio({ values, unit }: { values: number[]; unit: string }) {
     <div className="grid grid-cols-4 gap-1 text-center">
       {items.map((i) => (
         <div key={i.k} className="rounded-lg bg-slate-100/70 px-1 py-1 dark:bg-slate-800/60">
-          <div className="font-mono text-xs font-semibold">{i.v}</div>
-          <div className="truncate text-xs text-ink-muted" title={`${i.k}（${unit}）`}>
+          <div className="font-mono text-meta font-semibold">{i.v}</div>
+          <div className="truncate text-meta text-ink-muted" title={`${i.k}（${unit}）`}>
             {i.k}
           </div>
         </div>

@@ -20,6 +20,10 @@ export function ScoreRing({
   size = 'md',
 }: ScoreRingProps) {
   const titleId = useId();
+
+  /* 几何：viewBox 固定 120×120，靠 CSS 缩放到实际像素。
+     描边宽度用**百分比**表达（vector-effect 不适用于 stroke-dasharray 的比例计算），
+     所以换算成 viewBox 单位：strokeWidth = 120 × 比例。 */
   const R = 52;
   const C = 2 * Math.PI * R;
 
@@ -30,23 +34,32 @@ export function ScoreRing({
     neutral: 'var(--cockpit-muted)',
   }[level];
 
-  // 尺寸随容器宽度走：窄容器（手机）用小环，避免整屏只剩一个环；
-  // 宽容器（车机）用大环。
-  // 'xs' 给车机首屏用 —— 168px 的环会把结论文字挤到只剩两行。
+  /* 尺寸档（实际渲染像素，不是逻辑像素）：
+     'xs' 车机首屏 —— 104px 太���，92 分的环在 1200×600 的屏上根本抓不住视线，
+          144px 是「一眼能看见」的下限（描边 12px，环内数字 44px）。
+     'sm' 手机 120px
+     'md' 大环 168px
+     环越大描边也要相对粗一点，否则视觉重量不够。 */
   const ringBox =
     size === 'xs'
-      ? 'h-[104px] w-[104px] shrink-0'
+      ? 'h-[144px] w-[144px] shrink-0'
       : size === 'sm'
         ? 'h-[120px] w-[120px] shrink-0'
         : 'h-[168px] w-[168px] shrink-0';
-  const ringNum = size === 'xs' ? 'text-3xl' : size === 'sm' ? 'text-3xl' : 'text-4xl';
+
+  /* 描边比例：xs 12px/144px = 8.3%，md 保持 10/120 = 8.3% */
+  const strokeRatio = 0.083;
+  const strokeW = +(120 * strokeRatio).toFixed(2);
+
+  /* 环内数字：xs 用 text-4xl（52px）—— 144px 的环配 30px 数字会显得空 */
+  const ringNum = size === 'xs' ? 'text-4xl' : size === 'sm' ? 'text-3xl' : 'text-4xl';
 
   if (value === null) {
     // ⚠️ 不给总分时**不能把理由塞进圆环**。
-    // 圆环是放一个数字的容器，104px 里塞一整句理由会：
+    // 圆环是放一个数字的容器，144px 里塞一整句理由会：
     //   1. 把「不给总分」断成「不给总 / 分」
     //   2. 理由文字溢出到环外，压住下方的 caption
-    // （实测：环实测 139px，文字外溢，caption 被覆盖）
+    // （实测：104px 的环塞不下；144px 只能放下四个字，仍然不要放整句）
     //
     // 改成：环里只放「不给总分」四个字（能放下），
     // 理由和口径说明移到环外，与 caption 同级。
@@ -57,14 +70,14 @@ export function ScoreRing({
           role="img"
           aria-label={ariaLabel ?? '本期不给总分'}
         >
-          <div className="text-xs font-semibold leading-tight text-ink-muted">不给总分</div>
+          <div className="text-meta font-semibold leading-tight text-ink-muted">不给总分</div>
         </div>
         {reason && (
-          <div className="max-w-[13rem] text-center text-xs leading-[1.5] text-ink-muted">
+          <div className="max-w-[13rem] text-center text-meta leading-[1.5] text-ink-muted">
             {reason}
           </div>
         )}
-        <div className="text-center text-xs leading-[1.5] text-ink-muted">{caption}</div>
+        <div className="text-center text-meta leading-[1.5] text-ink-muted">{caption}</div>
       </div>
     );
   }
@@ -82,7 +95,7 @@ export function ScoreRing({
             r={R}
             fill="none"
             stroke="var(--cockpit-sunken)"
-            strokeWidth="10"
+            strokeWidth={strokeW}
           />
           <circle
             cx="60"
@@ -90,7 +103,7 @@ export function ScoreRing({
             r={R}
             fill="none"
             stroke={color}
-            strokeWidth="10"
+            strokeWidth={strokeW}
             strokeLinecap="round"
             strokeDasharray={C}
             strokeDashoffset={offset}
@@ -101,13 +114,18 @@ export function ScoreRing({
             {value}
           </div>
           {ci && (
-            <div className="mt-1.5 font-mono text-xs text-ink-muted">
+            <div className="mt-1.5 font-mono text-meta text-ink-muted">
               {ci[0]} – {ci[1]}
             </div>
           )}
         </div>
       </div>
-      <div className="text-center text-xs leading-[1.5] text-ink-muted">{caption}</div>
+      {/* 口径声明：不许省略，但也要能排在一行。
+          144px 的环下面留 19rem —— 实测「个人纵向相对分 · 非健康评级」
+          在 16rem 下会断成两行，把整张卡往下撑。 */}
+      <div className="max-w-[19rem] text-center text-meta leading-[1.5] text-ink-muted">
+        {caption}
+      </div>
     </div>
   );
 }

@@ -278,7 +278,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
           <div className="grid grid-cols-4 gap-4">
             {(['recording', 'silent', 'lost', 'stopped'] as const).map((s) => (
               <div key={s} className="rounded-[16px] border border-hc-line bg-hc-card p-4">
-                <div className="mb-3 font-mono text-xs text-ink-muted">{s}</div>
+                <div className="mb-3 font-mono text-meta text-ink-muted">{s}</div>
                 <DriverCard
                   state={s}
                   metrics={[
@@ -291,7 +291,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
               </div>
             ))}
             <div className="rounded-[16px] border border-hc-line bg-hc-card p-4">
-              <div className="mb-3 font-mono text-xs text-ink-muted">passengerPresent</div>
+              <div className="mb-3 font-mono text-meta text-ink-muted">passengerPresent</div>
               <DriverCard state="recording" passengerPresent />
             </div>
           </div>
@@ -309,7 +309,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                   s === 'empty' || s === 'not-judged' ? 'hc-stripe' : ''
                 }`}
               >
-                <div className="font-mono text-xs text-ink-muted">{STATUS_LABEL[s]}</div>
+                <div className="font-mono text-meta text-ink-muted">{STATUS_LABEL[s]}</div>
                 <div className="mt-3 flex flex-col gap-1.5">
                   {s === 'loading' ? (
                     <>

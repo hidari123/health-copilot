@@ -65,7 +65,7 @@ export function DrivingVoicePanel({ verdict, theme }: DrivingVoicePanelProps) {
 
   const surface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
 
   return (
     <div className="space-y-4">
@@ -93,7 +93,7 @@ export function DrivingVoicePanel({ verdict, theme }: DrivingVoicePanelProps) {
         </button>
 
         {error && (
-          <p className="mt-3 rounded-btn bg-amber-500/10 px-3 py-2 text-note text-amber-800 dark:text-amber-200">
+          <p className="mt-3 rounded-btn bg-amber-500/10 px-3 py-2 text-note text-hc-ink-soft dark:text-hc-d-ink-soft">
             {error}
           </p>
         )}
@@ -106,9 +106,7 @@ export function DrivingVoicePanel({ verdict, theme }: DrivingVoicePanelProps) {
                 <Volume2 className="h-3.5 w-3.5" />
                 已语音回答
               </div>
-              <p className="mt-1 text-body font-medium text-slate-900 dark:text-slate-100">
-                {answer}
-              </p>
+              <p className="mt-1 text-body font-medium text-hc-ink dark:text-slate-100">{answer}</p>
             </div>
           </div>
         )}

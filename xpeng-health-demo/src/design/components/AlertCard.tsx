@@ -34,7 +34,7 @@ export function AlertCard({ name, value, delta, status, why, limit, action }: Al
       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
         <h3 className="text-base font-semibold text-ink">{name}</h3>
         <span className={`text-base font-semibold ${valueColor}`}>{value}</span>
-        {delta && <span className="ml-auto font-mono text-xs text-ink-muted">{delta}</span>}
+        {delta && <span className="ml-auto font-mono text-meta text-ink-muted">{delta}</span>}
       </div>
 
       <p className="mt-2 text-sm leading-[1.55] text-ink-soft">{why}</p>

@@ -115,7 +115,7 @@ export function VoiceChatPage({
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
 
   const liveMemory = useMemo(
     () => extractSessionMemory(messages, '', hasMedicalHistory),
@@ -348,7 +348,7 @@ export function VoiceChatPage({
               <BrainCircuit className="h-3.5 w-3.5 text-hc-brand-ink" />
               多轮问诊记忆槽位
             </span>
-            <span className="font-mono text-xs font-bold text-hc-brand-ink">
+            <span className="font-mono text-meta font-bold text-hc-brand-ink">
               {filledSlotCount}/5 已采集
             </span>
           </div>
@@ -382,7 +382,9 @@ export function VoiceChatPage({
           <div className="text-note font-semibold text-ink-soft dark:text-ink-muted">
             精选案例已移至外侧工具栏
           </div>
-          <div className={`mt-0.5 text-note ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+          <div
+            className={`mt-0.5 text-note ${isDark ? 'text-hc-ink-mute' : 'text-hc-ink-mute dark:text-hc-d-ink-mute'}`}
+          >
             在顶部「问答案例」里选择，可直接一键提问。
           </div>
         </div>
@@ -413,10 +415,10 @@ export function VoiceChatPage({
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full bg-hc-brand/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
+            <span className="rounded-full bg-hc-brand/10 px-2.5 py-0.5 font-mono text-tag font-semibold text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
               多轮问答 · 第 {Math.max(1, messages.filter((m) => m.role === 'user').length)}/3+ 轮
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-tag font-semibold text-emerald-700 dark:text-emerald-300">
               <ShieldCheck className="h-3 w-3" />
               F2 守护
             </span>
@@ -489,7 +491,7 @@ export function VoiceChatPage({
                       className={`mt-2.5 rounded-xl border p-3 text-xs ${
                         isDark
                           ? 'border-sky-800/60 bg-hc-d-card text-slate-200'
-                          : 'border-hc-brand/25 bg-white text-slate-700 shadow-sm'
+                          : 'border-hc-brand/25 bg-white text-hc-ink-soft dark:text-hc-d-ink-soft shadow-sm'
                       }`}
                     >
                       <div className="mb-1.5 flex items-center justify-between">
@@ -601,7 +603,7 @@ export function VoiceChatPage({
                           <button
                             type="button"
                             onClick={() => toggleAuditExpanded(msg.id)}
-                            className="inline-flex items-center gap-1 rounded-full bg-slate-200/60 px-2.5 py-0.5 font-medium text-slate-600 transition hover:bg-slate-200 hover:text-hc-brand dark:bg-slate-800 dark:text-slate-300"
+                            className="inline-flex items-center gap-1 rounded-full bg-slate-200/60 px-2.5 py-0.5 font-medium text-hc-ink-soft dark:text-hc-d-ink-soft transition hover:bg-slate-200 hover:text-hc-brand dark:bg-slate-800 dark:text-slate-300"
                           >
                             <Cpu className="h-3 w-3 text-hc-brand-ink" />
                             <span>
@@ -647,7 +649,7 @@ export function VoiceChatPage({
                               className={`rounded-xl border px-2.5 py-2 ${
                                 isDark
                                   ? 'border-hc-d-line bg-hc-d-card text-slate-300'
-                                  : 'border-hc-brand/15 bg-hc-sunken text-slate-600'
+                                  : 'border-hc-brand/15 bg-hc-sunken text-hc-ink-soft dark:text-hc-d-ink-soft'
                               }`}
                             >
                               <div className="mb-1 font-bold text-hc-brand dark:text-sky-300">
@@ -669,7 +671,7 @@ export function VoiceChatPage({
                               className={`space-y-1 rounded-xl border p-2.5 ${
                                 isDark
                                   ? 'border-hc-d-line bg-hc-d-card text-slate-300'
-                                  : 'border-hc-line bg-white text-slate-600'
+                                  : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
                               }`}
                             >
                               <div className="flex items-center gap-1.5">
@@ -758,7 +760,7 @@ export function VoiceChatPage({
                   ? 'animate-pulse border-red-400 bg-red-50 text-red-600'
                   : isDark
                     ? 'border-hc-d-line bg-hc-d-canvas text-slate-300 hover:bg-slate-800'
-                    : 'border-hc-line bg-hc-canvas text-slate-600 hover:bg-slate-100'
+                    : 'border-hc-line bg-hc-canvas text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-slate-100'
               }`}
             >
               {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
@@ -779,7 +781,7 @@ export function VoiceChatPage({
               className={`min-w-0 flex-1 rounded-xl border px-3.5 py-2.5 text-xs outline-none transition focus:border-hc-brand ${
                 isDark
                   ? 'border-hc-d-line bg-hc-d-canvas text-white placeholder:text-ink-soft'
-                  : 'border-hc-line bg-hc-sunken text-slate-900 placeholder:text-ink-muted'
+                  : 'border-hc-line bg-hc-sunken text-hc-ink dark:text-hc-d-ink placeholder:text-ink-muted'
               }`}
             />
 

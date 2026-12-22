@@ -84,7 +84,7 @@ export function DriverCard({
                   className="h-3.5 w-3.5 shrink-0 self-center text-hc-brand"
                   aria-hidden="true"
                 />
-                <span className="text-xs text-ink-muted">{m.label}</span>
+                <span className="text-meta text-ink-muted">{m.label}</span>
                 <span className="ml-auto font-mono text-lg font-semibold leading-none text-ink">
                   {m.value === null ? '—' : m.value}
                 </span>

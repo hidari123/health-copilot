@@ -19,8 +19,8 @@ const GRADE_LABEL: Record<WatchGrade, string> = {
 
 const GRADE_COLOR: Record<WatchGrade, string> = {
   ok: '#208EB6',
-  notice: '#0284C7',
-  attention: '#D97706',
+  notice: '#1A6089',
+  attention: '#B54708',
   insufficient: '#667085',
 };
 
@@ -63,7 +63,7 @@ export function SubjectReportPreview({
         <span className="text-xs font-bold text-hc-brand dark:text-sky-300">
           {person.label} · 健康报告
         </span>
-        <span className="rounded-full bg-hc-brand/10 px-2 py-0.5 text-xs font-semibold text-hc-brand dark:bg-sky-500/20 dark:text-sky-300">
+        <span className="rounded-full bg-hc-brand/10 px-2 py-0.5 text-tag font-semibold text-hc-brand dark:bg-sky-500/20 dark:text-sky-300">
           {GRADE_LABEL[person.grade]}
         </span>
       </div>
@@ -230,7 +230,7 @@ export function DriverReportPreview({
         </span>
       </div>
 
-      <p className="text-xs text-ink-muted">
+      <p className="text-meta text-ink-muted">
         行程 {scenario.tripDate} {scenario.tripTimeRange}（{scenario.tripDurationMin} 分钟）·
         数据源：车端行程
         {scenario.user.watchConnected ? ' + 可穿戴' : ''}

@@ -70,7 +70,7 @@ export function RfiEvaluationPage({
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
 
   // 实时演算 RFI B46 同一用户的 4 种输入组合一致性结果
   const fourComboRows = useMemo(() => {
@@ -164,7 +164,7 @@ export function RfiEvaluationPage({
         className={`rounded-2xl border p-4 ${
           isDark
             ? 'border-hc-d-line bg-gradient-to-r from-hc-d-card via-hc-d-line to-hc-d-line text-slate-100'
-            : 'border-hc-brand/20 bg-gradient-to-r from-white via-hc-sunken to-[#F0FAF8] text-slate-900 shadow-sm'
+            : 'border-hc-brand/20 bg-gradient-to-r from-white via-hc-sunken to-[#F0FAF8] text-hc-ink dark:text-hc-d-ink shadow-sm'
         }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -174,10 +174,10 @@ export function RfiEvaluationPage({
                 <ClipboardCheck className="h-3 w-3" />
                 小鹏健康管家 RFI 专业评测版
               </span>
-              <span className="rounded-full bg-hc-brand/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-hc-brand-ink">
+              <span className="rounded-full bg-hc-brand/15 px-2.5 py-0.5 font-mono text-tag font-semibold text-hc-brand-ink">
                 目标量产：2028-09-30
               </span>
-              <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
+              <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-tag font-semibold text-indigo-600 dark:text-indigo-300">
                 当前引擎：
                 {llmConfig.mode === 'api'
                   ? `国产 API · ${llmConfig.modelName}`
@@ -364,7 +364,7 @@ export function RfiEvaluationPage({
             className={`mt-3 rounded-xl border p-3.5 text-xs leading-relaxed ${
               isDark
                 ? 'border-hc-brand-ink/40 bg-hc-d-canvas/80 text-slate-200'
-                : 'border-hc-brand-ink/30 bg-[#F4FBF9] text-slate-700'
+                : 'border-hc-brand-ink/30 bg-[#F4FBF9] text-hc-ink-soft dark:text-hc-d-ink-soft'
             }`}
           >
             <div className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-hc-brand-ink">
@@ -435,7 +435,7 @@ export function RfiEvaluationPage({
                     {String(m.index).padStart(2, '0')} {m.name}
                   </span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                    className={`rounded-full px-2 py-0.5 text-tag font-semibold ${
                       m.tier === 'car_oms'
                         ? 'bg-hc-brand/10 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
                         : m.tier === 'watch_unlock'
@@ -446,7 +446,7 @@ export function RfiEvaluationPage({
                     {m.tierLabel}
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="text-xs leading-relaxed text-hc-ink-soft dark:text-slate-300">
                   {moduleView === 'vision_only' ? m.carVisionCapability : m.watchFusionCapability}
                 </p>
               </div>
@@ -483,7 +483,7 @@ export function RfiEvaluationPage({
                   <div className="hc-reason text-note text-ink-muted">{d.protocol}</div>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-tag font-semibold ${
                     d.status === 'connected_demo'
                       ? 'bg-hc-brand text-white'
                       : 'bg-hc-brand/10 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
@@ -512,9 +512,9 @@ export function RfiEvaluationPage({
                     <Activity className="h-3.5 w-3.5 text-hc-brand-ink" />
                     B48 实时异常识别与 SOC 快路径
                   </span>
-                  <span className="font-mono text-xs text-hc-brand-ink">12ms 零模型延迟</span>
+                  <span className="font-mono text-meta text-hc-brand-ink">12ms 零模型延迟</span>
                 </div>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                <p className="mt-1 text-xs text-hc-ink-soft dark:text-slate-300">
                   当前实测覆盖率 {signalReport.hrCoveragePct}%，冷启动过滤
                   ≤30s；极端心率持续异常绕过大模型毫秒级触发预警与座舱联动。
                 </p>
@@ -533,7 +533,7 @@ export function RfiEvaluationPage({
                   <ShieldCheck className="h-3.5 w-3.5 text-hc-brand-ink" />
                   B49–B51 模型量化、端侧部署与量产节点
                 </div>
-                <ul className="mt-1.5 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                <ul className="mt-1.5 space-y-1 text-meta text-hc-ink-soft dark:text-slate-300">
                   <li>
                     • 车端部署口径：基础部署最大 7B（INT4 ~4.8GB）、选装包最大
                     30B；显存与吞吐为对标仿真值，待实车实测

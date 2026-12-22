@@ -26,8 +26,8 @@ type PeriodKey = 'day' | 'week' | 'month';
 const METRICS: { key: MetricKey; label: string; unit: string; color: string }[] = [
   { key: 'hr', label: '心率', unit: 'bpm', color: '#1D6EA5' },
   { key: 'rmssd', label: 'PRV (RMSSD)', unit: 'ms', color: '#208EB6' },
-  { key: 'sdnn', label: 'SDNN', unit: 'ms', color: '#6366F1' },
-  { key: 'rr', label: '呼吸频率', unit: '次/分', color: '#D97706' },
+  { key: 'sdnn', label: 'SDNN', unit: 'ms', color: '#7B6FE8' },
+  { key: 'rr', label: '呼吸频率', unit: '次/分', color: '#B54708' },
 ];
 
 const PERIODS: { key: PeriodKey; label: string; days: number }[] = [
@@ -60,7 +60,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
 
   const { judged, baseline } = useMemo(() => {
     const b: TripBaseline = {
@@ -455,7 +455,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                   style={{ left: `${scale.pos}%` }}
                 />
               </div>
-              <div className="mt-1 flex justify-between font-mono text-xs text-ink-muted">
+              <div className="mt-1 flex justify-between font-mono text-meta text-ink-muted">
                 <span>{scale.lo.toFixed(0)}</span>
                 <span>基线 {baseline.hr} bpm ±10%</span>
                 <span>{scale.hi.toFixed(0)}</span>

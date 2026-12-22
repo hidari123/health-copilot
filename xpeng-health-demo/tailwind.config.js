@@ -16,6 +16,15 @@ export default {
           darkBorder: '#1E293B',
         },
         // 文本语义色：日/夜两套色阶分别定义，替代低对比度的 slate-400 / slate-500
+        //
+        // ⚠️ 命名有点反直觉，这里记一下免得以后用错：
+        //   soft  = L2 中间档（正文里的次要内容）—— 比 muted **深**
+        //   muted = L3 最弱档（元数据 / 单位 / 注释）    —— 比 soft **浅**
+        //
+        // 三档：
+        //   L1 主   ink       #101828  on canvas 16.4:1
+        //   L2 次要 ink-soft  #344054  on canvas  9.7:1
+        //   L3 元数据 ink-mute #667085  on canvas  4.6:1
         ink: {
           DEFAULT: 'var(--cockpit-text)',
           muted: 'var(--cockpit-muted)',
@@ -103,24 +112,70 @@ export default {
            ⚠️ Tailwind 默认的 text-xs/sm/base/lg 等也一并重定义 ——
            项目里有大量默认档类名（text-sm 234 处、text-xs 若干），
            不改的话它们仍是 12/14/16px，达不到「无 <20px 文字」的目标。 */
-        xs: ['1.25rem', { lineHeight: '1.45' }], // 20px 最小可读（下限）
-        sm: ['1.375rem', { lineHeight: '1.5' }], // 22px
-        base: ['1.5rem', { lineHeight: '1.55' }], // 24px 正文
-        lg: ['1.75rem', { lineHeight: '1.35' }], // 28px
-        xl: ['1.875rem', { lineHeight: '1.3' }], // 30px
+        /* ══ 字号阶梯（2026-12-22 第四阶段重排）══════════════════════
+           改之前的实测（Playwright 遍历 280 个文本叶子）：
+             20px × 235（84%）· 22px × 32 · 17px × 8
+           —— 84% 的文字挤在同一档，这就是「字体大小没区别、看不出重点」。
+
+           根因不是间距不够，而是**阶梯底部三档只差 2px**（20/22/24），
+           再加上 `text-xs` 486 处（58%）同时承担了
+           按钮文字 / 药丸 / 表格单元 / 来源元数据 / 描述正文 —— 全是同一档。
+
+           重排原则：
+             1. 20px 是**车机可读性硬下限**，不能再降 —— 元数据档就停在这。
+             2. 把 20–30px 这段**拉开到 20 / 24 / 28**，让相邻档差 ≥4px。
+             3. 主数值和结论往上抬，让「重点」真的比「次要」大很多。
+
+           完整阶梯：
+             20px  meta    元数据：来源 / 时间戳 / 文件名 / 表格单元
+             22px  tag     标签 / 药丸 / 状态
+             24px  body    正文（描述 / 归因 / 建议）      ← 主内容
+             28px  verdict 结论（需要被注意的那句话）
+             34px  title   卡片标题
+             52px  value   主数值
+             68px  hero    Hero 数值
+
+           Tailwind 默认档同步对齐（项目里有大量 text-xs/sm/base 等调用点）：
+             xs   = 22px  （原 20px）—— 原先它承担的是标签/次要内容
+             sm   = 24px  （原 22px）—— 正文
+             base = 26px  （原 24px）
+             lg   = 30px  （原 28px）
+             xl   = 34px  （原 30px）
+
+           ⚠️ 改这五档会影响所有用它们的类名（按钮高度、药丸、表格），
+           所以必须全量截图验收，不能只看单页。
+
+           ⚠️ 调参记录：先把 xs 提到 24px，实测导致受试者卡的日期换行、
+           「本周期发现 N 项需关注」被裁掉、左侧文案断行 —— **提太狠了**。
+           现在 xs = 22px，20px 留给 text-meta 元数据档。 */
+        xs: ['1.375rem', { lineHeight: '1.5' }], // 22px（原 20px）
+        sm: ['1.5rem', { lineHeight: '1.5' }], // 24px（原 22px）
+        base: ['1.625rem', { lineHeight: '1.5' }], // 26px（原 24px）
+        lg: ['1.875rem', { lineHeight: '1.35' }], // 30px（原 28px）
+        xl: ['2.125rem', { lineHeight: '1.3' }], // 34px（原 30px）
         '2xl': ['2.25rem', { lineHeight: '1.25' }], // 36px
         '3xl': ['2.75rem', { lineHeight: '1.15' }], // 44px
         '4xl': ['3.25rem', { lineHeight: '1.1' }], // 52px
         '5xl': ['3.75rem', { lineHeight: '1.05' }], // 60px
 
-        // 项目语义档
-        tag: ['1.25rem', { lineHeight: '1.4' }], // 20px 标签 / 胶囊 / 来源
+        /* ── 项目语义档 ──
+           这才是真正表达层级的档位。Tailwind 默认档只是过渡。
+
+           meta   20px 元数据：来源 / 时间戳 / 文件名 / 表格单元 / 口径注释
+           tag    22px 标签 / 药丸 / 状态徽标
+           body   24px 正文：描述 / 归因 / 建议
+           verdict 28px 结论：需要被注意的那句话（整段）
+           title  34px 卡片标题 / 模块名 / 维度名
+           value  52px 卡片主数值
+           hero   68px Hero 数值 */
+        meta: ['1.25rem', { lineHeight: '1.45' }], // 20px 元数据（硬下限）
+        tag: ['1.375rem', { lineHeight: '1.4' }], // 22px 标签 / 药丸
         note: ['1.375rem', { lineHeight: '1.5' }], // 22px 次要说明 / 口径注释
         body: ['1.5rem', { lineHeight: '1.55' }], // 24px 正文
-        title: ['1.75rem', { lineHeight: '1.35' }], // 28px 卡片标题
-        verdict: ['1.625rem', { lineHeight: '1.4' }], // 26px 卡片结论文字
-        value: ['2.75rem', { lineHeight: '1.15' }], // 44px 卡片主数值
-        hero: ['3.75rem', { lineHeight: '1.05' }], // 60px Hero 数值
+        verdict: ['1.75rem', { lineHeight: '1.4' }], // 28px 结论
+        title: ['2.125rem', { lineHeight: '1.3' }], // 34px 卡片标题
+        value: ['3.25rem', { lineHeight: '1.1' }], // 52px 卡片主数值
+        hero: ['4.25rem', { lineHeight: '1.05' }], // 68px Hero 数值
       },
       borderRadius: {
         // 建议文档 2.2：圆角体系统一为 卡片 16 / 按钮 12 / 胶囊 999

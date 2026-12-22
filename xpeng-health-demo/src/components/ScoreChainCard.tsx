@@ -29,11 +29,11 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
         ? 'var(--hc-data-1)'
         : score.finalScore >= 78
           ? 'var(--hc-brand)'
-          : '#D97706';
+          : '#B54708';
 
   const surface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
 
   return (
     <section className={`rounded-card border ${surface}`}>

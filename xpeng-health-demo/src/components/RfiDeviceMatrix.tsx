@@ -87,7 +87,7 @@ export function RfiDeviceMatrix({
                       {dev.name}
                     </span>
                     <span
-                      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${
+                      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-tag font-semibold ${
                         isDemo
                           ? 'bg-hc-brand text-white'
                           : isDark

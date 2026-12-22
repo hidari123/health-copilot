@@ -143,7 +143,7 @@ export function TechInspector({
         className={`fixed bottom-0 right-0 ${presenterCollapsed ? 'top-0' : 'top-[56px]'} z-40 flex w-[405px] max-w-[92vw] flex-col border-l shadow-2xl transition-all ${
           isDark
             ? 'border-hc-d-line bg-hc-d-canvas text-slate-100'
-            : 'border-hc-line bg-hc-canvas text-slate-900'
+            : 'border-hc-line bg-hc-canvas text-hc-ink dark:text-hc-d-ink'
         }`}
       >
         {/* 抽屉头 */}
@@ -161,7 +161,7 @@ export function TechInspector({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+            className="rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-hc-ink-soft dark:text-hc-d-ink-soft dark:hover:bg-slate-800"
           >
             <X className="h-4 w-4" />
           </button>
@@ -176,7 +176,7 @@ export function TechInspector({
                 <Cpu className="h-3.5 w-3.5 text-hc-brand-ink" />
                 1. 端侧模型运行监控
               </span>
-              <span className="rounded-full bg-hc-brand/10 px-2 py-0.5 text-xs font-semibold text-hc-brand-ink">
+              <span className="rounded-full bg-hc-brand/10 px-2 py-0.5 text-tag font-semibold text-hc-brand-ink">
                 {llmConfig.mode === 'api' ? '国产 API 联调' : '100% 本地离线'}
               </span>
             </div>
@@ -195,7 +195,7 @@ export function TechInspector({
                         ? 'bg-hc-brand text-white shadow-sm'
                         : isDark
                           ? 'bg-hc-d-canvas text-slate-300 hover:bg-slate-800'
-                          : 'bg-hc-sunken text-slate-600 hover:bg-slate-200/70'
+                          : 'bg-hc-sunken text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-slate-200/70'
                     }`}
                   >
                     {QUANT_SPECS[q].label}
@@ -204,7 +204,7 @@ export function TechInspector({
               })}
             </div>
 
-            <div className="grid grid-cols-2 gap-2 font-mono text-xs">
+            <div className="grid grid-cols-2 gap-2 font-mono text-meta">
               <div className={`rounded-xl p-2 ${isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'}`}>
                 <div className="text-xs text-ink-muted">量化显存 / 吞吐</div>
                 <div className="font-bold text-hc-brand dark:text-white">
@@ -228,12 +228,12 @@ export function TechInspector({
                 <Activity className="h-3.5 w-3.5 text-hc-brand-ink" />
                 2. 信号前置质控（SOC 快路径）
               </span>
-              <span className="font-mono text-xs font-semibold text-ink-muted">
+              <span className="font-mono text-meta font-semibold text-ink-muted">
                 SQI {Math.round(signalReport.avgSqi * 100)}%
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 font-mono text-xs">
+            <div className="grid grid-cols-2 gap-2 font-mono text-meta">
               <div className={`rounded-xl p-2 ${isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'}`}>
                 <div className="text-xs text-ink-muted">心率有效率</div>
                 <div className="font-bold text-hc-brand dark:text-white">
@@ -243,7 +243,7 @@ export function TechInspector({
               </div>
               <div className={`rounded-xl p-2 ${isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'}`}>
                 <div className="text-xs text-ink-muted">冷启动过滤</div>
-                <div className="font-bold text-slate-700 dark:text-slate-200">
+                <div className="font-bold text-hc-ink-soft dark:text-slate-200">
                   sec ≤ {signalReport.coldStartFilterSec}s
                 </div>
               </div>
@@ -293,13 +293,13 @@ export function TechInspector({
                 <Gauge className="h-3.5 w-3.5 text-hc-brand-ink" />
                 3. 双轨评分一致性拆解器
               </span>
-              <span className="font-mono text-xs font-bold text-hc-brand-ink">
+              <span className="font-mono text-meta font-bold text-hc-brand-ink">
                 {score.isColdStartBuilding ? '建档降级' : `最终 ${score.finalScore} 分`}
               </span>
             </div>
 
             <div
-              className={`mb-2.5 rounded-xl px-2.5 py-2 font-mono text-xs ${
+              className={`mb-2.5 rounded-xl px-2.5 py-2 font-mono text-meta ${
                 isDark ? 'bg-hc-d-canvas/80 text-sky-300' : 'bg-hc-canvas text-hc-brand'
               }`}
             >
@@ -311,7 +311,7 @@ export function TechInspector({
                 当前用户建档仅 {score.baselineDays}/7 天，未启用跨人群打分，等待个人基线建立完成。
               </p>
             ) : (
-              <div className="space-y-2 text-xs">
+              <div className="space-y-2 text-meta">
                 <div className="flex items-center justify-between font-mono">
                   <span className="text-ink-soft">核心骨架分 S_base（车端恒定）</span>
                   <span className="font-bold text-hc-brand dark:text-white">
@@ -349,7 +349,10 @@ export function TechInspector({
                   {score.residualReasons.length > 0 && (
                     <div className="mt-1 space-y-1">
                       {score.residualReasons.map((r) => (
-                        <div key={r.factor} className="flex justify-between text-xs text-ink-soft">
+                        <div
+                          key={r.factor}
+                          className="flex justify-between text-meta text-ink-soft"
+                        >
                           <span>• {r.factor}</span>
                           <span className="font-mono font-semibold">
                             {r.delta >= 0 ? '+' : ''}
@@ -372,7 +375,7 @@ export function TechInspector({
                 4. 安全门控与实时调度审计
               </span>
               <span
-                className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                className={`rounded-full px-2 py-0.5 text-tag font-semibold ${
                   activeReport.safetyAudit.unverifiedGates.length > 0
                     ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
                     : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
@@ -446,7 +449,7 @@ export function TechInspector({
                             )}
                             <span>{ev.matchedKeywords.join(' / ')}</span>
                           </span>
-                          <span className="font-mono text-xs opacity-75">{ev.timestamp}</span>
+                          <span className="font-mono text-meta opacity-75">{ev.timestamp}</span>
                         </div>
                         <div className="mt-0.5 leading-snug opacity-90">{ev.actionTaken}</div>
                       </div>
@@ -467,7 +470,9 @@ export function TechInspector({
                   <div
                     key={g.id}
                     className={`rounded-lg p-2 text-xs ${
-                      isDark ? 'bg-hc-d-canvas/80 text-slate-300' : 'bg-hc-canvas text-slate-600'
+                      isDark
+                        ? 'bg-hc-d-canvas/80 text-slate-300'
+                        : 'bg-hc-canvas text-hc-ink-soft dark:text-hc-d-ink-soft'
                     }`}
                   >
                     <div className="font-semibold text-hc-brand dark:text-sky-300">{g.title}</div>
@@ -498,7 +503,7 @@ export function TechInspector({
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 font-mono text-xs">
+            <div className="grid grid-cols-2 gap-2 font-mono text-meta">
               <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">数字可追溯率</div>
                 <div className="font-bold text-emerald-600 dark:text-emerald-400">
@@ -531,7 +536,7 @@ export function TechInspector({
               </div>
               <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">合规红线拦截状态</div>
-                <div className="font-bold text-slate-700 dark:text-slate-200">
+                <div className="font-bold text-hc-ink-soft dark:text-slate-200">
                   {redlineCount > 0 ? `已拦截 ${redlineCount} 次` : '0 越界 · 安全'}
                 </div>
               </div>
@@ -545,7 +550,7 @@ export function TechInspector({
                 <SlidersHorizontal className="h-3.5 w-3.5 text-hc-brand-ink" />
                 6. 演示与调试台
               </span>
-              <span className="rounded-full bg-slate-500/10 px-2 py-0.5 text-xs font-semibold text-ink-soft">
+              <span className="rounded-full bg-slate-500/10 px-2 py-0.5 text-tag font-semibold text-ink-soft">
                 不出现在页面
               </span>
             </div>

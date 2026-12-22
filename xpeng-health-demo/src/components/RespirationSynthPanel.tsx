@@ -54,7 +54,7 @@ export function RespirationSynthPanel({
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
   const subSurface = isDark ? 'bg-slate-900/60' : 'bg-slate-50';
   const muted = 'text-ink-soft dark:text-ink-muted';
 
@@ -69,14 +69,14 @@ export function RespirationSynthPanel({
       data: preview.values,
       smooth: 0.3,
       showSymbol: false,
-      lineStyle: { color: '#D97706', width: 2.2 },
-      itemStyle: { color: '#D97706' },
+      lineStyle: { color: '#B54708', width: 2.2 },
+      itemStyle: { color: '#B54708' },
     };
     if (preview.rrCoThreshold != null) {
       rrSeries.markLine = {
         silent: true,
         symbol: 'none',
-        lineStyle: { type: 'dashed', color: '#D97706' },
+        lineStyle: { type: 'dashed', color: '#B54708' },
         label: {
           formatter: `呼吸起始段 +10%（${preview.rrCoThreshold}）`,
           fontSize: 16,
@@ -157,7 +157,7 @@ export function RespirationSynthPanel({
         ? 'border-hc-brand bg-hc-brand text-white'
         : isDark
           ? 'border-hc-d-line bg-slate-900/60 text-slate-200 hover:border-hc-brand-ink'
-          : 'border-hc-line bg-white text-slate-700 hover:border-hc-brand/50'
+          : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:border-hc-brand/50'
     }`;
 
   const fmt = (v: number | null, digits = 1) => (v == null ? '—' : v.toFixed(digits));
@@ -338,7 +338,7 @@ export function RespirationSynthPanel({
               className={`inline-flex h-11 items-center gap-1.5 rounded-btn border px-3 text-body font-semibold transition ${
                 isDark
                   ? 'border-hc-d-line bg-slate-900/60 text-slate-200 hover:border-hc-brand-ink'
-                  : 'border-hc-line bg-white text-slate-700 hover:border-hc-brand/50'
+                  : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:border-hc-brand/50'
               }`}
             >
               <Dices className="h-3.5 w-3.5" />

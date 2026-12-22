@@ -13,7 +13,12 @@ import type { HeadlineProps } from '../types';
 export function Headline({ text, emphasis = [], level = 'ok', size = 'hero' }: HeadlineProps) {
   const color =
     level === 'risk' ? 'text-hc-risk' : level === 'notice' ? 'text-hc-notice' : 'text-ink';
-  const sizeClass = size === 'hero' ? 'text-xl leading-[1.35]' : 'text-base leading-[1.45]';
+  /* 字号阶梯（第四阶段）：
+     hero = 结论档（34px）—— 报告页首屏的一句话结论
+     lead = 结论档（28px）—— 卡片内的一句话结论
+     ⚠️ 原来 lead = text-base（24px），跟正文同档 —— 结论和正文一样大，
+        就「看不出重点」。现在结论必须比正文大一档。 */
+  const sizeClass = size === 'hero' ? 'text-title leading-[1.35]' : 'text-verdict leading-[1.45]';
 
   // 按 emphasis 切分文本：命中的片段高亮，其余保持正文色。
   const parts: { text: string; hot: boolean }[] = [];

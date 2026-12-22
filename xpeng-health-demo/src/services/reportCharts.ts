@@ -98,8 +98,8 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
       data: rr,
       smooth: 0.3,
       showSymbol: false,
-      lineStyle: { color: '#D97706', width: 1.6, type: 'dotted' },
-      itemStyle: { color: '#D97706' },
+      lineStyle: { color: '#B54708', width: 1.6, type: 'dotted' },
+      itemStyle: { color: '#B54708' },
     });
   }
 

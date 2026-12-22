@@ -50,7 +50,7 @@ export function HealthReportExportModal({
 
   const surface = isDark
     ? 'border-hc-d-line bg-hc-ink text-slate-100'
-    : 'border-hc-line bg-white text-slate-900';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink';
   const muted = 'text-ink-soft dark:text-ink-muted';
 
   const deliver = (kind: 'image' | 'pdf' | 'local') => {
@@ -96,7 +96,7 @@ export function HealthReportExportModal({
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+            className="shrink-0 rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-hc-ink-soft dark:text-hc-d-ink-soft dark:hover:bg-slate-800"
           >
             <X className="h-4 w-4" />
           </button>
@@ -134,7 +134,7 @@ export function HealthReportExportModal({
                 }`}
               >
                 <div className="text-xs font-bold text-hc-brand dark:text-sky-300">报告口径</div>
-                <p className={`mt-1.5 text-xs leading-relaxed ${muted}`}>
+                <p className={`mt-1.5 text-meta leading-relaxed ${muted}`}>
                   数据源覆盖 → 时序模型逐类出趋势与异常 →
                   健康大模型汇总成结论与建议。仅作健康趋势参考，不构成临床诊断。
                 </p>
@@ -170,7 +170,7 @@ export function HealthReportExportModal({
                 type="button"
                 onClick={() => deliver('local')}
                 disabled={status.kind === 'working'}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold text-hc-ink-soft dark:text-hc-d-ink-soft transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>下载到本机（内部评审用）</span>

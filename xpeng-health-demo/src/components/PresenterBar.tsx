@@ -172,7 +172,7 @@ export function PresenterBar({
           className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-lg backdrop-blur-md transition ${
             isDark
               ? 'border-hc-d-line bg-hc-d-card/95 text-slate-100 hover:bg-hc-d-line'
-              : 'border-hc-line bg-white/95 text-slate-700 hover:bg-slate-50'
+              : 'border-hc-line bg-white/95 text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-slate-50'
           }`}
         >
           <ShieldCheck className="h-3.5 w-3.5 text-hc-brand-ink" />
@@ -248,7 +248,7 @@ export function PresenterBar({
               className={`hc-bar-perspective-select min-w-0 max-w-[9.5rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
                 isDark
                   ? 'border-hc-d-line bg-hc-d-card text-slate-200'
-                  : 'border-hc-line bg-white text-slate-700'
+                  : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
               }`}
             >
               {PERSPECTIVES.map((s) => (
@@ -267,7 +267,7 @@ export function PresenterBar({
                 className={`hc-bar-perspective-select min-w-0 max-w-[9.5rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
                   isDark
                     ? 'border-hc-d-line bg-hc-d-card text-slate-200'
-                    : 'border-hc-line bg-white text-slate-700'
+                    : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
                 }`}
               >
                 {PERSPECTIVES.map((s) => (
@@ -298,7 +298,7 @@ export function PresenterBar({
                           ? 'bg-hc-brand text-white shadow-sm'
                           : isDark
                             ? 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
-                            : 'text-slate-600 hover:bg-white hover:text-hc-brand'
+                            : 'text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-white hover:text-hc-brand'
                       }`}
                     >
                       {perspectiveLabel(s, review)}
@@ -317,7 +317,7 @@ export function PresenterBar({
                 ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                 : isDark
                   ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
-                  : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
+                  : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
             }`}
           >
             <Car className="h-3 w-3" />
@@ -339,7 +339,7 @@ export function PresenterBar({
               className={`min-w-0 max-w-[8rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
                 isDark
                   ? 'border-hc-d-line bg-hc-d-card text-slate-200'
-                  : 'border-hc-line bg-white text-slate-700'
+                  : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
               }`}
             >
               <option value="">问答案例…</option>
@@ -361,7 +361,7 @@ export function PresenterBar({
                     ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                     : isDark
                       ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
-                      : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
+                      : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
                 }`}
               >
                 <MessageSquareHeart className="h-3 w-3" />
@@ -392,7 +392,7 @@ export function PresenterBar({
                     >
                       <div className="text-sm font-semibold">{q.label}</div>
                       <div
-                        className={`mt-0.5 text-note ${isDark ? 'text-slate-400' : 'text-slate-500'}`}
+                        className={`mt-0.5 text-note ${isDark ? 'text-hc-ink-mute' : 'text-hc-ink-mute dark:text-hc-d-ink-mute'}`}
                       >
                         {q.question}
                       </div>
@@ -417,7 +417,7 @@ export function PresenterBar({
             className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
               isDark
                 ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
-                : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
+                : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
             }`}
           >
             <FileText className="h-3 w-3" />
@@ -430,7 +430,7 @@ export function PresenterBar({
             className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
               isDark
                 ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
-                : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
+                : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
             }`}
           >
             <FileHeart className="h-3 w-3" />
@@ -443,7 +443,7 @@ export function PresenterBar({
             className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
               isDark
                 ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
-                : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
+                : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
             }`}
           >
             <ClipboardCheck className="h-3 w-3" />
@@ -466,7 +466,7 @@ export function PresenterBar({
                   ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                   : isDark
                     ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
-                    : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
+                    : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
               }`}
             >
               <Watch className="h-3 w-3" />
@@ -512,7 +512,7 @@ export function PresenterBar({
               className={`rounded-lg border p-2 transition ${
                 isDark
                   ? 'border-hc-d-line bg-hc-d-card text-slate-300'
-                  : 'border-hc-line bg-white text-slate-600'
+                  : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
               }`}
             >
               {moreOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -531,7 +531,7 @@ export function PresenterBar({
                   ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                   : isDark
                     ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
-                    : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
+                    : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
               }`}
             >
               <Settings2 className="h-3.5 w-3.5" />
@@ -611,7 +611,7 @@ export function PresenterBar({
                     className={`flex w-full items-center gap-1.5 rounded-lg border px-2 py-1.5 text-note font-medium transition ${
                       isDark
                         ? 'border-hc-d-line bg-hc-d-canvas text-amber-300'
-                        : 'border-hc-line bg-white text-slate-600'
+                        : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
                     }`}
                   >
                     {isDark ? (
@@ -635,7 +635,7 @@ export function PresenterBar({
                       className={`rounded-lg border px-2 py-1 text-note transition ${
                         isDark
                           ? 'border-hc-d-line bg-hc-d-canvas text-slate-200'
-                          : 'border-hc-line bg-white text-slate-700'
+                          : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
                       }`}
                     >
                       −
@@ -651,7 +651,7 @@ export function PresenterBar({
                       className={`rounded-lg border px-2 py-1 text-note transition ${
                         isDark
                           ? 'border-hc-d-line bg-hc-d-canvas text-slate-200'
-                          : 'border-hc-line bg-white text-slate-700'
+                          : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
                       }`}
                     >
                       +
@@ -670,7 +670,7 @@ export function PresenterBar({
                         ? 'border-indigo-500/50 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
                         : isDark
                           ? 'border-hc-d-line bg-hc-d-canvas text-slate-200'
-                          : 'border-hc-line bg-white text-slate-700'
+                          : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
                     }`}
                   >
                     <Sparkles className="h-3.5 w-3.5 text-hc-brand-ink" />
@@ -723,8 +723,8 @@ export function PresenterBar({
               review
                 ? 'border-hc-brand bg-hc-brand-tint text-hc-brand'
                 : isDark
-                  ? 'border-hc-d-line bg-hc-d-card text-slate-400'
-                  : 'border-hc-line bg-white text-slate-400'
+                  ? 'border-hc-d-line bg-hc-d-card text-hc-ink-mute dark:text-hc-d-ink-mute'
+                  : 'border-hc-line bg-white text-hc-ink-mute dark:text-hc-d-ink-mute'
             } ${narrow ? 'hidden' : ''}`}
           >
             <Eye className="h-3.5 w-3.5" />
@@ -821,7 +821,7 @@ export function PresenterBar({
               className={`rounded-lg border p-2 transition ${
                 isDark
                   ? 'border-hc-d-line bg-hc-d-card text-amber-300'
-                  : 'border-hc-line bg-white text-slate-600'
+                  : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
               }`}
             >
               {isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4 text-amber-500" />}
@@ -835,7 +835,7 @@ export function PresenterBar({
               className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition ${
                 isDark
                   ? 'border-hc-d-line bg-hc-d-card text-slate-200'
-                  : 'border-hc-line bg-white text-slate-700'
+                  : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
               }`}
             >
               <Sparkles className="h-4 w-4 text-hc-brand-ink" />
@@ -872,7 +872,7 @@ export function PresenterBar({
                   ? 'border-hc-brand bg-hc-brand-tint text-hc-brand'
                   : isDark
                     ? 'border-hc-d-line bg-hc-d-card text-slate-300'
-                    : 'border-hc-line bg-white text-slate-600'
+                    : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
               }`}
             >
               <Eye className="h-4 w-4" />
@@ -912,7 +912,7 @@ export function PresenterBar({
                       ? 'bg-hc-brand text-white shadow-sm'
                       : isDark
                         ? 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
-                        : 'text-slate-600 hover:bg-white hover:text-hc-brand'
+                        : 'text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-white hover:text-hc-brand'
                   }`}
                 >
                   {sc.shortTitle}
@@ -940,7 +940,7 @@ export function PresenterBar({
                       ? opt.activeClass
                       : isDark
                         ? 'text-slate-300 hover:bg-slate-700/70'
-                        : 'text-slate-600 hover:bg-white'
+                        : 'text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-white'
                   }`}
                 >
                   <Icon className="h-3 w-3" />
@@ -968,7 +968,7 @@ export function PresenterBar({
                       ? opt.activeClass
                       : isDark
                         ? 'text-slate-300 hover:bg-slate-700/70'
-                        : 'text-slate-600 hover:bg-white'
+                        : 'text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-white'
                   }`}
                 >
                   {opt.label}

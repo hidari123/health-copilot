@@ -81,7 +81,7 @@ export function RfiConsistencySwitcher({
       className={`rounded-2xl border-2 p-4 transition-all ${
         isDark
           ? 'border-hc-brand-ink/40 bg-gradient-to-r from-hc-d-card via-hc-d-line to-hc-d-line text-slate-100'
-          : 'border-hc-brand/20 bg-gradient-to-r from-white via-hc-sunken to-[#F0FAF8] text-slate-900 shadow-sm'
+          : 'border-hc-brand/20 bg-gradient-to-r from-white via-hc-sunken to-[#F0FAF8] text-hc-ink dark:text-hc-d-ink shadow-sm'
       }`}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -94,7 +94,7 @@ export function RfiConsistencySwitcher({
           </h3>
         </div>
 
-        <span className="inline-flex items-center gap-1 rounded-full bg-hc-brand/15 px-2.5 py-0.5 text-xs font-semibold text-hc-brand-ink">
+        <span className="inline-flex items-center gap-1 rounded-full bg-hc-brand/15 px-2.5 py-0.5 text-tag font-semibold text-hc-brand-ink">
           <ShieldCheck className="h-3.5 w-3.5" />
           {score.isColdStartBuilding
             ? '冷启动建档期 · 跨组合不强行打分'
@@ -122,7 +122,7 @@ export function RfiConsistencySwitcher({
               className={`group flex flex-col justify-between rounded-xl border p-3 text-left transition-all ${
                 disabled
                   ? isDark
-                    ? 'cursor-not-allowed border-hc-d-line/60 bg-hc-d-canvas/40 text-slate-600'
+                    ? 'cursor-not-allowed border-hc-d-line/60 bg-hc-d-canvas/40 text-hc-ink-soft dark:text-hc-d-ink-soft'
                     : 'cursor-not-allowed border-slate-200/70 bg-slate-50/70 text-ink-muted'
                   : active
                     ? 'border-hc-brand bg-hc-brand text-white shadow-md ring-2 ring-hc-brand/25 dark:border-sky-400 dark:bg-hc-brand-hover'
@@ -133,7 +133,7 @@ export function RfiConsistencySwitcher({
             >
               <div className="flex items-center justify-between gap-1">
                 <span
-                  className={`rounded px-1.5 py-0.5 font-mono text-xs font-bold ${
+                  className={`rounded px-1.5 py-0.5 font-mono text-meta font-bold ${
                     active
                       ? 'bg-white/20 text-white'
                       : isDark

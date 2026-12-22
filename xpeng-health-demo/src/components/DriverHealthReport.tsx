@@ -46,8 +46,9 @@ export function DriverHealthReport({
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
-  const subText = isDark ? 'text-slate-400' : 'text-slate-500';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+  // L2 次要正文（比 muted 深一档）；真正的元数据另用 text-ink-muted
+  const subText = isDark ? 'text-hc-ink-soft dark:text-hc-d-ink-soft' : 'text-hc-ink-soft';
   const inner = isDark ? 'border-hc-d-line' : 'border-hc-line';
 
   const sources = [
@@ -101,10 +102,10 @@ export function DriverHealthReport({
                 <div className={`truncate ${subText}`}>{s.note}</div>
               </div>
               <span
-                className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${
+                className={`shrink-0 rounded-full border px-2 py-0.5 text-tag ${
                   s.state === '已接入'
                     ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                    : 'border-slate-200 bg-slate-100 text-slate-500'
+                    : 'border-slate-200 bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute'
                 }`}
               >
                 {s.state}

@@ -98,7 +98,7 @@ export function TriggerScenePanel({
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-body font-semibold text-slate-900 dark:text-slate-100">
+                  <span className="text-body font-semibold text-hc-ink dark:text-slate-100">
                     {scene.timing}
                   </span>
                   <span

@@ -39,8 +39,8 @@ const STATUS_LABEL: Record<WatchDimStatus, string> = {
 
 const STATUS_COLOR: Record<WatchDimStatus, string> = {
   ok: 'var(--hc-data-1)',
-  attention: '#D97706',
-  notice: '#0284C7',
+  attention: '#B54708',
+  notice: '#1A6089',
   not_judged: 'var(--hc-ink-mute)',
   insufficient: 'var(--hc-ink-mute)',
   missing: '#CBD5E1',
@@ -55,8 +55,8 @@ const GRADE_LABEL: Record<WatchGrade, string> = {
 
 const GRADE_COLOR: Record<WatchGrade, string> = {
   ok: 'var(--hc-data-1)',
-  notice: '#0284C7',
-  attention: '#D97706',
+  notice: '#1A6089',
+  attention: '#B54708',
   insufficient: 'var(--hc-ink-mute)',
 };
 
@@ -143,8 +143,8 @@ function lineSvg(values: number[], labels: string[], opt: { unit: string; color:
     .join('\n  ')}
   ${
     band
-      ? `<rect x="${padL}" y="${y(band.p75).toFixed(1)}" width="${w - padL - padR}" height="${Math.max(1, y(band.p25) - y(band.p75)).toFixed(1)}" fill="#0EA5E9" opacity="0.14"/>
-  <line x1="${padL}" y1="${y(band.median).toFixed(1)}" x2="${w - padR}" y2="${y(band.median).toFixed(1)}" stroke="#0EA5E9" stroke-width="1" stroke-dasharray="4 3"/>`
+      ? `<rect x="${padL}" y="${y(band.p75).toFixed(1)}" width="${w - padL - padR}" height="${Math.max(1, y(band.p25) - y(band.p75)).toFixed(1)}" fill="#208EB6" opacity="0.14"/>
+  <line x1="${padL}" y1="${y(band.median).toFixed(1)}" x2="${w - padR}" y2="${y(band.median).toFixed(1)}" stroke="#208EB6" stroke-width="1" stroke-dasharray="4 3"/>`
       : ''
   }
   <polygon points="${area}" fill="${opt.color}" opacity="0.10"/>

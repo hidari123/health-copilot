@@ -67,7 +67,7 @@ export function ReportExportModal({
 
   const surface = isDark
     ? 'border-hc-d-line bg-hc-ink text-slate-100'
-    : 'border-hc-line bg-white text-slate-900';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink';
   const subSurface = isDark ? 'bg-slate-900/60' : 'bg-slate-50';
   const muted = 'text-ink-soft dark:text-ink-muted';
 
@@ -110,7 +110,7 @@ export function ReportExportModal({
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+            className="shrink-0 rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-hc-ink-soft dark:text-hc-d-ink-soft dark:hover:bg-slate-800"
           >
             <X className="h-4 w-4" />
           </button>
@@ -129,7 +129,7 @@ export function ReportExportModal({
                   车载健康管家 · 行程健康报告
                 </span>
                 <span
-                  className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                  className={`rounded-full px-2 py-0.5 text-tag font-semibold ${
                     data.undecidable
                       ? 'bg-slate-200/70 text-ink-soft dark:bg-slate-700 dark:text-ink-muted'
                       : data.grade === '需就医'
@@ -224,13 +224,13 @@ export function ReportExportModal({
                       }`}
                     >
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded bg-hc-brand px-1.5 py-0.5 font-mono text-xs font-semibold text-white">
+                        <span className="rounded bg-hc-brand px-1.5 py-0.5 font-mono text-meta font-semibold text-white">
                           {String(s.index).padStart(2, '0')}
                         </span>
                         <span className="text-xs font-bold">{s.name}</span>
                         <span className="text-xs text-ink-muted">{s.tierLabel}</span>
                         <span
-                          className={`ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ${
+                          className={`ml-auto rounded-full px-2 py-0.5 text-tag font-semibold ${
                             s.status === 'covered'
                               ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300'
                               : s.status === 'na'

@@ -18,7 +18,7 @@ export function DrivingMinimalView({ verdict, theme, autoSpoken }: DrivingMinima
 
   const surface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
 
   return (
     <div className="space-y-4">
@@ -46,7 +46,7 @@ export function DrivingMinimalView({ verdict, theme, autoSpoken }: DrivingMinima
           <Volume2 className="h-3.5 w-3.5" />
           {autoSpoken ? '已语音播报结论' : '进入行车状态后自动播报结论'}
         </div>
-        <p className="mt-1.5 text-title font-semibold text-slate-900 dark:text-slate-100">
+        <p className="mt-1.5 text-title font-semibold text-hc-ink dark:text-slate-100">
           {verdict.headline}
         </p>
         <p className="mt-2 text-tag text-ink-muted">驻车后可查看完整报告与可执行动作。</p>

@@ -27,7 +27,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
   const subSurface = isDark ? 'bg-slate-900/60' : 'bg-slate-50/90';
   const muted = 'text-ink-soft dark:text-ink-muted';
 
@@ -52,7 +52,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
                 <span className="text-xs font-bold text-hc-brand dark:text-sky-300">{m.title}</span>
                 {m.grade && (
                   <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${gradeChip(m.grade)}`}
+                    className={`rounded-full px-2 py-0.5 text-tag font-semibold ${gradeChip(m.grade)}`}
                   >
                     {m.grade}
                   </span>
@@ -65,7 +65,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
                     className="flex flex-wrap items-baseline justify-between gap-2 text-xs"
                   >
                     <dt className={muted}>{r.label}</dt>
-                    <dd className="text-right font-medium text-slate-700 dark:text-slate-200">
+                    <dd className="text-right font-medium text-hc-ink-soft dark:text-slate-200">
                       {r.value}
                     </dd>
                   </div>
@@ -159,7 +159,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
               >
                 {a.level}
               </span>
-              <div className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+              <div className="text-xs leading-relaxed text-hc-ink-soft dark:text-slate-200">
                 {a.text}
                 {a.source && (
                   <div className="mt-1 text-xs text-ink-muted">指南出处：{a.source}</div>
@@ -180,12 +180,13 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
           {data.dataBoundary.map((r) => (
             <div key={r.label} className="flex flex-wrap items-baseline gap-2 text-xs">
               <dt className="w-32 shrink-0 text-xs text-ink-muted">{r.label}</dt>
-              <dd className="flex-1 text-slate-700 dark:text-slate-200">{r.value}</dd>
+              <dd className="flex-1 text-hc-ink-soft dark:text-slate-200">{r.value}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
-          <strong>免责声明：</strong>
+        {/* 免责声明：浅橙底表示「边界提示」，正文走 L2（橙色只做短标签）*/}
+        <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3 text-xs text-hc-ink-soft dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-hc-d-ink-soft">
+          <strong className="text-amber-800 dark:text-amber-300">免责声明：</strong>
           {data.disclaimer}
         </div>
       </div>

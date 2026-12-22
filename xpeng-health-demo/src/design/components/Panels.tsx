@@ -85,9 +85,9 @@ export function FactorRow({ penalty, title, basis, method }: FactorRowProps) {
       </span>
       <div className="min-w-0 flex-1">
         <div className="text-sm font-semibold text-ink">{title}</div>
-        <div className="mt-0.5 text-xs leading-[1.55] text-ink-soft">{basis}</div>
+        <div className="mt-0.5 text-meta leading-[1.55] text-ink-soft">{basis}</div>
         {method && (
-          <div className="mt-1 font-mono text-xs leading-[1.6] text-ink-muted">{method}</div>
+          <div className="mt-1 font-mono text-meta leading-[1.6] text-ink-muted">{method}</div>
         )}
       </div>
     </div>

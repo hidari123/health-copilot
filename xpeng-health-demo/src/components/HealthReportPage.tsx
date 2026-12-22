@@ -69,9 +69,18 @@ const STATUS_META: Record<WatchDimStatus, { label: string; chip: string }> = {
   ok: { label: '在常见区间', chip: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
   attention: { label: '关注', chip: 'bg-amber-50 text-amber-700 border-amber-200' },
   notice: { label: '提示', chip: 'bg-sky-50 text-sky-700 border-sky-200' },
-  not_judged: { label: '不判定', chip: 'bg-slate-100 text-slate-600 border-slate-200' },
-  insufficient: { label: '数据不足', chip: 'bg-slate-100 text-slate-600 border-slate-200' },
-  missing: { label: '未接入', chip: 'bg-slate-100 text-slate-500 border-slate-200' },
+  not_judged: {
+    label: '不判定',
+    chip: 'bg-slate-100 text-hc-ink-soft dark:text-hc-d-ink-soft border-slate-200',
+  },
+  insufficient: {
+    label: '数据不足',
+    chip: 'bg-slate-100 text-hc-ink-soft dark:text-hc-d-ink-soft border-slate-200',
+  },
+  missing: {
+    label: '未接入',
+    chip: 'bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute border-slate-200',
+  },
 };
 
 /**
@@ -110,7 +119,7 @@ const GRADE_META: Record<
   },
   insufficient: {
     label: '数据不足',
-    chip: 'bg-slate-100 text-slate-600 border-slate-200',
+    chip: 'bg-slate-100 text-hc-ink-soft dark:text-hc-d-ink-soft border-slate-200',
     desc: '可判定维度有限',
     ring: '#667085',
     ringDark: '#8B97A8',
@@ -252,8 +261,18 @@ export function HealthReportPage({
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
-  const subText = isDark ? 'text-slate-400' : 'text-slate-500';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+  /* 文字 3 档层级：
+     L1 主   --hc-ink      #101828   标题 / 结论 / 主数值
+     L2 正文 --hc-ink-soft #344054   次要正文（说明、归因、描述）
+     L3 次要 --hc-ink-mute #667085   元数据（单位、来源、时间戳、口径注释）
+
+     ⚠️ 原来 subText 直接用 L3，于是**所有次要正文都成了最弱的灰** ——
+     实测报告页 158 处是 L3、只有 2 处是 L2，L1 和 L3 之间没有中间层，
+     这就是「看不出重点」。现在 L2 兜住次要正文，
+     真正的元数据靠 `text-meta` 类 + L3 显式指定。 */
+  const subText = isDark ? 'text-hc-ink-soft dark:text-hc-d-ink-soft' : 'text-hc-ink-soft';
+  const metaText = isDark ? 'text-hc-ink-mute dark:text-hc-d-ink-mute' : 'text-hc-ink-mute';
   // ⚠️ ECharts 走 canvas 2D —— **不认 CSS 变量**（非法值会被静默忽略，
   //    保留上一次的颜色 → 图表变黑且不报错）。所以图表颜色一律取硬编码 hex。
   const cp = canvasPalette(isDark);
@@ -400,7 +419,7 @@ export function HealthReportPage({
           type: 'bar',
           barWidth: 14,
           data: items.map((f) => f.impact),
-          itemStyle: { color: '#D97706', borderRadius: [0, 4, 4, 0] },
+          itemStyle: { color: '#B54708', borderRadius: [0, 4, 4, 0] },
           label: {
             show: true,
             position: 'right',
@@ -499,15 +518,15 @@ export function HealthReportPage({
                 <div className="flex flex-wrap items-center justify-between gap-1">
                   <span className="whitespace-nowrap text-sm font-semibold">{p.label}</span>
                   <span
-                    className={`shrink-0 whitespace-nowrap rounded-full border px-1.5 py-0.5 text-note ${g.chip}`}
+                    className={`shrink-0 whitespace-nowrap rounded-full border px-1.5 py-0.5 text-tag ${g.chip}`}
                   >
                     {g.label}
                   </span>
                 </div>
-                <div className={`mt-1 text-note ${subText}`}>
+                <div className={`mt-1 text-meta leading-tight ${metaText}`}>
                   {p.period.start} ~ {p.period.end}
                 </div>
-                <div className={`text-note ${subText}`}>{p.formatLabel}</div>
+                <div className={`text-meta ${metaText}`}>{p.formatLabel}</div>
               </button>
             );
           })}
@@ -546,7 +565,7 @@ export function HealthReportPage({
           <div className="min-w-[220px] flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${grade.chip}`}
+                className={`rounded-full border px-2 py-0.5 text-tag font-semibold ${grade.chip}`}
               >
                 {grade.label}
               </span>
@@ -618,10 +637,10 @@ export function HealthReportPage({
                 <div className={`truncate ${subText}`}>{s.note}</div>
               </div>
               <span
-                className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${
+                className={`shrink-0 rounded-full border px-2 py-0.5 text-tag ${
                   s.state === '已接入'
                     ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                    : 'border-slate-200 bg-slate-100 text-slate-500'
+                    : 'border-slate-200 bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute'
                 }`}
               >
                 {s.state}
@@ -755,11 +774,11 @@ export function HealthReportPage({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-semibold">{f.label}</span>
                     {f.kind === 'watch' ? (
-                      <span className="shrink-0 rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
+                      <span className="shrink-0 rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-tag font-semibold text-hc-ink-soft dark:text-hc-d-ink-soft">
                         观察 · 不扣分
                       </span>
                     ) : (
-                      <span className="shrink-0 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
+                      <span className="shrink-0 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-tag font-semibold text-amber-700">
                         −{f.impact} 分
                       </span>
                     )}
@@ -803,8 +822,8 @@ export function HealthReportPage({
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold">{d.title}</span>
-                    <span className={`rounded-full border px-2 py-0.5 text-xs ${meta.chip}`}>
+                    <span className="text-tag font-semibold">{d.title}</span>
+                    <span className={`rounded-full border px-2 py-0.5 text-tag ${meta.chip}`}>
                       {meta.label}
                     </span>
                   </div>
@@ -845,7 +864,7 @@ export function HealthReportPage({
                         未参与计算：{dimScore?.skipReason ?? '本维度不判定'}
                       </p>
                     )}
-                    {d.reason && <p className={`mt-1 text-xs ${subText}`}>口径：{d.reason}</p>}
+                    {d.reason && <p className={`mt-1 text-meta ${metaText}`}>口径：{d.reason}</p>}
                   </div>
                 </div>
 
@@ -865,7 +884,7 @@ export function HealthReportPage({
                             </span>
                           </div>
                           {src && (
-                            <div className={`text-xs ${subText}`}>
+                            <div className={`text-meta ${metaText}`}>
                               来源：{src.label}（{src.file}）{src.note ? ` · ${src.note}` : ''}
                             </div>
                           )}
@@ -1064,14 +1083,14 @@ export function HealthReportPage({
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold">{p.label}</span>
-                  <span className={`rounded-full border px-2 py-0.5 text-xs ${g.chip}`}>
+                  <span className="text-tag font-semibold">{p.label}</span>
+                  <span className={`rounded-full border px-2 py-0.5 text-tag ${g.chip}`}>
                     {g.label}
                   </span>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed">{p.copy.headline}</p>
                 <div className="mt-2">
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center justify-between text-meta">
                     <span className={subText}>维度覆盖</span>
                     <span className="font-mono font-semibold">{s.coveragePct}%</span>
                   </div>
@@ -1101,7 +1120,7 @@ export function HealthReportPage({
         <div className="flex flex-wrap items-center gap-2">
           <Layers className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">数据源与可反馈范围</h3>
-          <span className={`text-xs ${subText}`}>接了哪一路数据，就能反馈哪一类健康维度</span>
+          <span className={`text-meta ${metaText}`}>接了哪一路数据，就能反馈哪一类健康维度</span>
         </div>
         <div className="mt-3 space-y-2">
           {SOURCE_SCOPE_TIERS.map((tier) => (
@@ -1114,12 +1133,12 @@ export function HealthReportPage({
                 {tier.status(person.code).map((it) => (
                   <span
                     key={it.label}
-                    className={`rounded-full border px-2 py-0.5 text-xs ${
+                    className={`rounded-full border px-2 py-0.5 text-tag ${
                       it.state === '已覆盖'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                         : it.state === '部分覆盖'
                           ? 'border-amber-200 bg-amber-50 text-amber-700'
-                          : 'border-slate-200 bg-slate-100 text-slate-500'
+                          : 'border-slate-200 bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute'
                     }`}
                   >
                     {it.label} · {it.state}
@@ -1156,7 +1175,7 @@ export function HealthReportPage({
         <div className="flex flex-wrap items-center gap-2">
           <ArrowLeftRight className="h-4 w-4 text-hc-brand dark:text-sky-300" />
           <h3 className="text-sm font-semibold">同一维度，不同数据源</h3>
-          <span className={`text-xs ${subText}`}>手表能覆盖车端基础三项到什么程度</span>
+          <span className={`text-meta ${metaText}`}>手表能覆盖车端基础三项到什么程度</span>
         </div>
         <div className="mt-3 space-y-2">
           {CROSS_SOURCE_ROWS.map((row) => {
@@ -1169,14 +1188,14 @@ export function HealthReportPage({
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold">{row.dim}</span>
+                  <span className="text-tag font-semibold">{row.dim}</span>
                   <span
-                    className={`rounded-full border px-2 py-0.5 text-xs ${
+                    className={`rounded-full border px-2 py-0.5 text-tag ${
                       avail === '有'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                         : avail === '部分'
                           ? 'border-amber-200 bg-amber-50 text-amber-700'
-                          : 'border-slate-200 bg-slate-100 text-slate-500'
+                          : 'border-slate-200 bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute'
                     }`}
                   >
                     本对象手表侧：{avail}
@@ -1202,9 +1221,9 @@ export function HealthReportPage({
       {/* 同龄人对比与生物年龄（占位） */}
       <section className={`rounded-2xl border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
-          <Hourglass className="h-4 w-4 text-slate-500" />
+          <Hourglass className="h-4 w-4 text-hc-ink-mute dark:text-hc-d-ink-mute" />
           <h3 className="text-sm font-semibold">同龄人对比与生物年龄</h3>
-          <span className="rounded-full border border-slate-300 px-2 py-0.5 text-xs text-slate-500">
+          <span className="rounded-full border border-slate-300 px-2 py-0.5 text-tag text-hc-ink-mute dark:text-hc-d-ink-mute">
             待接入
           </span>
         </div>
@@ -1311,7 +1330,9 @@ export function HealthReportPage({
           )}
           {person.notes.length > 0 && (
             <div className={`mt-3 space-y-1 text-xs ${subText}`}>
-              <div className="font-semibold text-slate-600 dark:text-slate-300">口径与数据质量</div>
+              <div className="font-semibold text-hc-ink-soft dark:text-slate-300">
+                口径与数据质量
+              </div>
               {person.notes.map((n) => (
                 <div key={n}>· {n}</div>
               ))}

@@ -357,24 +357,30 @@
    基准 13px（浏览器工具栏常规 13–14px / 控件高 28–32px）：
      标签 12px · 正文 13px · 药丸/标题 13px · 数值 14px
    之前只覆盖了 text-xs/sm/base/lg，漏了 note/tag/body/title/value/hero
-   六个语义档 —— 那批就是「老年机」的来源。 */
+   六个语义档 —— 那批就是「老年机」的来源。
+
+   ⚠️ 第四阶段：Tailwind 的 text-xs/sm/base 档位已重排（24/26/28px），
+   这里按**相对比例**重新折算，保持工具栏内部的比例关系不变。 */
 .hc-outer-toolbar {
   font-size: 13px;
 }
 
 .hc-outer-toolbar .text-xs {
-  font-size: 0.92em;
-}
-.hc-outer-toolbar .text-sm {
   font-size: 1em;
 }
-.hc-outer-toolbar .text-base {
+.hc-outer-toolbar .text-sm {
   font-size: 1.08em;
 }
+.hc-outer-toolbar .text-base {
+  font-size: 1.15em;
+}
 .hc-outer-toolbar .text-lg {
-  font-size: 1.23em;
+  font-size: 1.31em;
 }
 /* ── 语义档（之前漏掉的那些）── */
+.hc-outer-toolbar .text-meta {
+  font-size: 0.92em;
+}
 .hc-outer-toolbar .text-tag {
   font-size: 0.92em;
 }
@@ -384,11 +390,11 @@
 .hc-outer-toolbar .text-body {
   font-size: 1.08em;
 }
-.hc-outer-toolbar .text-title {
+.hc-outer-toolbar .text-verdict {
   font-size: 1.23em;
 }
-.hc-outer-toolbar .text-verdict {
-  font-size: 1.15em;
+.hc-outer-toolbar .text-title {
+  font-size: 1.31em;
 }
 .hc-outer-toolbar .text-value {
   font-size: 1.6em;
@@ -571,15 +577,21 @@
    slate-500 (#64748B) 在 slate-100 上只有 4.34:1 —— 都不达标。
 
    这里统一抬高这两档（只影响浅色模式，深色模式本来就是亮色）：
-     slate-400 → #5F6B7A  (白底 5.02:1)
-     slate-500 → #556070  (slate-100 上 5.82:1)
+     slate-400 → --hc-ink-mute  (白底 4.6:1)
+     slate-500 → --hc-ink-soft  (白底 9.7:1)
    ⚠️ 只在 .hc-screen 内生效 —— 外侧产品栏是浏览器 chrome，
-      不受车内可读性下限约束。 */
+      不受车内可读性下限约束。
+
+   ⚠️ 第四阶段修订：原来这里是**硬编码** `#5F6B7A` / `#556070`，
+   绕过了色板迁移 —— 实测报告页 151 处文字（占 54%）走这条规则，
+   导致新色板的 --hc-ink-mute / --hc-ink-soft 根本没生效，
+   同时出现「两个几乎一样的灰」和「新旧色并存」。
+   现在指向 token，跟着色板走。 */
 .hc-screen .text-slate-400 {
-  color: #5f6b7a;
+  color: var(--hc-ink-mute);
 }
 .hc-screen .text-slate-500 {
-  color: #556070;
+  color: var(--hc-ink-soft);
 }
 .dark .hc-screen .text-slate-400,
 .dark .hc-screen .text-slate-500 {
@@ -587,8 +599,19 @@
 }
 
 /* 字号硬性下限：任何可见文字 ≥20px（车机）/ 13.3px（手机）。
-   历史遗留的 9/10/11px 任意值字号类在此统一抬到 20px，并随 --fs / --fs-device 缩放。
-   层级不再靠字号表达，改由颜色 + 位置 + 图标承担。 */
+   历史遗留的 9/10/11px 任意值字号类在此统一抬到 20px（= 元数据档），
+   并随 --fs / --fs-device 缩放。
+
+   ⚠️ 第四阶段修订：原注释写「层级不再靠字号表达，改由颜色 + 位置 + 图标承担」，
+   但实测三个维度都没落地 ——
+     颜色只有 2 档（报告页 151 个 #556070 + 86 个 #0F172A = 85%），
+     位置/图标也没建立。
+   结果就是 84% 的文字挤在 20px，「看不出重点」。
+
+   现在改为**字号 + 字重 + 颜色 + 间距四个维度一起**表达层级：
+     20px 元数据 / 22px 标签 / 24px 正文 / 28px 结论 / 34px 标题 / 52px 主数值
+   20px 仍是硬下限（车机可读性），但它现在是**元数据专用档**，
+   正文级内容一律 ≥24px。 */
 .text-\[9px\],
 .text-\[10px\],
 .text-\[10.5px\],

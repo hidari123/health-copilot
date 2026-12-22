@@ -148,7 +148,7 @@ export function LLMSettingsModal({
         className={`my-auto w-full max-w-2xl rounded-2xl border p-5 shadow-2xl ${
           isDark
             ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-            : 'border-hc-line bg-white text-slate-900'
+            : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink'
         }`}
       >
         {/* 顶栏 */}
@@ -167,7 +167,7 @@ export function LLMSettingsModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+            className="rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-hc-ink-soft dark:text-hc-d-ink-soft dark:hover:bg-slate-800"
           >
             <X className="h-4 w-4" />
           </button>
@@ -176,7 +176,7 @@ export function LLMSettingsModal({
         <div className="mt-4 space-y-3.5 text-xs">
           {/* 端侧模型规格档位 */}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 px-3 py-2 dark:border-hc-d-line">
-            <span className="font-semibold text-slate-600 dark:text-slate-300">
+            <span className="font-semibold text-hc-ink-soft dark:text-slate-300">
               端侧参考规格档位（RFI B49）
             </span>
             <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5 dark:bg-hc-d-canvas">
@@ -220,7 +220,7 @@ export function LLMSettingsModal({
             >
               <div className="flex items-center justify-between">
                 <span className="font-bold text-hc-brand dark:text-white">内置智能体兜底模式</span>
-                <span className="rounded-full bg-hc-brand/15 px-2 py-0.5 text-xs font-semibold text-hc-brand-ink">
+                <span className="rounded-full bg-hc-brand/15 px-2 py-0.5 text-tag font-semibold text-hc-brand-ink">
                   零依赖推荐
                 </span>
               </div>
@@ -242,7 +242,7 @@ export function LLMSettingsModal({
             >
               <div className="flex items-center justify-between">
                 <span className="font-bold text-hc-brand dark:text-white">国产大模型 API 模式</span>
-                <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
+                <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-tag font-semibold text-indigo-600 dark:text-indigo-300">
                   7 大厂商预设
                 </span>
               </div>
@@ -294,7 +294,7 @@ export function LLMSettingsModal({
 
               {/* 7 大国产模型快捷预设 */}
               <div>
-                <label className="mb-1.5 block font-semibold text-slate-600 dark:text-slate-300">
+                <label className="mb-1.5 block font-semibold text-hc-ink-soft dark:text-slate-300">
                   选择国产大模型厂商模板
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -308,7 +308,7 @@ export function LLMSettingsModal({
                           ? 'border-hc-brand bg-hc-brand text-white shadow-sm'
                           : isDark
                             ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:bg-slate-800'
-                            : 'border-hc-line bg-white text-slate-600 hover:bg-slate-100'
+                            : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-slate-100'
                       }`}
                     >
                       {LLM_PROVIDER_PRESETS[key].shortLabel}
@@ -322,7 +322,7 @@ export function LLMSettingsModal({
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block font-semibold text-slate-600 dark:text-slate-300">
+                  <label className="mb-1 block font-semibold text-hc-ink-soft dark:text-slate-300">
                     Base URL（OpenAI 兼容）
                   </label>
                   <input
@@ -330,16 +330,16 @@ export function LLMSettingsModal({
                     value={draft.baseUrl}
                     onChange={(e) => setDraft((p) => ({ ...p, baseUrl: e.target.value }))}
                     placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1"
-                    className={`w-full rounded-xl border px-3 py-2 font-mono text-xs outline-none focus:border-hc-brand ${
+                    className={`w-full rounded-xl border px-3 py-2 font-mono text-meta outline-none focus:border-hc-brand ${
                       isDark
                         ? 'border-hc-d-line bg-hc-d-card text-white'
-                        : 'border-hc-line bg-white text-slate-900'
+                        : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink'
                     }`}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-semibold text-slate-600 dark:text-slate-300">
+                  <label className="mb-1 block font-semibold text-hc-ink-soft dark:text-slate-300">
                     Model Name / 接入点 ID
                   </label>
                   <input
@@ -347,10 +347,10 @@ export function LLMSettingsModal({
                     value={draft.modelName}
                     onChange={(e) => setDraft((p) => ({ ...p, modelName: e.target.value }))}
                     placeholder="qwen-plus / deepseek-chat / glm-4-plus"
-                    className={`w-full rounded-xl border px-3 py-2 font-mono text-xs outline-none focus:border-hc-brand ${
+                    className={`w-full rounded-xl border px-3 py-2 font-mono text-meta outline-none focus:border-hc-brand ${
                       isDark
                         ? 'border-hc-d-line bg-hc-d-card text-white'
-                        : 'border-hc-line bg-white text-slate-900'
+                        : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink'
                     }`}
                   />
                 </div>
@@ -360,7 +360,7 @@ export function LLMSettingsModal({
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 <div className="sm:col-span-2">
                   <div className="mb-1 flex items-center justify-between">
-                    <label className="font-semibold text-slate-600 dark:text-slate-300">
+                    <label className="font-semibold text-hc-ink-soft dark:text-slate-300">
                       API Key（仅存本机浏览器 localStorage）
                     </label>
                     {draft.apiKey && (
@@ -380,16 +380,16 @@ export function LLMSettingsModal({
                       value={draft.apiKey}
                       onChange={(e) => setDraft((p) => ({ ...p, apiKey: e.target.value }))}
                       placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx"
-                      className={`w-full rounded-xl border py-2 pl-3 pr-9 font-mono text-xs outline-none focus:border-hc-brand ${
+                      className={`w-full rounded-xl border py-2 pl-3 pr-9 font-mono text-meta outline-none focus:border-hc-brand ${
                         isDark
                           ? 'border-hc-d-line bg-hc-d-card text-white'
-                          : 'border-hc-line bg-white text-slate-900'
+                          : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink'
                       }`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowKey((v) => !v)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-slate-600"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-hc-ink-soft dark:text-hc-d-ink-soft"
                     >
                       {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -397,7 +397,7 @@ export function LLMSettingsModal({
                 </div>
 
                 <div>
-                  <label className="mb-1 flex items-center justify-between font-semibold text-slate-600 dark:text-slate-300">
+                  <label className="mb-1 flex items-center justify-between font-semibold text-hc-ink-soft dark:text-slate-300">
                     <span>采样温度</span>
                     <span className="font-mono text-hc-brand-ink">
                       {(draft.temperature ?? 0.3).toFixed(1)}
@@ -474,7 +474,7 @@ export function LLMSettingsModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-hc-d-line dark:text-slate-300"
+              className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-slate-50 dark:border-hc-d-line dark:text-slate-300"
             >
               取消
             </button>

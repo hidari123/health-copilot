@@ -46,7 +46,7 @@ export function MePage({
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
 
   const rows: {
     key: string;
@@ -105,7 +105,9 @@ export function MePage({
         <div className="flex items-center gap-3">
           <div
             className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg font-semibold ${
-              isDark ? 'bg-hc-d-line text-slate-200' : 'bg-hc-line text-slate-700'
+              isDark
+                ? 'bg-hc-d-line text-slate-200'
+                : 'bg-hc-line text-hc-ink-soft dark:text-hc-d-ink-soft'
             }`}
           >
             {person.label.slice(-1)}

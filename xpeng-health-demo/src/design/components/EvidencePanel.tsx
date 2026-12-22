@@ -47,8 +47,8 @@ export function EvidencePanel({
             <div className="flex gap-2">
               <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
               <div className="min-w-0">
-                <div className="text-xs text-ink-muted">统计口径</div>
-                <div className="font-mono text-xs leading-[1.6] text-ink-soft">{method}</div>
+                <div className="text-meta text-ink-muted">统计口径</div>
+                <div className="font-mono text-meta leading-[1.6] text-ink-soft">{method}</div>
               </div>
             </div>
           )}
@@ -60,7 +60,7 @@ export function EvidencePanel({
                 aria-hidden="true"
               />
               <div>
-                <div className="text-xs text-ink-muted">覆盖率</div>
+                <div className="text-meta text-ink-muted">覆盖率</div>
                 <div className="font-mono text-sm text-ink">
                   {coverage.covered}/{coverage.total}
                 </div>
@@ -98,7 +98,7 @@ export function EvidencePanel({
       )}
 
       {revision && (
-        <div className="mt-auto border-t border-hc-line pt-2 font-mono text-xs text-ink-muted">
+        <div className="mt-auto border-t border-hc-line pt-2 font-mono text-meta text-ink-muted">
           {revision}
         </div>
       )}

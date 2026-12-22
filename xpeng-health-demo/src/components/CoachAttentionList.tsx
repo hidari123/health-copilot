@@ -40,7 +40,7 @@ export function CoachAttentionList({
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-                <span className="text-body font-semibold text-slate-900 dark:text-slate-100">
+                <span className="text-body font-semibold text-hc-ink dark:text-slate-100">
                   {item.title}
                 </span>
               </div>

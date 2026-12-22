@@ -72,7 +72,7 @@ export function CoverageBar({
             </button>
           )}
           {covered != null && total != null && (
-            <span className="font-mono text-xs text-ink-muted">
+            <span className="font-mono text-meta text-ink-muted">
               {covered}/{total} 天
             </span>
           )}
@@ -108,7 +108,7 @@ export function CoverageBar({
                 >
                   <Icon className={`h-3.5 w-3.5 shrink-0 ${color}`} aria-hidden="true" />
                   <span className="font-medium text-ink">{it.label}</span>
-                  <span className="font-mono text-xs text-ink-muted">
+                  <span className="font-mono text-meta text-ink-muted">
                     {it.total > 0 ? `${it.covered}/${it.total}` : '—'}
                   </span>
                   <span className={`ml-auto text-xs ${color}`}>{STATUS_TEXT[it.status]}</span>
@@ -181,7 +181,7 @@ export function CoverageBar({
       </div>
 
       {covered != null && total != null && (
-        <div className="mt-1.5 flex items-baseline gap-2 text-xs text-ink-muted">
+        <div className="mt-1.5 flex items-baseline gap-2 text-meta text-ink-muted">
           <span className="font-mono">
             {covered}/{total}
           </span>
@@ -204,7 +204,7 @@ export function CoverageBar({
               >
                 <Icon className={`h-4 w-4 shrink-0 ${color}`} aria-hidden="true" />
                 <span className="font-medium text-ink">{it.label}</span>
-                <span className="font-mono text-xs text-ink-muted">
+                <span className="font-mono text-meta text-ink-muted">
                   {it.total > 0 ? `${it.covered}/${it.total}` : '—'}
                 </span>
                 <span className={`ml-auto text-xs ${color}`}>{STATUS_TEXT[it.status]}</span>

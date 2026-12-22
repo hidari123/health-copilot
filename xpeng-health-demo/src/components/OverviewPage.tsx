@@ -189,9 +189,10 @@ export function OverviewPage({
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-slate-900 shadow-sm';
-  const subText = 'text-ink-muted';
-  const bandColor = isDark ? '#38BDF8' : '#0EA5E9';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+  // L2 次要正文（比 muted 深一档）；真正的元数据另用 text-ink-muted
+  const subText = 'text-ink-soft dark:text-hc-d-ink-soft';
+  const bandColor = isDark ? '#38BDF8' : '#208EB6';
 
   // 上车前：不主动打扰，只给一条环境贴士
   if (stage === 'pre_trip') {
@@ -261,7 +262,7 @@ export function OverviewPage({
       list.push({
         key: 'spo2',
         icon: Droplets,
-        color: '#0EA5E9',
+        color: '#208EB6',
         label: '平均血氧',
         value: wd.avgSpo2Pct.toFixed(1),
         unit: '%',
@@ -272,7 +273,7 @@ export function OverviewPage({
       list.push({
         key: 'sleep',
         icon: MoonStar,
-        color: '#6366F1',
+        color: '#7B6FE8',
         label: '夜间睡眠',
         value: wd.avgSleepHours.toFixed(1),
         unit: '小时',
@@ -297,7 +298,7 @@ export function OverviewPage({
       list.push({
         key: 'spo2',
         icon: Droplets,
-        color: '#0EA5E9',
+        color: '#208EB6',
         label: '平均血氧',
         value: '暂无',
         note: '未接入穿戴设备',
@@ -307,7 +308,7 @@ export function OverviewPage({
       list.push({
         key: 'sleep',
         icon: MoonStar,
-        color: '#6366F1',
+        color: '#7B6FE8',
         label: '夜间睡眠',
         value: '暂无',
         note: '未接入穿戴设备',
@@ -547,28 +548,32 @@ export function OverviewPage({
         onExecuteAction={onExecuteAction}
       />
 
-      {/* 今日贴士（环境，1 条）：高负荷驾驶时自动暂缓 */}
+      {/* 今日贴士（环境，1 条）：高负荷驾驶时自动暂缓
+
+          ⚠️ 橙色只做**短标签**（状态徽标），整段正文用 L1/L2 ——
+          整段橙字是「上个世纪配色」的来源之一，也让人读不出重点。
+          这里：卡片保持浅橙底（表示状态），文字走正常层级，橙色只留给药丸。 */}
       <div
         className={`rounded-card border p-3.5 ${
           drivingMode === 'high_load'
             ? isDark
-              ? 'border-amber-800/60 bg-amber-950/20 text-amber-100'
-              : 'border-amber-200 bg-amber-50/70 text-amber-950'
+              ? 'border-amber-800/60 bg-amber-950/20'
+              : 'border-amber-200 bg-amber-50/70'
             : cardSurface
         }`}
       >
         {drivingMode === 'high_load' ? (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-body font-bold text-amber-800 dark:text-amber-300">
-                <PauseCircle className="h-4 w-4" />
+              <span className="flex items-center gap-1.5 text-body font-bold text-hc-ink dark:text-hc-d-ink">
+                <PauseCircle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                 高负荷工况 · 贴士已暂缓
               </span>
               <span className="rounded-pill bg-amber-500/20 px-2.5 py-0.5 text-tag font-semibold text-amber-900 dark:text-amber-200">
                 待低负荷释放
               </span>
             </div>
-            <p className="text-note leading-relaxed text-amber-900/90 dark:text-amber-200/90">
+            <p className="text-note leading-relaxed text-hc-ink-soft dark:text-hc-d-ink-soft">
               识别到高速变道 /
               复杂路况等高驾驶负荷场景，非紧急环境健康贴士已暂缓推送，待驻车或低负荷巡航后释放。
             </p>
