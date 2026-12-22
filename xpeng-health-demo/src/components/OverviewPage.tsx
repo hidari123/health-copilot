@@ -626,78 +626,82 @@ export function OverviewPage({
                       : 'border-dashed border-[#D8D4CA] bg-hc-sunken/70'
                 }`}
               >
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <div
-                        className={`rounded-btn p-1.5 ${
-                          mod.unlocked
-                            ? 'bg-hc-brand/8 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
-                            : 'bg-slate-200/70 text-ink-muted dark:bg-slate-800'
-                        }`}
-                      >
-                        {mod.unlocked ? <Icon className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
-                      </div>
-                      <div>
-                        <h4 className="text-body font-bold leading-tight">{mod.title}</h4>
-                        <span className={`text-tag ${subText}`}>{mod.tierSource}</span>
-                      </div>
+                {/* ① 标题区：模块名（标题档）+ 状态药丸 */}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <div
+                      className={`rounded-btn p-1.5 ${
+                        mod.unlocked
+                          ? 'bg-hc-brand/8 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
+                          : 'bg-slate-200/70 text-ink-muted dark:bg-slate-800'
+                      }`}
+                    >
+                      {mod.unlocked ? <Icon className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
                     </div>
-
-                    {/* 状态标签：颜色 + 图标 + 文字三重编码 */}
-                    {mod.unlocked ? (
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-pill px-2 py-0.5 text-tag font-semibold ${meta.cls}`}
-                      >
-                        <StatusIcon className="h-3.5 w-3.5" />
-                        {meta.label}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded-pill border border-dashed border-[#D8D4CA] px-2 py-0.5 text-tag font-semibold text-ink-soft dark:border-hc-d-line">
-                        <Lock className="h-3.5 w-3.5" />
-                        未接入
-                      </span>
-                    )}
+                    <div>
+                      {/* 模块名 = 标题档 28px（三列栅格里 34px 太挤） */}
+                      <h4 className="text-verdict font-bold leading-tight">{mod.title}</h4>
+                      {/* 来源 = 元数据档 20px / L3 —— 它是口径说明，不该跟正文抢眼 */}
+                      <span className={`text-meta ${subText}`}>{mod.tierSource}</span>
+                    </div>
                   </div>
 
-                  <div>
-                    {metric ? (
-                      <div className="flex flex-wrap items-baseline gap-x-2">
-                        <span
-                          className={`font-mono text-value font-bold ${
-                            mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
-                          }`}
-                        >
-                          {metric.head}
-                        </span>
-                        {metric.tail && (
-                          <span
-                            className={`text-verdict font-semibold ${
-                              mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
-                            }`}
-                          >
-                            {metric.tail}
-                          </span>
-                        )}
-                      </div>
-                    ) : (
-                      <div
-                        className={`text-verdict font-semibold ${
+                  {/* 状态标签：颜色 + 图标 + 文字三重编码 */}
+                  {mod.unlocked ? (
+                    <span
+                      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-pill px-2 py-0.5 text-tag font-semibold ${meta.cls}`}
+                    >
+                      <StatusIcon className="h-3.5 w-3.5" />
+                      {meta.label}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-pill border border-dashed border-[#D8D4CA] px-2 py-0.5 text-tag font-semibold text-ink-soft dark:border-hc-d-line">
+                      <Lock className="h-3.5 w-3.5" />
+                      未接入
+                    </span>
+                  )}
+                </div>
+
+                {/* ② 主数值区：52px 数值 + 24px 单位/变化 */}
+                <div>
+                  {metric ? (
+                    <div className="flex flex-wrap items-baseline gap-x-2">
+                      <span
+                        className={`font-mono text-value font-bold ${
                           mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
                         }`}
                       >
-                        {mod.primaryMetric}
-                      </div>
-                    )}
-                    {mod.secondaryMetric && (
-                      <div className="mt-0.5 text-note text-ink-soft">{mod.secondaryMetric}</div>
-                    )}
-                  </div>
-
-                  <p className="line-clamp-2 text-note leading-relaxed text-ink-soft">
-                    {mod.summary}
-                  </p>
+                        {metric.head}
+                      </span>
+                      {metric.tail && (
+                        <span
+                          className={`text-body font-semibold ${
+                            mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
+                          }`}
+                        >
+                          {metric.tail}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <div
+                      className={`text-verdict font-semibold ${
+                        mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
+                      }`}
+                    >
+                      {mod.primaryMetric}
+                    </div>
+                  )}
+                  {/* 基线口径 = 元数据档 */}
+                  {mod.secondaryMetric && (
+                    <div className="mt-0.5 text-meta text-ink-soft">{mod.secondaryMetric}</div>
+                  )}
                 </div>
+
+                {/* ③ 描述区：正文档 24px */}
+                <p className="line-clamp-2 text-body leading-relaxed text-ink-soft">
+                  {mod.summary}
+                </p>
 
                 {/* 未接入：虚线框 + 锁图标 + 可读文字 + 明确的接入动作按钮 */}
                 {!mod.unlocked ? (

@@ -179,28 +179,43 @@ export function DimStatusStrip({
       <div className={`hc-grid-auto ${compact ? 'hc-cols-4' : 'hc-cols-8'} gap-2`}>
         {dims.map((d) => {
           const color = DIM_STATUS_COLOR[d.status];
+          /* ⚠️ 原来卡片**上下各有一条 5px 全宽圆角条**：
+               顶部一条纯色（状态色），底部一条进度条（得分）。
+               实测它们夹着卡片内容，像两条装饰横线 —— 既读不出数值
+               （5px 高的条），又破坏了卡片轮廓（用户反馈「上下两条线很丑」）。
+
+               现在改成：
+                 · 左侧 4px 状态色条（贴卡片左边，像状态标签）
+                 · 去掉底部进度条 —— 得分已经用**彩色数字**表达了，
+                   再画一条条是重复信息
+               未判定 / 未接入的维度**不画色条**（用灰字 + 锁/破折号区分），
+               免得 8 张卡一排全是色条、又回到「看不出重点」。 */
+          const hasScore = d.score != null;
           return (
             <div
               key={d.key}
-              className={`rounded-xl border p-2 ${
+              className={`relative overflow-hidden rounded-card border py-2 pl-3 pr-2 ${
                 isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50/70'
               }`}
             >
-              <div className="h-1 w-full rounded-full" style={{ backgroundColor: color }} />
-              <div className="mt-1.5 truncate text-xs font-semibold">{d.title}</div>
+              {hasScore && (
+                <span
+                  aria-hidden
+                  className="absolute inset-y-0 left-0 w-1"
+                  style={{ backgroundColor: color }}
+                />
+              )}
+              <div className="truncate text-xs font-semibold">{d.title}</div>
               <div className="mt-0.5 flex items-baseline justify-between gap-1">
-                <span className="font-mono text-sm font-bold" style={{ color }}>
+                <span
+                  className={`font-mono text-lg font-bold ${hasScore ? '' : 'text-ink-muted'}`}
+                  style={hasScore ? { color } : undefined}
+                >
                   {d.score != null ? d.score : '—'}
                 </span>
-                <span className="truncate text-xs text-ink-muted">
+                <span className="truncate text-meta text-ink-muted">
                   {DIM_STATUS_LABEL[d.status]}
                 </span>
-              </div>
-              <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-slate-200/70 dark:bg-slate-700/50">
-                <div
-                  className="h-full rounded-full"
-                  style={{ width: `${d.score ?? 0}%`, backgroundColor: color }}
-                />
               </div>
             </div>
           );
@@ -292,11 +307,14 @@ export function SleepStructureBar({
   awake: number;
 }) {
   const rest = Math.max(0, total - deep - rem - awake);
+  /* 睡眠结构条四段：**同色相递进**（深青 → 青 → 浅青 → 灰蓝）。
+     ⚠️ 橙色不参与 —— 它在别处代表「需关注」，这里是中性数据分类。
+     ⚠️ 紫色也不参与 —— 紫色按色板约定只做装饰。 */
   const parts = [
     { key: 'deep', label: '深睡', value: deep, color: '#1A6089' },
     { key: 'rem', label: 'REM', value: rem, color: '#208EB6' },
-    { key: 'rest', label: '其余时段', value: rest, color: 'var(--hc-ink-mute)' },
     { key: 'awake', label: '睡眠中清醒', value: awake, color: '#8FB8D4' },
+    { key: 'rest', label: '其余时段', value: rest, color: '#C6D2DE' },
   ];
   const sum = parts.reduce((s, p) => s + p.value, 0) || 1;
   return (

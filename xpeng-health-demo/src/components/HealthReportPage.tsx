@@ -26,6 +26,7 @@ import { DemoNote } from '../design/ReviewMode';
 import {
   CoachAvatar,
   CompletenessGrid,
+  DIM_STATUS_COLOR,
   DimStatusStrip,
   ScoreRing,
   SleepStructureBar,
@@ -848,15 +849,19 @@ export function HealthReportPage({
                 </div>
 
                 <div className="mt-2 flex items-center gap-3">
+                  {/* 维度得分环用**该维度自己的状态色**（DIM_STATUS_COLOR），
+                      不是受试者整体评级色 —— 之前用 GRADE_META[person.grade].ring，
+                      结果「关注」的受试者所有维度环都是橙色，连 100 分的维度也是橙的，
+                      既误导又违反「橙色只做短标签」。 */}
                   {dimScore?.counted ? (
                     <ScoreRing
                       value={dimScore.score}
                       size={56}
                       stroke={7}
-                      color={GRADE_META[person.grade].ring}
+                      color={DIM_STATUS_COLOR[d.status]}
                       trackColor={trackColor}
                       centerLabel={String(dimScore.score)}
-                      textColor={isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)'}
+                      textColor={isDark ? 'var(--hc-ink)' : 'var(--hc-ink)'}
                     />
                   ) : (
                     <ScoreRing
