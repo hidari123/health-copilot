@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { DemoNote, useReviewMode } from '../design/ReviewMode';
+import { useRealDevice } from '../design/useRealDevice';
 import type {
   DrivingMode,
   FaceProfileMode,
@@ -162,6 +163,8 @@ export function DeviceFrame({
   // 评审模式：行程报告与 RFI 专项评测是评审工具，真实模式不出现。
   const { review } = useReviewMode();
   const navItems = review ? NAV_ITEMS : NAV_ITEMS.filter((n) => !n.reviewOnly);
+  // 真机（装到手机上）不画设备框装饰，直接铺满视口。
+  const { isRealDevice } = useRealDevice();
 
   // 屏幕框：固定逻辑尺寸 + 整体等比缩放，页面本身不滚动，内容只在屏幕框内滚动
   const stageRef = useRef<HTMLDivElement>(null);
@@ -396,6 +399,136 @@ export function DeviceFrame({
     </p>
   );
 
+  // 真机分支：铺满视口，不用设备框装饰（刘海/状态栏/圆角都是系统的事），
+  // 只让出安全区。真机上系统状态栏已存在，再画一个假的会重复。
+  if (isRealDevice) {
+    return (
+      <div
+        className={`hc-screen flex h-full w-full flex-col overflow-hidden ${
+          isDark ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
+        }`}
+      >
+        {/* 真机顶栏：只让出安全区，不画系统状态栏。
+            用 hc-safe-* 接管 padding，基础量写在 --hc-base-* 里。 */}
+        <div
+          className={`hc-safe-top hc-safe-x space-y-2 border-b py-2.5 ${
+            isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+          }`}
+          style={
+            {
+              '--hc-base-top': '10px',
+              '--hc-base-x': '16px',
+            } as React.CSSProperties
+          }
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <span className="text-sm font-bold text-[#073A78] dark:text-sky-300">
+                XP 车主 APP
+              </span>
+              <span className="rounded bg-[#0D9488]/10 px-1.5 py-0.5 text-xs font-semibold text-[#0D9488]">
+                HealthCopilot
+              </span>
+            </div>
+            <span
+              className={`rounded-pill px-2 py-0.5 text-xs font-semibold ${
+                isDark ? 'bg-[#0A1120] text-slate-300' : 'bg-[#F3F1EC] text-slate-600'
+              }`}
+            >
+              端侧离线
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => onChangeFaceProfile('primary_driver')}
+              aria-pressed={faceProfile === 'primary_driver'}
+              className={`rounded-lg px-2 py-1 text-sm font-semibold transition ${
+                faceProfile === 'primary_driver'
+                  ? 'bg-[#073A78] text-white'
+                  : 'bg-[#F3F1EC] text-slate-600'
+              }`}
+            >
+              ① 主驾
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeFaceProfile('family_member')}
+              aria-pressed={faceProfile === 'family_member'}
+              className={`rounded-lg px-2 py-1 text-sm font-semibold transition ${
+                faceProfile === 'family_member'
+                  ? 'bg-[#073A78] text-white'
+                  : isDark
+                    ? 'bg-[#0A1120] text-slate-300'
+                    : 'bg-[#F3F1EC] text-slate-600'
+              }`}
+            >
+              ② 家庭成员
+            </button>
+          </div>
+        </div>
+
+        {/* 内容区 */}
+        <div
+          className="hc-frame-body hc-safe-x flex-1 overflow-y-auto py-3.5"
+          style={{ '--hc-base-x': '14px' } as React.CSSProperties}
+        >
+          {children}
+        </div>
+
+        {/* 免责条 */}
+        <div
+          className={`hc-safe-x border-t py-2 text-note ${
+            isDark
+              ? 'border-[#2B3A55] bg-[#162033] text-slate-300'
+              : 'border-[#E6E3DC] bg-white text-ink-soft'
+          }`}
+          style={{ '--hc-base-x': '16px' } as React.CSSProperties}
+        >
+          本结果仅作健康趋势参考，不构成临床诊断 · 端侧离线 · 数据本地加密
+        </div>
+
+        {/* 底部 tab：Home 条之上 */}
+        <nav
+          className={`hc-tab-safe hc-safe-x grid border-t px-2 pt-2 ${
+            isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+          }`}
+          style={
+            {
+              gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))`,
+              '--hc-base-x': '8px',
+            } as React.CSSProperties
+          }
+        >
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onChangeTab(item.id)}
+                disabled={drivingLocked}
+                className={`flex flex-col items-center gap-1 rounded-xl py-1 text-note ${
+                  active
+                    ? isDark
+                      ? 'text-sky-300'
+                      : 'text-[#073A78]'
+                    : isDark
+                      ? 'text-slate-400'
+                      : 'text-slate-500'
+                } disabled:cursor-not-allowed disabled:opacity-50`}
+              >
+                <Icon className={`h-5 w-5 ${active ? 'stroke-[2.5]' : ''}`} aria-hidden="true" />
+                <span className="font-medium">{item.shortLabel}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+    );
+  }
+
   if (viewport === 'mobile_portrait') {
     return (
       <div className="flex h-full w-full flex-col">
@@ -429,9 +562,11 @@ export function DeviceFrame({
                 </div>
               </div>
 
-              {/* 手机 App 顶栏：XP 车主 APP + HealthCopilot + FACE ID 切换 */}
+              {/* 手机 App 顶栏：XP 车主 APP + HealthCopilot + FACE ID 切换。
+                  hc-safe-top：真机上刘海区会挡住顶栏，内容要下移。
+                  演示框里画了假状态栏，所以这里不需要真机那套基础 padding。 */}
               <div
-                className={`space-y-2 border-b px-4 py-2.5 ${
+                className={`hc-safe-top space-y-2 border-b px-4 py-2.5 ${
                   isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
                 }`}
               >
@@ -509,9 +644,9 @@ export function DeviceFrame({
                 本结果仅作健康趋势参考，不构成临床诊断 · 端侧离线 · 数据本地加密
               </div>
 
-              {/* 手机底部 Tab 栏 */}
+              {/* 手机底部 Tab 栏。hc-tab-safe：Home 条会挡住 tab 图标。 */}
               <nav
-                className={`grid border-t px-2 pb-4 pt-2 ${
+                className={`hc-tab-safe grid border-t px-2 pt-2 ${
                   isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
                 }`}
                 style={{ gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))` }}

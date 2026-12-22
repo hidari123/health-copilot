@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useReviewMode } from './design/ReviewMode';
+import { useRealDevice } from './design/useRealDevice';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { DEMO_SCENARIOS } from './data/scenarios';
 import { FAMILY_MEMBER_SCENARIO } from './data/familyMemberScenario';
@@ -126,6 +127,8 @@ export default function App() {
   const [inspectorOpen, setInspectorOpen] = useState(false);
   // 评审模式：行程报告与 RFI 专项评测是评审工具，真实模式不出现。
   const { review } = useReviewMode();
+  // 真机（装到手机上）：不画设备框，不显示演示工具栏
+  const { isRealDevice } = useRealDevice();
 
   // 切到真实模式时，如果正停在评审专属页，回落到总览 —— 否则内容区会空着。
   useEffect(() => {
@@ -840,29 +843,34 @@ export default function App() {
         theme === 'dark' ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
       }`}
     >
-      <PresenterBar
-        collapsed={presenterCollapsed}
-        onToggleCollapse={() => setPresenterCollapsed((v) => !v)}
-        subjectCode={subjectCode}
-        onChangeSubject={handleChangeSubject}
-        scenarioId={scenarioId}
-        onSelectScenario={handleSelectScenario}
-        drivingMode={drivingMode}
-        onChangeDrivingMode={handleChangeDrivingMode}
-        stage={stage}
-        onChangeStage={setStage}
-        fontScale={fontScale}
-        onChangeFontScale={setFontScale}
-        viewport={viewport}
-        onChangeViewport={setViewport}
-        modelTier={modelTier}
-        theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-        inspectorOpen={inspectorOpen}
-        onToggleInspector={() => setInspectorOpen((v) => !v)}
-        llmConfig={llmConfig}
-        onOpenLlmSettings={() => setLlmSettingsOpen(true)}
-      />
+      {/* 真机上不显示演示工具栏（视口切换/字号档位/模型档位/工程透视）。
+          那是给评审用的，生产环境不该出现。
+          深浅色切换仍保留 —— 真机上用户可能想切。 */}
+      {!isRealDevice && (
+        <PresenterBar
+          collapsed={presenterCollapsed}
+          onToggleCollapse={() => setPresenterCollapsed((v) => !v)}
+          subjectCode={subjectCode}
+          onChangeSubject={handleChangeSubject}
+          scenarioId={scenarioId}
+          onSelectScenario={handleSelectScenario}
+          drivingMode={drivingMode}
+          onChangeDrivingMode={handleChangeDrivingMode}
+          stage={stage}
+          onChangeStage={setStage}
+          fontScale={fontScale}
+          onChangeFontScale={setFontScale}
+          viewport={viewport}
+          onChangeViewport={setViewport}
+          modelTier={modelTier}
+          theme={theme}
+          onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+          inspectorOpen={inspectorOpen}
+          onToggleInspector={() => setInspectorOpen((v) => !v)}
+          llmConfig={llmConfig}
+          onOpenLlmSettings={() => setLlmSettingsOpen(true)}
+        />
+      )}
 
       {/* API 异常自动平滑回退轻提示 */}
       {fallbackNotice && (
@@ -884,7 +892,8 @@ export default function App() {
         </div>
       )}
 
-      <div className="min-h-0 flex-1 px-4 py-3">
+      {/* 真机上去掉演示用的外边距与内边距 —— 内容区自己管安全区 */}
+      <div className={isRealDevice ? 'min-h-0 flex-1' : 'min-h-0 flex-1 px-4 py-3'}>
         <DeviceFrame
           viewport={viewport}
           theme={theme}

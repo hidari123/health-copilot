@@ -241,6 +241,62 @@
   line-height: 1.55;
 }
 
+/* ── 安全区适配（刘海 / Home 条）──────────────────────────────
+   真机上：
+     - 顶部刘海区（iPhone 14 约 47px）会挡住 App 顶栏
+     - 底部 Home 条（约 34px）会挡住底部 tab 栏
+     - 横屏时刘海在侧边
+
+   env(safe-area-inset-*) 在浏览器里返回真实内边距；
+   没有内边距时（桌面/演示框）回落到 0。
+
+   ⚠️ 这些 class **接管**元素的 padding（不再叠加 Tailwind 的 px-*/
+py-*），
+  基础量写死在
+  --hc-base-*
+  里。原因是同为单类选择器时，
+  CSS
+  加载顺序决定胜负
+  ——
+  直接写
+  padding-left
+  会把
+  px-4
+  抹成
+  0（实测踩过）。
+  所以：用了
+  hc-safe-*
+  的元素就不要再写
+  px-*/py-*。
+  */
+  :root {
+  --hc-safe-top: env(safe-area-inset-top, 0px);
+  --hc-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --hc-safe-left: env(safe-area-inset-left, 0px);
+  --hc-safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* 顶部安全区：内容下移，背景色铺满整个安全区 */
+.hc-safe-top {
+  padding-top: calc(var(--hc-safe-top) + var(--hc-base-top, 0px));
+}
+
+/* 底部安全区：Home 条之上留空，背景铺满 */
+.hc-safe-bottom {
+  padding-bottom: calc(var(--hc-safe-bottom) + var(--hc-base-bottom, 0px));
+}
+
+/* 左右安全区（横屏时刘海在侧边） */
+.hc-safe-x {
+  padding-left: calc(var(--hc-safe-left) + var(--hc-base-x, 0px));
+  padding-right: calc(var(--hc-safe-right) + var(--hc-base-x, 0px));
+}
+
+/* 底部 tab 栏：Home 条之上。基础 12px 是原本 pb-4 的量级。 */
+.hc-tab-safe {
+  padding-bottom: calc(var(--hc-safe-bottom) + 12px);
+}
+
 /* ── Tooltip：口径说明浮层 ───────────────────────────────────────
    触发器是 button，Esc 可关，焦点移出自动关。 */
 .hc-tip {
