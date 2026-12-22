@@ -1,3 +1,4 @@
+import { chartColors } from '../design/canvasPalette';
 import { useMemo, useState } from 'react';
 import type { EChartsOption } from 'echarts';
 import { ChevronDown, ChevronUp, Dices, RotateCcw, Wind } from 'lucide-react';
@@ -44,6 +45,8 @@ export function RespirationSynthPanel({
   onReset,
 }: RespirationSynthPanelProps) {
   const isDark = theme === 'dark';
+  // ⚠️ ECharts 走 canvas 2D —— 不认 CSS 变量（非法值被静默忽略 → 渲染成黑色）
+  const cc = chartColors(isDark);
   const isMobile = viewport === 'mobile_portrait';
   const [expanded, setExpanded] = useState(false);
 
@@ -57,7 +60,7 @@ export function RespirationSynthPanel({
 
   const chartOption = useMemo<EChartsOption>(() => {
     const timestamps = preview.points.map((p) => p.timestamp);
-    const textColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
+    const textColor = cc.text;
     const gridLine = isDark ? 'rgba(51,65,85,0.5)' : 'rgba(226,232,240,0.85)';
     const rrSeries: Record<string, unknown> = {
       name: '呼吸频率（合成）',
@@ -77,7 +80,7 @@ export function RespirationSynthPanel({
         label: {
           formatter: `呼吸起始段 +10%（${preview.rrCoThreshold}）`,
           fontSize: 16,
-          color: 'var(--hc-notice)',
+          color: '#B54708',
           position: 'insideEndTop',
         },
         data: [{ yAxis: preview.rrCoThreshold }],
@@ -90,18 +93,18 @@ export function RespirationSynthPanel({
       data: preview.points.map((p) => p.hr),
       smooth: 0.25,
       showSymbol: false,
-      lineStyle: { color: 'var(--hc-brand)', width: 1.6, type: 'dashed' },
-      itemStyle: { color: 'var(--hc-brand)' },
+      lineStyle: { color: '#1D6EA5', width: 1.6, type: 'dashed' },
+      itemStyle: { color: '#1D6EA5' },
     };
     if (preview.hrCoThreshold != null) {
       hrSeries.markLine = {
         silent: true,
         symbol: 'none',
-        lineStyle: { type: 'dashed', color: 'var(--hc-brand)' },
+        lineStyle: { type: 'dashed', color: '#1D6EA5' },
         label: {
           formatter: `心率起始段 +10%（${preview.hrCoThreshold}）`,
           fontSize: 16,
-          color: 'var(--hc-brand)',
+          color: '#1D6EA5',
           position: 'insideEndBottom',
         },
         data: [{ yAxis: preview.hrCoThreshold }],

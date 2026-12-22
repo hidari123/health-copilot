@@ -1,3 +1,4 @@
+import { chartColors } from '../design/canvasPalette';
 import { useMemo, useState } from 'react';
 import type { EChartsOption } from 'echarts';
 import {
@@ -59,6 +60,8 @@ export function TripReportPage({
   theme,
 }: TripReportPageProps) {
   const isDark = theme === 'dark';
+  // ⚠️ ECharts 走 canvas 2D —— 不认 CSS 变量（非法值被静默忽略 → 渲染成黑色）
+  const cc = chartColors(isDark);
   const isMobile = viewport === 'mobile_portrait';
   const isS1 = scenario.id === 'S1';
 
@@ -116,7 +119,7 @@ export function TripReportPage({
             color: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.18)',
           },
           label: {
-            color: isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)',
+            color: cc.text,
             fontSize: 16,
             position: 'insideTop',
           },
@@ -134,7 +137,7 @@ export function TripReportPage({
             color: isDark ? 'rgba(13, 148, 136, 0.14)' : 'rgba(13, 148, 136, 0.10)',
           },
           label: {
-            color: 'var(--hc-data-1)',
+            color: '#208EB6',
             fontSize: 16,
             position: 'insideTopRight',
           },
@@ -161,7 +164,7 @@ export function TripReportPage({
                 borderWidth: 1,
               },
               label: {
-                color: 'var(--hc-risk)',
+                color: '#B42318',
                 fontSize: 16,
                 fontWeight: 'bold',
                 position: 'insideTop',
@@ -181,8 +184,8 @@ export function TripReportPage({
         data: hrSeries,
         smooth: 0.25,
         showSymbol: false,
-        lineStyle: { color: 'var(--hc-brand)', width: 2.4 },
-        itemStyle: { color: 'var(--hc-brand)' },
+        lineStyle: { color: '#1D6EA5', width: 2.4 },
+        itemStyle: { color: '#1D6EA5' },
         areaStyle: {
           color: {
             type: 'linear',
@@ -213,7 +216,7 @@ export function TripReportPage({
         yAxisIndex: 0,
         data: frozenScatterData,
         symbolSize: 6,
-        itemStyle: { color: 'var(--hc-risk)' },
+        itemStyle: { color: '#B42318' },
       });
     }
 
@@ -238,8 +241,8 @@ export function TripReportPage({
         data: rmssdSeries,
         smooth: 0.3,
         showSymbol: false,
-        lineStyle: { color: 'var(--hc-data-1)', width: 1.8 },
-        itemStyle: { color: 'var(--hc-data-1)' },
+        lineStyle: { color: '#208EB6', width: 1.8 },
+        itemStyle: { color: '#208EB6' },
       });
     }
 
@@ -256,16 +259,16 @@ export function TripReportPage({
       });
     }
 
-    const textColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
+    const textColor = cc.text;
     const gridLine = isDark ? 'rgba(51, 65, 85, 0.5)' : 'rgba(226, 232, 240, 0.85)';
 
     return {
       backgroundColor: 'transparent',
       tooltip: {
         trigger: 'axis',
-        backgroundColor: isDark ? '#162033' : 'var(--hc-card)',
-        borderColor: isDark ? '#24324B' : 'var(--hc-line)',
-        textStyle: { color: isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)', fontSize: 18 },
+        backgroundColor: cc.card,
+        borderColor: cc.line,
+        textStyle: { color: cc.ink, fontSize: 18 },
         formatter: (params: unknown) => {
           const items = Array.isArray(params) ? params : [];
           if (items.length === 0) return '';

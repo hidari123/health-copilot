@@ -1,3 +1,4 @@
+import { chartColors } from '../design/canvasPalette';
 import { useMemo, useState } from 'react';
 import type { EChartsOption } from 'echarts';
 import { EChartsBox } from './EChartsBox';
@@ -23,8 +24,8 @@ type MetricKey = 'hr' | 'rmssd' | 'sdnn' | 'rr';
 type PeriodKey = 'day' | 'week' | 'month';
 
 const METRICS: { key: MetricKey; label: string; unit: string; color: string }[] = [
-  { key: 'hr', label: '心率', unit: 'bpm', color: 'var(--hc-brand)' },
-  { key: 'rmssd', label: 'PRV (RMSSD)', unit: 'ms', color: 'var(--hc-data-1)' },
+  { key: 'hr', label: '心率', unit: 'bpm', color: '#1D6EA5' },
+  { key: 'rmssd', label: 'PRV (RMSSD)', unit: 'ms', color: '#208EB6' },
   { key: 'sdnn', label: 'SDNN', unit: 'ms', color: '#6366F1' },
   { key: 'rr', label: '呼吸频率', unit: '次/分', color: '#D97706' },
 ];
@@ -50,6 +51,8 @@ function gradeClass(grade: TripJudgement['grade']): string {
  */
 export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProps) {
   const isDark = theme === 'dark';
+  // ⚠️ ECharts 走 canvas 2D —— 不认 CSS 变量（非法值被静默忽略 → 渲染成黑色）
+  const cc = chartColors(isDark);
   const isMobile = viewport === 'mobile_portrait';
   const [metric, setMetric] = useState<MetricKey>('hr');
   const [period, setPeriod] = useState<PeriodKey>('week');
@@ -87,7 +90,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
     // markArea 的二元组在 ECharts 类型里对 label.position 约束较窄，这里按运行时结构构造
     const areas: any[] = [];
 
-    const textColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
+    const textColor = cc.text;
     const gridLine = isDark ? 'rgba(51, 65, 85, 0.6)' : 'rgba(226, 232, 240, 0.9)';
 
     judged.forEach(({ trip }, ti) => {
@@ -114,9 +117,9 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
       backgroundColor: 'transparent',
       tooltip: {
         trigger: 'axis',
-        backgroundColor: isDark ? '#162033' : 'var(--hc-card)',
-        borderColor: isDark ? '#24324B' : 'var(--hc-line)',
-        textStyle: { color: isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)', fontSize: 18 },
+        backgroundColor: cc.card,
+        borderColor: cc.line,
+        textStyle: { color: cc.ink, fontSize: 18 },
         formatter: (params: any) => {
           const arr = Array.isArray(params) ? params : [params];
           const idx = arr[0]?.dataIndex ?? 0;

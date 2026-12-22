@@ -18,7 +18,7 @@ function renderToDataUrl(option: EChartsOption, width: number, height: number): 
   try {
     const chart = echarts.init(el, undefined, { renderer: 'canvas', width, height });
     chart.setOption({ ...option, animation: false });
-    const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: 'var(--hc-card)' });
+    const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: '#FFFFFF' });
     chart.dispose();
     return url;
   } finally {
@@ -49,7 +49,7 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
         name: '冷启动过滤区',
         xAxis: timestamps[0],
         itemStyle: { color: 'rgba(148,163,184,0.18)' },
-        label: { color: 'var(--hc-ink-mute)', fontSize: 11, position: 'insideTop' },
+        label: { color: '#667085', fontSize: 11, position: 'insideTop' },
       },
       { xAxis: coldEnd },
     ]);
@@ -60,7 +60,7 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
         name: `个人基线 ±10% (${baseLow}–${baseHigh})`,
         yAxis: baseLow,
         itemStyle: { color: 'rgba(13,148,136,0.12)' },
-        label: { color: 'var(--hc-data-1)', fontSize: 11, position: 'insideTopRight' },
+        label: { color: '#208EB6', fontSize: 11, position: 'insideTopRight' },
       },
       { yAxis: baseHigh },
     ]);
@@ -74,8 +74,8 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
       data: hr,
       smooth: 0.25,
       showSymbol: false,
-      lineStyle: { color: 'var(--hc-brand)', width: 2.4 },
-      itemStyle: { color: 'var(--hc-brand)' },
+      lineStyle: { color: '#1D6EA5', width: 2.4 },
+      itemStyle: { color: '#1D6EA5' },
       markArea: { silent: true, data: markAreaData as never },
     },
     {
@@ -85,8 +85,8 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
       data: rmssd,
       smooth: 0.3,
       showSymbol: false,
-      lineStyle: { color: 'var(--hc-data-1)', width: 1.8 },
-      itemStyle: { color: 'var(--hc-data-1)' },
+      lineStyle: { color: '#208EB6', width: 1.8 },
+      itemStyle: { color: '#208EB6' },
     },
   ];
 
@@ -104,17 +104,17 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
   }
 
   const option: EChartsOption = {
-    backgroundColor: 'var(--hc-card)',
+    backgroundColor: '#FFFFFF',
     title: {
       text: '本次行程多通道趋势',
       left: 0,
       top: 0,
-      textStyle: { fontSize: 15, color: 'var(--hc-brand)', fontWeight: 600 },
+      textStyle: { fontSize: 15, color: '#1D6EA5', fontWeight: 600 },
     },
     legend: {
       top: 2,
       right: 0,
-      textStyle: { color: 'var(--hc-ink-mute)', fontSize: 11 },
+      textStyle: { color: '#667085', fontSize: 11 },
       itemWidth: 14,
       itemHeight: 8,
     },
@@ -124,23 +124,23 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
       type: 'category',
       data: timestamps,
       boundaryGap: false,
-      axisLine: { lineStyle: { color: 'var(--hc-sunken)' } },
-      axisLabel: { color: 'var(--hc-ink-mute)', fontSize: 10 },
+      axisLine: { lineStyle: { color: '#EAF2F8' } },
+      axisLabel: { color: '#667085', fontSize: 10 },
     },
     yAxis: [
       {
         type: 'value',
         name: 'bpm',
-        nameTextStyle: { color: 'var(--hc-ink-mute)', fontSize: 10 },
-        splitLine: { lineStyle: { color: 'var(--hc-sunken)', type: 'dashed' } },
-        axisLabel: { color: 'var(--hc-ink-mute)', fontSize: 10 },
+        nameTextStyle: { color: '#667085', fontSize: 10 },
+        splitLine: { lineStyle: { color: '#EAF2F8', type: 'dashed' } },
+        axisLabel: { color: '#667085', fontSize: 10 },
       },
       {
         type: 'value',
         name: 'ms / 次分',
-        nameTextStyle: { color: 'var(--hc-ink-mute)', fontSize: 10 },
+        nameTextStyle: { color: '#667085', fontSize: 10 },
         splitLine: { show: false },
-        axisLabel: { color: 'var(--hc-ink-mute)', fontSize: 10 },
+        axisLabel: { color: '#667085', fontSize: 10 },
       },
     ],
     series,
@@ -153,17 +153,17 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
 export function buildMultiPeriodChart(scenario: DemoScenario): string {
   const dataset = scenario.trends.daily;
   const option: EChartsOption = {
-    backgroundColor: 'var(--hc-card)',
+    backgroundColor: '#FFFFFF',
     title: {
       text: '近 7 日心率与 PRV 趋势（个人纵向）',
       left: 0,
       top: 0,
-      textStyle: { fontSize: 15, color: 'var(--hc-brand)', fontWeight: 600 },
+      textStyle: { fontSize: 15, color: '#1D6EA5', fontWeight: 600 },
     },
     legend: {
       top: 2,
       right: 0,
-      textStyle: { color: 'var(--hc-ink-mute)', fontSize: 11 },
+      textStyle: { color: '#667085', fontSize: 11 },
       itemWidth: 14,
       itemHeight: 8,
     },
@@ -172,24 +172,24 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
     xAxis: {
       type: 'category',
       data: dataset.map((d) => d.label),
-      axisLine: { lineStyle: { color: 'var(--hc-sunken)' } },
-      axisLabel: { color: 'var(--hc-ink-mute)', fontSize: 10 },
+      axisLine: { lineStyle: { color: '#EAF2F8' } },
+      axisLabel: { color: '#667085', fontSize: 10 },
     },
     yAxis: [
       {
         type: 'value',
         name: 'bpm',
-        nameTextStyle: { color: 'var(--hc-ink-mute)', fontSize: 10 },
-        splitLine: { lineStyle: { color: 'var(--hc-sunken)', type: 'dashed' } },
-        axisLabel: { color: 'var(--hc-ink-mute)', fontSize: 10 },
+        nameTextStyle: { color: '#667085', fontSize: 10 },
+        splitLine: { lineStyle: { color: '#EAF2F8', type: 'dashed' } },
+        axisLabel: { color: '#667085', fontSize: 10 },
         scale: true,
       },
       {
         type: 'value',
         name: 'ms',
-        nameTextStyle: { color: 'var(--hc-ink-mute)', fontSize: 10 },
+        nameTextStyle: { color: '#667085', fontSize: 10 },
         splitLine: { show: false },
-        axisLabel: { color: 'var(--hc-ink-mute)', fontSize: 10 },
+        axisLabel: { color: '#667085', fontSize: 10 },
       },
     ],
     series: [
@@ -200,8 +200,8 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
         data: dataset.map((d) => d.hr),
         smooth: 0.3,
         symbolSize: 6,
-        lineStyle: { color: 'var(--hc-brand)', width: 2.4 },
-        itemStyle: { color: 'var(--hc-brand)' },
+        lineStyle: { color: '#1D6EA5', width: 2.4 },
+        itemStyle: { color: '#1D6EA5' },
       },
       {
         name: '个人心率基线',
@@ -209,8 +209,8 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
         yAxisIndex: 0,
         data: dataset.map((d) => d.baselineHr),
         showSymbol: false,
-        lineStyle: { color: 'var(--hc-ink-mute)', width: 1.5, type: 'dashed' },
-        itemStyle: { color: 'var(--hc-ink-mute)' },
+        lineStyle: { color: '#667085', width: 1.5, type: 'dashed' },
+        itemStyle: { color: '#667085' },
       },
       {
         name: 'PRV (RMSSD)',
@@ -220,7 +220,7 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
         data: dataset.map((d) => d.rmssd),
         itemStyle: {
           color: 'rgba(13,148,136,0.28)',
-          borderColor: 'var(--hc-data-1)',
+          borderColor: '#208EB6',
           borderWidth: 1,
           borderRadius: [6, 6, 0, 0],
         },

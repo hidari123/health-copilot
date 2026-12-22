@@ -3,13 +3,17 @@
 import type { WatchDailyPoint, WatchDimStatus } from '../types/watchReport';
 import { personalBand } from '../engine/watchScore';
 
+/**
+ * 维度状态色 —— 内联 SVG 用 CSS 变量（SVG 支持 var()，主题切换自动跟随）。
+ * ⚠️ canvas / ECharts 里不能用 var()，那边走 canvasPalette。
+ */
 export const DIM_STATUS_COLOR: Record<WatchDimStatus, string> = {
   ok: 'var(--hc-data-1)',
-  attention: '#D97706',
-  notice: '#0284C7',
+  attention: 'var(--hc-notice)',
+  notice: 'var(--hc-brand-ink)',
   not_judged: 'var(--hc-ink-mute)',
   insufficient: 'var(--hc-ink-mute)',
-  missing: '#CBD5E1',
+  missing: 'var(--hc-line)',
 };
 
 export const DIM_STATUS_LABEL: Record<WatchDimStatus, string> = {

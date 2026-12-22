@@ -1,3 +1,4 @@
+import { chartColors } from '../design/canvasPalette';
 import type { CoachVerdict } from '../engine/coachVerdict';
 import { buildPersonScore } from '../engine/watchScore';
 import { DimStatusStrip, MiniTrend, ScoreRing } from './ReportVisuals';
@@ -17,10 +18,10 @@ const GRADE_LABEL: Record<WatchGrade, string> = {
 };
 
 const GRADE_COLOR: Record<WatchGrade, string> = {
-  ok: 'var(--hc-data-1)',
+  ok: '#208EB6',
   notice: '#0284C7',
   attention: '#D97706',
-  insufficient: 'var(--hc-ink-mute)',
+  insufficient: '#667085',
 };
 
 const PREVIEW_TRENDS: {
@@ -42,11 +43,13 @@ export function SubjectReportPreview({
   isDark?: boolean;
 }) {
   const score = buildPersonScore(person);
+  // ⚠️ ECharts 走 canvas 2D —— 不认 CSS 变量（非法值被静默忽略 → 渲染成黑色）
+  const cc = chartColors(isDark);
   const color = GRADE_COLOR[person.grade];
-  const textColor = isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)';
-  const subColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
-  const trackColor = isDark ? '#24324B' : 'var(--hc-sunken)';
-  const bandColor = isDark ? '#38BDF8' : '#0EA5E9';
+  const textColor = cc.ink;
+  const subColor = cc.text;
+  const trackColor = cc.grid;
+  const bandColor = cc.data1;
   const stripDims = score.dims.map((d) => ({
     key: d.key,
     title: d.title,

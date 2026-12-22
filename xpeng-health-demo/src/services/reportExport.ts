@@ -276,20 +276,20 @@ export async function exportReportLongImage(
   const c = cv.getContext('2d');
   if (!c) throw new Error('当前环境不支持 Canvas 导出');
   c.scale(scale, scale);
-  c.fillStyle = 'var(--hc-card)';
+  c.fillStyle = '#FFFFFF';
   c.fillRect(0, 0, W, H);
-  c.fillStyle = 'var(--hc-brand)';
+  c.fillStyle = '#1D6EA5';
   c.fillRect(0, 0, W, 8);
 
   ops.forEach((op) => {
     c.textAlign = 'left';
     c.textBaseline = 'top';
     if (op.k === 'title') {
-      c.fillStyle = 'var(--hc-ink)';
+      c.fillStyle = '#101828';
       c.font = F.title;
       c.fillText(op.v ?? '', PAD, op.y);
     } else if (op.k === 'sub') {
-      c.fillStyle = 'var(--hc-ink-mute)';
+      c.fillStyle = '#667085';
       c.font = F.sub;
       c.fillText(op.v ?? '', PAD, op.y + 6);
     } else if (op.k === 'grade') {
@@ -319,21 +319,21 @@ export async function exportReportLongImage(
       c.fillText(text, PAD + 18, op.y + 24);
       c.textBaseline = 'top';
     } else if (op.k === 'big') {
-      c.fillStyle = 'var(--hc-ink)';
+      c.fillStyle = '#101828';
       c.font = F.big;
       (op.lines ?? []).forEach((ln, i) => c.fillText(ln, PAD, op.y + i * (op.lh ?? 40)));
     } else if (op.k === 'head') {
-      c.fillStyle = 'var(--hc-ink)';
+      c.fillStyle = '#101828';
       c.font = F.head;
       c.fillText(op.v ?? '', PAD, op.y + 8);
-      c.fillStyle = 'var(--hc-sunken)';
+      c.fillStyle = '#EAF2F8';
       c.fillRect(PAD, op.y + 42, CW, 1);
     } else if (op.k === 'img') {
-      c.fillStyle = 'var(--hc-ink-mute)';
+      c.fillStyle = '#667085';
       c.font = F.foot;
       c.fillText(op.v ?? '', PAD, op.y);
       if (op.img) {
-        c.strokeStyle = 'var(--hc-sunken)';
+        c.strokeStyle = '#EAF2F8';
         c.strokeRect(PAD, op.y + 28, CW, op.ih ?? 0);
         c.drawImage(op.img, PAD, op.y + 28, CW, op.ih ?? 0);
       }
@@ -346,14 +346,14 @@ export async function exportReportLongImage(
         const row = Math.floor(i / cols);
         const x = PAD + col * (tw + 16);
         const y = op.y + row * (th + 14);
-        c.fillStyle = 'var(--hc-sunken)';
+        c.fillStyle = '#EAF2F8';
         c.fillRect(x, y, tw, th);
-        c.strokeStyle = 'var(--hc-sunken)';
+        c.strokeStyle = '#EAF2F8';
         c.strokeRect(x, y, tw, th);
-        c.fillStyle = 'var(--hc-ink)';
+        c.fillStyle = '#101828';
         c.font = F.statV;
         c.fillText(it.value, x + 16, y + 20);
-        c.fillStyle = 'var(--hc-ink-mute)';
+        c.fillStyle = '#667085';
         c.font = F.statL;
         c.fillText(it.label, x + 16, y + 62);
       });
@@ -362,13 +362,13 @@ export async function exportReportLongImage(
       c.beginPath();
       c.arc(PAD + 10, op.y + 16, 5, 0, Math.PI * 2);
       c.fill();
-      c.fillStyle = 'var(--hc-notice)';
+      c.fillStyle = '#B54708';
       c.font = F.dir;
       c.fillText(op.v ?? '', PAD + 26, op.y + 4);
     } else if (op.k === 'rfi') {
-      c.fillStyle = 'var(--hc-sunken)';
+      c.fillStyle = '#EAF2F8';
       c.fillRect(PAD, op.y, CW, 40);
-      c.fillStyle = 'var(--hc-brand)';
+      c.fillStyle = '#1D6EA5';
       c.font = F.dir;
       c.fillText(op.v ?? '', PAD + 12, op.y + 9);
       c.font = F.small;
@@ -409,13 +409,13 @@ export async function exportReportLongImage(
       c.font = F.para;
       (op.lines ?? []).forEach((ln, i) => c.fillText(ln, PAD + 20, op.y + i * (op.lh ?? 30)));
     } else if (op.k === 'small') {
-      c.fillStyle = 'var(--hc-ink-mute)';
+      c.fillStyle = '#667085';
       c.font = F.small;
       (op.lines ?? []).forEach((ln, i) => c.fillText(ln, PAD + 20, op.y + i * (op.lh ?? 26)));
     } else if (op.k === 'foot') {
-      c.fillStyle = 'var(--hc-sunken)';
+      c.fillStyle = '#EAF2F8';
       c.fillRect(PAD, op.y - 20, CW, 1);
-      c.fillStyle = 'var(--hc-ink-mute)';
+      c.fillStyle = '#667085';
       c.font = F.foot;
       (op.lines ?? []).forEach((ln, i) => c.fillText(ln, PAD, op.y + i * (op.lh ?? 28)));
     }

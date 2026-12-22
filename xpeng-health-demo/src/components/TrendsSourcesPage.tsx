@@ -1,3 +1,4 @@
+import { chartColors } from '../design/canvasPalette';
 import { useMemo, useState } from 'react';
 import type { EChartsOption } from 'echarts';
 import {
@@ -69,6 +70,8 @@ export function TrendsSourcesPage({
   theme,
 }: TrendsSourcesPageProps) {
   const isDark = theme === 'dark';
+  // ⚠️ ECharts 走 canvas 2D —— 不认 CSS 变量（非法值被静默忽略 → 渲染成黑色）
+  const cc = chartColors(isDark);
   const isMobile = viewport === 'mobile_portrait';
   const [period, setPeriod] = useState<PeriodKey>('daily');
   const [showWatchJson, setShowWatchJson] = useState(false);
@@ -88,16 +91,16 @@ export function TrendsSourcesPage({
     const hrData = dataset.map((d) => d.hr);
     const rmssdData = dataset.map((d) => d.rmssd);
     const baselineData = dataset.map((d) => d.baselineHr);
-    const textColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
+    const textColor = cc.text;
     const gridLine = isDark ? 'rgba(51, 65, 85, 0.5)' : 'rgba(226, 232, 240, 0.85)';
 
     return {
       backgroundColor: 'transparent',
       tooltip: {
         trigger: 'axis',
-        backgroundColor: isDark ? '#162033' : 'var(--hc-card)',
-        borderColor: isDark ? '#24324B' : 'var(--hc-line)',
-        textStyle: { color: isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)', fontSize: 18 },
+        backgroundColor: cc.card,
+        borderColor: cc.line,
+        textStyle: { color: cc.ink, fontSize: 18 },
       },
       legend: {
         // 图例移到图表**下方**。原来放在 top:0 时，3 个系列名（含较长的
@@ -154,8 +157,8 @@ export function TrendsSourcesPage({
           data: hrData,
           smooth: 0.3,
           symbolSize: 6,
-          lineStyle: { color: 'var(--hc-brand)', width: 2.5 },
-          itemStyle: { color: 'var(--hc-brand)' },
+          lineStyle: { color: '#1D6EA5', width: 2.5 },
+          itemStyle: { color: '#1D6EA5' },
         },
         {
           name: '个人心率基线',
@@ -163,8 +166,8 @@ export function TrendsSourcesPage({
           yAxisIndex: 0,
           data: baselineData,
           showSymbol: false,
-          lineStyle: { color: 'var(--hc-ink-mute)', width: 1.5, type: 'dashed' },
-          itemStyle: { color: 'var(--hc-ink-mute)' },
+          lineStyle: { color: '#667085', width: 1.5, type: 'dashed' },
+          itemStyle: { color: '#667085' },
         },
         {
           name: 'PRV (RMSSD · 个人纵向)',
@@ -174,7 +177,7 @@ export function TrendsSourcesPage({
           data: rmssdData,
           itemStyle: {
             color: 'rgba(13, 148, 136, 0.28)',
-            borderColor: 'var(--hc-data-1)',
+            borderColor: '#208EB6',
             borderWidth: 1,
             borderRadius: [6, 6, 0, 0],
           },
@@ -185,16 +188,16 @@ export function TrendsSourcesPage({
 
   const circadianOption = useMemo<EChartsOption>(() => {
     const data = scenario.trends.circadian24h;
-    const textColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
+    const textColor = cc.text;
     const gridLine = isDark ? 'rgba(51, 65, 85, 0.5)' : 'rgba(226, 232, 240, 0.85)';
 
     return {
       backgroundColor: 'transparent',
       tooltip: {
         trigger: 'axis',
-        backgroundColor: isDark ? '#162033' : 'var(--hc-card)',
-        borderColor: isDark ? '#24324B' : 'var(--hc-line)',
-        textStyle: { color: isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)', fontSize: 18 },
+        backgroundColor: cc.card,
+        borderColor: cc.line,
+        textStyle: { color: cc.ink, fontSize: 18 },
       },
       grid: { left: 40, right: 16, top: 26, bottom: 26 },
       xAxis: {
@@ -218,8 +221,8 @@ export function TrendsSourcesPage({
           type: 'line',
           data: data.map((d) => d.hr),
           smooth: 0.4,
-          lineStyle: { color: 'var(--hc-data-1)', width: 2.5 },
-          itemStyle: { color: 'var(--hc-data-1)' },
+          lineStyle: { color: '#208EB6', width: 2.5 },
+          itemStyle: { color: '#208EB6' },
           areaStyle: {
             color: {
               type: 'linear',

@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { EChartsBox } from './EChartsBox';
 import { Collapsible, InfoTip } from '../design';
+import { canvasPalette } from '../design/canvasPalette';
 import { DemoNote } from '../design/ReviewMode';
 import {
   CoachAvatar,
@@ -73,33 +74,48 @@ const STATUS_META: Record<WatchDimStatus, { label: string; chip: string }> = {
   missing: { label: '未接入', chip: 'bg-slate-100 text-slate-500 border-slate-200' },
 };
 
-const GRADE_META: Record<WatchGrade, { label: string; chip: string; desc: string; ring: string }> =
-  {
-    ok: {
-      label: '平稳',
-      chip: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      desc: '各维度在常见区间内',
-      ring: 'var(--hc-data-1)',
-    },
-    notice: {
-      label: '提示',
-      chip: 'bg-sky-50 text-sky-700 border-sky-200',
-      desc: '有指标出现趋势变化',
-      ring: '#0284C7',
-    },
-    attention: {
-      label: '关注',
-      chip: 'bg-amber-50 text-amber-700 border-amber-200',
-      desc: '有维度低于常见参考',
-      ring: '#D97706',
-    },
-    insufficient: {
-      label: '数据不足',
-      chip: 'bg-slate-100 text-slate-600 border-slate-200',
-      desc: '可判定维度有限',
-      ring: 'var(--hc-ink-mute)',
-    },
-  };
+/**
+ * 评级元信息。
+ *
+ * ⚠️ `ring` 是**硬编码 hex** —— 它会进 ECharts（canvas 2D），
+ * canvas 不认 CSS 变量（实测 var() 会静默失效 → 渲染成黑色）。
+ * SVG 侧（ScoreRing）用 CSS 变量，主题切换自动跟随。
+ *
+ * `ringDark` 是深色主题下的 canvas 版本。
+ */
+const GRADE_META: Record<
+  WatchGrade,
+  { label: string; chip: string; desc: string; ring: string; ringDark: string }
+> = {
+  ok: {
+    label: '平稳',
+    chip: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    desc: '各维度在常见区间内',
+    ring: '#208EB6',
+    ringDark: '#22D3EE',
+  },
+  notice: {
+    label: '提示',
+    chip: 'bg-sky-50 text-sky-700 border-sky-200',
+    desc: '有指标出现趋势变化',
+    ring: '#1A6089',
+    ringDark: '#67E8F9',
+  },
+  attention: {
+    label: '关注',
+    chip: 'bg-amber-50 text-amber-700 border-amber-200',
+    desc: '有维度低于常见参考',
+    ring: '#B54708',
+    ringDark: '#FBBF24',
+  },
+  insufficient: {
+    label: '数据不足',
+    chip: 'bg-slate-100 text-slate-600 border-slate-200',
+    desc: '可判定维度有限',
+    ring: '#667085',
+    ringDark: '#8B97A8',
+  },
+};
 
 const TREND_METRICS: {
   field: keyof WatchPersonReport['daily'][number];
@@ -238,10 +254,13 @@ export function HealthReportPage({
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
     : 'border-hc-line bg-white text-slate-900 shadow-sm';
   const subText = isDark ? 'text-slate-400' : 'text-slate-500';
-  const axisColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
-  const gridColor = isDark ? '#24324B' : 'var(--hc-sunken)';
-  const bandColor = isDark ? '#38BDF8' : '#0EA5E9';
-  const trackColor = isDark ? '#24324B' : 'var(--hc-sunken)';
+  // ⚠️ ECharts 走 canvas 2D —— **不认 CSS 变量**（非法值会被静默忽略，
+  //    保留上一次的颜色 → 图表变黑且不报错）。所以图表颜色一律取硬编码 hex。
+  const cp = canvasPalette(isDark);
+  const axisColor = cp.inkMute;
+  const gridColor = cp.sunken;
+  const bandColor = cp.data1;
+  const trackColor = cp.sunken;
 
   const buildOption = (
     field: keyof WatchPersonReport['daily'][number],
@@ -319,6 +338,8 @@ export function HealthReportPage({
   const radarOption: EChartsOption | null = (() => {
     const items = score.dims.filter((d) => d.counted && d.score != null);
     if (items.length < 3) return null;
+    // ⚠️ 全部用硬编码 hex —— ECharts 走 canvas 2D，不认 CSS 变量
+    const ringColor = isDark ? grade.ringDark : grade.ring;
     return {
       tooltip: { trigger: 'item' },
       radar: {
@@ -329,7 +350,7 @@ export function HealthReportPage({
         splitLine: { lineStyle: { color: gridColor } },
         splitArea: {
           areaStyle: {
-            color: isDark ? ['#162033', '#1E293B'] : ['var(--hc-card)', 'var(--hc-sunken)'],
+            color: isDark ? [cp.card, cp.sunken] : [cp.card, cp.sunken],
           },
         },
         axisLine: { lineStyle: { color: gridColor } },
@@ -341,9 +362,9 @@ export function HealthReportPage({
             {
               value: items.map((d) => d.score as number),
               name: '维度得分',
-              lineStyle: { color: grade.ring, width: 2 },
-              itemStyle: { color: grade.ring },
-              areaStyle: { color: grade.ring, opacity: 0.16 },
+              lineStyle: { color: ringColor, width: 2 },
+              itemStyle: { color: ringColor },
+              areaStyle: { color: ringColor, opacity: 0.16 },
             },
           ],
         },

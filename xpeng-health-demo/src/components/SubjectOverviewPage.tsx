@@ -104,7 +104,7 @@ const CARD_SPECS: CardSpec[] = [
     unit: '步',
     digits: 0,
     icon: Footprints,
-    color: 'var(--hc-data-1)',
+    color: '#208EB6',
   },
   {
     field: 'spo2Avg',
