@@ -4,11 +4,11 @@ import type { WatchDailyPoint, WatchDimStatus } from '../types/watchReport';
 import { personalBand } from '../engine/watchScore';
 
 export const DIM_STATUS_COLOR: Record<WatchDimStatus, string> = {
-  ok: '#0D9488',
+  ok: 'var(--hc-data-1)',
   attention: '#D97706',
   notice: '#0284C7',
-  not_judged: '#94A3B8',
-  insufficient: '#94A3B8',
+  not_judged: 'var(--hc-ink-mute)',
+  insufficient: 'var(--hc-ink-mute)',
   missing: '#CBD5E1',
 };
 
@@ -42,8 +42,8 @@ export function ScoreRing({
   trackColor,
   centerLabel,
   centerSub,
-  textColor = '#0F172A',
-  subColor = '#64748B',
+  textColor = 'var(--hc-ink)',
+  subColor = 'var(--hc-ink-mute)',
 }: ScoreRingProps) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
@@ -117,8 +117,8 @@ interface CoachAvatarProps {
 
 /** 简洁的健康教练形象：圆底 + 头肩剪影 + 一枚状态徽章。 */
 export function CoachAvatar({ accent, isDark = false, size = 72 }: CoachAvatarProps) {
-  const bg = isDark ? '#1E293B' : '#F1F5F9';
-  const figure = isDark ? '#E2E8F0' : '#0F172A';
+  const bg = isDark ? '#1E293B' : 'var(--hc-sunken)';
+  const figure = isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)';
   return (
     <svg
       width={size}
@@ -139,7 +139,7 @@ export function CoachAvatar({ accent, isDark = false, size = 72 }: CoachAvatarPr
       <path
         d="M52.5 17.2 L55.2 19.8 L59.6 14.6"
         fill="none"
-        stroke="#FFFFFF"
+        stroke="var(--hc-card)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -179,7 +179,7 @@ export function DimStatusStrip({
             <div
               key={d.key}
               className={`rounded-xl border p-2 ${
-                isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50/70'
+                isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50/70'
               }`}
             >
               <div className="h-1 w-full rounded-full" style={{ backgroundColor: color }} />
@@ -241,7 +241,7 @@ export function CompletenessGrid({
                   <span
                     key={d.date}
                     title={`${d.date}：${v == null ? '无数据' : v}`}
-                    className={`h-3 rounded-[2px] ${v != null ? 'bg-[var(--cockpit-teal-bg)]/75' : missingCls}`}
+                    className={`h-3 rounded-[2px] ${v != null ? 'bg-hc-brand/75' : missingCls}`}
                   />
                 );
               })}
@@ -262,7 +262,7 @@ export function CompletenessGrid({
       </div>
       <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
         <span className="inline-flex items-center gap-1">
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-[var(--cockpit-teal-bg)]/75" />
+          <span className="h-2.5 w-2.5 rounded-[2px] bg-hc-brand/75" />
           当天有数据
         </span>
         <span className="inline-flex items-center gap-1">
@@ -291,7 +291,7 @@ export function SleepStructureBar({
   const parts = [
     { key: 'deep', label: '深睡', value: deep, color: '#4F46E5' },
     { key: 'rem', label: 'REM', value: rem, color: '#0EA5E9' },
-    { key: 'rest', label: '其余时段', value: rest, color: '#94A3B8' },
+    { key: 'rest', label: '其余时段', value: rest, color: 'var(--hc-ink-mute)' },
     { key: 'awake', label: '睡眠中清醒', value: awake, color: '#F59E0B' },
   ];
   const sum = parts.reduce((s, p) => s + p.value, 0) || 1;

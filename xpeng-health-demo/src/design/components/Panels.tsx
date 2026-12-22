@@ -58,7 +58,7 @@ export function DimBar({ label, score, max = 100, reason, onClick }: DimBarProps
         <button
           type="button"
           onClick={onClick}
-          className="hc-focus flex w-full items-center gap-3 rounded-[8px] px-1 py-1.5 text-left transition hover:bg-[var(--cockpit-sunken)]"
+          className="hc-focus flex w-full items-center gap-3 rounded-[8px] px-1 py-1.5 text-left transition hover:bg-hc-sunken"
         >
           {body}
         </button>
@@ -79,7 +79,7 @@ export function DimBar({ label, score, max = 100, reason, onClick }: DimBarProps
  */
 export function FactorRow({ penalty, title, basis, method }: FactorRowProps) {
   return (
-    <div className="flex gap-3 border-b border-[var(--cockpit-line)] py-3 last:border-b-0">
+    <div className="flex gap-3 border-b border-hc-line py-3 last:border-b-0">
       <span className="w-11 shrink-0 font-mono text-sm font-semibold text-hc-notice">
         −{penalty}
       </span>
@@ -118,7 +118,7 @@ export function ModuleGrid({ modules }: ModuleGridProps) {
         return (
           <article
             key={m.key}
-            className={`rounded-[12px] border border-[var(--cockpit-border)] bg-hc-card p-4 ${
+            className={`rounded-[12px] border border-hc-line bg-hc-card p-4 ${
               isEmpty ? 'hc-stripe' : ''
             }`}
           >
@@ -175,7 +175,7 @@ export function StatTable({ columns, rows, footnote }: StatTableProps) {
     <div>
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-[var(--cockpit-line)] text-xs text-ink-muted">
+          <tr className="border-b border-hc-line text-xs text-ink-muted">
             {columns.map((c) => (
               <th
                 key={c.key}
@@ -189,7 +189,7 @@ export function StatTable({ columns, rows, footnote }: StatTableProps) {
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} className="border-b border-[var(--cockpit-line)]">
+            <tr key={i} className="border-b border-hc-line">
               {columns.map((c) => {
                 const v = r[c.key];
                 const isKey = i === 0;
@@ -232,7 +232,7 @@ export function ActionBar({ text, actions, secondary }: ActionBarProps) {
             key={a.key}
             type="button"
             onClick={a.onClick}
-            className="hc-focus inline-flex h-9 items-center gap-1.5 rounded-pill bg-hc-brand px-4 text-sm font-semibold text-white transition hover:bg-[var(--cockpit-brand-deep)]"
+            className="hc-focus inline-flex h-9 items-center gap-1.5 rounded-pill bg-hc-brand px-4 text-sm font-semibold text-white transition hover:bg-hc-brand-hover"
           >
             {a.label}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -243,7 +243,7 @@ export function ActionBar({ text, actions, secondary }: ActionBarProps) {
             key={a.key}
             type="button"
             onClick={a.onClick}
-            className="hc-focus inline-flex h-9 items-center gap-1.5 rounded-pill border border-[var(--cockpit-border)] bg-hc-card px-4 text-sm font-semibold text-ink-soft transition hover:bg-[var(--cockpit-sunken)]"
+            className="hc-focus inline-flex h-9 items-center gap-1.5 rounded-pill border border-hc-line bg-hc-card px-4 text-sm font-semibold text-ink-soft transition hover:bg-hc-sunken"
           >
             {a.key === 'ask' ? <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" /> : null}
             {a.key === 'focus' ? <Bookmark className="h-3.5 w-3.5" aria-hidden="true" /> : null}

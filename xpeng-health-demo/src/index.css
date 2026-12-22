@@ -17,88 +17,320 @@
        --cockpit-notice on canvas  4.64:1
        --cockpit-risk   on canvas  5.98:1
      ⚠️ #6B7280 仅 4.47:1，不达标，禁用。 */
-  --cockpit-canvas: #f7f6f2;
-  --cockpit-card: #ffffff;
-  --cockpit-sunken: #efede7;
-  --cockpit-border: #e6e3dc;
-  --cockpit-text: #0f172a;
-  /* 原 slate-400 #94A3B8 在浅底上对比度仅约 2.6:1，统一提高到 #5F6B7A（约 5.4:1） */
-  --cockpit-muted: #5f6b7a;
-  --cockpit-muted-soft: #4a5568;
-  --cockpit-soft: #475569; /* 次要文字 7.01:1 */
-  --cockpit-line: rgba(15, 23, 42, 0.1);
+  /* ══ 旧语义变量 → 新色板（别名层）══════════════════════════
+     下面这一组是历史遗留的 `--cockpit-*` 变量名。
+     保留它们是为了**不改 300+ 处调用点**就能换色 ——
+     全部指向新色板对应的 token，所以旧代码自动变新配色。
 
-  /* 语义色：只在真正需要行动时出现，默认中性 */
-  --cockpit-brand: #0f766e; /* 品牌 / 正常 5.06:1 */
-  --cockpit-brand-deep: #115e59;
-  --cockpit-brand-tint: #ccfbf1;
-  --cockpit-notice: #b45309; /* 需关注 4.64:1 */
+     ⚠️ 变量的替换是惰性的：`--cockpit-brand: var(--hc-brand)` 在
+     浅色下解析成浅色主色，在 `.dark` 下解析成深色主色 —— 前提是
+     下面 `.dark` 块里也重定义了这组别名。 */
+  --cockpit-canvas: var(--hc-canvas);
+  --cockpit-card: var(--hc-card);
+  --cockpit-sunken: var(--hc-sunken);
+  --cockpit-border: var(--hc-line);
+  --cockpit-text: var(--hc-ink);
+  --cockpit-muted: var(--hc-ink-mute);
+  --cockpit-muted-soft: var(--hc-ink-soft);
+  --cockpit-soft: var(--hc-ink-soft);
+  --cockpit-line: var(--hc-line);
+
+  --cockpit-brand: var(--hc-brand);
+  --cockpit-brand-deep: var(--hc-brand-hover);
+  --cockpit-brand-tint: var(--hc-brand-tint);
+  --cockpit-notice: var(--hc-notice);
   --cockpit-notice-tint: #fef3c7;
-  --cockpit-risk: #b91c1c; /* 建议就医 5.98:1 */
+  --cockpit-risk: var(--hc-risk);
   --cockpit-risk-tint: #fee2e2;
 
-  /* 数据色（浅色版）：图形元素需 ≥3:1，已实测
-     brand 5.06 / muted 4.40 / notice 4.64 / violet 6.57 */
-  --data-1: #0f766e;
-  --data-2: #64748b;
-  --data-3: #b45309;
-  --data-4: #6d28d9;
+  /* 数据色（浅色版）：图形元素需 ≥3:1 */
+  --data-1: var(--hc-data-1);
+  --data-2: var(--hc-data-2);
+  --data-3: var(--hc-data-3);
+  --data-4: var(--hc-violet-decor);
 
-  --medical-blue: #073a78;
-  --medical-teal: #0d9488;
+  --medical-blue: var(--hc-brand);
+  --medical-teal: var(--hc-data-1);
 
-  /* ── 青绿强调色 ────────────────────────────────────────────────
-     ⚠️ #0D9488 作为**文字色**只有 3.46–3.74:1，达不到 WCAG AA 正文 4.5:1；
-     但作为**图形色**（图表线条、进度条）≥3:1 达标 —— 所以图表仍用原色。
-
-     两个角色分开：
-     --cockpit-teal    文字色（浅底用深青绿 4.69:1 / 深底用亮青绿）
-     --cockpit-teal-bg 按钮底色（始终是深青绿，白字 4.69:1） */
-  --cockpit-teal: #0b7c72;
-  --cockpit-teal-bg: #0b7c72;
+  /* 青绿强调色：新色板里青色是主色族，用主色的深浅两档 */
+  --cockpit-teal: var(--hc-brand-ink);
+  --cockpit-teal-bg: var(--hc-brand);
 
   --radius-card: 16px;
   --radius-btn: 12px;
   --radius-pill: 999px;
+
+  /* ══════════════════════════════════════════════════════════════
+     ★ 新色板（2026-12-22 第四阶段）—— 青蓝为主，紫色仅装饰
+
+     依据：用户提供的实车机参考照片，用 extract-ref-colors.py 做 HSV 分簇取色，
+     量出强调色簇全部落在**色相 205–220°、饱和 0.46–0.79** ——
+     即「蓝 → 蓝紫 → 紫」的同一色相带家族，不是一个孤立色。
+     画面冷色像素 63.5% vs 暖色 14.5%。
+
+     按用户要求把青色加进来并让它占比更大：色相带扩到
+     **202° 青 → 214° 蓝 → 230° 紫**，紫色降级为纯装饰。
+
+     ⚠️ 一条硬约束（实测）：纯青 190° 作文字只有 3.41:1，
+     当按钮底白字同样不达标 —— 所以**青色不能当主按钮底**。
+     青的落点是三处（这样青色反而更多、更显眼）：
+       图表数据色 1 / 面板渐变的大头 / 药丸浅底。
+
+     全部对比度经 WCAG 公式实算（画布 #F2F7FB 与白底各验一次）。
+     ══════════════════════════════════════════════════════════════ */
+
+  /* 主色阶 —— 青→蓝。紫色完全不参与。 */
+  --hc-brand: #1d6ea5; /* 204° 主按钮底 / 选中态，白字 5.5:1 */
+  --hc-brand-hover: #175a8a; /* 按下态，白底 7.3:1 */
+  --hc-brand-blue: #2568c1; /* 214° 蓝段，渐变终点 / 次级强调 */
+  --hc-brand-ink: #1a6089; /* 青色文字级强调，画布 6.3:1 */
+  --hc-brand-tint: #e7f2f9; /* 品牌浅底（药丸 / 标签） */
+
+  /* 紫色 —— 纯装饰。三条硬约束：
+     ⛔ 禁作文字色（#7B6FE8 在白底仅 3.5:1）
+     ⛔ 禁作按钮底（医疗感过重）
+     ⛔ 禁作数据主色（只能排第三） */
+  --hc-violet-decor: #7b6fe8;
+  --hc-violet-soft: #edeafb;
+  --hc-violet-tint: #f3f0fd;
+
+  /* 面板渐变 —— 青 55% → 蓝 30% → 紫 15% */
+  --hc-panel-gradient: linear-gradient(120deg, #d6eef8 0%, #cfe4f8 30%, #e6e1f8 70%, #f0e5f7 100%);
+
+  /* 表面 */
+  --hc-canvas: #f2f7fb; /* 带青的冷灰蓝 */
+  --hc-card: #ffffff;
+  --hc-sunken: #eaf2f8;
+  --hc-line: #dce9f2;
+
+  /* 文字 3 档 —— 再淡一档就跌破 4.5:1（#98A2B3 仅 2.40:1），
+     所以第 4 级「元数据」靠位置 + 图标区分，不靠更淡的颜色。 */
+  --hc-ink: #101828; /* 主 画布 16.4:1 */
+  --hc-ink-soft: #344054; /* 正文 画布 9.7:1 */
+  --hc-ink-mute: #667085; /* 次要 / 元数据 画布 4.6:1 */
+
+  /* 语义色 */
+  --hc-vital: #0e7490; /* 正常 / 健康数据 青 5.0:1 */
+  --hc-notice: #b54708; /* 需关注 橙 5.0:1 —— 只做短标签 */
+  --hc-notice-tint: #fef3c7;
+  --hc-risk: #b42318; /* 建议就医 红 6.1:1 */
+  --hc-risk-tint: #fee2e2;
+
+  /* 图表数据色（图形 ≥3:1），紫排第三 */
+  --hc-data-1: #208eb6; /* 青 3.75:1 */
+  --hc-data-2: #2568c1; /* 蓝 5.5:1 */
+  --hc-data-3: #6c5ce7; /* 紫 4.9:1 */
+
+  /* 两级阴影 —— 卡片靠阴影定义边界，描边只留给次级分区。
+     （实测：改造前 border 630 处 vs shadow-sm 70 处，90% 靠描边 → 平面无层次） */
+  --hc-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 3px 12px rgba(16, 24, 40, 0.06);
+  --hc-shadow-pop: 0 16px 48px rgba(16, 24, 40, 0.16);
 }
 
 .dark {
-  /* 夜间座舱色阶：单独定义，不做日间色值直接翻转（建议文档 4.2 第 5 条） */
-  --cockpit-canvas: #0e1525;
-  --cockpit-card: #162033;
-  --cockpit-sunken: #0a1120;
-  --cockpit-border: #2b3a55;
-  --cockpit-text: #f1f5f9;
-  --cockpit-muted: #a8b4c7;
-  --cockpit-muted-soft: #8c9aae;
-  --cockpit-soft: #cbd5e1; /* 次要文字 12.27:1 */
-  --cockpit-line: rgba(241, 245, 249, 0.1);
+  /* 夜间座舱色阶：单独定义，不做日间色值直接翻转（建议文档 4.2 第 5 条）
+     ⚠️ 旧的 `--cockpit-*` 硬编码值已删除 —— 现在统一走下面的别名层，
+     指向新色板的深色值（别名定义在 .dark 块末尾）。 */
 
-  --cockpit-brand: #2dd4bf; /* 9.79:1 */
-  --cockpit-brand-deep: #5eead4;
-  --cockpit-brand-tint: #134e4a;
-  --cockpit-notice: #fbbf24; /* 10.91:1 */
+  /* ══ 新色板 · 深色模式 ══
+     深色下主色要更亮更饱和才达标（浅色的 #1D6EA5 在 #0E1219 上只有 3.32:1）。 */
+  --hc-brand: #38bdf8; /* 青 8.8:1 on #0E1219 */
+  --hc-brand-hover: #7dd3fc;
+  --hc-brand-blue: #5b8def; /* 蓝 5.8:1 */
+  --hc-brand-ink: #67e8f9; /* 青文字 12.9:1 */
+  --hc-brand-tint: #123044;
+
+  --hc-violet-decor: #a78bfa; /* 紫 6.9:1 */
+  --hc-violet-soft: #241f47;
+  --hc-violet-tint: #1a1733;
+
+  --hc-panel-gradient: linear-gradient(120deg, #0d2c3d 0%, #122846 30%, #1d1f4a 70%, #2a1f3d 100%);
+
+  --hc-canvas: #0e1219;
+  --hc-card: #161b24;
+  --hc-sunken: #0b0f16;
+  --hc-line: #243040;
+
+  --hc-ink: #f2f5f9;
+  --hc-ink-soft: #c3cbd8;
+  --hc-ink-mute: #8b97a8;
+
+  --hc-vital: #38bdf8;
+  --hc-notice: #fbbf24;
+  --hc-notice-tint: #451a03;
+  --hc-risk: #f87171;
+  --hc-risk-tint: #450a0a;
+
+  --hc-data-1: #22d3ee;
+  --hc-data-2: #5b8def;
+  --hc-data-3: #a78bfa;
+
+  --hc-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 3px 12px rgba(0, 0, 0, 0.3);
+  --hc-shadow-pop: 0 16px 48px rgba(0, 0, 0, 0.55);
+
+  /* ── 深色专用变量 ──────────────────────────────────────────
+     TSX 里写的是 `isDark ? 'var(--hc-d-line)' : 'var(--hc-line)'` 这种形式。
+     深色版的色值和浅色版不同，所以要在这里重新指向。
+     （在 :root 里写会解析成浅色值 —— 深色模式下就取不到深色值了。） */
+  --hc-d-brand: var(--hc-brand);
+  --hc-d-brand-blue: var(--hc-brand-blue);
+  --hc-d-brand-ink: var(--hc-brand-ink);
+  --hc-d-canvas: var(--hc-canvas);
+  --hc-d-card: var(--hc-card);
+  --hc-d-data-1: var(--hc-data-1);
+  --hc-d-ink: var(--hc-ink);
+  --hc-d-ink-mute: var(--hc-ink-mute);
+  --hc-d-ink-soft: var(--hc-ink-soft);
+  --hc-d-line: var(--hc-line);
+  --hc-d-notice: var(--hc-notice);
+  --hc-d-risk: var(--hc-risk);
+  --hc-d-sunken: var(--hc-sunken);
+  --hc-d-violet-decor: var(--hc-violet-decor);
+  --hc-d-vital: var(--hc-vital);
+
+  /* ══ 旧语义变量 → 新色板（深色版别名）═════════════════════
+     浅色 :root 里也定义了一组同样的别名，所以旧代码不用改
+     就能自动跟着日夜切换。 */
+  --cockpit-canvas: var(--hc-canvas);
+  --cockpit-card: var(--hc-card);
+  --cockpit-sunken: var(--hc-sunken);
+  --cockpit-border: var(--hc-line);
+  --cockpit-text: var(--hc-ink);
+  --cockpit-muted: var(--hc-ink-mute);
+  --cockpit-muted-soft: var(--hc-ink-soft);
+  --cockpit-soft: var(--hc-ink-soft);
+  --cockpit-line: var(--hc-line);
+
+  --cockpit-brand: var(--hc-brand);
+  --cockpit-brand-deep: var(--hc-brand-hover);
+  --cockpit-brand-tint: var(--hc-brand-tint);
+  --cockpit-notice: var(--hc-notice);
   --cockpit-notice-tint: #451a03;
-  --cockpit-risk: #f87171; /* 6.59:1 */
+  --cockpit-risk: var(--hc-risk);
   --cockpit-risk-tint: #450a0a;
 
-  /* 数据色（深色版）：与浅色版不同！
-     浅色下 #0f766e 达标但深色下只有 3.33:1（surface 上 2.98:1），故深色改用亮色。
-     深色实测 brand 8.76 / muted 6.36 / notice 9.76 / violet 8.83 */
-  --data-1: #2dd4bf;
-  --data-2: #94a3b8;
-  --data-3: #fbbf24;
-  --data-4: #c4b5fd;
+  --data-1: var(--hc-data-1);
+  --data-2: var(--hc-data-2);
+  --data-3: var(--hc-data-3);
+  --data-4: var(--hc-violet-decor);
 
-  --medical-blue: #38bdf8;
-  --medical-teal: #14b8a6;
+  --medical-blue: var(--hc-brand);
+  --medical-teal: var(--hc-data-1);
 
-  /* 深色模式下的青绿强调色：亮色底 + 深色文字，反过来正好达标。 */
-  --cockpit-teal: #5eead4;
-  /* 按钮底色保持深青绿（白字才达标），深色模式下用中调。 */
-  --cockpit-teal-bg: #0f766e;
+  --cockpit-teal: var(--hc-brand-ink);
+  --cockpit-teal-bg: var(--hc-brand);
 }
 
+/* ══════════════════════════════════════════════════════════════
+   Tailwind 透明度修饰符的替代方案（自动生成 · 请勿手改）
+
+   ⚠️ Tailwind 3.x 的 `/NN` 修饰符（bg-hc-brand/10）**不适用于 var() 颜色** ——
+   它靠 `<alpha-value>` 占位符替换，var() 里没有占位符可替换，
+   所以规则**静默不生成**（实测产物里一条 `bg-hc-brand/12` 都没有）。
+   表现是：元素背景变透明 / 继承到别处的底色。
+
+   解法：用原生 CSS 的 color-mix() 自己实现，同名类覆盖 Tailwind 的空缺。
+   浏览器支持：Chrome 111+ / Safari 16.2+ / Firefox 113+
+   （车机是 Chromium 内核，实测 1234 版，满足）。
+
+   本块由 scripts/gen-alpha-utilities.py 生成。
+   ══════════════════════════════════════════════════════════════ */
+
+@layer utilities {
+  .bg-hc-brand\/10 {
+    background-color: color-mix(in srgb, var(--hc-brand) 10%, transparent);
+  }
+  .bg-hc-brand\/12 {
+    background-color: color-mix(in srgb, var(--hc-brand) 12%, transparent);
+  }
+  .bg-hc-brand\/15 {
+    background-color: color-mix(in srgb, var(--hc-brand) 15%, transparent);
+  }
+  .bg-hc-brand\/20 {
+    background-color: color-mix(in srgb, var(--hc-brand) 20%, transparent);
+  }
+  .bg-hc-brand\/25 {
+    background-color: color-mix(in srgb, var(--hc-brand) 25%, transparent);
+  }
+  .bg-hc-brand\/5 {
+    background-color: color-mix(in srgb, var(--hc-brand) 5%, transparent);
+  }
+  .bg-hc-brand\/75 {
+    background-color: color-mix(in srgb, var(--hc-brand) 75%, transparent);
+  }
+  .bg-hc-brand\/8 {
+    background-color: color-mix(in srgb, var(--hc-brand) 8%, transparent);
+  }
+  .bg-hc-card\/90 {
+    background-color: color-mix(in srgb, var(--hc-card) 90%, transparent);
+  }
+  .bg-hc-card\/92 {
+    background-color: color-mix(in srgb, var(--hc-card) 92%, transparent);
+  }
+  .bg-hc-d-canvas\/40 {
+    background-color: color-mix(in srgb, var(--hc-d-canvas) 40%, transparent);
+  }
+  .bg-hc-d-canvas\/50 {
+    background-color: color-mix(in srgb, var(--hc-d-canvas) 50%, transparent);
+  }
+  .bg-hc-d-canvas\/60 {
+    background-color: color-mix(in srgb, var(--hc-d-canvas) 60%, transparent);
+  }
+  .bg-hc-d-canvas\/70 {
+    background-color: color-mix(in srgb, var(--hc-d-canvas) 70%, transparent);
+  }
+  .bg-hc-d-canvas\/80 {
+    background-color: color-mix(in srgb, var(--hc-d-canvas) 80%, transparent);
+  }
+  .bg-hc-d-canvas\/95 {
+    background-color: color-mix(in srgb, var(--hc-d-canvas) 95%, transparent);
+  }
+  .bg-hc-d-card\/85 {
+    background-color: color-mix(in srgb, var(--hc-d-card) 85%, transparent);
+  }
+  .bg-hc-d-card\/95 {
+    background-color: color-mix(in srgb, var(--hc-d-card) 95%, transparent);
+  }
+  .bg-hc-sunken\/70 {
+    background-color: color-mix(in srgb, var(--hc-sunken) 70%, transparent);
+  }
+  .border-hc-brand\/15 {
+    border-color: color-mix(in srgb, var(--hc-brand) 15%, transparent);
+  }
+  .border-hc-brand\/20 {
+    border-color: color-mix(in srgb, var(--hc-brand) 20%, transparent);
+  }
+  .border-hc-brand\/25 {
+    border-color: color-mix(in srgb, var(--hc-brand) 25%, transparent);
+  }
+  .border-hc-brand\/30 {
+    border-color: color-mix(in srgb, var(--hc-brand) 30%, transparent);
+  }
+  .border-hc-brand\/50 {
+    border-color: color-mix(in srgb, var(--hc-brand) 50%, transparent);
+  }
+  .border-hc-brand-ink\/25 {
+    border-color: color-mix(in srgb, var(--hc-brand-ink) 25%, transparent);
+  }
+  .border-hc-brand-ink\/30 {
+    border-color: color-mix(in srgb, var(--hc-brand-ink) 30%, transparent);
+  }
+  .border-hc-brand-ink\/35 {
+    border-color: color-mix(in srgb, var(--hc-brand-ink) 35%, transparent);
+  }
+  .border-hc-brand-ink\/40 {
+    border-color: color-mix(in srgb, var(--hc-brand-ink) 40%, transparent);
+  }
+  .border-hc-brand-ink\/50 {
+    border-color: color-mix(in srgb, var(--hc-brand-ink) 50%, transparent);
+  }
+  .border-hc-d-line\/60 {
+    border-color: color-mix(in srgb, var(--hc-d-line) 60%, transparent);
+  }
+  .ring-hc-brand\/25 {
+    --tw-ring-color: color-mix(in srgb, var(--hc-brand) 25%, transparent);
+  }
+}
 @layer base {
   html {
     font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;

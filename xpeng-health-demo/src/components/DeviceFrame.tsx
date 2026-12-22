@@ -227,7 +227,7 @@ export function DeviceFrame({
       className={`pointer-events-auto my-auto w-full ${
         viewport === 'mobile_portrait' ? 'max-w-[380px]' : 'max-w-lg'
       } rounded-3xl border-2 border-red-500/80 p-3.5 sm:p-4 shadow-2xl ${
-        isDark ? 'bg-[#162033] text-slate-100' : 'bg-white text-slate-900'
+        isDark ? 'bg-hc-d-card text-slate-100' : 'bg-white text-slate-900'
       }`}
     >
       {/* 头部脉冲波纹与 SOC 零延迟徽标 */}
@@ -304,7 +304,7 @@ export function DeviceFrame({
                 done
                   ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                   : isDark
-                    ? 'border-[#24324B] bg-[#0E1525] text-slate-100 hover:border-red-400'
+                    ? 'border-hc-d-line bg-hc-d-canvas text-slate-100 hover:border-red-400'
                     : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-red-400 hover:bg-red-50/40'
               }`}
             >
@@ -343,7 +343,7 @@ export function DeviceFrame({
         <button
           type="button"
           onClick={onDismissExtremeHr}
-          className="rounded-xl bg-[#073A78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0E4F9E]"
+          className="rounded-xl bg-hc-brand px-4 py-2 text-xs font-semibold text-white hover:bg-hc-brand-hover"
         >
           解除模拟 · 返回静默巡航
         </button>
@@ -365,7 +365,7 @@ export function DeviceFrame({
   const faceIdSwitcher = (
     <div
       className={`hc-car-topbar flex items-center gap-1 rounded-xl border p-0.5 text-note ${
-        isDark ? 'border-[#24324B] bg-[#0E1525]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
+        isDark ? 'border-hc-d-line bg-hc-d-canvas' : 'border-hc-line bg-hc-sunken'
       }`}
     >
       <button
@@ -374,7 +374,7 @@ export function DeviceFrame({
         disabled={drivingLocked}
         className={`flex items-center gap-1 rounded-lg px-2 py-1 font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
           faceProfile === 'primary_driver'
-            ? 'bg-[#073A78] text-white shadow-sm'
+            ? 'bg-hc-brand text-white shadow-sm'
             : isDark
               ? 'text-slate-300 hover:bg-slate-800'
               : 'text-slate-600 hover:bg-white'
@@ -392,7 +392,7 @@ export function DeviceFrame({
         disabled={drivingLocked}
         className={`flex items-center gap-1 rounded-lg px-2 py-1 font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
           faceProfile === 'family_member'
-            ? 'bg-[var(--cockpit-teal-bg)] text-white shadow-sm'
+            ? 'bg-hc-brand text-white shadow-sm'
             : isDark
               ? 'text-slate-300 hover:bg-slate-800'
               : 'text-slate-600 hover:bg-white'
@@ -434,7 +434,7 @@ export function DeviceFrame({
             active
               ? isDark
                 ? 'text-sky-300'
-                : 'text-[#073A78]'
+                : 'text-hc-brand'
               : isDark
                 ? 'text-slate-400'
                 : 'text-slate-500'
@@ -451,7 +451,7 @@ export function DeviceFrame({
          用 hc-safe-* 接管 padding，基础量写在 --hc-base-* 里。 */
       <div
         className={`hc-safe-top hc-safe-x space-y-2 border-b py-2.5 ${
-          isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+          isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white'
         }`}
         style={
           {
@@ -462,14 +462,14 @@ export function DeviceFrame({
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <span className="text-sm font-bold text-[#073A78] dark:text-sky-300">XP 车主 APP</span>
-            <span className="rounded bg-[var(--cockpit-teal-bg)]/10 px-1.5 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
+            <span className="text-sm font-bold text-hc-brand dark:text-sky-300">XP 车主 APP</span>
+            <span className="rounded bg-hc-brand/10 px-1.5 py-0.5 text-xs font-semibold text-hc-brand-ink">
               HealthCopilot
             </span>
           </div>
           <span
             className={`rounded-pill px-2 py-0.5 text-xs font-semibold ${
-              isDark ? 'bg-[#0A1120] text-slate-300' : 'bg-[#F3F1EC] text-slate-600'
+              isDark ? 'bg-hc-d-sunken text-slate-300' : 'bg-hc-sunken text-slate-600'
             }`}
           >
             端侧离线
@@ -482,8 +482,8 @@ export function DeviceFrame({
             aria-pressed={faceProfile === 'primary_driver'}
             className={`rounded-lg px-2 py-1 text-sm font-semibold transition ${
               faceProfile === 'primary_driver'
-                ? 'bg-[#073A78] text-white'
-                : 'bg-[#F3F1EC] text-slate-600'
+                ? 'bg-hc-brand text-white'
+                : 'bg-hc-sunken text-slate-600'
             }`}
           >
             ① 主驾
@@ -494,10 +494,10 @@ export function DeviceFrame({
             aria-pressed={faceProfile === 'family_member'}
             className={`rounded-lg px-2 py-1 text-sm font-semibold transition ${
               faceProfile === 'family_member'
-                ? 'bg-[#073A78] text-white'
+                ? 'bg-hc-brand text-white'
                 : isDark
-                  ? 'bg-[#0A1120] text-slate-300'
-                  : 'bg-[#F3F1EC] text-slate-600'
+                  ? 'bg-hc-d-sunken text-slate-300'
+                  : 'bg-hc-sunken text-slate-600'
             }`}
           >
             ② 家庭成员
@@ -510,8 +510,8 @@ export function DeviceFrame({
       <div
         className={`hc-safe-x border-t py-2 text-note ${
           isDark
-            ? 'border-[#2B3A55] bg-[#162033] text-slate-300'
-            : 'border-[#E6E3DC] bg-white text-ink-soft'
+            ? 'border-hc-d-line bg-hc-d-card text-slate-300'
+            : 'border-hc-line bg-white text-ink-soft'
         }`}
         style={{ '--hc-base-x': '16px' } as React.CSSProperties}
       >
@@ -558,13 +558,13 @@ export function DeviceFrame({
       return (
         <div
           className={`hc-screen flex h-full w-full flex-row overflow-hidden ${
-            isDark ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
+            isDark ? 'bg-hc-d-canvas text-slate-100' : 'bg-hc-canvas text-slate-900'
           }`}
         >
           {/* 横屏：左侧竖排导航（省高度 + 拇指可达） */}
           <nav
             className={`hc-tab-bar hc-safe-left flex w-[76px] shrink-0 flex-col gap-1 border-r px-1.5 py-2 ${
-              isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+              isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white'
             }`}
             style={{ '--hc-base-left': '8px' } as React.CSSProperties}
           >
@@ -584,7 +584,7 @@ export function DeviceFrame({
     return (
       <div
         className={`hc-screen flex h-full w-full flex-col overflow-hidden ${
-          isDark ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
+          isDark ? 'bg-hc-d-canvas text-slate-100' : 'bg-hc-canvas text-slate-900'
         }`}
       >
         {topBar}
@@ -594,7 +594,7 @@ export function DeviceFrame({
         {/* 底部 tab：Home 条之上 */}
         <nav
           className={`hc-tab-bar hc-tab-safe hc-safe-x grid border-t px-2 pt-2 ${
-            isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+            isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white'
           }`}
           style={
             {
@@ -623,7 +623,7 @@ export function DeviceFrame({
           >
             <div
               className={`hc-screen relative flex h-full w-full flex-col overflow-hidden rounded-[36px] transition-colors ${
-                isDark ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
+                isDark ? 'bg-hc-d-canvas text-slate-100' : 'bg-hc-canvas text-slate-900'
               }`}
             >
               {socOverlay}
@@ -631,14 +631,14 @@ export function DeviceFrame({
               {/* 手机顶部状态栏 */}
               <div
                 className={`flex items-center justify-between px-6 pb-2 pt-3 text-xs font-medium ${
-                  isDark ? 'bg-[#162033] text-slate-300' : 'bg-white text-slate-700'
+                  isDark ? 'bg-hc-d-card text-slate-300' : 'bg-white text-slate-700'
                 }`}
               >
                 <span className="font-mono font-semibold">18:52</span>
                 <div className="h-4 w-24 rounded-full bg-slate-900" />
                 <div className="flex items-center gap-1.5">
                   <Signal className="h-3.5 w-3.5" />
-                  <BatteryCharging className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+                  <BatteryCharging className="h-3.5 w-3.5 text-hc-brand-ink" />
                 </div>
               </div>
 
@@ -647,17 +647,17 @@ export function DeviceFrame({
                   演示框里画了假状态栏，所以这里不需要真机那套基础 padding。 */}
               <div
                 className={`hc-safe-top space-y-2 border-b px-4 py-2.5 ${
-                  isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+                  isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   {' '}
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-sm font-bold text-[#073A78] dark:text-sky-300">
+                      <span className="text-sm font-bold text-hc-brand dark:text-sky-300">
                         XP 车主 APP
                       </span>
-                      <span className="rounded bg-[var(--cockpit-teal-bg)]/10 px-1.5 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
+                      <span className="rounded bg-hc-brand/10 px-1.5 py-0.5 text-xs font-semibold text-hc-brand-ink">
                         HealthCopilot
                       </span>
                     </div>
@@ -682,10 +682,10 @@ export function DeviceFrame({
                     disabled={drivingLocked}
                     className={`rounded-lg px-2 py-1 font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                       faceProfile === 'primary_driver'
-                        ? 'bg-[#073A78] text-white'
+                        ? 'bg-hc-brand text-white'
                         : isDark
-                          ? 'bg-[#0E1525] text-slate-300'
-                          : 'bg-[#F3F1EC] text-slate-600'
+                          ? 'bg-hc-d-canvas text-slate-300'
+                          : 'bg-hc-sunken text-slate-600'
                     }`}
                   >
                     ① 主驾
@@ -697,10 +697,10 @@ export function DeviceFrame({
                     disabled={drivingLocked}
                     className={`rounded-lg px-2 py-1 font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                       faceProfile === 'family_member'
-                        ? 'bg-[var(--cockpit-teal-bg)] text-white'
+                        ? 'bg-hc-brand text-white'
                         : isDark
-                          ? 'bg-[#0E1525] text-slate-300'
-                          : 'bg-[#F3F1EC] text-slate-600'
+                          ? 'bg-hc-d-canvas text-slate-300'
+                          : 'bg-hc-sunken text-slate-600'
                     }`}
                   >
                     ② 家庭成员
@@ -729,8 +729,8 @@ export function DeviceFrame({
               <div
                 className={`border-t px-4 py-2 text-note ${
                   isDark
-                    ? 'border-[#2B3A55] bg-[#162033] text-slate-300'
-                    : 'border-[#E6E3DC] bg-white text-ink-soft'
+                    ? 'border-hc-d-line bg-hc-d-card text-slate-300'
+                    : 'border-hc-line bg-white text-ink-soft'
                 }`}
               >
                 本结果仅作健康趋势参考，不构成临床诊断 · 端侧离线 · 数据本地加密
@@ -739,7 +739,7 @@ export function DeviceFrame({
               {/* 手机底部 Tab 栏。hc-tab-safe：Home 条会挡住 tab 图标。 */}
               <nav
                 className={`hc-tab-bar hc-tab-safe grid border-t px-2 pt-2 ${
-                  isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+                  isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white'
                 }`}
                 style={{ gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))` }}
               >
@@ -755,7 +755,7 @@ export function DeviceFrame({
                       data-hc-icon
                       className={`flex flex-col items-center gap-1 rounded-xl py-1 text-note font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
                         active
-                          ? 'text-[#073A78] dark:text-sky-400'
+                          ? 'text-hc-brand dark:text-sky-400'
                           : isDark
                             ? 'text-ink-muted hover:text-slate-200'
                             : 'text-ink-soft hover:text-slate-800'
@@ -790,7 +790,7 @@ export function DeviceFrame({
         >
           <div
             className={`hc-screen relative flex h-full w-full flex-col overflow-hidden rounded-[18px] transition-colors ${
-              isDark ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
+              isDark ? 'bg-hc-d-canvas text-slate-100' : 'bg-hc-canvas text-slate-900'
             }`}
           >
             {socOverlay}
@@ -800,22 +800,22 @@ export function DeviceFrame({
             <div
               className={`hc-car-topbar flex flex-wrap items-center justify-between gap-2 border-b px-5 py-2.5 text-xs ${
                 isDark
-                  ? 'border-[#24324B] bg-[#162033] text-slate-300'
-                  : 'border-[#E6E3DC] bg-white text-slate-600'
+                  ? 'border-hc-d-line bg-hc-d-card text-slate-300'
+                  : 'border-hc-line bg-white text-slate-600'
               }`}
             >
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#073A78] text-xs font-bold text-white">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-hc-brand text-xs font-bold text-white">
                     XP
                   </span>
-                  <span className="font-bold text-[#073A78] dark:text-white">XP 健康 APP</span>
+                  <span className="font-bold text-hc-brand dark:text-white">XP 健康 APP</span>
                   {/* 分隔符是纯装饰 —— aria-hidden 让读屏跳过。
                       视觉上也用边框色而非 slate-300（白底上只有 1.48:1）。 */}
                   <span aria-hidden className="text-slate-400 dark:text-slate-600">
                     |
                   </span>
-                  <span className="rounded-md bg-[var(--cockpit-teal-bg)]/10 px-2 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
+                  <span className="rounded-md bg-hc-brand/10 px-2 py-0.5 text-xs font-semibold text-hc-brand-ink">
                     HealthCopilot 端侧医疗引擎
                   </span>
                 </div>
@@ -824,7 +824,7 @@ export function DeviceFrame({
 
               <div className="flex items-center gap-2.5 text-xs">
                 {/* 行程阶段：行车状态的核心指示，必须留在车内屏 */}
-                <span className="rounded-pill bg-[#073A78]/10 px-2 py-0.5 font-semibold text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300">
+                <span className="rounded-pill bg-hc-brand/10 px-2 py-0.5 font-semibold text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
                   {STAGE_LABEL[stage]}
                 </span>
                 {/* 隐私状态：说明数据隔离，有意义 */}
@@ -842,7 +842,7 @@ export function DeviceFrame({
             <div className="flex flex-1 overflow-hidden">
               <aside
                 className={`hc-nav-rail flex w-56 shrink-0 flex-col justify-between border-r p-3 ${
-                  isDark ? 'border-[#24324B] bg-[#162033]/85' : 'border-[#E6E3DC] bg-white/95'
+                  isDark ? 'border-hc-d-line bg-hc-d-card/85' : 'border-hc-line bg-white/95'
                 }`}
               >
                 <nav className="hc-tab-bar space-y-1.5">
@@ -857,10 +857,10 @@ export function DeviceFrame({
                         disabled={drivingLocked}
                         className={`flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
                           active
-                            ? 'bg-[#073A78] text-white shadow-sm'
+                            ? 'bg-hc-brand text-white shadow-sm'
                             : isDark
                               ? 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                              : 'text-slate-600 hover:bg-[#F3F1EC] hover:text-[#073A78]'
+                              : 'text-slate-600 hover:bg-hc-sunken hover:text-hc-brand'
                         }`}
                       >
                         <Icon className="h-4 w-4 shrink-0" />
@@ -873,7 +873,7 @@ export function DeviceFrame({
                 {/* 左侧栏底部双 Logo 联合署名（暗色模式自动白底圆角保护） */}
                 <div
                   className={`mt-4 rounded-xl border p-2.5 ${
-                    isDark ? 'border-[#24324B] bg-[#0E1525]/80' : 'border-[#E6E3DC] bg-[#F7F6F2]'
+                    isDark ? 'border-hc-d-line bg-hc-d-canvas/80' : 'border-hc-line bg-hc-canvas'
                   }`}
                 >
                   <div className="rounded-lg bg-white/95 p-1.5 shadow-sm">
@@ -903,13 +903,13 @@ export function DeviceFrame({
             <div
               className={`flex flex-wrap items-center justify-between gap-2 border-t px-5 py-2 text-note ${
                 isDark
-                  ? 'border-[#2B3A55] bg-[#162033] text-slate-300'
-                  : 'border-[#E6E3DC] bg-white text-ink-soft'
+                  ? 'border-hc-d-line bg-hc-d-card text-slate-300'
+                  : 'border-hc-line bg-white text-ink-soft'
               }`}
             >
               <span>本结果仅作健康趋势参考，不构成临床诊断</span>
               <span className="flex items-center gap-1.5">
-                <Lock className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+                <Lock className="h-3.5 w-3.5 text-hc-brand-ink" />
                 端侧离线 · 数据本地加密
                 {drivingLocked && ' · 行车中交互已锁定'}
               </span>

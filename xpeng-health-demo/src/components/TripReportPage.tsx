@@ -83,8 +83,8 @@ export function TripReportPage({
   );
 
   const cardSurface = isDark
-    ? 'border-[#24324B] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
 
   const chartOption = useMemo<EChartsOption>(() => {
     const timestamps = processedPoints.map((p) => p.timestamp);
@@ -116,7 +116,7 @@ export function TripReportPage({
             color: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.18)',
           },
           label: {
-            color: isDark ? '#94A3B8' : '#64748B',
+            color: isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)',
             fontSize: 16,
             position: 'insideTop',
           },
@@ -134,7 +134,7 @@ export function TripReportPage({
             color: isDark ? 'rgba(13, 148, 136, 0.14)' : 'rgba(13, 148, 136, 0.10)',
           },
           label: {
-            color: '#0D9488',
+            color: 'var(--hc-data-1)',
             fontSize: 16,
             position: 'insideTopRight',
           },
@@ -161,7 +161,7 @@ export function TripReportPage({
                 borderWidth: 1,
               },
               label: {
-                color: '#DC2626',
+                color: 'var(--hc-risk)',
                 fontSize: 16,
                 fontWeight: 'bold',
                 position: 'insideTop',
@@ -181,8 +181,8 @@ export function TripReportPage({
         data: hrSeries,
         smooth: 0.25,
         showSymbol: false,
-        lineStyle: { color: '#073A78', width: 2.4 },
-        itemStyle: { color: '#073A78' },
+        lineStyle: { color: 'var(--hc-brand)', width: 2.4 },
+        itemStyle: { color: 'var(--hc-brand)' },
         areaStyle: {
           color: {
             type: 'linear',
@@ -213,7 +213,7 @@ export function TripReportPage({
         yAxisIndex: 0,
         data: frozenScatterData,
         symbolSize: 6,
-        itemStyle: { color: '#DC2626' },
+        itemStyle: { color: 'var(--hc-risk)' },
       });
     }
 
@@ -238,8 +238,8 @@ export function TripReportPage({
         data: rmssdSeries,
         smooth: 0.3,
         showSymbol: false,
-        lineStyle: { color: '#0D9488', width: 1.8 },
-        itemStyle: { color: '#0D9488' },
+        lineStyle: { color: 'var(--hc-data-1)', width: 1.8 },
+        itemStyle: { color: 'var(--hc-data-1)' },
       });
     }
 
@@ -256,16 +256,16 @@ export function TripReportPage({
       });
     }
 
-    const textColor = isDark ? '#94A3B8' : '#64748B';
+    const textColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
     const gridLine = isDark ? 'rgba(51, 65, 85, 0.5)' : 'rgba(226, 232, 240, 0.85)';
 
     return {
       backgroundColor: 'transparent',
       tooltip: {
         trigger: 'axis',
-        backgroundColor: isDark ? '#162033' : '#FFFFFF',
-        borderColor: isDark ? '#24324B' : '#E6E3DC',
-        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 18 },
+        backgroundColor: isDark ? '#162033' : 'var(--hc-card)',
+        borderColor: isDark ? '#24324B' : 'var(--hc-line)',
+        textStyle: { color: isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)', fontSize: 18 },
         formatter: (params: unknown) => {
           const items = Array.isArray(params) ? params : [];
           if (items.length === 0) return '';
@@ -280,14 +280,14 @@ export function TripReportPage({
             `<div style="font-weight:700;margin-bottom:4px;">时间 ${pt.timestamp}（第 ${pt.sec}s）</div>`,
             `<div>心率：<b>${pt.hr !== null ? `${pt.hr.toFixed(1)} bpm` : '空值 (冷启动)'}</b>${
               hrDelta !== null
-                ? ` <span style="color:#0D9488;">(${Number(hrDelta) >= 0 ? '+' : ''}${hrDelta}%)</span>`
+                ? ` <span style="color:var(--hc-data-1);">(${Number(hrDelta) >= 0 ? '+' : ''}${hrDelta}%)</span>`
                 : ''
             }</div>`,
-            `<div>PRV (RMSSD)：<b>${pt.rmssd !== null ? `${pt.rmssd.toFixed(1)} ms` : '--'}</b> <span style="font-size:10px;color:#94A3B8;">个人纵向</span></div>`,
+            `<div>PRV (RMSSD)：<b>${pt.rmssd !== null ? `${pt.rmssd.toFixed(1)} ms` : '--'}</b> <span style="font-size:10px;color:var(--hc-ink-mute);">个人纵向</span></div>`,
             `<div>呼吸率：<b>${pt.rr !== null ? `${pt.rr.toFixed(1)} 次/分` : '未接入呼吸通道'}</b></div>`,
             `<div>信号质量 SQI：<b>${pt.sqi !== undefined ? `${Math.round(pt.sqi * 100)}%` : '--'}</b>${
               pt.isColdStart ? ' · <span style="color:#D97706;">冷启动过滤区</span>' : ''
-            }${pt.isFrozen ? ' · <span style="color:#DC2626;">冻结帧</span>' : ''}</div>`,
+            }${pt.isFrozen ? ' · <span style="color:var(--hc-risk);">冻结帧</span>' : ''}</div>`,
           ];
           return lines.join('');
         },
@@ -357,7 +357,7 @@ export function TripReportPage({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-bold text-[#073A78] dark:text-white">
+                <h2 className="text-base font-bold text-hc-brand dark:text-white">
                   单次行程健康报告
                 </h2>
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
@@ -367,11 +367,11 @@ export function TripReportPage({
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft dark:text-ink-muted">
                 <span className="flex items-center gap-1">
-                  <CalendarClock className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+                  <CalendarClock className="h-3.5 w-3.5 text-hc-brand-ink" />
                   {scenario.tripDate} {scenario.tripTimeRange}（{scenario.tripDurationMin} 分钟）
                 </span>
                 <span className="flex items-center gap-1">
-                  <Route className="h-3.5 w-3.5 text-[#073A78] dark:text-sky-400" />
+                  <Route className="h-3.5 w-3.5 text-hc-brand dark:text-sky-400" />
                   {scenario.tripRoute}
                 </span>
               </div>
@@ -384,7 +384,7 @@ export function TripReportPage({
                 }`}
               >
                 <div className="text-xs text-ink-muted">心率有效覆盖率</div>
-                <div className="font-mono text-sm font-bold text-[#073A78] dark:text-sky-300">
+                <div className="font-mono text-sm font-bold text-hc-brand dark:text-sky-300">
                   {signalReport.hrCoveragePct}%（{signalReport.validHrCount}/
                   {signalReport.totalPoints}）
                 </div>
@@ -395,7 +395,7 @@ export function TripReportPage({
                 }`}
               >
                 <div className="text-xs text-ink-muted">有效心率均值</div>
-                <div className="font-mono text-sm font-bold text-[var(--cockpit-teal)]">
+                <div className="font-mono text-sm font-bold text-hc-brand-ink">
                   {signalReport.meanHrValid ?? '--'} bpm
                 </div>
               </div>
@@ -403,7 +403,7 @@ export function TripReportPage({
               <button
                 type="button"
                 onClick={() => setExportOpen(true)}
-                className="inline-flex items-center gap-1.5 self-center rounded-xl bg-[#073A78] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0E4F9E]"
+                className="inline-flex items-center gap-1.5 self-center rounded-xl bg-hc-brand px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-hc-brand-hover"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>生成并发送健康报告</span>
@@ -416,7 +416,7 @@ export function TripReportPage({
         <div className={`rounded-2xl border p-4 ${cardSurface}`}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
+              <h3 className="text-sm font-bold text-hc-brand dark:text-white">
                 行程多通道生命体征趋势
               </h3>
               <p className="text-xs text-ink-soft dark:text-ink-muted">
@@ -438,7 +438,7 @@ export function TripReportPage({
                   type="checkbox"
                   checked={showPrvOverlay}
                   onChange={(e) => setShowPrvOverlay(e.target.checked)}
-                  className="accent-[#0D9488]"
+                  className="accent-hc-data-1"
                 />
                 <span>PRV (RMSSD)</span>
               </label>
@@ -508,11 +508,11 @@ export function TripReportPage({
         <div className={`rounded-2xl border p-5 ${cardSurface}`}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[var(--cockpit-teal)]" />
-              <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
+              <Sparkles className="h-4 w-4 text-hc-brand-ink" />
+              <h3 className="text-sm font-bold text-hc-brand dark:text-white">
                 HealthCopilot 四段式受控解读
               </h3>
-              <span className="rounded-full bg-[#073A78]/10 px-2 py-0.5 text-xs font-semibold text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300">
+              <span className="rounded-full bg-hc-brand/10 px-2 py-0.5 text-xs font-semibold text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
                 {modelTier === '10B_STANDARD' ? '基础 7B 蒸馏版' : '选装 30B 增强版'} ·{' '}
                 {activeReport.latencyMs}ms
               </span>
@@ -534,7 +534,7 @@ export function TripReportPage({
               type="button"
               disabled={isRegenerating}
               onClick={onRegenerateReport}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#073A78]/30 bg-[#073A78]/5 px-3 py-1.5 text-xs font-semibold text-[#073A78] transition hover:bg-[#073A78]/10 disabled:opacity-50 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-hc-brand/30 bg-hc-brand/5 px-3 py-1.5 text-xs font-semibold text-hc-brand transition hover:bg-hc-brand/10 disabled:opacity-50 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRegenerating ? 'animate-spin' : ''}`} />
               <span>{isRegenerating ? '端侧流式生成中...' : '重新生成解读'}</span>
@@ -544,20 +544,20 @@ export function TripReportPage({
           <div className="space-y-4 text-xs leading-relaxed">
             {/* 1. 数据客观事实 */}
             <div className={`rounded-xl p-3.5 ${isDark ? 'bg-slate-900/60' : 'bg-slate-50/90'}`}>
-              <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+              <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">
                 ① 数据客观事实
               </div>
               <p className="text-slate-700 dark:text-slate-200">
                 {streamingFactsPreview !== null ? streamingFactsPreview : activeReport.facts}
                 {isRegenerating && (
-                  <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-[var(--cockpit-teal-bg)] align-middle" />
+                  <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-hc-brand align-middle" />
                 )}
               </p>
             </div>
 
             {/* 2. 可能原因分析 */}
             <div>
-              <div className="mb-1.5 text-xs font-bold text-[#073A78] dark:text-sky-300">
+              <div className="mb-1.5 text-xs font-bold text-hc-brand dark:text-sky-300">
                 ② 可能原因分析（非病理诱因优先）
               </div>
               <ul className="space-y-1.5 pl-4 text-slate-700 dark:text-slate-300">
@@ -571,7 +571,7 @@ export function TripReportPage({
 
             {/* 3. 可执行低风险建议 + 医学指南出处徽章 */}
             <div>
-              <div className="mb-1.5 text-xs font-bold text-[#073A78] dark:text-sky-300">
+              <div className="mb-1.5 text-xs font-bold text-hc-brand dark:text-sky-300">
                 ③ 可执行低风险建议（附 VIP Doctor 医学指南溯源）
               </div>
               <div className="space-y-2.5">
@@ -595,7 +595,7 @@ export function TripReportPage({
                             onClick={() =>
                               setExpandedCitationId(isExpanded ? null : `${idx}_${adv.citationId}`)
                             }
-                            className="inline-flex items-center gap-1 rounded-full bg-[var(--cockpit-teal-bg)]/10 px-2.5 py-1 text-xs font-semibold text-[var(--cockpit-teal)] transition hover:bg-[var(--cockpit-teal-bg)]/20"
+                            className="inline-flex items-center gap-1 rounded-full bg-hc-brand/10 px-2.5 py-1 text-xs font-semibold text-hc-brand-ink transition hover:bg-hc-brand/20"
                           >
                             <BookOpen className="h-3 w-3" />
                             <span>{adv.citation}</span>
@@ -607,13 +607,13 @@ export function TripReportPage({
                           </button>
                           {isExpanded && snippet && (
                             <div
-                              className={`mt-2 rounded-lg border-l-2 border-[var(--cockpit-teal)] px-3 py-2 text-xs ${
+                              className={`mt-2 rounded-lg border-l-2 border-hc-brand-ink px-3 py-2 text-xs ${
                                 isDark
                                   ? 'bg-slate-800/80 text-slate-300'
                                   : 'bg-teal-50/60 text-slate-600'
                               }`}
                             >
-                              <div className="font-semibold text-[#073A78] dark:text-sky-300">
+                              <div className="font-semibold text-hc-brand dark:text-sky-300">
                                 {snippet.organization}（{snippet.year}）
                               </div>
                               <p className="mt-1 leading-relaxed">{snippet.excerpt}</p>

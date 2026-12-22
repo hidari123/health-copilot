@@ -45,10 +45,10 @@ export function DriverHealthReport({
   const isMobile = viewport === 'mobile_portrait';
 
   const card = isDark
-    ? 'border-[#24324B] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
   const subText = isDark ? 'text-slate-400' : 'text-slate-500';
-  const inner = isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]';
+  const inner = isDark ? 'border-hc-d-line' : 'border-hc-line';
 
   const sources = [
     {
@@ -83,7 +83,7 @@ export function DriverHealthReport({
           <button
             type="button"
             onClick={onExport}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#073A78] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0E4F9E]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-hc-brand-hover"
           >
             <FileDown className="h-3.5 w-3.5" />
             <span>生成健康报告文件</span>
@@ -116,7 +116,7 @@ export function DriverHealthReport({
         <div
           className={`mt-3 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-xs ${inner}`}
         >
-          <span className="inline-flex items-center gap-1 font-semibold text-[#073A78] dark:text-sky-300">
+          <span className="inline-flex items-center gap-1 font-semibold text-hc-brand dark:text-sky-300">
             <Cpu className="h-3.5 w-3.5" />
             时序模型（工具）
           </span>
@@ -165,7 +165,7 @@ export function DriverHealthReport({
             { label: '数据覆盖', value: score.coverageText },
           ].map((k) => (
             <div key={k.label} className={`rounded-xl border px-3 py-2 ${inner}`}>
-              <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+              <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
                 {k.value}
               </div>
               <div className={`text-xs ${subText}`}>{k.label}</div>
@@ -189,7 +189,7 @@ export function DriverHealthReport({
                 <span className="text-xs font-semibold">{m.title}</span>
                 <span className={`text-xs ${subText}`}>{m.tierSource}</span>
               </div>
-              <div className="mt-1 text-verdict font-semibold text-[#073A78] dark:text-white">
+              <div className="mt-1 text-verdict font-semibold text-hc-brand dark:text-white">
                 {m.primaryMetric}
               </div>
               <p className={`mt-1 text-xs leading-relaxed ${subText}`}>{m.summary}</p>

@@ -38,11 +38,11 @@ const STATUS_LABEL: Record<WatchDimStatus, string> = {
 };
 
 const STATUS_COLOR: Record<WatchDimStatus, string> = {
-  ok: '#0D9488',
+  ok: 'var(--hc-data-1)',
   attention: '#D97706',
   notice: '#0284C7',
-  not_judged: '#94A3B8',
-  insufficient: '#94A3B8',
+  not_judged: 'var(--hc-ink-mute)',
+  insufficient: 'var(--hc-ink-mute)',
   missing: '#CBD5E1',
 };
 
@@ -54,41 +54,41 @@ const GRADE_LABEL: Record<WatchGrade, string> = {
 };
 
 const GRADE_COLOR: Record<WatchGrade, string> = {
-  ok: '#0D9488',
+  ok: 'var(--hc-data-1)',
   notice: '#0284C7',
   attention: '#D97706',
-  insufficient: '#94A3B8',
+  insufficient: 'var(--hc-ink-mute)',
 };
 
 const BASE_STYLE = `
 *{box-sizing:border-box}
-body{margin:0;padding:24px;background:#F4F5F7;color:#0F172A;
+body{margin:0;padding:24px;background:var(--hc-sunken);color:var(--hc-ink);
   font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:14px;line-height:1.6}
-.sheet{max-width:920px;margin:0 auto;background:#fff;border:1px solid #E6E3DC;border-radius:16px;padding:28px 30px}
+.sheet{max-width:920px;margin:0 auto;background:#fff;border:1px solid var(--hc-line);border-radius:16px;padding:28px 30px}
 h1{font-size:22px;margin:0}
-h2{font-size:16px;margin:0 0 10px;color:#073A78}
+h2{font-size:16px;margin:0 0 10px;color:var(--hc-brand)}
 h3{font-size:14px;margin:0 0 6px}
 p{margin:6px 0}
-.muted{color:#5F6B7A;font-size:13px}
-.tag{display:inline-block;border:1px solid #CBD5E1;border-radius:999px;padding:1px 10px;font-size:12px;color:#475569;margin-right:6px}
+.muted{color:var(--hc-ink-mute);font-size:13px}
+.tag{display:inline-block;border:1px solid #CBD5E1;border-radius:999px;padding:1px 10px;font-size:12px;color:var(--hc-ink-soft);margin-right:6px}
 .tag.warn{border-color:#F59E0B;background:#FFFBEB;color:#92400E}
 .tag.ok{border-color:#A7F3D0;background:#ECFDF5;color:#065F46}
-header{border-bottom:1px solid #E6E3DC;padding-bottom:14px;margin-bottom:18px}
-section{margin:18px 0;padding:16px 18px;border:1px solid #E6E3DC;border-radius:14px;break-inside:avoid}
+header{border-bottom:1px solid var(--hc-line);padding-bottom:14px;margin-bottom:18px}
+section{margin:18px 0;padding:16px 18px;border:1px solid var(--hc-line);border-radius:14px;break-inside:avoid}
 .hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .hero .txt{flex:1;min-width:240px}
 .headline{font-size:18px;font-weight:600;margin:8px 0}
-.bar{height:10px;border-radius:999px;background:#E2E8F0;overflow:hidden}
+.bar{height:10px;border-radius:999px;background:var(--hc-sunken);overflow:hidden}
 .bar>i{display:block;height:100%;border-radius:999px}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #EEF1F5;vertical-align:top}
-th{color:#5F6B7A;font-weight:600;white-space:nowrap}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--hc-sunken);vertical-align:top}
+th{color:var(--hc-ink-mute);font-weight:600;white-space:nowrap}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.chart{border:1px solid #EEF1F5;border-radius:12px;padding:10px 12px}
+.chart{border:1px solid var(--hc-sunken);border-radius:12px;padding:10px 12px}
 .chart .cap{font-size:13px;font-weight:600;margin-bottom:4px}
 ul{margin:6px 0;padding-left:18px}
 li{margin:3px 0}
-footer{margin-top:20px;padding-top:12px;border-top:1px solid #E6E3DC;color:#5F6B7A;font-size:12px}
+footer{margin-top:20px;padding-top:12px;border-top:1px solid var(--hc-line);color:var(--hc-ink-mute);font-size:12px}
 @media print{body{background:#fff;padding:0}.sheet{border:none;border-radius:0;padding:0}}
 `;
 
@@ -101,14 +101,14 @@ function ringSvg(value: number | null, label: string, sub: string, color: string
   const pct = value == null ? 0 : Math.max(0, Math.min(100, value));
   const dash = (c * pct) / 100;
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(label)} ${esc(sub)}">
-  <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="${stroke}"/>
+  <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--hc-sunken)" stroke-width="${stroke}"/>
   ${
     value == null
       ? ''
       : `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${(c - dash).toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>`
   }
-  <text x="50%" y="46%" text-anchor="middle" dominant-baseline="middle" font-size="32" font-weight="700" fill="#0F172A">${esc(label)}</text>
-  <text x="50%" y="70%" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#64748B">${esc(sub)}</text>
+  <text x="50%" y="46%" text-anchor="middle" dominant-baseline="middle" font-size="32" font-weight="700" fill="var(--hc-ink)">${esc(label)}</text>
+  <text x="50%" y="70%" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="var(--hc-ink-mute)">${esc(sub)}</text>
 </svg>`;
 }
 
@@ -137,8 +137,8 @@ function lineSvg(values: number[], labels: string[], opt: { unit: string; color:
   ${ticks
     .map(
       (t) =>
-        `<line x1="${padL}" y1="${y(t).toFixed(1)}" x2="${w - padR}" y2="${y(t).toFixed(1)}" stroke="#EEF1F5" stroke-width="1"/>
-  <text x="${padL - 6}" y="${y(t).toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="10" fill="#94A3B8">${t.toFixed(t >= 100 ? 0 : 1)}</text>`,
+        `<line x1="${padL}" y1="${y(t).toFixed(1)}" x2="${w - padR}" y2="${y(t).toFixed(1)}" stroke="var(--hc-sunken)" stroke-width="1"/>
+  <text x="${padL - 6}" y="${y(t).toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="10" fill="var(--hc-ink-mute)">${t.toFixed(t >= 100 ? 0 : 1)}</text>`,
     )
     .join('\n  ')}
   ${
@@ -149,8 +149,8 @@ function lineSvg(values: number[], labels: string[], opt: { unit: string; color:
   }
   <polygon points="${area}" fill="${opt.color}" opacity="0.10"/>
   <polyline points="${pts}" fill="none" stroke="${opt.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="${padL}" y="${h - 8}" font-size="10" fill="#94A3B8">${esc(first)}</text>
-  <text x="${w - padR}" y="${h - 8}" text-anchor="end" font-size="10" fill="#94A3B8">${esc(last)}</text>
+  <text x="${padL}" y="${h - 8}" font-size="10" fill="var(--hc-ink-mute)">${esc(first)}</text>
+  <text x="${w - padR}" y="${h - 8}" text-anchor="end" font-size="10" fill="var(--hc-ink-mute)">${esc(last)}</text>
 </svg>`;
 }
 
@@ -391,7 +391,7 @@ export function buildDriverReportHtml(args: {
       score.isColdStartBuilding ? null : score.finalScore,
       score.isColdStartBuilding ? '建档中' : String(score.finalScore ?? '—'),
       score.isColdStartBuilding ? '暂不打分' : '综合评分',
-      '#073A78',
+      'var(--hc-brand)',
     )}
     <div class="txt">
       <div class="headline">${esc(verdict.headline)}</div>
@@ -405,7 +405,7 @@ export function buildDriverReportHtml(args: {
   <h2>行程心率序列</h2>
   ${
     hrValues.length >= 2
-      ? `<div class="chart">${lineSvg(hrValues, hrLabels, { unit: 'bpm', color: '#073A78' })}<div class="muted">${esc(stats(hrValues))}</div></div>`
+      ? `<div class="chart">${lineSvg(hrValues, hrLabels, { unit: 'bpm', color: 'var(--hc-brand)' })}<div class="muted">${esc(stats(hrValues))}</div></div>`
       : '<p class="muted">本次行程没有可用于绘图的心率序列。</p>'
   }
   <p class="muted">行程数据为车端能力演示数据，不对应任何真实受试者。</p>

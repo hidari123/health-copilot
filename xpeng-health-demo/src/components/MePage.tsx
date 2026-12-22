@@ -45,8 +45,8 @@ export function MePage({
   const score = useMemo(() => buildPersonScore(person), [person]);
 
   const card = isDark
-    ? 'border-[#24324B] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
 
   const rows: {
     key: string;
@@ -105,7 +105,7 @@ export function MePage({
         <div className="flex items-center gap-3">
           <div
             className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg font-semibold ${
-              isDark ? 'bg-[#24324B] text-slate-200' : 'bg-[#E6E3DC] text-slate-700'
+              isDark ? 'bg-hc-d-line text-slate-200' : 'bg-hc-line text-slate-700'
             }`}
           >
             {person.label.slice(-1)}
@@ -137,8 +137,8 @@ export function MePage({
               key={r.key}
               type="button"
               onClick={r.onClick}
-              className={`hc-focus flex w-full items-center gap-3 rounded-[10px] px-3 py-3 text-left transition hover:bg-[var(--cockpit-sunken)] ${
-                i > 0 ? 'border-t border-[var(--cockpit-line)]' : ''
+              className={`hc-focus flex w-full items-center gap-3 rounded-[10px] px-3 py-3 text-left transition hover:bg-hc-sunken ${
+                i > 0 ? 'border-t border-hc-line' : ''
               }`}
             >
               <Icon className="h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />

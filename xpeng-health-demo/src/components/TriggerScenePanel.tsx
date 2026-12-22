@@ -69,12 +69,12 @@ export function TriggerScenePanel({
   return (
     <section
       className={`rounded-card border p-4 ${
-        isDark ? 'border-[#2B3A55] bg-[#162033]' : 'border-[#E6E3DC] bg-white shadow-sm'
+        isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white shadow-sm'
       }`}
     >
       <div className="flex items-center gap-2">
-        <Bell className="h-4 w-4 text-[var(--cockpit-teal)]" />
-        <h3 className="text-body font-bold text-[#073A78] dark:text-white">
+        <Bell className="h-4 w-4 text-hc-brand-ink" />
+        <h3 className="text-body font-bold text-hc-brand dark:text-white">
           场景化触发（主动触达演示）
         </h3>
       </div>
@@ -90,10 +90,10 @@ export function TriggerScenePanel({
               key={scene.id}
               className={`flex flex-wrap items-center justify-between gap-3 rounded-btn border px-3 py-2.5 ${
                 active
-                  ? 'border-[var(--cockpit-teal)] bg-[var(--cockpit-teal-bg)]/8'
+                  ? 'border-hc-brand-ink bg-hc-brand/8'
                   : isDark
-                    ? 'border-[#2B3A55] bg-[#0E1525]'
-                    : 'border-[#E6E3DC] bg-[#F7F6F2]'
+                    ? 'border-hc-d-line bg-hc-d-canvas'
+                    : 'border-hc-line bg-hc-canvas'
               }`}
             >
               <div className="min-w-0 flex-1">
@@ -104,7 +104,7 @@ export function TriggerScenePanel({
                   <span
                     className={`rounded-pill px-2 py-0.5 text-tag font-semibold ${
                       scene.interactive
-                        ? 'bg-[#073A78]/10 text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300'
+                        ? 'bg-hc-brand/10 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
                         : 'bg-amber-500/15 text-amber-800 dark:text-amber-200'
                     }`}
                   >
@@ -120,8 +120,8 @@ export function TriggerScenePanel({
                 disabled={!speechSupported}
                 className={`inline-flex h-12 shrink-0 items-center gap-1.5 rounded-btn border px-4 text-body font-semibold transition disabled:opacity-50 ${
                   isDark
-                    ? 'border-[#2B3A55] bg-[#162033] text-slate-100 hover:border-[var(--cockpit-teal)]'
-                    : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50'
+                    ? 'border-hc-d-line bg-hc-d-card text-slate-100 hover:border-hc-brand-ink'
+                    : 'border-hc-line bg-white text-hc-brand hover:border-hc-brand/50'
                 }`}
               >
                 <Volume2 className="h-4 w-4" />

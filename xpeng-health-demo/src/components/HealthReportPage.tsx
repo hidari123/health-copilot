@@ -79,7 +79,7 @@ const GRADE_META: Record<WatchGrade, { label: string; chip: string; desc: string
       label: '平稳',
       chip: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       desc: '各维度在常见区间内',
-      ring: '#0D9488',
+      ring: 'var(--hc-data-1)',
     },
     notice: {
       label: '提示',
@@ -97,7 +97,7 @@ const GRADE_META: Record<WatchGrade, { label: string; chip: string; desc: string
       label: '数据不足',
       chip: 'bg-slate-100 text-slate-600 border-slate-200',
       desc: '可判定维度有限',
-      ring: '#94A3B8',
+      ring: 'var(--hc-ink-mute)',
     },
   };
 
@@ -235,13 +235,13 @@ export function HealthReportPage({
   );
 
   const card = isDark
-    ? 'border-[#24324B] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
   const subText = isDark ? 'text-slate-400' : 'text-slate-500';
-  const axisColor = isDark ? '#64748B' : '#94A3B8';
-  const gridColor = isDark ? '#24324B' : '#EEF1F5';
+  const axisColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
+  const gridColor = isDark ? '#24324B' : 'var(--hc-sunken)';
   const bandColor = isDark ? '#38BDF8' : '#0EA5E9';
-  const trackColor = isDark ? '#24324B' : '#E2E8F0';
+  const trackColor = isDark ? '#24324B' : 'var(--hc-sunken)';
 
   const buildOption = (
     field: keyof WatchPersonReport['daily'][number],
@@ -328,7 +328,9 @@ export function HealthReportPage({
         axisName: { color: axisColor, fontSize: 18 },
         splitLine: { lineStyle: { color: gridColor } },
         splitArea: {
-          areaStyle: { color: isDark ? ['#162033', '#1E293B'] : ['#FFFFFF', '#F8FAFC'] },
+          areaStyle: {
+            color: isDark ? ['#162033', '#1E293B'] : ['var(--hc-card)', 'var(--hc-sunken)'],
+          },
         },
         axisLine: { lineStyle: { color: gridColor } },
       },
@@ -443,7 +445,7 @@ export function HealthReportPage({
             <button
               type="button"
               onClick={onExport}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#073A78] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0E4F9E]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-hc-brand-hover"
             >
               <FileDown className="h-3.5 w-3.5" />
               <span>生成健康报告文件</span>
@@ -469,8 +471,8 @@ export function HealthReportPage({
                   active
                     ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
                     : isDark
-                      ? 'border-[#24324B] hover:border-slate-600'
-                      : 'border-[#E6E3DC] hover:border-slate-300'
+                      ? 'border-hc-d-line hover:border-slate-600'
+                      : 'border-hc-line hover:border-slate-300'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-1">
@@ -493,7 +495,7 @@ export function HealthReportPage({
         {/* 首屏结论区：形象 + 总分环 + 一句话总评 */}
         <div
           className={`mt-3 flex flex-wrap items-center gap-4 rounded-xl border p-3 ${
-            isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
+            isDark ? 'border-hc-d-line' : 'border-hc-line'
           }`}
         >
           <CoachAvatar accent={grade.ring} isDark={isDark} size={isMobile ? 60 : 72} />
@@ -505,8 +507,8 @@ export function HealthReportPage({
               trackColor={trackColor}
               centerLabel={String(score.total)}
               centerSub="总分"
-              textColor={isDark ? '#F1F5F9' : '#0F172A'}
-              subColor={isDark ? '#94A3B8' : '#64748B'}
+              textColor={isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)'}
+              subColor={isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)'}
             />
           ) : (
             <ScoreRing
@@ -516,8 +518,8 @@ export function HealthReportPage({
               trackColor={trackColor}
               centerLabel={`${score.coveragePct}%`}
               centerSub="维度覆盖"
-              textColor={isDark ? '#F1F5F9' : '#0F172A'}
-              subColor={isDark ? '#94A3B8' : '#64748B'}
+              textColor={isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)'}
+              subColor={isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)'}
             />
           )}
           <div className="min-w-[220px] flex-1">
@@ -587,7 +589,7 @@ export function HealthReportPage({
             <div
               key={s.label}
               className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs ${
-                isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
+                isDark ? 'border-hc-d-line' : 'border-hc-line'
               }`}
             >
               <div className="min-w-0">
@@ -610,10 +612,10 @@ export function HealthReportPage({
         {/* 生成链路：时序模型（工具）→ 健康大模型（总结） */}
         <div
           className={`mt-3 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
-            isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
+            isDark ? 'border-hc-d-line' : 'border-hc-line'
           }`}
         >
-          <span className="inline-flex items-center gap-1 font-semibold text-[#073A78] dark:text-sky-300">
+          <span className="inline-flex items-center gap-1 font-semibold text-hc-brand dark:text-sky-300">
             <Cpu className="h-3.5 w-3.5" />
             时序模型（工具）
           </span>
@@ -654,7 +656,7 @@ export function HealthReportPage({
               <div
                 key={a.field}
                 className={`rounded-lg border px-3 py-2 text-xs ${
-                  isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
+                  isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50'
                 }`}
               >
                 <div className="flex flex-wrap items-center gap-2">
@@ -688,7 +690,7 @@ export function HealthReportPage({
         {/* 可视化：维度得分雷达 + 扣分影响条形 */}
         <div className={`mt-3 grid gap-3 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
           <div
-            className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
+            className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
           >
             <div className="text-xs font-semibold">维度得分雷达</div>
             <p className={`mt-0.5 text-xs ${subText}`}>只画可判定的维度；越靠外越接近满分 100</p>
@@ -701,7 +703,7 @@ export function HealthReportPage({
             )}
           </div>
           <div
-            className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
+            className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
           >
             <div className="text-xs font-semibold">扣分影响幅度</div>
             <p className={`mt-0.5 text-xs ${subText}`}>
@@ -726,7 +728,7 @@ export function HealthReportPage({
                 <div
                   key={f.key}
                   className={`rounded-lg border px-3 py-2 text-xs ${
-                    isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
+                    isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -776,7 +778,7 @@ export function HealthReportPage({
             return (
               <div
                 key={d.key}
-                className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
+                className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -799,17 +801,17 @@ export function HealthReportPage({
                       color={GRADE_META[person.grade].ring}
                       trackColor={trackColor}
                       centerLabel={String(dimScore.score)}
-                      textColor={isDark ? '#F1F5F9' : '#0F172A'}
+                      textColor={isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)'}
                     />
                   ) : (
                     <ScoreRing
                       value={null}
                       size={56}
                       stroke={7}
-                      color="#94A3B8"
+                      color="var(--hc-ink-mute)"
                       trackColor={trackColor}
                       centerLabel="—"
-                      textColor={isDark ? '#94A3B8' : '#64748B'}
+                      textColor={isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)'}
                     />
                   )}
                   <div className="min-w-0 flex-1">
@@ -908,7 +910,7 @@ export function HealthReportPage({
               return (
                 <div
                   key={m.field as string}
-                  className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
+                  className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
                 >
                   <div className="text-xs font-semibold">
                     {m.label} <span className={subText}>({m.unit})</span>
@@ -958,7 +960,7 @@ export function HealthReportPage({
               return (
                 <div
                   key={m.field as string}
-                  className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
+                  className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
                 >
                   <div className="text-xs font-semibold">
                     {m.label} <span className={subText}>({m.unit})</span>
@@ -992,7 +994,7 @@ export function HealthReportPage({
           {person.copy.advice.map((a) => (
             <div
               key={a.title}
-              className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
+              className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold">{a.title}</span>
@@ -1019,7 +1021,7 @@ export function HealthReportPage({
       {/* 屏 7 · 多人视图（家庭视图入口）—— 功能入口，永远可见 */}
       <section className={`rounded-2xl border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
-          <Users className="h-4 w-4 text-[#073A78] dark:text-sky-300" />
+          <Users className="h-4 w-4 text-hc-brand dark:text-sky-300" />
           <h3 className="text-sm font-semibold">多人视图（家庭视图入口）</h3>
           <span className={`text-note ${subText}`}>点击卡片切换当前对象</span>
         </div>
@@ -1036,8 +1038,8 @@ export function HealthReportPage({
                   active
                     ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
                     : isDark
-                      ? 'border-[#24324B] hover:border-slate-600'
-                      : 'border-[#E6E3DC] hover:border-slate-300'
+                      ? 'border-hc-d-line hover:border-slate-600'
+                      : 'border-hc-line hover:border-slate-300'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1084,7 +1086,7 @@ export function HealthReportPage({
           {SOURCE_SCOPE_TIERS.map((tier) => (
             <div
               key={tier.tier}
-              className={`rounded-xl border p-3 ${isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'}`}
+              className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
             >
               <div className="text-xs font-semibold">{tier.tier}</div>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -1115,7 +1117,7 @@ export function HealthReportPage({
                 <div
                   key={u.file}
                   className={`rounded-lg border px-3 py-2 text-xs ${
-                    isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
+                    isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50'
                   }`}
                 >
                   <span className="font-semibold">{u.label}</span>
@@ -1131,7 +1133,7 @@ export function HealthReportPage({
       {/* 同一维度、不同数据源 */}
       <section className={`rounded-2xl border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
-          <ArrowLeftRight className="h-4 w-4 text-[#073A78] dark:text-sky-300" />
+          <ArrowLeftRight className="h-4 w-4 text-hc-brand dark:text-sky-300" />
           <h3 className="text-sm font-semibold">同一维度，不同数据源</h3>
           <span className={`text-xs ${subText}`}>手表能覆盖车端基础三项到什么程度</span>
         </div>
@@ -1142,7 +1144,7 @@ export function HealthReportPage({
               <div
                 key={row.dim}
                 className={`rounded-xl border p-3 text-xs ${
-                  isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
+                  isDark ? 'border-hc-d-line' : 'border-hc-line'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1188,7 +1190,7 @@ export function HealthReportPage({
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <div
             className={`rounded-xl border border-dashed p-3 text-xs ${
-              isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
+              isDark ? 'border-hc-d-line' : 'border-hc-line'
             }`}
           >
             <div className="font-semibold">相比同龄人</div>
@@ -1199,7 +1201,7 @@ export function HealthReportPage({
           </div>
           <div
             className={`rounded-xl border border-dashed p-3 text-xs ${
-              isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
+              isDark ? 'border-hc-d-line' : 'border-hc-line'
             }`}
           >
             <div className="font-semibold">生物年龄</div>
@@ -1226,7 +1228,7 @@ export function HealthReportPage({
               <div
                 key={`${f.what}-${f.unlock}`}
                 className={`rounded-lg border px-3 py-2 text-xs ${
-                  isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
+                  isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50'
                 }`}
               >
                 <span className="font-semibold">{f.what}</span>
@@ -1275,7 +1277,7 @@ export function HealthReportPage({
                 <div
                   key={e.field}
                   className={`rounded-lg border px-3 py-2 text-xs ${
-                    isDark ? 'border-[#24324B] bg-slate-900/40' : 'border-[#E6E3DC] bg-slate-50'
+                    isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50'
                   }`}
                 >
                   <span className="font-semibold">

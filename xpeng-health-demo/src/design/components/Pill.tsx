@@ -98,7 +98,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className={`hc-stripe rounded-[12px] border border-[var(--cockpit-border)] bg-hc-card ${
+      className={`hc-stripe rounded-[12px] border border-hc-line bg-hc-card ${
         compact ? 'p-3' : 'p-4'
       } ${className}`}
     >

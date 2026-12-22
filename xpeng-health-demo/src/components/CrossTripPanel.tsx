@@ -23,8 +23,8 @@ type MetricKey = 'hr' | 'rmssd' | 'sdnn' | 'rr';
 type PeriodKey = 'day' | 'week' | 'month';
 
 const METRICS: { key: MetricKey; label: string; unit: string; color: string }[] = [
-  { key: 'hr', label: '心率', unit: 'bpm', color: '#073A78' },
-  { key: 'rmssd', label: 'PRV (RMSSD)', unit: 'ms', color: '#0D9488' },
+  { key: 'hr', label: '心率', unit: 'bpm', color: 'var(--hc-brand)' },
+  { key: 'rmssd', label: 'PRV (RMSSD)', unit: 'ms', color: 'var(--hc-data-1)' },
   { key: 'sdnn', label: 'SDNN', unit: 'ms', color: '#6366F1' },
   { key: 'rr', label: '呼吸频率', unit: '次/分', color: '#D97706' },
 ];
@@ -56,8 +56,8 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
   const [selectedId, setSelectedId] = useState<string>('current');
 
   const cardSurface = isDark
-    ? 'border-[#24324B] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
 
   const { judged, baseline } = useMemo(() => {
     const b: TripBaseline = {
@@ -87,7 +87,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
     // markArea 的二元组在 ECharts 类型里对 label.position 约束较窄，这里按运行时结构构造
     const areas: any[] = [];
 
-    const textColor = isDark ? '#94A3B8' : '#64748B';
+    const textColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
     const gridLine = isDark ? 'rgba(51, 65, 85, 0.6)' : 'rgba(226, 232, 240, 0.9)';
 
     judged.forEach(({ trip }, ti) => {
@@ -114,9 +114,9 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
       backgroundColor: 'transparent',
       tooltip: {
         trigger: 'axis',
-        backgroundColor: isDark ? '#162033' : '#FFFFFF',
-        borderColor: isDark ? '#24324B' : '#E6E3DC',
-        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 18 },
+        backgroundColor: isDark ? '#162033' : 'var(--hc-card)',
+        borderColor: isDark ? '#24324B' : 'var(--hc-line)',
+        textStyle: { color: isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)', fontSize: 18 },
         formatter: (params: any) => {
           const arr = Array.isArray(params) ? params : [params];
           const idx = arr[0]?.dataIndex ?? 0;
@@ -252,7 +252,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
     <section className={`rounded-2xl border p-4 ${cardSurface}`}>
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="text-sm font-bold text-[#073A78] dark:text-white">
+          <h2 className="text-sm font-bold text-hc-brand dark:text-white">
             全部行程横向比较（跨行程）
           </h2>
           <p className="text-xs text-ink-soft dark:text-ink-muted">
@@ -271,7 +271,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
               onClick={() => setMetric(m.key)}
               className={`rounded-lg px-2.5 py-1 font-medium transition ${
                 metric === m.key
-                  ? 'bg-[#073A78] text-white shadow-sm'
+                  ? 'bg-hc-brand text-white shadow-sm'
                   : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
               }`}
             >
@@ -426,7 +426,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
           }`}
         >
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-bold text-[#073A78] dark:text-sky-300">
+            <span className="font-bold text-hc-brand dark:text-sky-300">
               纵向基线对比 · {selected.trip.name}（{selected.trip.date}）
             </span>
             {selected.j.directions.length > 0 && (
@@ -444,11 +444,11 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
             <>
               <div className="relative h-3 w-full rounded-full bg-slate-200/70 dark:bg-slate-700">
                 <div
-                  className="absolute top-0 h-3 rounded-full bg-[var(--cockpit-teal-bg)]/25"
+                  className="absolute top-0 h-3 rounded-full bg-hc-brand/25"
                   style={{ left: `${scale.bandLeft}%`, width: `${scale.bandWidth}%` }}
                 />
                 <div
-                  className="absolute -top-1 h-5 w-1 rounded-full bg-[#073A78] dark:bg-sky-400"
+                  className="absolute -top-1 h-5 w-1 rounded-full bg-hc-brand dark:bg-sky-400"
                   style={{ left: `${scale.pos}%` }}
                 />
               </div>
@@ -499,7 +499,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
       {/* 周期汇总 */}
       <div className="mt-4">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#073A78] dark:text-white">周期汇总</h3>
+          <h3 className="text-sm font-bold text-hc-brand dark:text-white">周期汇总</h3>
           <div
             className={`flex items-center rounded-xl p-1 text-xs ${
               isDark ? 'bg-slate-800' : 'bg-slate-100'
@@ -512,7 +512,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                 onClick={() => setPeriod(p.key)}
                 className={`rounded-lg px-2.5 py-1 font-medium transition ${
                   period === p.key
-                    ? 'bg-[#073A78] text-white shadow-sm'
+                    ? 'bg-hc-brand text-white shadow-sm'
                     : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
                 }`}
               >
@@ -548,7 +548,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                       : 'border-slate-200/80 bg-slate-50/70'
                   }`}
                 >
-                  <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+                  <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
                     {it.v}
                   </div>
                   <div className="text-xs text-ink-muted">{it.l}</div>
@@ -578,7 +578,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                     : 'border-slate-200/80 bg-slate-50/70'
                 }`}
               >
-                <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">
+                <div className="mb-1 font-semibold text-hc-brand dark:text-sky-300">
                   命中方向频次
                 </div>
                 {Object.keys(summary.dirCount).length ? (
@@ -601,7 +601,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                     : 'border-slate-200/80 bg-slate-50/70'
                 }`}
               >
-                <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">
+                <div className="mb-1 font-semibold text-hc-brand dark:text-sky-300">
                   需就医条件命中频次
                 </div>
                 {Object.keys(summary.condCount).length ? (
@@ -639,7 +639,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
             : 'border-slate-200/80 bg-slate-50/70 text-ink-soft'
         }`}
       >
-        <div className="mb-1 font-semibold text-[#073A78] dark:text-sky-300">跨行程口径与边界</div>
+        <div className="mb-1 font-semibold text-hc-brand dark:text-sky-300">跨行程口径与边界</div>
         跨行程比较只在同一指标、同一测量口径下成立；逐拍数据来自不同通道或不同标定方式时，绝对值不可直接相减。HRV
         为短窗指标，跨行程不可拼接求均值，本汇总只做逐行程判定后的频次与分布统计。需就医条件按行程分别判定后再累计次数，档位取各段行程的最高档。呼吸与心率同向共现条件命中时，仅在已知呼吸系统慢病史下升为需就医，否则按关注级处理；条件命中状态如实展示。结论只作风险参考，不作疾病诊断与用药建议。
       </div>

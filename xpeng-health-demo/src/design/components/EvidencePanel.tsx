@@ -20,7 +20,7 @@ export function EvidencePanel({
 
   return (
     <aside
-      className={`flex flex-col gap-4 rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-4 ${
+      className={`flex flex-col gap-4 rounded-[16px] border border-hc-line bg-hc-card p-4 ${
         isEmpty ? 'hc-stripe' : ''
       }`}
       aria-label="分析依据"
@@ -83,7 +83,7 @@ export function EvidencePanel({
                       href={r.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="hc-focus underline decoration-[var(--cockpit-border)] underline-offset-2 hover:decoration-[var(--cockpit-brand)]"
+                      className="hc-focus underline decoration-hc-line underline-offset-2 hover:decoration-hc-brand"
                     >
                       {r.title}
                     </a>
@@ -98,7 +98,7 @@ export function EvidencePanel({
       )}
 
       {revision && (
-        <div className="mt-auto border-t border-[var(--cockpit-line)] pt-2 font-mono text-xs text-ink-muted">
+        <div className="mt-auto border-t border-hc-line pt-2 font-mono text-xs text-ink-muted">
           {revision}
         </div>
       )}

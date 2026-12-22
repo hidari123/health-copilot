@@ -50,14 +50,14 @@ export function RespirationSynthPanel({
   const preview = useMemo(() => synthesizeRespiration(points, params), [points, params]);
 
   const cardSurface = isDark
-    ? 'border-[#2B3A55] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
   const subSurface = isDark ? 'bg-slate-900/60' : 'bg-slate-50';
   const muted = 'text-ink-soft dark:text-ink-muted';
 
   const chartOption = useMemo<EChartsOption>(() => {
     const timestamps = preview.points.map((p) => p.timestamp);
-    const textColor = isDark ? '#94A3B8' : '#64748B';
+    const textColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
     const gridLine = isDark ? 'rgba(51,65,85,0.5)' : 'rgba(226,232,240,0.85)';
     const rrSeries: Record<string, unknown> = {
       name: '呼吸频率（合成）',
@@ -77,7 +77,7 @@ export function RespirationSynthPanel({
         label: {
           formatter: `呼吸起始段 +10%（${preview.rrCoThreshold}）`,
           fontSize: 16,
-          color: '#B45309',
+          color: 'var(--hc-notice)',
           position: 'insideEndTop',
         },
         data: [{ yAxis: preview.rrCoThreshold }],
@@ -90,18 +90,18 @@ export function RespirationSynthPanel({
       data: preview.points.map((p) => p.hr),
       smooth: 0.25,
       showSymbol: false,
-      lineStyle: { color: '#073A78', width: 1.6, type: 'dashed' },
-      itemStyle: { color: '#073A78' },
+      lineStyle: { color: 'var(--hc-brand)', width: 1.6, type: 'dashed' },
+      itemStyle: { color: 'var(--hc-brand)' },
     };
     if (preview.hrCoThreshold != null) {
       hrSeries.markLine = {
         silent: true,
         symbol: 'none',
-        lineStyle: { type: 'dashed', color: '#073A78' },
+        lineStyle: { type: 'dashed', color: 'var(--hc-brand)' },
         label: {
           formatter: `心率起始段 +10%（${preview.hrCoThreshold}）`,
           fontSize: 16,
-          color: '#073A78',
+          color: 'var(--hc-brand)',
           position: 'insideEndBottom',
         },
         data: [{ yAxis: preview.hrCoThreshold }],
@@ -151,10 +151,10 @@ export function RespirationSynthPanel({
   const chipCls = (active: boolean) =>
     `rounded-pill border px-3 py-1 text-tag font-semibold transition ${
       active
-        ? 'border-[#073A78] bg-[#073A78] text-white'
+        ? 'border-hc-brand bg-hc-brand text-white'
         : isDark
-          ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[var(--cockpit-teal)]'
-          : 'border-[#E6E3DC] bg-white text-slate-700 hover:border-[#073A78]/50'
+          ? 'border-hc-d-line bg-slate-900/60 text-slate-200 hover:border-hc-brand-ink'
+          : 'border-hc-line bg-white text-slate-700 hover:border-hc-brand/50'
     }`;
 
   const fmt = (v: number | null, digits = 1) => (v == null ? '—' : v.toFixed(digits));
@@ -163,8 +163,8 @@ export function RespirationSynthPanel({
     <div className={`rounded-card border p-3.5 ${cardSurface}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-body font-bold text-[#073A78] dark:text-sky-300">
-            <Wind className="h-4 w-4 text-[var(--cockpit-teal)]" />
+          <span className="inline-flex items-center gap-1.5 text-body font-bold text-hc-brand dark:text-sky-300">
+            <Wind className="h-4 w-4 text-hc-brand-ink" />
             呼吸数据合成器
           </span>
           <span className="rounded-pill bg-amber-500/15 px-2.5 py-0.5 text-tag font-semibold text-amber-800 dark:text-amber-300">
@@ -173,7 +173,7 @@ export function RespirationSynthPanel({
           <span
             className={`rounded-pill px-2.5 py-0.5 text-tag font-semibold ${
               applied
-                ? 'bg-[var(--cockpit-teal-bg)]/15 text-[var(--cockpit-teal)]'
+                ? 'bg-hc-brand/15 text-hc-brand-ink'
                 : 'bg-slate-200/70 text-ink-soft dark:bg-slate-700 dark:text-ink-muted'
             }`}
           >
@@ -188,8 +188,8 @@ export function RespirationSynthPanel({
               onClick={onReset}
               className={`inline-flex items-center gap-1 rounded-btn border px-3 py-1.5 text-tag font-semibold transition ${
                 isDark
-                  ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[var(--cockpit-teal)]'
-                  : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50'
+                  ? 'border-hc-d-line bg-slate-900/60 text-slate-200 hover:border-hc-brand-ink'
+                  : 'border-hc-line bg-white text-hc-brand hover:border-hc-brand/50'
               }`}
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -201,8 +201,8 @@ export function RespirationSynthPanel({
             onClick={() => setExpanded((v) => !v)}
             className={`inline-flex items-center gap-1 rounded-btn border px-3 py-1.5 text-tag font-semibold transition ${
               isDark
-                ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[var(--cockpit-teal)]'
-                : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50'
+                ? 'border-hc-d-line bg-slate-900/60 text-slate-200 hover:border-hc-brand-ink'
+                : 'border-hc-line bg-white text-hc-brand hover:border-hc-brand/50'
             }`}
           >
             {expanded ? (
@@ -285,13 +285,13 @@ export function RespirationSynthPanel({
           {/* 读数 */}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
-              <div className="font-mono text-body font-bold text-[#073A78] dark:text-white">
+              <div className="font-mono text-body font-bold text-hc-brand dark:text-white">
                 {fmt(preview.baselineRr)} 次/分
               </div>
               <div className="text-tag text-ink-muted">合成个人呼吸基线</div>
             </div>
             <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
-              <div className="font-mono text-body font-bold text-[#073A78] dark:text-white">
+              <div className="font-mono text-body font-bold text-hc-brand dark:text-white">
                 {fmt(preview.meanRr)} 次/分
               </div>
               <div className="text-tag text-ink-muted">
@@ -299,7 +299,7 @@ export function RespirationSynthPanel({
               </div>
             </div>
             <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
-              <div className="font-mono text-body font-bold text-[var(--cockpit-teal)]">
+              <div className="font-mono text-body font-bold text-hc-brand-ink">
                 {preview.coSecEstimate} 秒
               </div>
               <div className="text-tag text-ink-muted">同向共现估算（门槛 300 秒）</div>
@@ -312,7 +312,7 @@ export function RespirationSynthPanel({
               type="button"
               onClick={onApply}
               disabled={applied}
-              className="inline-flex h-11 items-center gap-1.5 rounded-btn bg-[#073A78] px-4 text-body font-semibold text-white transition hover:bg-[#0E4F9E] disabled:opacity-50"
+              className="inline-flex h-11 items-center gap-1.5 rounded-btn bg-hc-brand px-4 text-body font-semibold text-white transition hover:bg-hc-brand-hover disabled:opacity-50"
             >
               {applied ? '已注入本次演示' : '应用到本次演示'}
             </button>
@@ -322,8 +322,8 @@ export function RespirationSynthPanel({
               disabled={!applied}
               className={`inline-flex h-11 items-center gap-1.5 rounded-btn border px-4 text-body font-semibold transition disabled:opacity-50 ${
                 isDark
-                  ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[var(--cockpit-teal)]'
-                  : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50'
+                  ? 'border-hc-d-line bg-slate-900/60 text-slate-200 hover:border-hc-brand-ink'
+                  : 'border-hc-line bg-white text-hc-brand hover:border-hc-brand/50'
               }`}
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -334,8 +334,8 @@ export function RespirationSynthPanel({
               onClick={() => onChangeParams({ ...params, seed: params.seed + 1 })}
               className={`inline-flex h-11 items-center gap-1.5 rounded-btn border px-3 text-body font-semibold transition ${
                 isDark
-                  ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[var(--cockpit-teal)]'
-                  : 'border-[#E6E3DC] bg-white text-slate-700 hover:border-[#073A78]/50'
+                  ? 'border-hc-d-line bg-slate-900/60 text-slate-200 hover:border-hc-brand-ink'
+                  : 'border-hc-line bg-white text-slate-700 hover:border-hc-brand/50'
               }`}
             >
               <Dices className="h-3.5 w-3.5" />

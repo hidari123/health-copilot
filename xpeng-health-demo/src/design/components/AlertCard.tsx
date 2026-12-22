@@ -14,7 +14,7 @@ export function AlertCard({ name, value, delta, status, why, limit, action }: Al
   const isNotJudged = status === 'not-judged';
 
   const accent = isNotJudged
-    ? 'border-l-[var(--cockpit-muted)]'
+    ? 'border-l-hc-ink-mute'
     : status === 'risk'
       ? 'border-l-hc-risk'
       : 'border-l-hc-notice';
@@ -27,7 +27,7 @@ export function AlertCard({ name, value, delta, status, why, limit, action }: Al
 
   return (
     <article
-      className={`rounded-[12px] border border-[var(--cockpit-border)] border-l-4 bg-hc-card p-4 ${accent} ${
+      className={`rounded-[12px] border border-hc-line border-l-4 bg-hc-card p-4 ${accent} ${
         isNotJudged ? 'hc-stripe' : ''
       }`}
     >

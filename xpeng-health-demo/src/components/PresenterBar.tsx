@@ -79,7 +79,7 @@ const DRIVING_MODE_OPTIONS: {
     id: 'normal_cruise',
     label: '巡航',
     icon: Car,
-    activeClass: 'bg-[var(--cockpit-teal-bg)] text-white shadow-sm',
+    activeClass: 'bg-hc-brand text-white shadow-sm',
   },
   {
     id: 'high_load',
@@ -96,14 +96,14 @@ const DRIVING_MODE_OPTIONS: {
 ];
 
 const STAGE_OPTIONS: { id: TripStage; label: string; activeClass: string }[] = [
-  { id: 'pre_trip', label: '上车前', activeClass: 'bg-[#073A78] text-white shadow-sm' },
+  { id: 'pre_trip', label: '上车前', activeClass: 'bg-hc-brand text-white shadow-sm' },
   { id: 'driving', label: '行驶中', activeClass: 'bg-amber-600 text-white shadow-sm' },
   {
     id: 'post_trip',
     label: '行程后',
-    activeClass: 'bg-[var(--cockpit-teal-bg)] text-white shadow-sm',
+    activeClass: 'bg-hc-brand text-white shadow-sm',
   },
-  { id: 'off_duty', label: '非行驶', activeClass: 'bg-[#073A78] text-white shadow-sm' },
+  { id: 'off_duty', label: '非行驶', activeClass: 'bg-hc-brand text-white shadow-sm' },
 ];
 
 const FONT_SCALE_OPTIONS: { id: FontScaleLevel; label: string }[] = [
@@ -171,12 +171,12 @@ export function PresenterBar({
           onClick={onToggleCollapse}
           className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-lg backdrop-blur-md transition ${
             isDark
-              ? 'border-[#24324B] bg-[#162033]/95 text-slate-100 hover:bg-[#1E2B44]'
-              : 'border-[#E6E3DC] bg-white/95 text-slate-700 hover:bg-slate-50'
+              ? 'border-hc-d-line bg-hc-d-card/95 text-slate-100 hover:bg-hc-d-line'
+              : 'border-hc-line bg-white/95 text-slate-700 hover:bg-slate-50'
           }`}
         >
-          <ShieldCheck className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
-          <span className="font-semibold text-[#073A78] dark:text-sky-300">展开演示栏</span>
+          <ShieldCheck className="h-3.5 w-3.5 text-hc-brand-ink" />
+          <span className="font-semibold text-hc-brand dark:text-sky-300">展开演示栏</span>
           <span className="text-ink-muted">·</span>
           <span className="text-xs">{activeSubject.label}</span>
           <ChevronDown className="h-3.5 w-3.5" />
@@ -189,8 +189,8 @@ export function PresenterBar({
     <header
       className={`hc-outer-toolbar hc-safe-top sticky top-0 z-30 border-b backdrop-blur-md transition-colors ${
         isDark
-          ? 'border-[#24324B] bg-[#0E1525]/95 text-slate-100'
-          : 'border-[#E6E3DC] bg-white/95 text-slate-800'
+          ? 'border-hc-d-line bg-hc-d-canvas/95 text-slate-100'
+          : 'border-hc-line bg-white/95 text-slate-800'
       }`}
     >
       {/* 极简单行顶栏：主控只有「受试者视角」，视觉清爽克制。
@@ -222,7 +222,7 @@ export function PresenterBar({
           <div className="hidden min-w-0 md:block">
             <h1
               className={`truncate text-sm font-bold tracking-tight ${
-                isDark ? 'text-white' : 'text-[#073A78]'
+                isDark ? 'text-white' : 'text-hc-brand'
               }`}
             >
               健康管家 · HealthCopilot
@@ -247,8 +247,8 @@ export function PresenterBar({
               aria-label="切换受试者视角"
               className={`hc-bar-perspective-select min-w-0 max-w-[9.5rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
                 isDark
-                  ? 'border-[#24324B] bg-[#162033] text-slate-200'
-                  : 'border-[#E6E3DC] bg-white text-slate-700'
+                  ? 'border-hc-d-line bg-hc-d-card text-slate-200'
+                  : 'border-hc-line bg-white text-slate-700'
               }`}
             >
               {PERSPECTIVES.map((s) => (
@@ -266,8 +266,8 @@ export function PresenterBar({
                 aria-label="切换受试者视角"
                 className={`hc-bar-perspective-select min-w-0 max-w-[9.5rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
                   isDark
-                    ? 'border-[#24324B] bg-[#162033] text-slate-200'
-                    : 'border-[#E6E3DC] bg-white text-slate-700'
+                    ? 'border-hc-d-line bg-hc-d-card text-slate-200'
+                    : 'border-hc-line bg-white text-slate-700'
                 }`}
               >
                 {PERSPECTIVES.map((s) => (
@@ -278,7 +278,7 @@ export function PresenterBar({
               </select>
               <div
                 className={`hc-bar-perspective-buttons flex shrink-0 items-center gap-1 rounded-xl p-1 ${
-                  isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
+                  isDark ? 'bg-hc-d-card' : 'bg-hc-sunken'
                 }`}
               >
                 <span className="flex items-center gap-1 whitespace-nowrap px-1.5 text-note font-medium text-ink-muted">
@@ -295,10 +295,10 @@ export function PresenterBar({
                       title={subjectTip(s)}
                       className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-sm font-medium transition-all ${
                         active
-                          ? 'bg-[#073A78] text-white shadow-sm'
+                          ? 'bg-hc-brand text-white shadow-sm'
                           : isDark
                             ? 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
-                            : 'text-slate-600 hover:bg-white hover:text-[#073A78]'
+                            : 'text-slate-600 hover:bg-white hover:text-hc-brand'
                       }`}
                     >
                       {perspectiveLabel(s, review)}
@@ -314,10 +314,10 @@ export function PresenterBar({
             title="车端能力演示：剧本 S1–S4、行车工况与行程阶段（演示数据，非当前视角实测）"
             className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
               demoOpen
-                ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
+                ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                 : isDark
-                  ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
-                  : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+                  ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
+                  : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
             }`}
           >
             <Car className="h-3 w-3" />
@@ -338,8 +338,8 @@ export function PresenterBar({
               aria-label="问答案例"
               className={`min-w-0 max-w-[8rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
                 isDark
-                  ? 'border-[#24324B] bg-[#162033] text-slate-200'
-                  : 'border-[#E6E3DC] bg-white text-slate-700'
+                  ? 'border-hc-d-line bg-hc-d-card text-slate-200'
+                  : 'border-hc-line bg-white text-slate-700'
               }`}
             >
               <option value="">问答案例…</option>
@@ -358,10 +358,10 @@ export function PresenterBar({
                 aria-expanded={presetOpen}
                 className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
                   presetOpen
-                    ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
+                    ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                     : isDark
-                      ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
-                      : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+                      ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
+                      : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
                 }`}
               >
                 <MessageSquareHeart className="h-3 w-3" />
@@ -375,7 +375,7 @@ export function PresenterBar({
               {presetOpen && (
                 <div
                   className={`hc-focus absolute right-0 top-[calc(100%+6px)] z-40 w-[22rem] rounded-xl border p-1 shadow-lg ${
-                    isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+                    isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white'
                   }`}
                 >
                   {presetQuestions.map((q) => (
@@ -386,7 +386,7 @@ export function PresenterBar({
                         onPickPresetQuestion(q.question);
                         setPresetOpen(false);
                       }}
-                      className={`block w-full rounded-lg px-2.5 py-2 text-left transition hover:bg-[var(--cockpit-sunken)] ${
+                      className={`block w-full rounded-lg px-2.5 py-2 text-left transition hover:bg-hc-sunken ${
                         isDark ? 'text-slate-200' : 'text-slate-800'
                       }`}
                     >
@@ -416,8 +416,8 @@ export function PresenterBar({
             title="查看健康报告"
             className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
               isDark
-                ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
-                : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+                ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
+                : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
             }`}
           >
             <FileText className="h-3 w-3" />
@@ -429,8 +429,8 @@ export function PresenterBar({
             title="行程报告：车端 rPPG 单次行程分析"
             className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
               isDark
-                ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
-                : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+                ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
+                : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
             }`}
           >
             <FileHeart className="h-3 w-3" />
@@ -442,8 +442,8 @@ export function PresenterBar({
             title="RFI 专项评测：面向主机厂的对标工具"
             className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
               isDark
-                ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
-                : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+                ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
+                : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
             }`}
           >
             <ClipboardCheck className="h-3 w-3" />
@@ -463,10 +463,10 @@ export function PresenterBar({
               title="RFI 多源生态 · 8 大类穿戴与家用体检设备接入矩阵"
               className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
                 deviceMatrixOpen
-                  ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
+                  ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                   : isDark
-                    ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
-                    : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+                    ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
+                    : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
               }`}
             >
               <Watch className="h-3 w-3" />
@@ -480,7 +480,7 @@ export function PresenterBar({
             {deviceMatrixOpen && (
               <div
                 className={`absolute right-0 top-[calc(100%+6px)] z-40 w-[min(58rem,92vw)] rounded-xl border p-3 shadow-lg ${
-                  isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+                  isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white'
                 }`}
               >
                 <RfiDeviceMatrix
@@ -511,8 +511,8 @@ export function PresenterBar({
               data-hc-icon
               className={`rounded-lg border p-2 transition ${
                 isDark
-                  ? 'border-[#24324B] bg-[#162033] text-slate-300'
-                  : 'border-[#E6E3DC] bg-white text-slate-600'
+                  ? 'border-hc-d-line bg-hc-d-card text-slate-300'
+                  : 'border-hc-line bg-white text-slate-600'
               }`}
             >
               {moreOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -528,10 +528,10 @@ export function PresenterBar({
               title="显示设置：字号档位 / 视口 / 日夜"
               className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
                 displayOpen
-                  ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
+                  ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                   : isDark
-                    ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
-                    : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+                    ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
+                    : 'border-hc-line bg-white text-slate-600 hover:text-hc-brand'
               }`}
             >
               <Settings2 className="h-3.5 w-3.5" />
@@ -545,7 +545,7 @@ export function PresenterBar({
             {displayOpen && (
               <div
                 className={`absolute right-0 top-[calc(100%+6px)] z-40 w-[15rem] space-y-3 rounded-xl border p-3 shadow-lg ${
-                  isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+                  isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white'
                 }`}
               >
                 {/* 字号档位 */}
@@ -559,7 +559,7 @@ export function PresenterBar({
                         onClick={() => onChangeFontScale(opt.id)}
                         className={`flex-1 rounded-md px-2 py-1 text-note font-medium transition ${
                           fontScale === opt.id
-                            ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                            ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                             : 'text-ink-muted hover:text-slate-800'
                         }`}
                       >
@@ -579,7 +579,7 @@ export function PresenterBar({
                       title="车机 16:9 横屏"
                       className={`flex flex-1 items-center gap-1 rounded-md px-2 py-1 text-note font-medium transition ${
                         viewport === 'car_landscape'
-                          ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                          ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                           : 'text-ink-muted hover:text-slate-800'
                       }`}
                     >
@@ -592,7 +592,7 @@ export function PresenterBar({
                       title="手机竖屏"
                       className={`flex flex-1 items-center gap-1 rounded-md px-2 py-1 text-note font-medium transition ${
                         viewport === 'mobile_portrait'
-                          ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                          ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                           : 'text-ink-muted hover:text-slate-800'
                       }`}
                     >
@@ -610,8 +610,8 @@ export function PresenterBar({
                     onClick={onToggleTheme}
                     className={`flex w-full items-center gap-1.5 rounded-lg border px-2 py-1.5 text-note font-medium transition ${
                       isDark
-                        ? 'border-[#24324B] bg-[#0E1525] text-amber-300'
-                        : 'border-[#E6E3DC] bg-white text-slate-600'
+                        ? 'border-hc-d-line bg-hc-d-canvas text-amber-300'
+                        : 'border-hc-line bg-white text-slate-600'
                     }`}
                   >
                     {isDark ? (
@@ -634,8 +634,8 @@ export function PresenterBar({
                       data-hc-icon
                       className={`rounded-lg border px-2 py-1 text-note transition ${
                         isDark
-                          ? 'border-[#24324B] bg-[#0E1525] text-slate-200'
-                          : 'border-[#E6E3DC] bg-white text-slate-700'
+                          ? 'border-hc-d-line bg-hc-d-canvas text-slate-200'
+                          : 'border-hc-line bg-white text-slate-700'
                       }`}
                     >
                       −
@@ -650,8 +650,8 @@ export function PresenterBar({
                       data-hc-icon
                       className={`rounded-lg border px-2 py-1 text-note transition ${
                         isDark
-                          ? 'border-[#24324B] bg-[#0E1525] text-slate-200'
-                          : 'border-[#E6E3DC] bg-white text-slate-700'
+                          ? 'border-hc-d-line bg-hc-d-canvas text-slate-200'
+                          : 'border-hc-line bg-white text-slate-700'
                       }`}
                     >
                       +
@@ -669,11 +669,11 @@ export function PresenterBar({
                       llmConfig.mode === 'api'
                         ? 'border-indigo-500/50 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
                         : isDark
-                          ? 'border-[#24324B] bg-[#0E1525] text-slate-200'
-                          : 'border-[#E6E3DC] bg-white text-slate-700'
+                          ? 'border-hc-d-line bg-hc-d-canvas text-slate-200'
+                          : 'border-hc-line bg-white text-slate-700'
                     }`}
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+                    <Sparkles className="h-3.5 w-3.5 text-hc-brand-ink" />
                     {llmConfig.mode === 'api'
                       ? '国产 API'
                       : modelTier === '10B_STANDARD'
@@ -697,10 +697,10 @@ export function PresenterBar({
               onClick={onToggleInspector}
               className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-semibold transition ${
                 inspectorOpen
-                  ? 'border-[#073A78] bg-[#073A78] text-white shadow-sm'
+                  ? 'border-hc-brand bg-hc-brand text-white shadow-sm'
                   : isDark
-                    ? 'border-[#24324B] bg-[#162033] text-slate-200 hover:border-slate-500'
-                    : 'border-[#073A78]/30 bg-[#073A78]/5 text-[#073A78] hover:bg-[#073A78]/10'
+                    ? 'border-hc-d-line bg-hc-d-card text-slate-200 hover:border-slate-500'
+                    : 'border-hc-brand/30 bg-hc-brand/5 text-hc-brand hover:bg-hc-brand/10'
               } ${narrow ? 'hidden' : ''}`}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -723,8 +723,8 @@ export function PresenterBar({
               review
                 ? 'border-hc-brand bg-hc-brand-tint text-hc-brand'
                 : isDark
-                  ? 'border-[#24324B] bg-[#162033] text-slate-400'
-                  : 'border-[#E6E3DC] bg-white text-slate-400'
+                  ? 'border-hc-d-line bg-hc-d-card text-slate-400'
+                  : 'border-hc-line bg-white text-slate-400'
             } ${narrow ? 'hidden' : ''}`}
           >
             <Eye className="h-3.5 w-3.5" />
@@ -738,8 +738,8 @@ export function PresenterBar({
             data-hc-icon
             className={`rounded-lg border p-1.5 transition ${
               isDark
-                ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:bg-[#1E2B44]'
-                : 'border-[#E6E3DC] bg-white text-ink-soft hover:bg-[#F7F6F2] hover:text-slate-800'
+                ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:bg-hc-d-line'
+                : 'border-hc-line bg-white text-ink-soft hover:bg-hc-canvas hover:text-slate-800'
             } ${narrow ? 'hidden' : ''}`}
           >
             <ChevronUp className="h-3.5 w-3.5" />
@@ -750,12 +750,12 @@ export function PresenterBar({
       {/* 窄屏「更多」抽屉：把工具栏其余控制收进来，避免 390px 下横向溢出。
           抽屉用 absolute 定位在顶栏下方，不占文档流。 */}
       {narrow && moreOpen && (
-        <div className="border-t border-[var(--cockpit-line)] bg-[var(--cockpit-canvas)] px-4 py-3">
+        <div className="border-t border-hc-line bg-hc-canvas px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">
             {/* 字号档位：无障碍调节，是功能入口，永远可见 */}
             <div
               className={`flex items-center rounded-lg border p-0.5 ${
-                isDark ? 'border-[#2B3A55] bg-[#162033]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
+                isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-hc-sunken'
               }`}
               title="全局字号档位"
             >
@@ -766,7 +766,7 @@ export function PresenterBar({
                   onClick={() => onChangeFontScale(opt.id)}
                   className={`rounded-md px-3 py-2 text-sm font-medium transition ${
                     fontScale === opt.id
-                      ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                      ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                       : 'text-ink-muted hover:text-slate-800'
                   }`}
                 >
@@ -778,7 +778,7 @@ export function PresenterBar({
             {/* 视口 */}
             <div
               className={`flex items-center rounded-lg border p-0.5 ${
-                isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
+                isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-hc-sunken'
               }`}
             >
               <button
@@ -789,7 +789,7 @@ export function PresenterBar({
                 data-hc-icon
                 className={`rounded-md p-2 transition ${
                   currentViewport === 'car_landscape'
-                    ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                    ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                     : 'text-ink-soft'
                 }`}
               >
@@ -803,7 +803,7 @@ export function PresenterBar({
                 data-hc-icon
                 className={`rounded-md p-2 transition ${
                   currentViewport === 'mobile_portrait'
-                    ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                    ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                     : 'text-ink-soft'
                 }`}
               >
@@ -820,8 +820,8 @@ export function PresenterBar({
               data-hc-icon
               className={`rounded-lg border p-2 transition ${
                 isDark
-                  ? 'border-[#24324B] bg-[#162033] text-amber-300'
-                  : 'border-[#E6E3DC] bg-white text-slate-600'
+                  ? 'border-hc-d-line bg-hc-d-card text-amber-300'
+                  : 'border-hc-line bg-white text-slate-600'
               }`}
             >
               {isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4 text-amber-500" />}
@@ -834,11 +834,11 @@ export function PresenterBar({
               title="配置端侧模型档位"
               className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition ${
                 isDark
-                  ? 'border-[#24324B] bg-[#162033] text-slate-200'
-                  : 'border-[#E6E3DC] bg-white text-slate-700'
+                  ? 'border-hc-d-line bg-hc-d-card text-slate-200'
+                  : 'border-hc-line bg-white text-slate-700'
               }`}
             >
-              <Sparkles className="h-4 w-4 text-[var(--cockpit-teal)]" />
+              <Sparkles className="h-4 w-4 text-hc-brand-ink" />
               {llmConfig.mode === 'api'
                 ? '国产 API'
                 : modelTier === '10B_STANDARD'
@@ -853,8 +853,8 @@ export function PresenterBar({
                 onClick={onToggleInspector}
                 className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold transition ${
                   isDark
-                    ? 'border-[#24324B] bg-[#162033] text-slate-200'
-                    : 'border-[#073A78]/30 bg-[#073A78]/5 text-[#073A78]'
+                    ? 'border-hc-d-line bg-hc-d-card text-slate-200'
+                    : 'border-hc-brand/30 bg-hc-brand/5 text-hc-brand'
                 }`}
               >
                 <SlidersHorizontal className="h-4 w-4" />
@@ -871,8 +871,8 @@ export function PresenterBar({
                 review
                   ? 'border-hc-brand bg-hc-brand-tint text-hc-brand'
                   : isDark
-                    ? 'border-[#24324B] bg-[#162033] text-slate-300'
-                    : 'border-[#E6E3DC] bg-white text-slate-600'
+                    ? 'border-hc-d-line bg-hc-d-card text-slate-300'
+                    : 'border-hc-line bg-white text-slate-600'
               }`}
             >
               <Eye className="h-4 w-4" />
@@ -886,7 +886,7 @@ export function PresenterBar({
       {demoOpen && (
         <div
           className={`mx-auto flex max-w-[1680px] flex-wrap items-center gap-2 border-t px-4 py-2 ${
-            isDark ? 'border-[#24324B]' : 'border-[#E6E3DC]'
+            isDark ? 'border-hc-d-line' : 'border-hc-line'
           }`}
         >
           <span className="text-xs font-medium text-ink-muted">
@@ -897,7 +897,7 @@ export function PresenterBar({
 
           <div
             className={`flex items-center gap-1 rounded-xl p-1 ${
-              isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
+              isDark ? 'bg-hc-d-card' : 'bg-hc-sunken'
             }`}
           >
             {SCENARIO_LIST.map((sc) => {
@@ -909,10 +909,10 @@ export function PresenterBar({
                   onClick={() => onSelectScenario(sc.id)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
                     active
-                      ? 'bg-[#073A78] text-white shadow-sm'
+                      ? 'bg-hc-brand text-white shadow-sm'
                       : isDark
                         ? 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
-                        : 'text-slate-600 hover:bg-white hover:text-[#073A78]'
+                        : 'text-slate-600 hover:bg-white hover:text-hc-brand'
                   }`}
                 >
                   {sc.shortTitle}
@@ -923,7 +923,7 @@ export function PresenterBar({
 
           <div
             className={`flex items-center gap-0.5 rounded-xl p-1 ${
-              isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
+              isDark ? 'bg-hc-d-card' : 'bg-hc-sunken'
             }`}
             title="行车工况模拟：静默巡航 / 高负荷防打扰 / SOC 极端心率预警"
           >
@@ -952,7 +952,7 @@ export function PresenterBar({
 
           <div
             className={`flex items-center gap-0.5 rounded-xl p-1 ${
-              isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
+              isDark ? 'bg-hc-d-card' : 'bg-hc-sunken'
             }`}
             title="行程阶段：上车前不打扰 / 行驶中零 UI / 行程后完整交互 / 非行驶时间"
           >

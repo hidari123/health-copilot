@@ -21,19 +21,69 @@ export default {
           muted: 'var(--cockpit-muted)',
           soft: 'var(--cockpit-soft)',
         },
-        // 语义色：正常 / 需关注 / 建议就医。只有真正需要行动时才出现。
+        /* ══ 语义色命名空间 ══════════════════════════════════════
+           ★ 第四阶段新色板：青蓝为主，紫色仅装饰。
+
+           为什么用 theme.colors 而不是 `bg-[var(--hc-x)]` 任意值：
+           Tailwind 3.x 对任意值里的 CSS 变量需要写 `bg-[color:var(--x)]`，
+           而**内容扫描阶段提取不出带冒号的类名** —— 实测产物里
+           一条都没生成（静默失效，颜色全部丢失）。
+           注册进 theme.colors 后用普通类名 `bg-hc-brand`，原生支持 var()。
+
+           ⚠️ 不能同时存在嵌套 `hc: { brand }` 和扁平 `'hc-brand'` ——
+           两者都生成 `hc-brand`，后者被静默丢弃。统一用嵌套写法。
+
+           深色版用 `hc-d-*`（值定义在 .dark 块里，浅色下未定义 → 不生成规则，
+           正好避免深浅混用）。 */
         hc: {
-          canvas: 'var(--cockpit-canvas)',
-          card: 'var(--cockpit-card)',
-          brand: 'var(--cockpit-brand)',
-          'brand-deep': 'var(--cockpit-brand-deep)',
-          'brand-tint': 'var(--cockpit-brand-tint)',
-          notice: 'var(--cockpit-notice)',
-          'notice-tint': 'var(--cockpit-notice-tint)',
-          risk: 'var(--cockpit-risk)',
-          'risk-tint': 'var(--cockpit-risk-tint)',
-          sunken: 'var(--cockpit-sunken)',
-          line: 'var(--cockpit-line)',
+          /* ── 主色阶：青→蓝。紫色完全不参与。 ── */
+          brand: 'var(--hc-brand)',
+          'brand-hover': 'var(--hc-brand-hover)',
+          'brand-blue': 'var(--hc-brand-blue)',
+          'brand-ink': 'var(--hc-brand-ink)',
+          'brand-tint': 'var(--hc-brand-tint)',
+          /* ── 紫色 —— 纯装饰 ──
+             ⛔ 禁作文字色（#7B6FE8 白底仅 3.5:1）
+             ⛔ 禁作按钮底（医疗感过重）
+             ⛔ 禁作数据主色（只能排第三） */
+          'violet-decor': 'var(--hc-violet-decor)',
+          'violet-soft': 'var(--hc-violet-soft)',
+          'violet-tint': 'var(--hc-violet-tint)',
+          /* ── 表面 ── */
+          canvas: 'var(--hc-canvas)',
+          card: 'var(--hc-card)',
+          sunken: 'var(--hc-sunken)',
+          line: 'var(--hc-line)',
+          /* ── 文字 3 档 ── */
+          ink: 'var(--hc-ink)',
+          'ink-soft': 'var(--hc-ink-soft)',
+          'ink-mute': 'var(--hc-ink-mute)',
+          /* ── 语义色 ── */
+          vital: 'var(--hc-vital)',
+          notice: 'var(--hc-notice)',
+          'notice-tint': 'var(--hc-notice-tint)',
+          risk: 'var(--hc-risk)',
+          'risk-tint': 'var(--hc-risk-tint)',
+          /* ── 图表数据色（紫排第三） ── */
+          'data-1': 'var(--hc-data-1)',
+          'data-2': 'var(--hc-data-2)',
+          'data-3': 'var(--hc-data-3)',
+          /* ── 深色版（仅 .dark 下有定义） ── */
+          'd-brand': 'var(--hc-d-brand)',
+          'd-brand-blue': 'var(--hc-d-brand-blue)',
+          'd-brand-ink': 'var(--hc-d-brand-ink)',
+          'd-canvas': 'var(--hc-d-canvas)',
+          'd-card': 'var(--hc-d-card)',
+          'd-ink': 'var(--hc-d-ink)',
+          'd-ink-soft': 'var(--hc-d-ink-soft)',
+          'd-ink-mute': 'var(--hc-d-ink-mute)',
+          'd-line': 'var(--hc-d-line)',
+          'd-sunken': 'var(--hc-d-sunken)',
+          'd-vital': 'var(--hc-d-vital)',
+          'd-notice': 'var(--hc-d-notice)',
+          'd-risk': 'var(--hc-d-risk)',
+          'd-violet-decor': 'var(--hc-d-violet-decor)',
+          'd-data-1': 'var(--hc-d-data-1)',
         },
         // 数据色：日/夜两套不同。实线=本周，虚线=上周，填充带=基线带。
         // 不靠颜色单独承载信息 —— 灰度相邻差不足的组合靠线型区分。

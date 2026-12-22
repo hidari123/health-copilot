@@ -39,27 +39,41 @@ function scaleFontSizes(option: EChartsOption, factor: number): EChartsOption {
 /**
  * 深色 → 浅色（打印用）。
  *
- * 深色模式下的画布颜色（#0E1525 / #162033 / #F1F5F9 等）
+ * 深色模式下的画布颜色（#0E1525 / #162033 / var(--hc-sunken) 等）
  * 打印出来是墨块。这里把已知的深色系映射成浅色系。
  * 未命中的颜色保持原样 —— 宁可保留也不乱改。
  */
+/**
+ * 深色 → 浅色的色值映射（打印 / 浅色导出时用）。
+ *
+ * ⚠️ 键必须是**图表 option 里实际写入的字面 hex**（ECharts 不认 CSS 变量，
+ * 所以 option 里只能是 hex），值才可以用 CSS 变量。
+ *
+ * 这张表**不能被批量替换脚本碰** —— 不同键会映射到同一个变量，
+ * 直接替换会产出重复键（TS1117）。
+ */
 const DARK_TO_LIGHT: Record<string, string> = {
-  '#0E1525': '#FFFFFF',
-  '#162033': '#FFFFFF',
-  '#0A1120': '#FFFFFF',
-  '#24324B': '#E6E3DC',
-  '#2B3A55': '#E6E3DC',
-  '#F1F5F9': '#0F172A',
-  '#E2E8F0': '#475569',
-  '#94A3B8': '#5F6B7A',
-  '#64748B': '#64748B',
-  '#0D9488': '#0F766E',
-  '#2DD4BF': '#0F766E',
-  '#FBBF24': '#B45309',
-  '#38BDF8': '#0369A1',
-  '#F87171': '#B91C1C',
-  '#C4B5FD': '#6D28D9',
-  '#A78BFA': '#6D28D9',
+  '#0E1525': 'var(--hc-card)',
+  '#162033': 'var(--hc-card)',
+  '#0A1120': 'var(--hc-card)',
+  '#24324B': 'var(--hc-line)',
+  '#2B3A55': 'var(--hc-line)',
+  '#1E2B44': 'var(--hc-line)',
+  '#F1F5F9': 'var(--hc-ink)',
+  '#CBD5E1': 'var(--hc-ink-soft)',
+  '#E2E8F0': 'var(--hc-ink-soft)',
+  '#94A3B8': 'var(--hc-ink-mute)',
+  '#A8B4C7': 'var(--hc-ink-mute)',
+  '#64748B': 'var(--hc-ink-mute)',
+  '#2DD4BF': 'var(--hc-vital)',
+  '#14B8A6': 'var(--hc-vital)',
+  '#5EEAD4': 'var(--hc-brand-ink)',
+  '#38BDF8': 'var(--hc-brand)',
+  '#5B8DEF': 'var(--hc-brand-blue)',
+  '#FBBF24': 'var(--hc-notice)',
+  '#F87171': 'var(--hc-risk)',
+  '#A78BFA': 'var(--hc-violet-decor)',
+  '#C4B5FD': 'var(--hc-violet-decor)',
 };
 
 function toLightOption(option: EChartsOption): EChartsOption {

@@ -66,8 +66,8 @@ export function ReportExportModal({
   if (!open) return null;
 
   const surface = isDark
-    ? 'border-[#24324B] bg-[#0F172A] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900';
+    ? 'border-hc-d-line bg-hc-ink text-slate-100'
+    : 'border-hc-line bg-white text-slate-900';
   const subSurface = isDark ? 'bg-slate-900/60' : 'bg-slate-50';
   const muted = 'text-ink-soft dark:text-ink-muted';
 
@@ -100,7 +100,7 @@ export function ReportExportModal({
         {/* 头部 */}
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 px-5 py-3 dark:border-slate-800">
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-bold text-[#073A78] dark:text-white">
+            <h3 className="truncate text-sm font-bold text-hc-brand dark:text-white">
               本地生成健康报告并发送到手机
             </h3>
             <p className={`truncate text-xs ${muted}`}>
@@ -121,11 +121,11 @@ export function ReportExportModal({
           <div className="min-h-0 min-w-0 flex-1 overflow-y-auto pr-1">
             <div
               className={`mx-auto max-w-[680px] rounded-2xl border p-3.5 ${
-                isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-[#F7F6F2]'
+                isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-hc-canvas'
               }`}
             >
               <div className="mb-2 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-[#073A78] dark:text-sky-300">
+                <span className="text-xs font-bold text-hc-brand dark:text-sky-300">
                   车载健康管家 · 行程健康报告
                 </span>
                 <span
@@ -145,7 +145,7 @@ export function ReportExportModal({
 
               {/* 最开头：各指标趋势总览 */}
               <div className="mb-3">
-                <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+                <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">
                   总览趋势（各指标）
                 </div>
                 {charts?.tripOverview || charts?.multiPeriod ? (
@@ -189,7 +189,7 @@ export function ReportExportModal({
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {data.keyStats.map((s) => (
                   <div key={s.label} className={`rounded-xl px-3 py-2 ${subSurface}`}>
-                    <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+                    <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
                       {s.value}
                     </div>
                     <div className="text-xs text-ink-muted">{s.label}</div>
@@ -199,7 +199,7 @@ export function ReportExportModal({
 
               {data.directions.length > 0 && (
                 <div className="mt-3">
-                  <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+                  <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">
                     命中方向
                   </div>
                   <ul className={`space-y-0.5 text-xs ${muted}`}>
@@ -212,7 +212,7 @@ export function ReportExportModal({
 
               {/* RFI 11 大健康模块分节 */}
               <div className="mt-3">
-                <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+                <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">
                   RFI 11 大健康模块分节
                 </div>
                 <div className="space-y-1.5">
@@ -224,7 +224,7 @@ export function ReportExportModal({
                       }`}
                     >
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded bg-[#073A78] px-1.5 py-0.5 font-mono text-xs font-semibold text-white">
+                        <span className="rounded bg-hc-brand px-1.5 py-0.5 font-mono text-xs font-semibold text-white">
                           {String(s.index).padStart(2, '0')}
                         </span>
                         <span className="text-xs font-bold">{s.name}</span>
@@ -269,7 +269,7 @@ export function ReportExportModal({
               </div>
 
               <div className="mt-3">
-                <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+                <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">
                   需就医三条条件
                 </div>
                 <div className="space-y-1">
@@ -296,7 +296,7 @@ export function ReportExportModal({
               </div>
 
               <div className="mt-3">
-                <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+                <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">
                   三层建议
                 </div>
                 <div className="space-y-1.5">
@@ -307,8 +307,8 @@ export function ReportExportModal({
                           a.level === '就医级'
                             ? 'bg-red-600'
                             : a.level === '自测级'
-                              ? 'bg-[var(--cockpit-teal-bg)]'
-                              : 'bg-[#073A78]'
+                              ? 'bg-hc-brand'
+                              : 'bg-hc-brand'
                         }`}
                       >
                         {a.level}
@@ -336,7 +336,7 @@ export function ReportExportModal({
               <div
                 className={`rounded-2xl border p-3 ${isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-slate-50'}`}
               >
-                <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">交付方式</div>
+                <div className="text-xs font-bold text-hc-brand dark:text-sky-300">交付方式</div>
                 <ul className={`mt-1.5 space-y-1 text-xs leading-relaxed ${muted}`}>
                   <li>· 图片：报告长图保存到用户手机</li>
                   <li>· PDF：发送到车主 App，可在 App 内查看与保存</li>
@@ -347,7 +347,7 @@ export function ReportExportModal({
               <div
                 className={`rounded-2xl border p-3 ${isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-slate-50'}`}
               >
-                <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">报告结构</div>
+                <div className="text-xs font-bold text-hc-brand dark:text-sky-300">报告结构</div>
                 <p className={`mt-1.5 text-xs leading-relaxed ${muted}`}>
                   总览趋势图 → RFI 11 大健康模块分节 → 需就医条件 → 三层建议 → 数据与边界。
                 </p>
@@ -363,7 +363,7 @@ export function ReportExportModal({
               type="button"
               onClick={() => deliver('image')}
               disabled={status.kind === 'working'}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#073A78] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0E4F9E] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-hc-brand px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-hc-brand-hover disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" />
               <span>保存图片到手机</span>
@@ -373,7 +373,7 @@ export function ReportExportModal({
               type="button"
               onClick={() => deliver('pdf')}
               disabled={status.kind === 'working'}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--cockpit-teal)] bg-[var(--cockpit-teal-bg)]/10 px-3.5 py-2 text-xs font-semibold text-[var(--cockpit-teal)] transition hover:bg-[var(--cockpit-teal-bg)]/20 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-hc-brand-ink bg-hc-brand/10 px-3.5 py-2 text-xs font-semibold text-hc-brand-ink transition hover:bg-hc-brand/20 disabled:opacity-50"
             >
               <FileText className="h-3.5 w-3.5" />
               <span>发送 PDF 到车主 App</span>

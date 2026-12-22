@@ -276,20 +276,20 @@ export async function exportReportLongImage(
   const c = cv.getContext('2d');
   if (!c) throw new Error('当前环境不支持 Canvas 导出');
   c.scale(scale, scale);
-  c.fillStyle = '#ffffff';
+  c.fillStyle = 'var(--hc-card)';
   c.fillRect(0, 0, W, H);
-  c.fillStyle = '#073A78';
+  c.fillStyle = 'var(--hc-brand)';
   c.fillRect(0, 0, W, 8);
 
   ops.forEach((op) => {
     c.textAlign = 'left';
     c.textBaseline = 'top';
     if (op.k === 'title') {
-      c.fillStyle = '#0F172A';
+      c.fillStyle = 'var(--hc-ink)';
       c.font = F.title;
       c.fillText(op.v ?? '', PAD, op.y);
     } else if (op.k === 'sub') {
-      c.fillStyle = '#64748B';
+      c.fillStyle = 'var(--hc-ink-mute)';
       c.font = F.sub;
       c.fillText(op.v ?? '', PAD, op.y + 6);
     } else if (op.k === 'grade') {
@@ -302,15 +302,15 @@ export async function exportReportLongImage(
           : text === '关注'
             ? '#FEF3C7'
             : text === '无法判定'
-              ? '#E2E8F0'
+              ? 'var(--hc-sunken)'
               : '#DCFCE7';
       const fg =
         text === '需就医'
-          ? '#B91C1C'
+          ? 'var(--hc-risk)'
           : text === '关注'
-            ? '#B45309'
+            ? 'var(--hc-notice)'
             : text === '无法判定'
-              ? '#475569'
+              ? 'var(--hc-ink-soft)'
               : '#15803D';
       c.fillStyle = bg;
       c.fillRect(PAD, op.y, w, 46);
@@ -319,21 +319,21 @@ export async function exportReportLongImage(
       c.fillText(text, PAD + 18, op.y + 24);
       c.textBaseline = 'top';
     } else if (op.k === 'big') {
-      c.fillStyle = '#0F172A';
+      c.fillStyle = 'var(--hc-ink)';
       c.font = F.big;
       (op.lines ?? []).forEach((ln, i) => c.fillText(ln, PAD, op.y + i * (op.lh ?? 40)));
     } else if (op.k === 'head') {
-      c.fillStyle = '#0F172A';
+      c.fillStyle = 'var(--hc-ink)';
       c.font = F.head;
       c.fillText(op.v ?? '', PAD, op.y + 8);
-      c.fillStyle = '#E2E8F0';
+      c.fillStyle = 'var(--hc-sunken)';
       c.fillRect(PAD, op.y + 42, CW, 1);
     } else if (op.k === 'img') {
-      c.fillStyle = '#64748B';
+      c.fillStyle = 'var(--hc-ink-mute)';
       c.font = F.foot;
       c.fillText(op.v ?? '', PAD, op.y);
       if (op.img) {
-        c.strokeStyle = '#E2E8F0';
+        c.strokeStyle = 'var(--hc-sunken)';
         c.strokeRect(PAD, op.y + 28, CW, op.ih ?? 0);
         c.drawImage(op.img, PAD, op.y + 28, CW, op.ih ?? 0);
       }
@@ -346,14 +346,14 @@ export async function exportReportLongImage(
         const row = Math.floor(i / cols);
         const x = PAD + col * (tw + 16);
         const y = op.y + row * (th + 14);
-        c.fillStyle = '#F8FAFC';
+        c.fillStyle = 'var(--hc-sunken)';
         c.fillRect(x, y, tw, th);
-        c.strokeStyle = '#E2E8F0';
+        c.strokeStyle = 'var(--hc-sunken)';
         c.strokeRect(x, y, tw, th);
-        c.fillStyle = '#0F172A';
+        c.fillStyle = 'var(--hc-ink)';
         c.font = F.statV;
         c.fillText(it.value, x + 16, y + 20);
-        c.fillStyle = '#64748B';
+        c.fillStyle = 'var(--hc-ink-mute)';
         c.font = F.statL;
         c.fillText(it.label, x + 16, y + 62);
       });
@@ -362,31 +362,46 @@ export async function exportReportLongImage(
       c.beginPath();
       c.arc(PAD + 10, op.y + 16, 5, 0, Math.PI * 2);
       c.fill();
-      c.fillStyle = '#B45309';
+      c.fillStyle = 'var(--hc-notice)';
       c.font = F.dir;
       c.fillText(op.v ?? '', PAD + 26, op.y + 4);
     } else if (op.k === 'rfi') {
-      c.fillStyle = '#F1F5F9';
+      c.fillStyle = 'var(--hc-sunken)';
       c.fillRect(PAD, op.y, CW, 40);
-      c.fillStyle = '#073A78';
+      c.fillStyle = 'var(--hc-brand)';
       c.font = F.dir;
       c.fillText(op.v ?? '', PAD + 12, op.y + 9);
       c.font = F.small;
       c.textAlign = 'right';
-      c.fillStyle = op.st === 'covered' ? '#0D9488' : op.st === 'na' ? '#B45309' : '#94A3B8';
+      c.fillStyle =
+        op.st === 'covered'
+          ? 'var(--hc-data-1)'
+          : op.st === 'na'
+            ? 'var(--hc-notice)'
+            : 'var(--hc-ink-mute)';
       c.fillText(op.stText ?? '', W - PAD - 12, op.y + 12);
       c.textAlign = 'left';
     } else if (op.k === 'cond') {
       c.fillStyle = '#334155';
       c.font = F.para;
       c.fillText(op.v ?? '', PAD, op.y + 8);
-      c.fillStyle = op.st === '命中' ? '#B91C1C' : op.st === '无法判定' ? '#B45309' : '#64748B';
+      c.fillStyle =
+        op.st === '命中'
+          ? 'var(--hc-risk)'
+          : op.st === '无法判定'
+            ? 'var(--hc-notice)'
+            : 'var(--hc-ink-mute)';
       c.font = F.foot;
       c.textAlign = 'right';
       c.fillText(op.st ?? '', W - PAD, op.y + 10);
       c.textAlign = 'left';
     } else if (op.k === 'adv') {
-      c.fillStyle = op.st === '就医级' ? '#B91C1C' : op.st === '自测级' ? '#0D9488' : '#073A78';
+      c.fillStyle =
+        op.st === '就医级'
+          ? 'var(--hc-risk)'
+          : op.st === '自测级'
+            ? 'var(--hc-data-1)'
+            : 'var(--hc-brand)';
       c.font = F.dir;
       c.fillText(op.v ?? '', PAD, op.y + 4);
     } else if (op.k === 'para') {
@@ -394,13 +409,13 @@ export async function exportReportLongImage(
       c.font = F.para;
       (op.lines ?? []).forEach((ln, i) => c.fillText(ln, PAD + 20, op.y + i * (op.lh ?? 30)));
     } else if (op.k === 'small') {
-      c.fillStyle = '#64748B';
+      c.fillStyle = 'var(--hc-ink-mute)';
       c.font = F.small;
       (op.lines ?? []).forEach((ln, i) => c.fillText(ln, PAD + 20, op.y + i * (op.lh ?? 26)));
     } else if (op.k === 'foot') {
-      c.fillStyle = '#E2E8F0';
+      c.fillStyle = 'var(--hc-sunken)';
       c.fillRect(PAD, op.y - 20, CW, 1);
-      c.fillStyle = '#94A3B8';
+      c.fillStyle = 'var(--hc-ink-mute)';
       c.font = F.foot;
       (op.lines ?? []).forEach((ln, i) => c.fillText(ln, PAD, op.y + i * (op.lh ?? 28)));
     }
@@ -417,7 +432,11 @@ export async function exportReportLongImage(
 /** 导出单文件 HTML：离线可打开，浏览器「打印 → 另存为 PDF」即可得到 PDF */
 export function exportReportHtml(data: TripReportData, charts?: ReportChartImages): string {
   const gradeColor =
-    data.grade === '需就医' ? '#B91C1C' : data.grade === '关注' ? '#B45309' : '#15803D';
+    data.grade === '需就医'
+      ? 'var(--hc-risk)'
+      : data.grade === '关注'
+        ? 'var(--hc-notice)'
+        : '#15803D';
   const gradeBg =
     data.grade === '需就医' ? '#FEE2E2' : data.grade === '关注' ? '#FEF3C7' : '#DCFCE7';
 
@@ -497,47 +516,47 @@ export function exportReportHtml(data: TripReportData, charts?: ReportChartImage
 <title>车载健康管家 · 行程健康报告 ${escapeHtml(data.reportNo)}</title>
 <style>
   :root { color-scheme: light; }
-  body { margin: 0; padding: 24px; background: #F7F6F2; color: #0F172A;
+  body { margin: 0; padding: 24px; background: var(--hc-canvas); color: var(--hc-ink);
     font-family: "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height: 1.6; }
-  .wrap { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #E6E3DC; border-radius: 16px; padding: 28px; }
-  h1 { font-size: 22px; margin: 0 0 4px; color: #073A78; }
-  .meta { font-size: 13px; color: #64748B; margin-bottom: 12px; }
+  .wrap { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--hc-line); border-radius: 16px; padding: 28px; }
+  h1 { font-size: 22px; margin: 0 0 4px; color: var(--hc-brand); }
+  .meta { font-size: 13px; color: var(--hc-ink-mute); margin-bottom: 12px; }
   .pill { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
     background: ${gradeBg}; color: ${gradeColor}; margin-left: 8px; }
   .headline { font-size: 17px; font-weight: 600; margin: 12px 0 16px; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; }
-  .stat { border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; background: #F8FAFC; }
+  .stat { border: 1px solid var(--hc-sunken); border-radius: 12px; padding: 10px 12px; background: var(--hc-sunken); }
   .stat b { display: block; font-size: 18px; }
-  .stat span { font-size: 12px; color: #64748B; }
+  .stat span { font-size: 12px; color: var(--hc-ink-mute); }
   .sec { margin-top: 22px; }
   .sec h2 { font-size: 16px; margin: 0 0 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .num { background: #073A78; color: #fff; border-radius: 6px; padding: 1px 7px; font-size: 12px; }
-  .tag { font-size: 12px; font-weight: 500; color: #64748B; border: 1px solid #E2E8F0; border-radius: 999px; padding: 0 8px; }
+  .num { background: var(--hc-brand); color: #fff; border-radius: 6px; padding: 1px 7px; font-size: 12px; }
+  .tag { font-size: 12px; font-weight: 500; color: var(--hc-ink-mute); border: 1px solid var(--hc-sunken); border-radius: 999px; padding: 0 8px; }
   .st { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 10px; }
-  .st.covered { background: #CCFBF1; color: #0F766E; }
-  .st.locked { background: #F1F5F9; color: #64748B; }
-  .st.na { background: #FEF3C7; color: #B45309; }
-  .sttext { font-size: 12px; color: #475569; margin: 0 0 8px; }
+  .st.covered { background: #CCFBF1; color: var(--hc-vital); }
+  .st.locked { background: var(--hc-sunken); color: var(--hc-ink-mute); }
+  .st.na { background: #FEF3C7; color: var(--hc-notice); }
+  .sttext { font-size: 12px; color: var(--hc-ink-soft); margin: 0 0 8px; }
   .rfi.locked, .rfi.na { opacity: 0.92; }
-  .rfi.locked h2 { color: #475569; }
-  figure { margin: 10px 0 14px; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px; background: #fff; }
+  .rfi.locked h2 { color: var(--hc-ink-soft); }
+  figure { margin: 10px 0 14px; border: 1px solid var(--hc-sunken); border-radius: 12px; padding: 10px; background: #fff; }
   figure img { display: block; width: 100%; height: auto; }
-  figcaption { font-size: 12px; color: #64748B; margin-top: 6px; }
+  figcaption { font-size: 12px; color: var(--hc-ink-mute); margin-top: 6px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #EEF1F5; vertical-align: top; }
-  th { width: 34%; color: #475569; font-weight: 600; }
-  table.extra { font-size: 12px; color: #64748B; }
-  table.extra th { font-weight: 500; color: #94A3B8; }
-  .mut { color: #64748B; }
-  .hit { color: #B91C1C; font-weight: 600; }
-  .na { color: #B45309; font-weight: 600; }
-  .note { font-size: 12px; color: #475569; background: #F8FAFC; border-left: 3px solid #0D9488; padding: 6px 10px; margin: 8px 0 0; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--hc-sunken); vertical-align: top; }
+  th { width: 34%; color: var(--hc-ink-soft); font-weight: 600; }
+  table.extra { font-size: 12px; color: var(--hc-ink-mute); }
+  table.extra th { font-weight: 500; color: var(--hc-ink-mute); }
+  .mut { color: var(--hc-ink-mute); }
+  .hit { color: var(--hc-risk); font-weight: 600; }
+  .na { color: var(--hc-notice); font-weight: 600; }
+  .note { font-size: 12px; color: var(--hc-ink-soft); background: var(--hc-sunken); border-left: 3px solid var(--hc-data-1); padding: 6px 10px; margin: 8px 0 0; }
   .adv { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; font-size: 13px; }
   .lv { flex: none; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 600; color: #fff; }
-  .lv.act { background: #073A78; } .lv.self { background: #0D9488; } .lv.care { background: #B91C1C; }
-  .adv em { display: block; font-style: normal; font-size: 12px; color: #64748B; }
+  .lv.act { background: var(--hc-brand); } .lv.self { background: var(--hc-data-1); } .lv.care { background: var(--hc-risk); }
+  .adv em { display: block; font-style: normal; font-size: 12px; color: var(--hc-ink-mute); }
   .dirs li { margin: 2px 0; }
-  footer { margin-top: 24px; border-top: 1px solid #E2E8F0; padding-top: 12px; font-size: 12px; color: #64748B; }
+  footer { margin-top: 24px; border-top: 1px solid var(--hc-sunken); padding-top: 12px; font-size: 12px; color: var(--hc-ink-mute); }
   @media print {
     body { background: #fff; padding: 0; }
     .wrap { border: none; }

@@ -60,7 +60,7 @@ export function Collapsible({
         onClick={toggle}
         aria-expanded={isOpen}
         aria-controls={contentId}
-        className="hc-focus flex w-full items-center gap-2 rounded-[8px] px-1 py-1.5 text-left transition hover:bg-[var(--cockpit-sunken)]"
+        className="hc-focus flex w-full items-center gap-2 rounded-[8px] px-1 py-1.5 text-left transition hover:bg-hc-sunken"
       >
         <span className="min-w-0 flex-1 text-[0.9375rem] font-semibold text-ink">{title}</span>
         {hint != null && <span className="shrink-0 text-[0.875rem] text-ink-muted">{hint}</span>}

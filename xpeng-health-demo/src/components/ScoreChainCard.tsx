@@ -24,16 +24,16 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
   const ringOffset = ringCircumference * (1 - Math.max(0.05, Math.min(1, ringPct)));
   const ringStroke =
     score.finalScore === null
-      ? '#0D9488'
+      ? 'var(--hc-data-1)'
       : score.finalScore >= 85
-        ? '#0D9488'
+        ? 'var(--hc-data-1)'
         : score.finalScore >= 78
-          ? '#073A78'
+          ? 'var(--hc-brand)'
           : '#D97706';
 
   const surface = isDark
-    ? 'border-[#2B3A55] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
 
   return (
     <section className={`rounded-card border ${surface}`}>
@@ -44,7 +44,7 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
         className="flex w-full items-center justify-between gap-3 p-4 text-left"
       >
         <div>
-          <h3 className="text-body font-bold text-[#073A78] dark:text-white">
+          <h3 className="text-body font-bold text-hc-brand dark:text-white">
             评分链路（停车后查看）
           </h3>
           <p className="mt-0.5 text-tag text-ink-muted">
@@ -59,7 +59,7 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
       </button>
 
       {open && (
-        <div className="border-t border-[#E6E3DC] p-4 dark:border-[#2B3A55]">
+        <div className="border-t border-hc-line p-4 dark:border-hc-d-line">
           <div className="flex flex-wrap items-center gap-6">
             <div className="relative flex h-36 w-36 shrink-0 items-center justify-center">
               <svg className="h-36 w-36 -rotate-90" viewBox="0 0 132 132">
@@ -68,7 +68,7 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
                   cy="66"
                   r={ringRadius}
                   fill="none"
-                  stroke={isDark ? '#2B3A55' : '#E6E3DC'}
+                  stroke={isDark ? '#2B3A55' : 'var(--hc-line)'}
                   strokeWidth="10"
                 />
                 <circle
@@ -87,10 +87,8 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 {score.isColdStartBuilding ? (
                   <>
-                    <span className="text-tag font-semibold text-[var(--cockpit-teal)]">
-                      基线建立中
-                    </span>
-                    <span className="mt-0.5 font-mono text-value font-bold text-[#073A78] dark:text-white">
+                    <span className="text-tag font-semibold text-hc-brand-ink">基线建立中</span>
+                    <span className="mt-0.5 font-mono text-value font-bold text-hc-brand dark:text-white">
                       {score.baselineDays}/7
                     </span>
                     <span className="text-tag text-ink-muted">已累计天数</span>
@@ -100,9 +98,9 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
                     <span className="text-tag text-ink-muted">综合健康分</span>
                     <AnimatedNumber
                       value={score.finalScore ?? 0}
-                      className="font-mono text-hero font-bold text-[#073A78] dark:text-white"
+                      className="font-mono text-hero font-bold text-hc-brand dark:text-white"
                     />
-                    <span className="text-tag font-semibold text-[var(--cockpit-teal)]">
+                    <span className="text-tag font-semibold text-hc-brand-ink">
                       {score.finalScore !== null && score.finalScore >= 90
                         ? '稳态优良'
                         : score.finalScore !== null && score.finalScore >= 85
@@ -118,16 +116,16 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
 
             <div className="min-w-0 flex-1 space-y-2">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <div className="rounded-btn border border-[#E6E3DC] px-3 py-2 dark:border-[#2B3A55]">
+                <div className="rounded-btn border border-hc-line px-3 py-2 dark:border-hc-d-line">
                   <div className="text-tag text-ink-muted">核心骨架分 S_base</div>
-                  <div className="font-mono text-value font-bold text-[#073A78] dark:text-white">
+                  <div className="font-mono text-value font-bold text-hc-brand dark:text-white">
                     {score.baseSkeletonScore ?? '--'}
                   </div>
                   <div className="text-tag text-ink-muted">车端恒定锚点</div>
                 </div>
-                <div className="rounded-btn border border-[#E6E3DC] px-3 py-2 dark:border-[#2B3A55]">
+                <div className="rounded-btn border border-hc-line px-3 py-2 dark:border-hc-d-line">
                   <div className="text-tag text-ink-muted">进阶修正 α·Clip(R_adv)</div>
-                  <div className="font-mono text-value font-bold text-[var(--cockpit-teal)]">
+                  <div className="font-mono text-value font-bold text-hc-brand-ink">
                     {score.effectiveWatchDelta >= 0 ? '+' : ''}
                     {score.effectiveWatchDelta.toFixed(1)}
                   </div>
@@ -135,9 +133,9 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
                     α={score.alphaConfidence.toFixed(2)}
                   </div>
                 </div>
-                <div className="rounded-btn border border-[#E6E3DC] px-3 py-2 dark:border-[#2B3A55]">
+                <div className="rounded-btn border border-hc-line px-3 py-2 dark:border-hc-d-line">
                   <div className="text-tag text-ink-muted">终分 S_total</div>
-                  <div className="font-mono text-value font-bold text-[#073A78] dark:text-white">
+                  <div className="font-mono text-value font-bold text-hc-brand dark:text-white">
                     {score.finalScore ?? '--'}
                   </div>
                   <div className="text-tag text-ink-muted">Clamp(0, 100)</div>
@@ -156,12 +154,12 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
               {score.baseComponents.map((item) => (
                 <div
                   key={item.label}
-                  className="flex flex-wrap items-baseline justify-between gap-2 rounded-btn bg-[#F7F6F2] px-3 py-2 dark:bg-[#0E1525]"
+                  className="flex flex-wrap items-baseline justify-between gap-2 rounded-btn bg-hc-canvas px-3 py-2 dark:bg-hc-d-canvas"
                 >
                   <span className="text-note text-ink-soft">
                     {item.label}（权重 {item.weight}）
                   </span>
-                  <span className="font-mono text-body font-semibold text-[#073A78] dark:text-white">
+                  <span className="font-mono text-body font-semibold text-hc-brand dark:text-white">
                     {item.score}
                   </span>
                   <span className="w-full text-tag text-ink-muted">{item.detail}</span>
@@ -176,10 +174,10 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
               {score.residualReasons.map((reason) => (
                 <div
                   key={reason.factor}
-                  className="flex flex-wrap items-baseline justify-between gap-2 rounded-btn bg-[#F7F6F2] px-3 py-2 dark:bg-[#0E1525]"
+                  className="flex flex-wrap items-baseline justify-between gap-2 rounded-btn bg-hc-canvas px-3 py-2 dark:bg-hc-d-canvas"
                 >
                   <span className="text-note text-ink-soft">{reason.factor}</span>
-                  <span className="font-mono text-body font-semibold text-[var(--cockpit-teal)]">
+                  <span className="font-mono text-body font-semibold text-hc-brand-ink">
                     {reason.delta >= 0 ? '+' : ''}
                     {reason.delta}
                   </span>

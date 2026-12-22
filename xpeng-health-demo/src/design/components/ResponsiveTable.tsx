@@ -62,7 +62,7 @@ export function ResponsiveTable({
       <div className="hc-rt-table hc-overflow-x">
         <table className="w-full text-left">
           <thead>
-            <tr className="border-b border-[var(--cockpit-line)]">
+            <tr className="border-b border-hc-line">
               {columns.map((c) => (
                 <th
                   key={c.key}
@@ -81,8 +81,8 @@ export function ResponsiveTable({
               <tr
                 key={i}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
-                className={`border-b border-[var(--cockpit-line)] last:border-b-0 ${
-                  onRowClick ? 'cursor-pointer transition hover:bg-[var(--cockpit-sunken)]' : ''
+                className={`border-b border-hc-line last:border-b-0 ${
+                  onRowClick ? 'cursor-pointer transition hover:bg-hc-sunken' : ''
                 }`}
               >
                 {columns.map((c) => (

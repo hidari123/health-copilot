@@ -48,18 +48,18 @@ export function RfiModulesMatrix({
     <section
       className={`rounded-2xl border p-4 transition-colors ${
         isDark
-          ? 'border-[#24324B] bg-[#162033] text-slate-100'
-          : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm'
+          ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+          : 'border-hc-line bg-white text-slate-900 shadow-sm'
       }`}
     >
       {/* 标题与能力分层概览 */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-[var(--cockpit-teal-bg)] px-2 py-0.5 text-xs font-bold text-white">
+            <span className="rounded-md bg-hc-brand px-2 py-0.5 text-xs font-bold text-white">
               RFI 11 大模块边界矩阵
             </span>
-            <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
+            <h3 className="text-sm font-bold text-hc-brand dark:text-white">
               医学严谨性声明：分源解锁 · 拒绝无依据硬编
             </h3>
           </div>
@@ -74,8 +74,8 @@ export function RfiModulesMatrix({
           onClick={() => setExpanded((v) => !v)}
           className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
             isDark
-              ? 'border-[#24324B] bg-[#0E1525] text-sky-300 hover:bg-slate-800'
-              : 'border-[#E6E3DC] bg-[#F7F6F2] text-[#073A78] hover:bg-slate-100'
+              ? 'border-hc-d-line bg-hc-d-canvas text-sky-300 hover:bg-slate-800'
+              : 'border-hc-line bg-hc-canvas text-hc-brand hover:bg-slate-100'
           }`}
         >
           <span>{expanded ? '收起矩阵' : '展开 11 大模块矩阵'}</span>
@@ -100,10 +100,10 @@ export function RfiModulesMatrix({
                   onClick={() => setFilter(t.key)}
                   className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                     active
-                      ? 'bg-[#073A78] text-white shadow-sm'
+                      ? 'bg-hc-brand text-white shadow-sm'
                       : isDark
-                        ? 'bg-[#0E1525] text-slate-300 hover:bg-slate-800'
-                        : 'bg-[#F3F1EC] text-slate-600 hover:bg-slate-200/70'
+                        ? 'bg-hc-d-canvas text-slate-300 hover:bg-slate-800'
+                        : 'bg-hc-sunken text-slate-600 hover:bg-slate-200/70'
                   }`}
                 >
                   {t.label}
@@ -120,9 +120,9 @@ export function RfiModulesMatrix({
               const activeNow = isModuleActiveNow(mod.tier);
               const badgeColor =
                 mod.tier === 'car_oms'
-                  ? 'bg-[#073A78]/10 text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300'
+                  ? 'bg-hc-brand/10 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
                   : mod.tier === 'watch_unlock'
-                    ? 'bg-[var(--cockpit-teal-bg)]/15 text-[var(--cockpit-teal)]'
+                    ? 'bg-hc-brand/15 text-hc-brand-ink'
                     : mod.tier === 'medical_qa_unlock'
                       ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
                       : 'bg-slate-200/70 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
@@ -133,16 +133,16 @@ export function RfiModulesMatrix({
                   className={`flex flex-col justify-between rounded-xl border p-3 text-xs transition ${
                     activeNow
                       ? isDark
-                        ? 'border-[var(--cockpit-teal)]/40 bg-[#0E1525]/80'
-                        : 'border-[var(--cockpit-teal)]/30 bg-[#F9FCFB]'
+                        ? 'border-hc-brand-ink/40 bg-hc-d-canvas/80'
+                        : 'border-hc-brand-ink/30 bg-[#F9FCFB]'
                       : isDark
-                        ? 'border-[#24324B] bg-[#0E1525]/40 opacity-85'
-                        : 'border-[#E6E3DC] bg-[#FAF9F6]'
+                        ? 'border-hc-d-line bg-hc-d-canvas/40 opacity-85'
+                        : 'border-hc-line bg-hc-sunken'
                   }`}
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-1.5">
-                      <div className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-white">
+                      <div className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-white">
                         <span className="font-mono text-xs text-ink-muted">
                           {String(mod.index).padStart(2, '0')}
                         </span>
@@ -156,7 +156,7 @@ export function RfiModulesMatrix({
                     </div>
 
                     <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                      <strong className="text-[#073A78] dark:text-sky-300">
+                      <strong className="text-hc-brand dark:text-sky-300">
                         {watchConnected || hasMedicalHistory ? '多源能力：' : '车端视觉：'}
                       </strong>
                       {watchConnected || hasMedicalHistory
@@ -165,7 +165,7 @@ export function RfiModulesMatrix({
                     </p>
                   </div>
 
-                  <div className="mt-2.5 space-y-1 border-t border-slate-200/60 pt-2 dark:border-[#24324B]">
+                  <div className="mt-2.5 space-y-1 border-t border-slate-200/60 pt-2 dark:border-hc-d-line">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-ink-muted">
                         依赖：{mod.requiredSources.join(' / ')}

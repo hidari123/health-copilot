@@ -91,7 +91,7 @@ const STATUS_META: Record<
   normal: {
     label: '平稳',
     icon: CheckCircle2,
-    cls: 'bg-[var(--cockpit-teal-bg)]/15 text-[var(--cockpit-teal)]',
+    cls: 'bg-hc-brand/15 text-hc-brand-ink',
   },
   attention: {
     label: '建议关注',
@@ -188,8 +188,8 @@ export function OverviewPage({
   const isFamilyMode = faceProfile === 'family_member';
 
   const cardSurface = isDark
-    ? 'border-[#2B3A55] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
   const subText = 'text-ink-muted';
   const bandColor = isDark ? '#38BDF8' : '#0EA5E9';
 
@@ -326,10 +326,10 @@ export function OverviewPage({
       {/* 顶部状态条：行车工况 + 覆盖度，压缩成一行胶囊 */}
       <div className="flex flex-wrap items-center gap-2 text-tag">
         {drivingMode === 'normal_cruise' && (
-          <span className="inline-flex items-center gap-2 rounded-pill bg-[var(--cockpit-teal-bg)]/12 px-2.5 py-1 font-semibold text-[var(--cockpit-teal)]">
+          <span className="inline-flex items-center gap-2 rounded-pill bg-hc-brand/12 px-2.5 py-1 font-semibold text-hc-brand-ink">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--cockpit-teal-bg)] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--cockpit-teal-bg)]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hc-brand opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-hc-brand" />
             </span>
             OMS 静默守护中 · 行车不打扰
           </span>
@@ -347,12 +347,12 @@ export function OverviewPage({
           </span>
         )}
         {isFamilyMode && (
-          <span className="inline-flex items-center gap-1.5 rounded-pill bg-[#073A78]/10 px-2.5 py-1 font-semibold text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300">
+          <span className="inline-flex items-center gap-1.5 rounded-pill bg-hc-brand/10 px-2.5 py-1 font-semibold text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
             <Lock className="h-3 w-3" />
             独立 UFS 家庭成员档案 · 与主驾数据严格隔离
           </span>
         )}
-        <span className="inline-flex items-center gap-1.5 rounded-pill bg-[var(--cockpit-teal-bg)]/12 px-2.5 py-1 font-semibold text-[var(--cockpit-teal)]">
+        <span className="inline-flex items-center gap-1.5 rounded-pill bg-hc-brand/12 px-2.5 py-1 font-semibold text-hc-brand-ink">
           <CheckCircle2 className="h-3.5 w-3.5" />
           {watchConnected
             ? scenario.user.medicalHistory.length > 0
@@ -375,7 +375,7 @@ export function OverviewPage({
           key={alert.title}
           className={`rounded-card border border-l-4 border-l-red-600 p-3.5 ${
             isDark
-              ? 'border-[#2B3A55] bg-red-950/40 text-red-100'
+              ? 'border-hc-d-line bg-red-950/40 text-red-100'
               : 'border-red-200 bg-red-50/90 text-red-950 shadow-sm'
           }`}
         >
@@ -450,7 +450,7 @@ export function OverviewPage({
             className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-pill px-4 text-body font-semibold text-white transition ${
               primaryDone
                 ? 'bg-emerald-600 hover:bg-emerald-700'
-                : 'bg-[#073A78] hover:bg-[#0E4F9E]'
+                : 'bg-hc-brand hover:bg-hc-brand-hover'
             } ${isMobile ? 'w-full' : ''}`}
           >
             {primaryDone && <CheckCircle2 className="h-3.5 w-3.5" />}
@@ -463,10 +463,10 @@ export function OverviewPage({
             disabled={!watchAvailable || !onToggleWatch}
             className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-pill border px-4 text-body font-semibold transition disabled:opacity-50 ${
               watchConnected
-                ? 'border-[var(--cockpit-teal)] text-[var(--cockpit-teal)] hover:bg-[var(--cockpit-teal-bg)]/10'
+                ? 'border-hc-brand-ink text-hc-brand-ink hover:bg-hc-brand/10'
                 : isDark
-                  ? 'border-[#2B3A55] text-slate-100 hover:border-[var(--cockpit-teal)]'
-                  : 'border-[#E6E3DC] text-[#073A78] hover:border-[#073A78]/50 hover:bg-[#F7F6F2]'
+                  ? 'border-hc-d-line text-slate-100 hover:border-hc-brand-ink'
+                  : 'border-hc-line text-hc-brand hover:border-hc-brand/50 hover:bg-hc-canvas'
             } ${isMobile ? 'w-full' : ''}`}
           >
             <Watch className="h-3.5 w-3.5" />
@@ -476,7 +476,7 @@ export function OverviewPage({
           <button
             type="button"
             onClick={() => onNavigate('health_report')}
-            className={`inline-flex h-10 items-center justify-center rounded-pill px-3 text-body font-semibold text-[#073A78] transition hover:underline dark:text-sky-300 ${
+            className={`inline-flex h-10 items-center justify-center rounded-pill px-3 text-body font-semibold text-hc-brand transition hover:underline dark:text-sky-300 ${
               isMobile ? 'w-full' : ''
             }`}
           >
@@ -500,7 +500,7 @@ export function OverviewPage({
           <button
             type="button"
             onClick={() => onNavigate('health_report')}
-            className="inline-flex items-center gap-0.5 text-tag font-semibold text-[#073A78] transition hover:underline dark:text-sky-300"
+            className="inline-flex items-center gap-0.5 text-tag font-semibold text-hc-brand transition hover:underline dark:text-sky-300"
           >
             全部指标
             <ChevronRight className="h-3.5 w-3.5" />
@@ -576,8 +576,8 @@ export function OverviewPage({
         ) : (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-body font-bold text-[#073A78] dark:text-sky-300">
-                <CloudSun className="h-4 w-4 text-[var(--cockpit-teal)]" />
+              <span className="flex items-center gap-1.5 text-body font-bold text-hc-brand dark:text-sky-300">
+                <CloudSun className="h-4 w-4 text-hc-brand-ink" />
                 今日贴士
               </span>
               <span className="rounded-pill bg-emerald-500/10 px-2.5 py-0.5 text-tag font-semibold text-emerald-700 dark:text-emerald-300">
@@ -617,8 +617,8 @@ export function OverviewPage({
                   mod.unlocked
                     ? cardSurface
                     : isDark
-                      ? 'border-dashed border-[#2B3A55] bg-[#0E1525]/60'
-                      : 'border-dashed border-[#D8D4CA] bg-[#F3F1EC]/70'
+                      ? 'border-dashed border-hc-d-line bg-hc-d-canvas/60'
+                      : 'border-dashed border-[#D8D4CA] bg-hc-sunken/70'
                 }`}
               >
                 <div className="space-y-2">
@@ -627,7 +627,7 @@ export function OverviewPage({
                       <div
                         className={`rounded-btn p-1.5 ${
                           mod.unlocked
-                            ? 'bg-[#073A78]/8 text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300'
+                            ? 'bg-hc-brand/8 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
                             : 'bg-slate-200/70 text-ink-muted dark:bg-slate-800'
                         }`}
                       >
@@ -648,7 +648,7 @@ export function OverviewPage({
                         {meta.label}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-pill border border-dashed border-[#D8D4CA] px-2 py-0.5 text-tag font-semibold text-ink-soft dark:border-[#2B3A55]">
+                      <span className="inline-flex items-center gap-1 rounded-pill border border-dashed border-[#D8D4CA] px-2 py-0.5 text-tag font-semibold text-ink-soft dark:border-hc-d-line">
                         <Lock className="h-3.5 w-3.5" />
                         未接入
                       </span>
@@ -660,7 +660,7 @@ export function OverviewPage({
                       <div className="flex flex-wrap items-baseline gap-x-2">
                         <span
                           className={`font-mono text-value font-bold ${
-                            mod.unlocked ? 'text-[#073A78] dark:text-white' : 'text-ink-muted'
+                            mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
                           }`}
                         >
                           {metric.head}
@@ -668,7 +668,7 @@ export function OverviewPage({
                         {metric.tail && (
                           <span
                             className={`text-verdict font-semibold ${
-                              mod.unlocked ? 'text-[#073A78] dark:text-white' : 'text-ink-muted'
+                              mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
                             }`}
                           >
                             {metric.tail}
@@ -678,7 +678,7 @@ export function OverviewPage({
                     ) : (
                       <div
                         className={`text-verdict font-semibold ${
-                          mod.unlocked ? 'text-[#073A78] dark:text-white' : 'text-ink-muted'
+                          mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
                         }`}
                       >
                         {mod.primaryMetric}
@@ -696,7 +696,7 @@ export function OverviewPage({
 
                 {/* 未接入：虚线框 + 锁图标 + 可读文字 + 明确的接入动作按钮 */}
                 {!mod.unlocked ? (
-                  <div className="mt-2.5 border-t border-dashed border-[#D8D4CA] pt-2.5 dark:border-[#2B3A55]">
+                  <div className="mt-2.5 border-t border-dashed border-[#D8D4CA] pt-2.5 dark:border-hc-d-line">
                     {mod.unlockHint && (
                       <p className="line-clamp-2 text-tag text-ink-soft">{mod.unlockHint}</p>
                     )}
@@ -705,8 +705,8 @@ export function OverviewPage({
                       onClick={() => onNavigate('trends_sources')}
                       className={`mt-2 inline-flex h-10 w-full items-center justify-center rounded-btn border px-3 text-body font-semibold transition ${
                         isDark
-                          ? 'border-[#2B3A55] bg-[#162033] text-slate-100 hover:border-[var(--cockpit-teal)]'
-                          : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50 hover:bg-[#F7F6F2]'
+                          ? 'border-hc-d-line bg-hc-d-card text-slate-100 hover:border-hc-brand-ink'
+                          : 'border-hc-line bg-white text-hc-brand hover:border-hc-brand/50 hover:bg-hc-canvas'
                       }`}
                     >
                       前往配置接入
@@ -714,7 +714,7 @@ export function OverviewPage({
                   </div>
                 ) : (
                   mod.disclaimer && (
-                    <div className="mt-2.5 border-t border-[#E6E3DC] pt-2 dark:border-[#2B3A55]">
+                    <div className="mt-2.5 border-t border-hc-line pt-2 dark:border-hc-d-line">
                       <span className={`text-tag ${subText}`}>{mod.disclaimer}</span>
                     </div>
                   )

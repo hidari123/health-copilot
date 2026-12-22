@@ -24,7 +24,7 @@ export function CoachAttentionList({
 
   return (
     <section className="space-y-2.5">
-      <h3 className="text-body font-bold text-[#073A78] dark:text-white">
+      <h3 className="text-body font-bold text-hc-brand dark:text-white">
         需要你关注（{items.length}）
       </h3>
 
@@ -34,7 +34,7 @@ export function CoachAttentionList({
           <div
             key={item.id}
             className={`flex flex-wrap items-center justify-between gap-3 rounded-card border border-l-4 border-l-amber-500 p-4 ${
-              isDark ? 'border-[#2B3A55] bg-[#162033]' : 'border-[#E6E3DC] bg-white shadow-sm'
+              isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white shadow-sm'
             }`}
           >
             <div className="min-w-0 flex-1">
@@ -59,8 +59,8 @@ export function CoachAttentionList({
                 done
                   ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                   : isDark
-                    ? 'border-[#2B3A55] bg-[#0E1525] text-slate-100 hover:border-amber-400'
-                    : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50 hover:bg-[#F7F6F2]'
+                    ? 'border-hc-d-line bg-hc-d-canvas text-slate-100 hover:border-amber-400'
+                    : 'border-hc-line bg-white text-hc-brand hover:border-hc-brand/50 hover:bg-hc-canvas'
               }`}
             >
               {done ? <CheckCircle2 className="h-4 w-4" /> : null}

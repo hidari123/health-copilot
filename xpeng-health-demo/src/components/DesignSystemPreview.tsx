@@ -56,9 +56,7 @@ function Section({
 }) {
   return (
     <section className="mb-12">
-      <h2 className="border-b border-[var(--cockpit-line)] pb-2 text-base font-semibold text-ink">
-        {title}
-      </h2>
+      <h2 className="border-b border-hc-line pb-2 text-base font-semibold text-ink">{title}</h2>
       {note && <p className="mt-2 text-xs leading-[1.6] text-ink-muted">{note}</p>}
       <div className="mt-4">{children}</div>
     </section>
@@ -100,7 +98,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 className={`hc-focus rounded-full px-3.5 py-1.5 text-xs font-medium ${
                   tone === t
                     ? 'bg-hc-brand text-white'
-                    : 'border border-[var(--cockpit-border)] bg-hc-card text-ink-soft'
+                    : 'border border-hc-line bg-hc-card text-ink-soft'
                 }`}
               >
                 {t === 'light' ? '浅色' : '深色'}
@@ -114,10 +112,10 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
           note="value 为 null 时不画环，改画「不给总分」说明 —— 数据不足就不给分，不给低分误导。caption 是口径声明，不允许省略。"
         >
           <div className="grid grid-cols-4 gap-4">
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <ScoreRing value={74} ci={[67, 83]} caption="个人纵向相对分 · 非健康评级" />
             </div>
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <ScoreRing
                 value={58}
                 ci={[52, 66]}
@@ -125,7 +123,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 caption="个人纵向相对分 · 非健康评级"
               />
             </div>
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <ScoreRing
                 value={41}
                 ci={[36, 48]}
@@ -133,7 +131,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 caption="个人纵向相对分 · 非健康评级"
               />
             </div>
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <ScoreRing
                 value={null}
                 reason="可判定维度权重仅 17%，不足 50%"
@@ -148,7 +146,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
           note="先说「你的数据够不够」，比先给一个误导性的低分更有用。分项各自独立状态；空项用斜纹 + 文字，不用灰。"
         >
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <CoverageBar
                 pct={57}
                 covered={17}
@@ -165,7 +163,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 ]}
               />
             </div>
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <CoverageBar
                 pct={100}
                 covered={30}
@@ -186,20 +184,20 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
           note="emphasis 里的片段高亮成品牌色。文案约束在调用方：≤40 字、必须含具体数值或明确说「暂不判断」。"
         >
           <div className="grid grid-cols-3 gap-4">
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <Headline
                 text="本周整体平稳，静息心率较上周下降 11 次/分；睡眠记录仅 3 晚，暂不判断。"
                 emphasis={['静息心率较上周下降 11 次/分', '睡眠记录仅 3 晚']}
               />
             </div>
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <Headline
                 level="notice"
                 text="本周需关注：睡眠时长较基线减少 1.2 小时，步数下降 18%。"
                 emphasis={['睡眠时长较基线减少 1.2 小时']}
               />
             </div>
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <Headline
                 level="risk"
                 text="静息心率连续两周高于个人基线区间上界，建议复测并咨询医师。"
@@ -279,10 +277,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
         >
           <div className="grid grid-cols-4 gap-4">
             {(['recording', 'silent', 'lost', 'stopped'] as const).map((s) => (
-              <div
-                key={s}
-                className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-4"
-              >
+              <div key={s} className="rounded-[16px] border border-hc-line bg-hc-card p-4">
                 <div className="mb-3 font-mono text-xs text-ink-muted">{s}</div>
                 <DriverCard
                   state={s}
@@ -295,7 +290,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 />
               </div>
             ))}
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-4">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-4">
               <div className="mb-3 font-mono text-xs text-ink-muted">passengerPresent</div>
               <DriverCard state="recording" passengerPresent />
             </div>
@@ -310,7 +305,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
             {STATUSES.map((s) => (
               <div
                 key={s}
-                className={`rounded-[12px] border border-[var(--cockpit-border)] bg-hc-card p-4 ${
+                className={`rounded-[12px] border border-hc-line bg-hc-card p-4 ${
                   s === 'empty' || s === 'not-judged' ? 'hc-stripe' : ''
                 }`}
               >
@@ -363,7 +358,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
           note="null = 缺测，断线并画斜纹柱，不连成 0。本周实线、上周虚线、基线带填充 —— 灰度相邻差不足时靠线型区分。"
         >
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <TrendChart
                 unit="次/分"
                 labels={['09/01', '09/03', '09/05', '09/07', '09/09', '09/11', '09/13', '09/15']}
@@ -382,7 +377,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 09/05 与 09/07 缺测 —— 断线 + 斜纹柱，不补 0。
               </p>
             </div>
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <TrendChart unit="次/分" labels={[]} series={[]} emptyText="本期没有可绘制的记录" />
               <p className="mt-3 text-xs leading-[1.6] text-ink-muted">
                 全空时用斜纹底 + 说明，不画空坐标系。
@@ -396,14 +391,14 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
           note="分维得分条不判定时用斜纹 + 文字；扣分因子三段式（扣多少 / 为什么 / 怎么算的）。"
         >
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <h3 className="mb-2 text-sm font-semibold text-ink">分维得分</h3>
               <DimBar label="心血管" score={90} />
               <DimBar label="睡眠" score={71} />
               <DimBar label="运动" score={65} />
               <DimBar label="呼吸" score={null} reason="无独立呼吸通道" />
             </div>
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <h3 className="mb-1 text-sm font-semibold text-ink">扣分因子</h3>
               <FactorRow
                 penalty={22}
@@ -418,7 +413,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 method="仅 09/05、09/13、09/20 有睡眠分期"
               />
             </div>
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <h3 className="mb-2 text-sm font-semibold text-ink">健康模块</h3>
               <ModuleGrid
                 modules={[
@@ -444,7 +439,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                 ]}
               />
             </div>
-            <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+            <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
               <h3 className="mb-2 text-sm font-semibold text-ink">统计表</h3>
               <StatTable
                 columns={[
@@ -478,10 +473,10 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
         </Section>
 
         <Section title="八、对比度实测" note="以下为 WCAG 实测值。设计 token 全部达标。">
-          <div className="rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card p-6">
+          <div className="rounded-[16px] border border-hc-line bg-hc-card p-6">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[var(--cockpit-line)] text-left text-ink-muted">
+                <tr className="border-b border-hc-line text-left text-ink-muted">
                   <th className="py-2 font-medium">组合</th>
                   <th className="py-2 font-medium">对比度</th>
                   <th className="py-2 font-medium">要求</th>
@@ -501,7 +496,7 @@ export function DesignSystemPreview({ theme }: { theme: 'light' | 'dark' }) {
                   ['dark notice on canvas', '10.91:1', '4.5'],
                   ['dark risk on canvas', '6.59:1', '4.5'],
                 ].map(([name, r, need]) => (
-                  <tr key={name} className="border-b border-[var(--cockpit-line)]">
+                  <tr key={name} className="border-b border-hc-line">
                     <td className="py-2">{name}</td>
                     <td className="py-2">{r}</td>
                     <td className="py-2 text-ink-muted">≥ {need}</td>

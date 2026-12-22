@@ -79,8 +79,8 @@ export function TrendsSourcesPage({
   const [selectedFileName, setSelectedFileName] = useState('演示乘员_2026年度体检报告_脱敏.pdf');
 
   const cardSurface = isDark
-    ? 'border-[#24324B] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
 
   const trendOption = useMemo<EChartsOption>(() => {
     const dataset = scenario.trends[period];
@@ -88,16 +88,16 @@ export function TrendsSourcesPage({
     const hrData = dataset.map((d) => d.hr);
     const rmssdData = dataset.map((d) => d.rmssd);
     const baselineData = dataset.map((d) => d.baselineHr);
-    const textColor = isDark ? '#94A3B8' : '#64748B';
+    const textColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
     const gridLine = isDark ? 'rgba(51, 65, 85, 0.5)' : 'rgba(226, 232, 240, 0.85)';
 
     return {
       backgroundColor: 'transparent',
       tooltip: {
         trigger: 'axis',
-        backgroundColor: isDark ? '#162033' : '#FFFFFF',
-        borderColor: isDark ? '#24324B' : '#E6E3DC',
-        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 18 },
+        backgroundColor: isDark ? '#162033' : 'var(--hc-card)',
+        borderColor: isDark ? '#24324B' : 'var(--hc-line)',
+        textStyle: { color: isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)', fontSize: 18 },
       },
       legend: {
         // 图例移到图表**下方**。原来放在 top:0 时，3 个系列名（含较长的
@@ -154,8 +154,8 @@ export function TrendsSourcesPage({
           data: hrData,
           smooth: 0.3,
           symbolSize: 6,
-          lineStyle: { color: '#073A78', width: 2.5 },
-          itemStyle: { color: '#073A78' },
+          lineStyle: { color: 'var(--hc-brand)', width: 2.5 },
+          itemStyle: { color: 'var(--hc-brand)' },
         },
         {
           name: '个人心率基线',
@@ -163,8 +163,8 @@ export function TrendsSourcesPage({
           yAxisIndex: 0,
           data: baselineData,
           showSymbol: false,
-          lineStyle: { color: '#94A3B8', width: 1.5, type: 'dashed' },
-          itemStyle: { color: '#94A3B8' },
+          lineStyle: { color: 'var(--hc-ink-mute)', width: 1.5, type: 'dashed' },
+          itemStyle: { color: 'var(--hc-ink-mute)' },
         },
         {
           name: 'PRV (RMSSD · 个人纵向)',
@@ -174,7 +174,7 @@ export function TrendsSourcesPage({
           data: rmssdData,
           itemStyle: {
             color: 'rgba(13, 148, 136, 0.28)',
-            borderColor: '#0D9488',
+            borderColor: 'var(--hc-data-1)',
             borderWidth: 1,
             borderRadius: [6, 6, 0, 0],
           },
@@ -185,16 +185,16 @@ export function TrendsSourcesPage({
 
   const circadianOption = useMemo<EChartsOption>(() => {
     const data = scenario.trends.circadian24h;
-    const textColor = isDark ? '#94A3B8' : '#64748B';
+    const textColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
     const gridLine = isDark ? 'rgba(51, 65, 85, 0.5)' : 'rgba(226, 232, 240, 0.85)';
 
     return {
       backgroundColor: 'transparent',
       tooltip: {
         trigger: 'axis',
-        backgroundColor: isDark ? '#162033' : '#FFFFFF',
-        borderColor: isDark ? '#24324B' : '#E6E3DC',
-        textStyle: { color: isDark ? '#F1F5F9' : '#0F172A', fontSize: 18 },
+        backgroundColor: isDark ? '#162033' : 'var(--hc-card)',
+        borderColor: isDark ? '#24324B' : 'var(--hc-line)',
+        textStyle: { color: isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)', fontSize: 18 },
       },
       grid: { left: 40, right: 16, top: 26, bottom: 26 },
       xAxis: {
@@ -218,8 +218,8 @@ export function TrendsSourcesPage({
           type: 'line',
           data: data.map((d) => d.hr),
           smooth: 0.4,
-          lineStyle: { color: '#0D9488', width: 2.5 },
-          itemStyle: { color: '#0D9488' },
+          lineStyle: { color: 'var(--hc-data-1)', width: 2.5 },
+          itemStyle: { color: 'var(--hc-data-1)' },
           areaStyle: {
             color: {
               type: 'linear',
@@ -266,7 +266,7 @@ export function TrendsSourcesPage({
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-bold text-[#073A78] dark:text-white">
+            <h2 className="text-sm font-bold text-hc-brand dark:text-white">
               多周期生理漂移与 PRV 恢复趋势
             </h2>
             <p className="text-xs text-ink-soft dark:text-ink-muted">
@@ -287,7 +287,7 @@ export function TrendsSourcesPage({
                   onClick={() => setPeriod(key)}
                   className={`rounded-lg px-3 py-1 font-medium transition ${
                     period === key
-                      ? 'bg-[#073A78] text-white shadow-sm'
+                      ? 'bg-hc-brand text-white shadow-sm'
                       : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
                   }`}
                 >
@@ -313,12 +313,12 @@ export function TrendsSourcesPage({
         <div className={`rounded-2xl border p-4 ${cardSurface}`}>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <MoonStar className="h-4 w-4 text-[var(--cockpit-teal)]" />
-              <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
+              <MoonStar className="h-4 w-4 text-hc-brand-ink" />
+              <h3 className="text-sm font-bold text-hc-brand dark:text-white">
                 24 小时昼夜心率节律（智能手表已解锁）
               </h3>
             </div>
-            <span className="rounded-full bg-[var(--cockpit-teal-bg)]/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--cockpit-teal)]">
+            <span className="rounded-full bg-hc-brand/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-hc-brand-ink">
               昼夜心率差 {scenario.user.watchData.dayNightHrDiffBpm} bpm · 夜间均睡{' '}
               {scenario.user.watchData.avgSleepHours}h
             </span>
@@ -337,11 +337,11 @@ export function TrendsSourcesPage({
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="rounded-xl bg-[var(--cockpit-teal-bg)]/10 p-2.5 text-[var(--cockpit-teal)]">
+                <div className="rounded-xl bg-hc-brand/10 p-2.5 text-hc-brand-ink">
                   <Watch className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
+                  <h3 className="text-sm font-bold text-hc-brand dark:text-white">
                     安卓可穿戴融合（智能手表）
                   </h3>
                   <p className="text-xs text-ink-soft dark:text-ink-muted">
@@ -360,8 +360,8 @@ export function TrendsSourcesPage({
                   !watchAvailable
                     ? 'cursor-not-allowed bg-slate-100 text-ink-muted dark:bg-slate-800'
                     : watchConnected
-                      ? 'bg-[var(--cockpit-teal-bg)] text-white shadow-sm hover:bg-[#0B7C72]'
-                      : 'border border-[var(--cockpit-teal)] bg-[var(--cockpit-teal-bg)]/10 text-[var(--cockpit-teal)] hover:bg-[var(--cockpit-teal-bg)]/20'
+                      ? 'bg-hc-brand text-white shadow-sm hover:bg-hc-brand-ink'
+                      : 'border border-hc-brand-ink bg-hc-brand/10 text-hc-brand-ink hover:bg-hc-brand/20'
                 }`}
               >
                 {watchConnected ? '已融合 · 点击断开' : '一键连接融合'}
@@ -380,7 +380,7 @@ export function TrendsSourcesPage({
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
                     同车配对偏倚自动校准
                   </span>
-                  <span className="font-mono font-semibold text-[#073A78] dark:text-sky-300">
+                  <span className="font-mono font-semibold text-hc-brand dark:text-sky-300">
                     Offset = {scenario.user.watchData.watchOffsetBpm} bpm
                   </span>
                 </div>
@@ -396,12 +396,12 @@ export function TrendsSourcesPage({
                     }`}
                   >
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="flex items-center gap-1.5 text-xs font-bold text-[#073A78] dark:text-sky-300">
-                        <Radio className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+                      <span className="flex items-center gap-1.5 text-xs font-bold text-hc-brand dark:text-sky-300">
+                        <Radio className="h-3.5 w-3.5 text-hc-brand-ink" />
                         断流平滑衰减模拟 α(t) = e^(-0.08t)
                       </span>
                       {!score.isColdStartBuilding && (
-                        <span className="font-mono text-xs font-bold text-[var(--cockpit-teal)]">
+                        <span className="font-mono text-xs font-bold text-hc-brand-ink">
                           当前评分：
                           <AnimatedNumber value={score.finalScore ?? 0} className="text-sm" />
                         </span>
@@ -421,7 +421,7 @@ export function TrendsSourcesPage({
                               !watchConnected
                                 ? 'cursor-not-allowed bg-slate-200/50 text-ink-muted dark:bg-slate-800/50'
                                 : active
-                                  ? 'bg-[#073A78] text-white shadow-sm'
+                                  ? 'bg-hc-brand text-white shadow-sm'
                                   : isDark
                                     ? 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                                     : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100'
@@ -436,13 +436,13 @@ export function TrendsSourcesPage({
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink-soft dark:text-ink-muted">
                       <span>
                         置信度 α ={' '}
-                        <strong className="text-[#073A78] dark:text-white">
+                        <strong className="text-hc-brand dark:text-white">
                           {score.alphaConfidence.toFixed(2)}
                         </strong>
                       </span>
                       <span>
                         有效残差 ={' '}
-                        <strong className="text-[var(--cockpit-teal)]">
+                        <strong className="text-hc-brand-ink">
                           {score.effectiveWatchDelta >= 0 ? '+' : ''}
                           {score.effectiveWatchDelta.toFixed(1)} 分
                         </strong>
@@ -460,7 +460,7 @@ export function TrendsSourcesPage({
                   <button
                     type="button"
                     onClick={() => setShowWatchJson((v) => !v)}
-                    className="flex items-center gap-1.5 text-xs font-medium text-[#073A78] hover:underline dark:text-sky-300"
+                    className="flex items-center gap-1.5 text-xs font-medium text-hc-brand hover:underline dark:text-sky-300"
                   >
                     <Code2 className="h-3.5 w-3.5" />
                     <span>{showWatchJson ? '收起手表导出字段结构' : '预览手表导出 JSON 字段'}</span>
@@ -481,11 +481,11 @@ export function TrendsSourcesPage({
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="rounded-xl bg-[#073A78]/10 p-2.5 text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300">
+                <div className="rounded-xl bg-hc-brand/10 p-2.5 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
+                  <h3 className="text-sm font-bold text-hc-brand dark:text-white">
                     体检报告与既往病史档案
                   </h3>
                   <p className="text-xs text-ink-soft dark:text-ink-muted">
@@ -524,7 +524,7 @@ export function TrendsSourcesPage({
                   ).map((med) => (
                     <span
                       key={med}
-                      className="rounded-full bg-[#073A78]/10 px-2.5 py-1 text-xs font-semibold text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300"
+                      className="rounded-full bg-hc-brand/10 px-2.5 py-1 text-xs font-semibold text-hc-brand dark:bg-sky-500/15 dark:text-sky-300"
                     >
                       用药：{med}
                     </span>
@@ -536,7 +536,7 @@ export function TrendsSourcesPage({
                     isDark ? 'border-slate-700 bg-slate-900/50' : 'border-slate-200 bg-slate-50/80'
                   }`}
                 >
-                  <div className="mb-1.5 font-semibold text-[#073A78] dark:text-sky-300">
+                  <div className="mb-1.5 font-semibold text-hc-brand dark:text-sky-300">
                     已提取体检关键异常项（本地脱敏存储）：
                   </div>
                   <div className="space-y-1">
@@ -580,7 +580,7 @@ export function TrendsSourcesPage({
               setParseStage('idle');
               setModalOpen(true);
             }}
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#073A78] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0E4F9E]"
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-hc-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-hc-brand-hover"
           >
             <FileUp className="h-4 w-4" />
             <span>
@@ -602,14 +602,14 @@ export function TrendsSourcesPage({
           <div
             className={`w-full max-w-lg rounded-2xl border p-5 shadow-2xl ${
               isDark
-                ? 'border-slate-700 bg-[#0F172A] text-slate-100'
+                ? 'border-slate-700 bg-hc-ink text-slate-100'
                 : 'border-slate-200 bg-white text-slate-900'
             }`}
           >
             <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[var(--cockpit-teal)]" />
-                <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
+                <Sparkles className="h-4 w-4 text-hc-brand-ink" />
+                <h3 className="text-sm font-bold text-hc-brand dark:text-white">
                   端侧体检报告 PDF 结构化解析
                 </h3>
               </div>
@@ -628,11 +628,11 @@ export function TrendsSourcesPage({
                   <label
                     className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition ${
                       isDark
-                        ? 'border-slate-700 bg-slate-900/50 hover:border-[var(--cockpit-teal)]'
-                        : 'border-slate-300 bg-slate-50 hover:border-[var(--cockpit-teal)]'
+                        ? 'border-slate-700 bg-slate-900/50 hover:border-hc-brand-ink'
+                        : 'border-slate-300 bg-slate-50 hover:border-hc-brand-ink'
                     }`}
                   >
-                    <FileUp className="h-8 w-8 text-[var(--cockpit-teal)]" />
+                    <FileUp className="h-8 w-8 text-hc-brand-ink" />
                     <span className="mt-2 text-xs font-semibold">
                       点击选择本地体检 PDF / 图片（仅在本地浏览器解析，不上云）
                     </span>
@@ -648,9 +648,9 @@ export function TrendsSourcesPage({
                     />
                   </label>
 
-                  <div className="flex items-center justify-between rounded-xl bg-[var(--cockpit-teal-bg)]/10 p-3">
+                  <div className="flex items-center justify-between rounded-xl bg-hc-brand/10 p-3">
                     <div className="text-xs">
-                      <div className="font-semibold text-[#073A78] dark:text-sky-300">
+                      <div className="font-semibold text-hc-brand dark:text-sky-300">
                         或一键加载内置脱敏体检样例
                       </div>
                       <div className="text-xs text-ink-soft dark:text-ink-muted">
@@ -660,7 +660,7 @@ export function TrendsSourcesPage({
                     <button
                       type="button"
                       onClick={() => startMockParse('演示乘员_2026年度体检报告_脱敏.pdf')}
-                      className="rounded-lg bg-[var(--cockpit-teal-bg)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B7C72]"
+                      className="rounded-lg bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-hc-brand-ink"
                     >
                       加载样例
                     </button>
@@ -670,8 +670,8 @@ export function TrendsSourcesPage({
 
               {parseStage === 'parsing' && (
                 <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <Loader2 className="h-9 w-9 animate-spin text-[var(--cockpit-teal)]" />
-                  <p className="mt-3 text-sm font-semibold text-[#073A78] dark:text-white">
+                  <Loader2 className="h-9 w-9 animate-spin text-hc-brand-ink" />
+                  <p className="mt-3 text-sm font-semibold text-hc-brand dark:text-white">
                     正在端侧解析：{selectedFileName}
                   </p>
                   <p className="mt-1 text-xs text-ink-muted">
@@ -720,7 +720,7 @@ export function TrendsSourcesPage({
                         onImportCheckup();
                         setModalOpen(false);
                       }}
-                      className="rounded-xl bg-[#073A78] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#0E4F9E]"
+                      className="rounded-xl bg-hc-brand px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-hc-brand-hover"
                     >
                       确认导入并激活 L3 医学增强模式
                     </button>

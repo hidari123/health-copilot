@@ -104,7 +104,7 @@ const CARD_SPECS: CardSpec[] = [
     unit: '步',
     digits: 0,
     icon: Footprints,
-    color: '#0D9488',
+    color: 'var(--hc-data-1)',
   },
   {
     field: 'spo2Avg',
@@ -227,8 +227,8 @@ export function SubjectOverviewPage({
   }, [score.dims, person.dims]);
 
   const card = isDark
-    ? 'border-[#2B3A55] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
   const subText = 'text-ink-muted';
   const bandColor = isDark ? '#38BDF8' : '#0EA5E9';
 
@@ -262,18 +262,18 @@ export function SubjectOverviewPage({
     <div className="space-y-3.5">
       {/* 状态条：数据源 / 周期 / 覆盖 */}
       <div className="flex flex-wrap items-center gap-2 text-tag">
-        <span className="inline-flex items-center gap-1.5 rounded-pill bg-[var(--cockpit-teal-bg)]/12 px-2.5 py-1 font-semibold text-[var(--cockpit-teal)]">
-          <span className="h-2 w-2 rounded-full bg-[var(--cockpit-teal-bg)]" />
+        <span className="inline-flex items-center gap-1.5 rounded-pill bg-hc-brand/12 px-2.5 py-1 font-semibold text-hc-brand-ink">
+          <span className="h-2 w-2 rounded-full bg-hc-brand" />
           可穿戴数据 · {person.formatLabel}
           <DemoNote as="span"> · 非车端实测</DemoNote>
         </span>
         <span
-          className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-[#2B3A55]' : 'border-[#E6E3DC]'}`}
+          className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
         >
           周期 {person.period.start} ~ {person.period.end}
         </span>
         <span
-          className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-[#2B3A55]' : 'border-[#E6E3DC]'}`}
+          className={`rounded-pill border px-2.5 py-1 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
         >
           可判定 {score.countedDims}/{score.dimCount} 维度 · 覆盖 {score.coveragePct}%
         </span>
@@ -355,7 +355,7 @@ export function SubjectOverviewPage({
           <button
             type="button"
             onClick={onOpenReport}
-            className={`inline-flex h-10 items-center justify-center rounded-pill bg-[#073A78] px-4 text-body font-semibold text-white transition hover:bg-[#0E4F9E] ${
+            className={`inline-flex h-10 items-center justify-center rounded-pill bg-hc-brand px-4 text-body font-semibold text-white transition hover:bg-hc-brand-hover ${
               isMobile ? 'w-full' : ''
             }`}
           >
@@ -364,7 +364,7 @@ export function SubjectOverviewPage({
           <button
             type="button"
             onClick={onOpenExport}
-            className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-pill border border-[var(--cockpit-teal)] px-4 text-body font-semibold text-[var(--cockpit-teal)] transition hover:bg-[var(--cockpit-teal-bg)]/10 ${
+            className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-pill border border-hc-brand-ink px-4 text-body font-semibold text-hc-brand-ink transition hover:bg-hc-brand/10 ${
               isMobile ? 'w-full' : ''
             }`}
           >
@@ -386,7 +386,7 @@ export function SubjectOverviewPage({
           <button
             type="button"
             onClick={onOpenReport}
-            className="inline-flex items-center gap-0.5 text-tag font-semibold text-[#073A78] transition hover:underline dark:text-sky-300"
+            className="inline-flex items-center gap-0.5 text-tag font-semibold text-hc-brand transition hover:underline dark:text-sky-300"
           >
             全部指标
             <ChevronRight className="h-3.5 w-3.5" />
@@ -438,7 +438,7 @@ export function SubjectOverviewPage({
               {topFactors.map((f) => (
                 <div
                   key={f.key}
-                  className="flex items-start justify-between gap-3 rounded-[12px] border border-[var(--cockpit-border)] px-3 py-2.5"
+                  className="flex items-start justify-between gap-3 rounded-[12px] border border-hc-line px-3 py-2.5"
                 >
                   <div className="min-w-0">
                     <div className="text-body font-semibold">{f.label}</div>

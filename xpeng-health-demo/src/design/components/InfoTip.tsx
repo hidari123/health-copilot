@@ -55,7 +55,7 @@ export function InfoTip({ text, label, align = 'left', className = '' }: InfoTip
         <span
           id={tipId}
           role="tooltip"
-          className={`hc-tip absolute top-[calc(100%+6px)] z-30 w-[min(22rem,60vw)] rounded-[10px] border border-[var(--cockpit-border)] bg-hc-card px-3 py-2 text-[0.8125rem] leading-[1.55] text-ink-soft shadow-[0_8px_24px_rgba(15,23,42,0.14)] ${
+          className={`hc-tip absolute top-[calc(100%+6px)] z-30 w-[min(22rem,60vw)] rounded-[10px] border border-hc-line bg-hc-card px-3 py-2 text-[0.8125rem] leading-[1.55] text-ink-soft shadow-[0_8px_24px_rgba(15,23,42,0.14)] ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >

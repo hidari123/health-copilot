@@ -28,17 +28,17 @@ export function RfiDeviceMatrix({
   compact = false,
 }: RfiDeviceMatrixProps) {
   const isDark = theme === 'dark';
-  const cardSurface = isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white';
+  const cardSurface = isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white';
 
   return (
     <section className={`rounded-2xl border p-4 ${cardSurface}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-[var(--cockpit-brand)] px-2 py-0.5 text-note font-bold text-white">
+          <span className="rounded-md bg-hc-brand px-2 py-0.5 text-note font-bold text-white">
             RFI 多源生态 · E10–E18
           </span>
           <h3
-            className={`${compact ? 'text-xs' : 'text-sm'} font-bold text-[#073A78] dark:text-white`}
+            className={`${compact ? 'text-xs' : 'text-sm'} font-bold text-hc-brand dark:text-white`}
           >
             支持 8 大类穿戴与家用体检设备（已联调 3 类 · 协议可扩展 5 类）
           </h3>
@@ -49,8 +49,8 @@ export function RfiDeviceMatrix({
           aria-expanded={expanded}
           className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
             isDark
-              ? 'border-[#24324B] bg-[#0E1525] text-sky-300 hover:bg-slate-800'
-              : 'border-[#E6E3DC] bg-[#F7F6F2] text-[#073A78] hover:bg-slate-100'
+              ? 'border-hc-d-line bg-hc-d-canvas text-sky-300 hover:bg-slate-800'
+              : 'border-hc-line bg-hc-canvas text-hc-brand hover:bg-slate-100'
           }`}
         >
           <span>{expanded ? '收起设备清单' : '展开设备矩阵'}</span>
@@ -72,27 +72,27 @@ export function RfiDeviceMatrix({
                 className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
                   isDemo
                     ? isDark
-                      ? 'border-[var(--cockpit-teal)]/50 bg-[#0E1525]/80'
-                      : 'border-[var(--cockpit-teal)]/40 bg-[#F2FBF9]'
+                      ? 'border-hc-brand-ink/50 bg-hc-d-canvas/80'
+                      : 'border-hc-brand-ink/40 bg-[#F2FBF9]'
                     : isDark
-                      ? 'border-[#24324B] bg-[#0E1525]/50'
-                      : 'border-[#E6E3DC] bg-[#FAF9F6]'
+                      ? 'border-hc-d-line bg-hc-d-canvas/50'
+                      : 'border-hc-line bg-hc-sunken'
                 }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-1.5">
                     {/* 设备名不换行 —— 竖排的「安卓智能手 / 表」很难读。
                         名字比状态药丸重要，名字长了就让药丸换行到下面。 */}
-                    <span className="min-w-0 font-bold text-[#073A78] dark:text-white">
+                    <span className="min-w-0 font-bold text-hc-brand dark:text-white">
                       {dev.name}
                     </span>
                     <span
                       className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${
                         isDemo
-                          ? 'bg-[var(--cockpit-teal-bg)] text-white'
+                          ? 'bg-hc-brand text-white'
                           : isDark
                             ? 'bg-slate-800 text-sky-300'
-                            : 'bg-[#073A78]/10 text-[#073A78]'
+                            : 'bg-hc-brand/10 text-hc-brand'
                       }`}
                     >
                       {dev.statusLabel}
@@ -102,7 +102,7 @@ export function RfiDeviceMatrix({
                     {dev.signals}
                   </p>
                 </div>
-                <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-[#24324B]">
+                <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-hc-d-line">
                   通道：{dev.protocol}
                 </div>
               </div>

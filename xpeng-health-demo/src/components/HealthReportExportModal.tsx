@@ -49,8 +49,8 @@ export function HealthReportExportModal({
   if (!open) return null;
 
   const surface = isDark
-    ? 'border-[#24324B] bg-[#0F172A] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900';
+    ? 'border-hc-d-line bg-hc-ink text-slate-100'
+    : 'border-hc-line bg-white text-slate-900';
   const muted = 'text-ink-soft dark:text-ink-muted';
 
   const deliver = (kind: 'image' | 'pdf' | 'local') => {
@@ -88,7 +88,7 @@ export function HealthReportExportModal({
       >
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 px-5 py-3 dark:border-slate-800">
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-bold text-[#073A78] dark:text-white">{title}</h3>
+            <h3 className="truncate text-sm font-bold text-hc-brand dark:text-white">{title}</h3>
             <p className={`truncate text-xs ${muted}`}>
               报告编号 {reportNo} · {subtitle}
             </p>
@@ -106,7 +106,7 @@ export function HealthReportExportModal({
           <div className="min-h-0 min-w-0 flex-1 overflow-y-auto pr-1">
             <div
               className={`mx-auto max-w-[680px] rounded-2xl border p-3.5 ${
-                isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-[#F7F6F2]'
+                isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-hc-canvas'
               }`}
             >
               {children}
@@ -120,7 +120,7 @@ export function HealthReportExportModal({
                   isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-slate-50'
                 }`}
               >
-                <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">交付方式</div>
+                <div className="text-xs font-bold text-hc-brand dark:text-sky-300">交付方式</div>
                 <ul className={`mt-1.5 space-y-1 text-xs leading-relaxed ${muted}`}>
                   <li>· 图片：报告长图保存到手机</li>
                   <li>· PDF：发送到车主 App，可在 App 内查看与保存</li>
@@ -133,7 +133,7 @@ export function HealthReportExportModal({
                   isDark ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-slate-50'
                 }`}
               >
-                <div className="text-xs font-bold text-[#073A78] dark:text-sky-300">报告口径</div>
+                <div className="text-xs font-bold text-hc-brand dark:text-sky-300">报告口径</div>
                 <p className={`mt-1.5 text-xs leading-relaxed ${muted}`}>
                   数据源覆盖 → 时序模型逐类出趋势与异常 →
                   健康大模型汇总成结论与建议。仅作健康趋势参考，不构成临床诊断。
@@ -149,7 +149,7 @@ export function HealthReportExportModal({
               type="button"
               onClick={() => deliver('image')}
               disabled={status.kind === 'working'}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#073A78] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0E4F9E] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-hc-brand px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-hc-brand-hover disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" />
               <span>保存图片到手机</span>
@@ -159,7 +159,7 @@ export function HealthReportExportModal({
               type="button"
               onClick={() => deliver('pdf')}
               disabled={status.kind === 'working'}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--cockpit-teal)] bg-[var(--cockpit-teal-bg)]/10 px-3.5 py-2 text-xs font-semibold text-[var(--cockpit-teal)] transition hover:bg-[var(--cockpit-teal-bg)]/20 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-hc-brand-ink bg-hc-brand/10 px-3.5 py-2 text-xs font-semibold text-hc-brand-ink transition hover:bg-hc-brand/20 disabled:opacity-50"
             >
               <FileText className="h-3.5 w-3.5" />
               <span>发送 PDF 到车主 App</span>

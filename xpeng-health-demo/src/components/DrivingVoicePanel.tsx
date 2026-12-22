@@ -64,13 +64,13 @@ export function DrivingVoicePanel({ verdict, theme }: DrivingVoicePanelProps) {
   };
 
   const surface = isDark
-    ? 'border-[#2B3A55] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
 
   return (
     <div className="space-y-4">
       <div className={`rounded-card border p-5 ${surface}`}>
-        <h2 className="text-title font-bold text-[#073A78] dark:text-white">行车中 · 语音问答</h2>
+        <h2 className="text-title font-bold text-hc-brand dark:text-white">行车中 · 语音问答</h2>
         <p className="mt-2 text-note leading-relaxed text-ink-soft">
           行驶中不提供文本输入与长内容浏览，可直接语音询问，例如「我今天状态怎么样」。回答控制在 25
           字内，只给结论。
@@ -81,7 +81,7 @@ export function DrivingVoicePanel({ verdict, theme }: DrivingVoicePanelProps) {
           onClick={handleToggleListen}
           disabled={!recognitionSupported}
           className={`mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-btn px-5 text-body font-semibold text-white transition disabled:opacity-50 ${
-            listening ? 'bg-amber-600 hover:bg-amber-700' : 'bg-[#073A78] hover:bg-[#0E4F9E]'
+            listening ? 'bg-amber-600 hover:bg-amber-700' : 'bg-hc-brand hover:bg-hc-brand-hover'
           }`}
         >
           <Mic className="h-4 w-4" />
@@ -101,8 +101,8 @@ export function DrivingVoicePanel({ verdict, theme }: DrivingVoicePanelProps) {
         {question && (
           <div className="mt-4 space-y-2">
             <p className="text-note text-ink-muted">你的问题：{question}</p>
-            <div className="rounded-btn bg-[var(--cockpit-teal-bg)]/10 px-3 py-2.5">
-              <div className="flex items-center gap-1.5 text-tag font-semibold text-[var(--cockpit-teal)]">
+            <div className="rounded-btn bg-hc-brand/10 px-3 py-2.5">
+              <div className="flex items-center gap-1.5 text-tag font-semibold text-hc-brand-ink">
                 <Volume2 className="h-3.5 w-3.5" />
                 已语音回答
               </div>

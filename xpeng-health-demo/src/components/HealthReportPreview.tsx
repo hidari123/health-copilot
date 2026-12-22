@@ -17,10 +17,10 @@ const GRADE_LABEL: Record<WatchGrade, string> = {
 };
 
 const GRADE_COLOR: Record<WatchGrade, string> = {
-  ok: '#0D9488',
+  ok: 'var(--hc-data-1)',
   notice: '#0284C7',
   attention: '#D97706',
-  insufficient: '#94A3B8',
+  insufficient: 'var(--hc-ink-mute)',
 };
 
 const PREVIEW_TRENDS: {
@@ -43,9 +43,9 @@ export function SubjectReportPreview({
 }) {
   const score = buildPersonScore(person);
   const color = GRADE_COLOR[person.grade];
-  const textColor = isDark ? '#F1F5F9' : '#0F172A';
-  const subColor = isDark ? '#94A3B8' : '#64748B';
-  const trackColor = isDark ? '#24324B' : '#E2E8F0';
+  const textColor = isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)';
+  const subColor = isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)';
+  const trackColor = isDark ? '#24324B' : 'var(--hc-sunken)';
   const bandColor = isDark ? '#38BDF8' : '#0EA5E9';
   const stripDims = score.dims.map((d) => ({
     key: d.key,
@@ -57,10 +57,10 @@ export function SubjectReportPreview({
   return (
     <div className="space-y-2.5 text-xs">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold text-[#073A78] dark:text-sky-300">
+        <span className="text-xs font-bold text-hc-brand dark:text-sky-300">
           {person.label} · 健康报告
         </span>
-        <span className="rounded-full bg-[#073A78]/10 px-2 py-0.5 text-xs font-semibold text-[#073A78] dark:bg-sky-500/20 dark:text-sky-300">
+        <span className="rounded-full bg-hc-brand/10 px-2 py-0.5 text-xs font-semibold text-hc-brand dark:bg-sky-500/20 dark:text-sky-300">
           {GRADE_LABEL[person.grade]}
         </span>
       </div>
@@ -87,13 +87,13 @@ export function SubjectReportPreview({
         />
         <div className="grid min-w-[200px] flex-1 grid-cols-2 gap-2 sm:grid-cols-3">
           <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
-            <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+            <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
               {score.total != null ? `${score.total} 分` : '不给总分'}
             </div>
             <div className="text-xs text-ink-muted">周期总分（仅作趋势参考）</div>
           </div>
           <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
-            <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+            <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
               {score.coveragePct}%
             </div>
             <div className="text-xs text-ink-muted">
@@ -101,7 +101,7 @@ export function SubjectReportPreview({
             </div>
           </div>
           <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
-            <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+            <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
               {score.factors.length} 项
             </div>
             <div className="text-xs text-ink-muted">本周期需关注</div>
@@ -114,12 +114,12 @@ export function SubjectReportPreview({
       </p>
 
       <div>
-        <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">维度状态一览</div>
+        <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">维度状态一览</div>
         <DimStatusStrip dims={stripDims} isDark={isDark} compact />
       </div>
 
       <div>
-        <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+        <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">
           逐日趋势（迷你图，蓝底为个人参考带）
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -164,9 +164,7 @@ export function SubjectReportPreview({
 
       {score.factors.length > 0 && (
         <div>
-          <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
-            扣分因子清单
-          </div>
+          <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">扣分因子清单</div>
           <ul className="space-y-1 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
             {score.factors.map((f) => (
               <li key={f.key}>
@@ -180,7 +178,7 @@ export function SubjectReportPreview({
       )}
 
       <div>
-        <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">异常摘要</div>
+        <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">异常摘要</div>
         <ul className="space-y-1 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
           {person.copy.summary.map((s) => (
             <li key={s}>· {s}</li>
@@ -189,7 +187,7 @@ export function SubjectReportPreview({
       </div>
 
       <div>
-        <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">建议与行动</div>
+        <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">建议与行动</div>
         <ul className="space-y-1.5 text-xs leading-relaxed">
           {person.copy.advice.map((a) => (
             <li key={a.title}>
@@ -224,7 +222,7 @@ export function DriverReportPreview({
   return (
     <div className="space-y-2.5 text-xs">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold text-[#073A78] dark:text-sky-300">
+        <span className="text-xs font-bold text-hc-brand dark:text-sky-300">
           主驾 · 健康报告（车端演示数据）
         </span>
       </div>
@@ -248,7 +246,7 @@ export function DriverReportPreview({
           },
         ].map((k) => (
           <div key={k.label} className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
-            <div className="font-mono text-sm font-bold text-[#073A78] dark:text-white">
+            <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
               {k.value}
             </div>
             <div className="text-xs text-ink-muted">{k.label}</div>
@@ -257,7 +255,7 @@ export function DriverReportPreview({
       </div>
 
       <div>
-        <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">建议与行动</div>
+        <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">建议与行动</div>
         <ul className="space-y-1 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
           {activeReport.actionableAdvice.map((a, i) => (
             <li key={i}>· {a.text}</li>

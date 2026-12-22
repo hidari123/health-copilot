@@ -17,8 +17,8 @@ export function DrivingMinimalView({ verdict, theme, autoSpoken }: DrivingMinima
   const isDark = theme === 'dark';
 
   const surface = isDark
-    ? 'border-[#2B3A55] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
 
   return (
     <div className="space-y-4">
@@ -26,23 +26,23 @@ export function DrivingMinimalView({ verdict, theme, autoSpoken }: DrivingMinima
       <div
         className={`flex flex-wrap items-center justify-between gap-2 rounded-card border p-3.5 ${surface}`}
       >
-        <span className="inline-flex items-center gap-2 rounded-pill bg-[var(--cockpit-teal-bg)]/12 px-3 py-1 text-tag font-semibold text-[var(--cockpit-teal)]">
+        <span className="inline-flex items-center gap-2 rounded-pill bg-hc-brand/12 px-3 py-1 text-tag font-semibold text-hc-brand-ink">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--cockpit-teal-bg)] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--cockpit-teal-bg)]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hc-brand opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-hc-brand" />
           </span>
           行车中 · 静默守护
         </span>
 
         <span className="inline-flex items-center gap-1.5 text-tag text-ink-soft">
-          <ShieldCheck className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+          <ShieldCheck className="h-3.5 w-3.5 text-hc-brand-ink" />
           端侧离线 · 数据本地加密
         </span>
       </div>
 
       {/* 只播结论，不播数字细节 */}
       <div className={`rounded-card border p-4 ${surface}`}>
-        <div className="flex items-center gap-1.5 text-tag font-semibold text-[var(--cockpit-teal)]">
+        <div className="flex items-center gap-1.5 text-tag font-semibold text-hc-brand-ink">
           <Volume2 className="h-3.5 w-3.5" />
           {autoSpoken ? '已语音播报结论' : '进入行车状态后自动播报结论'}
         </div>

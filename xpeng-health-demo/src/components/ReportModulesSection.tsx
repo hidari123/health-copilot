@@ -26,8 +26,8 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
   const [showRules, setShowRules] = useState(false);
 
   const cardSurface = isDark
-    ? 'border-[#24324B] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
   const subSurface = isDark ? 'bg-slate-900/60' : 'bg-slate-50/90';
   const muted = 'text-ink-soft dark:text-ink-muted';
 
@@ -36,7 +36,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       {/* 模块明细 */}
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
         <div className="mb-3">
-          <h3 className="text-sm font-bold text-[#073A78] dark:text-white">报告正文 · 模块明细</h3>
+          <h3 className="text-sm font-bold text-hc-brand dark:text-white">报告正文 · 模块明细</h3>
           <p className={`text-xs ${muted}`}>
             每个模块只写有依据的条目；数据不足时标「无法判定」，不写「正常」
           </p>
@@ -46,12 +46,10 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
           {data.modules.map((m) => (
             <div key={m.id} className={`rounded-xl p-3.5 ${subSurface}`}>
               <div className="mb-2 flex flex-wrap items-center gap-2">
-                <span className="rounded bg-[#073A78] px-1.5 py-0.5 text-xs font-bold text-white">
+                <span className="rounded bg-hc-brand px-1.5 py-0.5 text-xs font-bold text-white">
                   {m.index}
                 </span>
-                <span className="text-xs font-bold text-[#073A78] dark:text-sky-300">
-                  {m.title}
-                </span>
+                <span className="text-xs font-bold text-hc-brand dark:text-sky-300">{m.title}</span>
                 {m.grade && (
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-semibold ${gradeChip(m.grade)}`}
@@ -76,7 +74,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
               {(m.notes ?? []).map((n, i) => (
                 <p
                   key={i}
-                  className="mt-2 border-l-2 border-[var(--cockpit-teal)] pl-2 text-xs leading-relaxed text-ink-muted"
+                  className="mt-2 border-l-2 border-hc-brand-ink pl-2 text-xs leading-relaxed text-ink-muted"
                 >
                   {n}
                 </p>
@@ -90,7 +88,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
         <div className="mb-2.5 flex items-center gap-2">
           <ShieldAlert className="h-4 w-4 text-amber-600" />
-          <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
+          <h3 className="text-sm font-bold text-hc-brand dark:text-white">
             需就医三条条件逐条状态
           </h3>
         </div>
@@ -142,7 +140,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       {/* 原因与三层建议 */}
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
         <div className="mb-2.5">
-          <h3 className="text-sm font-bold text-[#073A78] dark:text-white">原因与三层建议</h3>
+          <h3 className="text-sm font-bold text-hc-brand dark:text-white">原因与三层建议</h3>
           <p className={`text-xs ${muted}`}>
             行为级先做、自测级连续观察、就医级只描述生理情形不点名疾病
           </p>
@@ -155,8 +153,8 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
                   a.level === '就医级'
                     ? 'bg-red-600'
                     : a.level === '自测级'
-                      ? 'bg-[var(--cockpit-teal-bg)]'
-                      : 'bg-[#073A78]'
+                      ? 'bg-hc-brand'
+                      : 'bg-hc-brand'
                 }`}
               >
                 {a.level}
@@ -175,7 +173,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       {/* 数据与边界声明 */}
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
         <div className="mb-2.5">
-          <h3 className="text-sm font-bold text-[#073A78] dark:text-white">数据与边界声明</h3>
+          <h3 className="text-sm font-bold text-hc-brand dark:text-white">数据与边界声明</h3>
           <p className={`text-xs ${muted}`}>全局口径，不依赖任何单一模块</p>
         </div>
         <dl className="space-y-1.5">
@@ -196,8 +194,8 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <GitBranch className="h-4 w-4 text-[var(--cockpit-teal)]" />
-            <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
+            <GitBranch className="h-4 w-4 text-hc-brand-ink" />
+            <h3 className="text-sm font-bold text-hc-brand dark:text-white">
               生成链路与规则命中明细
             </h3>
           </div>
@@ -206,8 +204,8 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
             onClick={() => setShowRules((v) => !v)}
             className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
               isDark
-                ? 'border-[#24324B] bg-[#0E1525] text-sky-300 hover:bg-slate-800'
-                : 'border-[#E6E3DC] bg-[#F7F6F2] text-[#073A78] hover:bg-slate-100'
+                ? 'border-hc-d-line bg-hc-d-canvas text-sky-300 hover:bg-slate-800'
+                : 'border-hc-line bg-hc-canvas text-hc-brand hover:bg-slate-100'
             }`}
           >
             <span>{showRules ? '收起明细' : '展开规则明细'}</span>
@@ -234,7 +232,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
                 }`}
               >
                 <div className="font-mono text-note text-ink-muted">{p.step}</div>
-                <div className="font-semibold text-[#073A78] dark:text-sky-300">{p.title}</div>
+                <div className="font-semibold text-hc-brand dark:text-sky-300">{p.title}</div>
                 <div className={`mt-0.5 ${muted}`}>{p.detail}</div>
               </div>
             ))}
@@ -295,11 +293,11 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
 
       {/* 三条底线 */}
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
-        <h3 className="mb-2.5 text-sm font-bold text-[#073A78] dark:text-white">三条底线</h3>
+        <h3 className="mb-2.5 text-sm font-bold text-hc-brand dark:text-white">三条底线</h3>
         <div className={`grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
           {data.bottomLines.map((b) => (
             <div key={b.title} className={`rounded-xl p-3 ${subSurface}`}>
-              <div className="mb-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
+              <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">
                 {b.title}
               </div>
               <p className={`text-xs leading-relaxed ${muted}`}>{b.text}</p>

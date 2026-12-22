@@ -39,8 +39,8 @@ export function MetricOverviewCard({
   onClick,
 }: MetricOverviewCardProps) {
   const surface = isDark
-    ? 'border-[#2B3A55] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
 
   const inner = (
     <>
@@ -80,7 +80,7 @@ export function MetricOverviewCard({
       <button
         type="button"
         onClick={onClick}
-        className={`flex flex-col rounded-card border p-3 text-left transition hover:border-[var(--cockpit-teal)] ${surface}`}
+        className={`flex flex-col rounded-card border p-3 text-left transition hover:border-hc-brand-ink ${surface}`}
       >
         {inner}
       </button>

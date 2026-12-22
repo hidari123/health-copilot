@@ -69,14 +69,14 @@ export function usePrintMode(): boolean {
   header.className = 'hc-print-header';
   header.style.cssText = [
     'display:none',
-    'border-bottom:1px solid #0f172a',
+    'border-bottom:1px solid var(--hc-ink)',
     'padding-bottom:6px',
     'margin-bottom:10px',
   ].join(';');
 
   const title = document.createElement('div');
   title.textContent = meta.title;
-  title.style.cssText = 'font-size:15pt;font-weight:700;color:#0f172a;letter-spacing:.02em';
+  title.style.cssText = 'font-size:15pt;font-weight:700;color:var(--hc-ink);letter-spacing:.02em';
 
   header.appendChild(title);
 
@@ -84,7 +84,7 @@ export function usePrintMode(): boolean {
   if (bits.length) {
     const sub = document.createElement('div');
     sub.textContent = bits.join(' · ');
-    sub.style.cssText = 'font-size:9pt;color:#475569;margin-top:3px';
+    sub.style.cssText = 'font-size:9pt;color:var(--hc-ink-soft);margin-top:3px';
     header.appendChild(sub);
   }
 

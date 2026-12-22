@@ -80,21 +80,21 @@ export function RfiConsistencySwitcher({
     <section
       className={`rounded-2xl border-2 p-4 transition-all ${
         isDark
-          ? 'border-[var(--cockpit-teal)]/40 bg-gradient-to-r from-[#162033] via-[#14253B] to-[#132939] text-slate-100'
-          : 'border-[#073A78]/20 bg-gradient-to-r from-white via-[#F5F9FD] to-[#F0FAF8] text-slate-900 shadow-sm'
+          ? 'border-hc-brand-ink/40 bg-gradient-to-r from-hc-d-card via-hc-d-line to-hc-d-line text-slate-100'
+          : 'border-hc-brand/20 bg-gradient-to-r from-white via-hc-sunken to-[#F0FAF8] text-slate-900 shadow-sm'
       }`}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-[#073A78] px-2 py-0.5 text-xs font-bold tracking-wide text-white">
+          <span className="rounded-md bg-hc-brand px-2 py-0.5 text-xs font-bold tracking-wide text-white">
             RFI 核心评测 · B46
           </span>
-          <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
+          <h3 className="text-sm font-bold text-hc-brand dark:text-white">
             同一用户（{userName}）四组合输入一致性实时对照
           </h3>
         </div>
 
-        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--cockpit-teal-bg)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-hc-brand/15 px-2.5 py-0.5 text-xs font-semibold text-hc-brand-ink">
           <ShieldCheck className="h-3.5 w-3.5" />
           {score.isColdStartBuilding
             ? '冷启动建档期 · 跨组合不强行打分'
@@ -122,13 +122,13 @@ export function RfiConsistencySwitcher({
               className={`group flex flex-col justify-between rounded-xl border p-3 text-left transition-all ${
                 disabled
                   ? isDark
-                    ? 'cursor-not-allowed border-[#24324B]/60 bg-[#0E1525]/40 text-slate-600'
+                    ? 'cursor-not-allowed border-hc-d-line/60 bg-hc-d-canvas/40 text-slate-600'
                     : 'cursor-not-allowed border-slate-200/70 bg-slate-50/70 text-ink-muted'
                   : active
-                    ? 'border-[#073A78] bg-[#073A78] text-white shadow-md ring-2 ring-[#073A78]/25 dark:border-sky-400 dark:bg-[#0E4F9E]'
+                    ? 'border-hc-brand bg-hc-brand text-white shadow-md ring-2 ring-hc-brand/25 dark:border-sky-400 dark:bg-hc-brand-hover'
                     : isDark
-                      ? 'border-[#24324B] bg-[#0E1525]/70 text-slate-200 hover:border-[var(--cockpit-teal)]'
-                      : 'border-[#E6E3DC] bg-white/95 text-slate-800 hover:border-[#073A78]/50 hover:shadow-sm'
+                      ? 'border-hc-d-line bg-hc-d-canvas/70 text-slate-200 hover:border-hc-brand-ink'
+                      : 'border-hc-line bg-white/95 text-slate-800 hover:border-hc-brand/50 hover:shadow-sm'
               }`}
             >
               <div className="flex items-center justify-between gap-1">
@@ -138,18 +138,14 @@ export function RfiConsistencySwitcher({
                       ? 'bg-white/20 text-white'
                       : isDark
                         ? 'bg-slate-800 text-sky-300'
-                        : 'bg-[#073A78]/8 text-[#073A78]'
+                        : 'bg-hc-brand/8 text-hc-brand'
                   }`}
                 >
                   {item.index}
                 </span>
                 <Icon
                   className={`h-4 w-4 ${
-                    active
-                      ? 'text-teal-200'
-                      : disabled
-                        ? 'text-ink-muted'
-                        : 'text-[var(--cockpit-teal)]'
+                    active ? 'text-teal-200' : disabled ? 'text-ink-muted' : 'text-hc-brand-ink'
                   }`}
                 />
               </div>

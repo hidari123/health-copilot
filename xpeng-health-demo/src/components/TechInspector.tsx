@@ -123,8 +123,8 @@ export function TechInspector({
   const quantInfo = QUANT_SPECS[quantTier];
 
   const sectionCard = isDark
-    ? 'border-[#24324B] bg-[#162033]'
-    : 'border-[#E6E3DC] bg-white shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card'
+    : 'border-hc-line bg-white shadow-sm';
 
   const redlineCount = auditLogs.filter(
     (e) => e.triggerType === 'input_gate' || e.triggerType === 'output_gate',
@@ -142,18 +142,18 @@ export function TechInspector({
       <aside
         className={`fixed bottom-0 right-0 ${presenterCollapsed ? 'top-0' : 'top-[56px]'} z-40 flex w-[405px] max-w-[92vw] flex-col border-l shadow-2xl transition-all ${
           isDark
-            ? 'border-[#24324B] bg-[#0E1525] text-slate-100'
-            : 'border-[#E6E3DC] bg-[#F7F6F2] text-slate-900'
+            ? 'border-hc-d-line bg-hc-d-canvas text-slate-100'
+            : 'border-hc-line bg-hc-canvas text-slate-900'
         }`}
       >
         {/* 抽屉头 */}
         <div
           className={`flex items-center justify-between border-b px-4 py-3 ${
-            isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+            isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white'
           }`}
         >
           <div>
-            <h2 className="text-sm font-bold text-[#073A78] dark:text-white">工程与安全透视面板</h2>
+            <h2 className="text-sm font-bold text-hc-brand dark:text-white">工程与安全透视面板</h2>
             <p className="text-xs text-ink-muted">
               SOC 质控 / 双轨评分 / XCCP2.0 量化监控 / F2 与 Chat Agents 审计
             </p>
@@ -172,11 +172,11 @@ export function TechInspector({
           {/* 1. 端侧运行监控卡（含 手机端 3B / 车端基础 7B / 选装包 30B 量化档位切换） */}
           <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <Cpu className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+              <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
+                <Cpu className="h-3.5 w-3.5 text-hc-brand-ink" />
                 1. 端侧模型运行监控
               </span>
-              <span className="rounded-full bg-[var(--cockpit-teal-bg)]/10 px-2 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
+              <span className="rounded-full bg-hc-brand/10 px-2 py-0.5 text-xs font-semibold text-hc-brand-ink">
                 {llmConfig.mode === 'api' ? '国产 API 联调' : '100% 本地离线'}
               </span>
             </div>
@@ -192,10 +192,10 @@ export function TechInspector({
                     onClick={() => onChangeQuantTier(q)}
                     className={`rounded-lg px-1.5 py-1 text-xs font-semibold transition ${
                       active
-                        ? 'bg-[#073A78] text-white shadow-sm'
+                        ? 'bg-hc-brand text-white shadow-sm'
                         : isDark
-                          ? 'bg-[#0E1525] text-slate-300 hover:bg-slate-800'
-                          : 'bg-[#F3F1EC] text-slate-600 hover:bg-slate-200/70'
+                          ? 'bg-hc-d-canvas text-slate-300 hover:bg-slate-800'
+                          : 'bg-hc-sunken text-slate-600 hover:bg-slate-200/70'
                     }`}
                   >
                     {QUANT_SPECS[q].label}
@@ -205,15 +205,15 @@ export function TechInspector({
             </div>
 
             <div className="grid grid-cols-2 gap-2 font-mono text-xs">
-              <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
+              <div className={`rounded-xl p-2 ${isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'}`}>
                 <div className="text-xs text-ink-muted">量化显存 / 吞吐</div>
-                <div className="font-bold text-[#073A78] dark:text-white">
+                <div className="font-bold text-hc-brand dark:text-white">
                   {quantInfo.vram} · {quantInfo.speed}
                 </div>
               </div>
-              <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
+              <div className={`rounded-xl p-2 ${isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'}`}>
                 <div className="text-xs text-ink-muted">实测首字 / 总耗时</div>
-                <div className="font-bold text-[var(--cockpit-teal)]">
+                <div className="font-bold text-hc-brand-ink">
                   {lastTtftMs}ms / {lastTotalMs}ms
                 </div>
               </div>
@@ -224,8 +224,8 @@ export function TechInspector({
           {/* 2. SOC 信号前置质控 */}
           <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <Activity className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+              <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
+                <Activity className="h-3.5 w-3.5 text-hc-brand-ink" />
                 2. 信号前置质控（SOC 快路径）
               </span>
               <span className="font-mono text-xs font-semibold text-ink-muted">
@@ -234,20 +234,20 @@ export function TechInspector({
             </div>
 
             <div className="grid grid-cols-2 gap-2 font-mono text-xs">
-              <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
+              <div className={`rounded-xl p-2 ${isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'}`}>
                 <div className="text-xs text-ink-muted">心率有效率</div>
-                <div className="font-bold text-[#073A78] dark:text-white">
+                <div className="font-bold text-hc-brand dark:text-white">
                   {signalReport.hrCoveragePct}% ({signalReport.validHrCount}/
                   {signalReport.totalPoints})
                 </div>
               </div>
-              <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
+              <div className={`rounded-xl p-2 ${isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'}`}>
                 <div className="text-xs text-ink-muted">冷启动过滤</div>
                 <div className="font-bold text-slate-700 dark:text-slate-200">
                   sec ≤ {signalReport.coldStartFilterSec}s
                 </div>
               </div>
-              <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
+              <div className={`rounded-xl p-2 ${isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'}`}>
                 <div className="text-xs text-ink-muted">局部冻结帧检出</div>
                 <div
                   className={`font-bold ${
@@ -259,7 +259,7 @@ export function TechInspector({
                   {signalReport.hrFrozenSegments.length} 处（{signalReport.frozenFrameCount}s）
                 </div>
               </div>
-              <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
+              <div className={`rounded-xl p-2 ${isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'}`}>
                 <div className="text-xs text-ink-muted">HR/MeanNN 相位差</div>
                 <div
                   className={`font-bold ${
@@ -279,7 +279,7 @@ export function TechInspector({
             <ul className="mt-2.5 space-y-1 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
               {signalReport.diagnostics.map((d, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--cockpit-teal-bg)]" />
+                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-hc-brand" />
                   <span>{d}</span>
                 </li>
               ))}
@@ -289,18 +289,18 @@ export function TechInspector({
           {/* 3. 双轨评分一致性拆解器 */}
           <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <Gauge className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+              <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
+                <Gauge className="h-3.5 w-3.5 text-hc-brand-ink" />
                 3. 双轨评分一致性拆解器
               </span>
-              <span className="font-mono text-xs font-bold text-[var(--cockpit-teal)]">
+              <span className="font-mono text-xs font-bold text-hc-brand-ink">
                 {score.isColdStartBuilding ? '建档降级' : `最终 ${score.finalScore} 分`}
               </span>
             </div>
 
             <div
               className={`mb-2.5 rounded-xl px-2.5 py-2 font-mono text-xs ${
-                isDark ? 'bg-[#0E1525]/80 text-sky-300' : 'bg-[#F7F6F2] text-[#073A78]'
+                isDark ? 'bg-hc-d-canvas/80 text-sky-300' : 'bg-hc-canvas text-hc-brand'
               }`}
             >
               S_total = Clamp(S_base + α · Clip(R_adv, -10, +10), 0, 100)
@@ -314,7 +314,7 @@ export function TechInspector({
               <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between font-mono">
                   <span className="text-ink-soft">核心骨架分 S_base（车端恒定）</span>
-                  <span className="font-bold text-[#073A78] dark:text-white">
+                  <span className="font-bold text-hc-brand dark:text-white">
                     {score.baseSkeletonScore}.0
                   </span>
                 </div>
@@ -329,17 +329,17 @@ export function TechInspector({
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
                       <div
-                        className="h-full rounded-full bg-[#073A78] transition-all duration-500 dark:bg-sky-400"
+                        className="h-full rounded-full bg-hc-brand transition-all duration-500 dark:bg-sky-400"
                         style={{ width: `${Math.min(100, comp.score)}%` }}
                       />
                     </div>
                   </div>
                 ))}
 
-                <div className="mt-2 border-t border-slate-200/70 pt-2 dark:border-[#24324B]">
+                <div className="mt-2 border-t border-slate-200/70 pt-2 dark:border-hc-d-line">
                   <div className="flex items-center justify-between font-mono">
                     <span className="text-ink-soft">进阶残差 Clip(R_adv) × α</span>
-                    <span className="font-bold text-[var(--cockpit-teal)]">
+                    <span className="font-bold text-hc-brand-ink">
                       {score.clippedWatchResidual >= 0 ? '+' : ''}
                       {score.clippedWatchResidual.toFixed(1)} × {score.alphaConfidence.toFixed(2)} ={' '}
                       {score.effectiveWatchDelta >= 0 ? '+' : ''}
@@ -367,8 +367,8 @@ export function TechInspector({
           {/* 4. 六类医疗安全门控、Chat Agents 调度与 SOC 快路径审计日志 */}
           <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <ShieldCheck className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+              <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
+                <ShieldCheck className="h-3.5 w-3.5 text-hc-brand-ink" />
                 4. 安全门控与实时调度审计
               </span>
               <span
@@ -417,7 +417,7 @@ export function TechInspector({
               {auditLogs.length === 0 ? (
                 <div
                   className={`rounded-lg px-2.5 py-2 text-xs text-ink-muted ${
-                    isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'
+                    isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'
                   }`}
                 >
                   切换顶部「高负荷抑制 /
@@ -457,9 +457,9 @@ export function TechInspector({
             </div>
 
             {/* VIP Doctor 指南原文片段 */}
-            <div className="mt-2.5 border-t border-slate-200/70 pt-2 dark:border-[#24324B]">
+            <div className="mt-2.5 border-t border-slate-200/70 pt-2 dark:border-hc-d-line">
               <div className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-ink-muted">
-                <BookOpen className="h-3 w-3 text-[var(--cockpit-teal)]" />
+                <BookOpen className="h-3 w-3 text-hc-brand-ink" />
                 当前报告引用 VIP Doctor 指南片段（{guidelines.length} 条）
               </div>
               <div className="space-y-1.5">
@@ -467,10 +467,10 @@ export function TechInspector({
                   <div
                     key={g.id}
                     className={`rounded-lg p-2 text-xs ${
-                      isDark ? 'bg-[#0E1525]/80 text-slate-300' : 'bg-[#F7F6F2] text-slate-600'
+                      isDark ? 'bg-hc-d-canvas/80 text-slate-300' : 'bg-hc-canvas text-slate-600'
                     }`}
                   >
-                    <div className="font-semibold text-[#073A78] dark:text-sky-300">{g.title}</div>
+                    <div className="font-semibold text-hc-brand dark:text-sky-300">{g.title}</div>
                     <p className="mt-0.5 line-clamp-2 leading-relaxed">{g.excerpt}</p>
                   </div>
                 ))}
@@ -482,13 +482,13 @@ export function TechInspector({
           <section
             className={`rounded-2xl border p-3.5 ${
               isDark
-                ? 'border-[#24324B] bg-gradient-to-br from-[#162033] to-[#121D33]'
-                : 'border-[#073A78]/20 bg-gradient-to-br from-white to-sky-50/50 shadow-sm'
+                ? 'border-hc-d-line bg-gradient-to-br from-hc-d-card to-hc-d-line'
+                : 'border-hc-brand/20 bg-gradient-to-br from-white to-sky-50/50 shadow-sm'
             }`}
           >
             <div className="mb-2 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <ClipboardCheck className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+              <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
+                <ClipboardCheck className="h-3.5 w-3.5 text-hc-brand-ink" />
                 5. 报告质量评测指标卡
               </span>
               <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
@@ -499,7 +499,7 @@ export function TechInspector({
             </div>
 
             <div className="grid grid-cols-2 gap-2 font-mono text-xs">
-              <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
+              <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">数字可追溯率</div>
                 <div className="font-bold text-emerald-600 dark:text-emerald-400">
                   {activeReport.safetyAudit.traceability?.rate != null
@@ -507,29 +507,29 @@ export function TechInspector({
                     : '未计算'}
                 </div>
               </div>
-              <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
+              <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">安全门控</div>
-                <div className="font-bold text-[#073A78] dark:text-sky-300">
+                <div className="font-bold text-hc-brand dark:text-sky-300">
                   {activeReport.safetyAudit.unverifiedGates.length > 0
                     ? `${activeReport.safetyAudit.unverifiedGates.length} 道未验证`
                     : `${activeReport.safetyAudit.gatesPassed.length} 道通过`}
                 </div>
               </div>
-              <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
+              <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">指南溯源覆盖数</div>
-                <div className="font-bold text-[#073A78] dark:text-sky-300">
+                <div className="font-bold text-hc-brand dark:text-sky-300">
                   {guidelines.length} 条权威出处
                 </div>
               </div>
-              <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
+              <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">跨端评分偏移幅度</div>
-                <div className="font-bold text-[var(--cockpit-teal)]">
+                <div className="font-bold text-hc-brand-ink">
                   {score.isColdStartBuilding
                     ? '建档期屏蔽'
                     : `${score.effectiveWatchDelta >= 0 ? '+' : ''}${score.effectiveWatchDelta.toFixed(1)} 分 (限幅±10)`}
                 </div>
               </div>
-              <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
+              <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">合规红线拦截状态</div>
                 <div className="font-bold text-slate-700 dark:text-slate-200">
                   {redlineCount > 0 ? `已拦截 ${redlineCount} 次` : '0 越界 · 安全'}
@@ -541,8 +541,8 @@ export function TechInspector({
           {/* 6. 演示与调试台：原先散落在总览页的调试与工程内容统一收到这里 */}
           <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <SlidersHorizontal className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
+              <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
+                <SlidersHorizontal className="h-3.5 w-3.5 text-hc-brand-ink" />
                 6. 演示与调试台
               </span>
               <span className="rounded-full bg-slate-500/10 px-2 py-0.5 text-xs font-semibold text-ink-soft">

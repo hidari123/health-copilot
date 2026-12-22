@@ -53,7 +53,7 @@ export function ScoreRing({
     return (
       <div className="flex flex-col items-center gap-2" aria-labelledby={titleId}>
         <div
-          className={`hc-stripe flex ${ringBox} items-center justify-center rounded-full border border-[var(--cockpit-border)] text-center`}
+          className={`hc-stripe flex ${ringBox} items-center justify-center rounded-full border border-hc-line text-center`}
           role="img"
           aria-label={ariaLabel ?? '本期不给总分'}
         >

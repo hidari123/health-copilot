@@ -54,7 +54,7 @@ export function DriverCard({
   if (passengerPresent) {
     return (
       <div
-        className="flex items-center gap-2 rounded-[12px] border border-[var(--cockpit-border)] bg-hc-card/90 px-3 py-2 backdrop-blur"
+        className="flex items-center gap-2 rounded-[12px] border border-hc-line bg-hc-card/90 px-3 py-2 backdrop-blur"
         aria-label="健康管家状态（已收起）"
       >
         <Icon className={`h-4 w-4 ${color}`} aria-hidden="true" />
@@ -65,7 +65,7 @@ export function DriverCard({
 
   return (
     <section
-      className="w-[210px] rounded-[16px] border border-[var(--cockpit-border)] bg-hc-card/92 p-3.5 shadow-[0_4px_12px_rgba(15,23,42,0.10)] backdrop-blur"
+      className="w-[210px] rounded-[16px] border border-hc-line bg-hc-card/92 p-3.5 shadow-[0_4px_12px_rgba(15,23,42,0.10)] backdrop-blur"
       aria-label="主驾状态"
     >
       <div className="mb-2 flex items-center gap-2">
@@ -95,7 +95,7 @@ export function DriverCard({
         </div>
       )}
 
-      <div className="mt-2.5 flex items-center gap-2 border-t border-[var(--cockpit-line)] pt-2.5">
+      <div className="mt-2.5 flex items-center gap-2 border-t border-hc-line pt-2.5">
         <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
           <Camera className="h-3.5 w-3.5" aria-hidden="true" />
           车内摄像头

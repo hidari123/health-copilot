@@ -27,7 +27,7 @@ export function TrendChart({
   if (all.length === 0) {
     return (
       <div
-        className="hc-stripe flex items-center justify-center rounded-[12px] border border-[var(--cockpit-border)] text-xs text-ink-muted"
+        className="hc-stripe flex items-center justify-center rounded-[12px] border border-hc-line text-xs text-ink-muted"
         style={{ height }}
       >
         {emptyText ?? '本期没有可绘制的记录'}
@@ -192,7 +192,7 @@ export function TrendChart({
         </div>
 
         {hover != null && (
-          <div className="pointer-events-none absolute left-0 top-0 z-10 rounded-[8px] border border-[var(--cockpit-border)] bg-hc-card px-2.5 py-1.5 text-xs shadow-[0_4px_12px_rgba(15,23,42,0.10)]">
+          <div className="pointer-events-none absolute left-0 top-0 z-10 rounded-[8px] border border-hc-line bg-hc-card px-2.5 py-1.5 text-xs shadow-[0_4px_12px_rgba(15,23,42,0.10)]">
             <div className="font-mono text-ink-muted">{labels[hover]}</div>
             {series.map((s) => (
               <div key={s.label} className="flex items-center gap-2">

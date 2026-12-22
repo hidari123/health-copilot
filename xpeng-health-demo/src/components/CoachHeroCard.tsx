@@ -36,8 +36,8 @@ const LEVEL_STYLE: Record<
   good: {
     label: '状态平稳',
     icon: CheckCircle2,
-    iconWrap: 'bg-[var(--cockpit-teal-bg)]/12 text-[var(--cockpit-teal)]',
-    tag: 'bg-[var(--cockpit-teal-bg)]/12 text-[var(--cockpit-teal)]',
+    iconWrap: 'bg-hc-brand/12 text-hc-brand-ink',
+    tag: 'bg-hc-brand/12 text-hc-brand-ink',
   },
   watch: {
     label: '需要关注',
@@ -84,8 +84,8 @@ export function CoachHeroCard({
   const primaryDone = executedActions.includes(verdict.primaryAction.id);
 
   const surface = isDark
-    ? 'border-[#2B3A55] bg-[#162033] text-slate-100'
-    : 'border-[#E6E3DC] bg-white text-slate-900 shadow-sm';
+    ? 'border-hc-d-line bg-hc-d-card text-slate-100'
+    : 'border-hc-line bg-white text-slate-900 shadow-sm';
 
   return (
     <section className={`rounded-card border p-5 ${surface}`}>
@@ -110,7 +110,7 @@ export function CoachHeroCard({
           </div>
 
           {/* 一句话结论：结论优先，不是数字 */}
-          <h2 className="mt-2 text-title font-bold leading-snug text-[#073A78] dark:text-white">
+          <h2 className="mt-2 text-title font-bold leading-snug text-hc-brand dark:text-white">
             {verdict.headline}
           </h2>
 
@@ -142,7 +142,9 @@ export function CoachHeroCard({
           type="button"
           onClick={() => onExecuteAction(verdict.primaryAction)}
           className={`inline-flex h-12 items-center justify-center gap-2 rounded-btn px-5 text-body font-semibold text-white transition ${
-            primaryDone ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-[#073A78] hover:bg-[#0E4F9E]'
+            primaryDone
+              ? 'bg-emerald-600 hover:bg-emerald-700'
+              : 'bg-hc-brand hover:bg-hc-brand-hover'
           } ${isMobile ? 'w-full' : ''}`}
         >
           {primaryDone ? '已执行 · ' : ''}
@@ -155,8 +157,8 @@ export function CoachHeroCard({
           disabled={!speechSupported}
           className={`inline-flex h-12 items-center justify-center gap-2 rounded-btn border px-4 text-body font-semibold transition ${
             isDark
-              ? 'border-[#2B3A55] bg-[#0E1525] text-slate-100 hover:border-slate-500 disabled:opacity-50'
-              : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50 hover:bg-[#F7F6F2] disabled:opacity-50'
+              ? 'border-hc-d-line bg-hc-d-canvas text-slate-100 hover:border-slate-500 disabled:opacity-50'
+              : 'border-hc-line bg-white text-hc-brand hover:border-hc-brand/50 hover:bg-hc-canvas disabled:opacity-50'
           } ${isMobile ? 'w-full' : ''}`}
         >
           {speaking ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
@@ -166,7 +168,7 @@ export function CoachHeroCard({
         <button
           type="button"
           onClick={() => onNavigate('trip_report')}
-          className={`inline-flex h-12 items-center justify-center gap-1.5 rounded-btn px-3 text-body font-medium text-ink-soft transition hover:text-[#073A78] dark:hover:text-sky-300 ${
+          className={`inline-flex h-12 items-center justify-center gap-1.5 rounded-btn px-3 text-body font-medium text-ink-soft transition hover:text-hc-brand dark:hover:text-sky-300 ${
             isMobile ? 'w-full' : ''
           }`}
         >

@@ -939,7 +939,7 @@ export default function App() {
   return (
     <div
       className={`flex h-screen flex-col overflow-hidden transition-colors ${
-        theme === 'dark' ? 'bg-[#0E1525] text-slate-100' : 'bg-[#F7F6F2] text-slate-900'
+        theme === 'dark' ? 'bg-hc-d-canvas text-slate-100' : 'bg-hc-canvas text-slate-900'
       }`}
     >
       {/* 真机上不显示演示工具栏（视口切换/字号档位/模型档位/工程透视）。
