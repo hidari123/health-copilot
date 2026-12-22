@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>健康管家 · 配色方案 v3（对标车机）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;
+         background:#0E1116; color:#E6E9EF; padding:26px 30px 56px; }
+  h1 { font-size:23px; font-weight:700; margin-bottom:5px; }
+  .sub { color:#96A0B4; font-size:13.5px; line-height:1.75; margin-bottom:24px; max-width:1000px; }
+  .row { display:flex; gap:24px; flex-wrap:wrap; margin-bottom:40px; }
+  .col { flex:1 1 0; min-width:460px; }
+  .cap { font-size:15px; font-weight:700; margin-bottom:3px; }
+  .note { font-size:12.5px; color:#96A0B4; margin-bottom:11px; line-height:1.65; }
+  .frame { width:740px; height:370px; border-radius:16px; overflow:hidden; display:flex; flex-direction:column;
+           font-size:11.5px; line-height:1.5; border:1px solid rgba(255,255,255,.09); }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:8px 15px; border-bottom:1px solid; }
+  .brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:12.5px; }
+  .logo { width:21px;height:21px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:800; }
+  .body { display:flex; flex:1; min-height:0; }
+  .nav { width:116px; padding:9px 8px; display:flex; flex-direction:column; gap:3px; border-right:1px solid; }
+  .navi { padding:6px 9px; border-radius:8px; font-weight:600; font-size:11px; }
+  .main { flex:1; padding:10px 13px; display:flex; flex-direction:column; gap:9px; min-width:0; }
+  .card { border-radius:14px; padding:11px 13px; }
+  .hero { display:flex; gap:15px; align-items:flex-start; }
+  .heroL { flex:1; min-width:0; }
+  .hi { font-size:20px; font-weight:800; letter-spacing:-.02em; }
+  .hi2 { font-size:13.5px; font-weight:600; margin-top:4px; line-height:1.45; }
+  .meta { font-size:10.5px; margin-top:6px; line-height:1.6; }
+  .ring { position:relative; width:100px; height:100px; flex:none; }
+  .ringc { position:absolute; inset:0; display:grid; place-items:center; }
+  .ringn { font-size:29px; font-weight:800; letter-spacing:-.03em; }
+  .btn { padding:7px 14px; border-radius:10px; font-size:11.5px; font-weight:700; display:inline-block; }
+  .btn2 { padding:7px 14px; border-radius:10px; font-size:11.5px; font-weight:700; display:inline-block; }
+  .bar { height:5px; border-radius:99px; overflow:hidden; margin-top:6px; }
+  .barf { height:100%; border-radius:99px; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .sc { border-radius:11px; padding:9px 10px; }
+  .sct { font-size:11.5px; font-weight:700; }
+  .scm { font-size:10px; margin-top:3px; }
+  .foot { padding:6px 15px; font-size:10.5px; border-top:1px solid; display:flex; justify-content:space-between; }
+  .kv { font-size:10.5px; padding:2px 9px; border-radius:999px; }
+  .grad { height:44px; border-radius:11px; }
+
+  /* ── A 现状 ── */
+  .A { background:#F7F6F2; color:#0F172A; }
+  .A .topbar{background:#fff;border-color:#E6E3DC;color:#5F6B7A}
+  .A .logo{background:#073A78} .A .brand b{color:#073A78}
+  .A .nav{background:#fff;border-color:#E6E3DC} .A .navi.on{background:#073A78;color:#fff} .A .navi{color:#475569}
+  .A .card{background:#fff;border:1px solid #E6E3DC}
+  .A .sc{border:1px solid #E6E3DC;background:#fff}
+  .A .sct{color:#0F172A} .A .scm,.A .meta,.A .foot{color:#5F6B7A}
+  .A .hi{color:#0F172A} .A .hi2{color:#B45309}
+  .A .btn{background:#073A78;color:#fff} .A .btn2{background:#fff;color:#0F766E;border:1px solid #0F766E}
+  .A .bar{background:#EFEDE7} .A .barf{background:#0F766E}
+  .A .kv{background:#fff;color:#5F6B7A;border:1px solid #E6E3DC}
+  .A .foot{background:#fff;border-color:#E6E3DC}
+  .A .grad{background:#fff;border:1px solid #E6E3DC}
+
+  /* ── D 新方案：对标车机（渐变只留给大面积底）── */
+  .D { background:#F4F6FB; color:#101828; }
+  .D .topbar{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border-color:#E3E9F3;color:#667085}
+  .D .logo{background:#1D407C} .D .brand b{color:#1D407C}
+  .D .nav{background:rgba(255,255,255,.66);border-color:#E3E9F3}
+  .D .navi.on{background:#2E6FE0;color:#fff;box-shadow:0 4px 12px rgba(46,111,224,.28)}
+  .D .navi{color:#475467}
+  .D .card{background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05),0 3px 10px rgba(16,24,40,.05)}
+  .D .sc{background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .D .sct{color:#101828} .D .scm,.D .meta,.D .foot{color:#667085}
+  .D .hi{color:#101828} .D .hi2{color:#344054}
+  .D .btn{background:#2E6FE0;color:#fff;box-shadow:0 4px 12px rgba(46,111,224,.26)}
+  .D .btn2{background:#fff;color:#1D407C;border:1px solid #C7D7F7}
+  .D .bar{background:#E9EEF7} .D .barf{background:linear-gradient(90deg,#2E6FE0,#7B6FE8)}
+  .D .kv{background:#EDF3FE;color:#1D407C}
+  .D .foot{background:rgba(255,255,255,.78);border-color:#E3E9F3}
+  .D .grad{background:linear-gradient(120deg,#DDE8FC 0%,#E5E2F8 52%,#F1E5F7 100%)}
+
+
+  /* ── F 青·蓝·紫（青占比最大）── */
+  .F { background:#F2F7FB; color:#101828; }
+  .F .topbar{background:rgba(255,255,255,.80);backdrop-filter:blur(14px);border-color:#DCE9F2;color:#667085}
+  .F .logo{background:linear-gradient(135deg,#1D6EA5,#2F49B1);box-shadow:0 2px 8px rgba(29,110,165,.28)}
+  .F .brand b{color:#1A6089}
+  .F .nav{background:rgba(255,255,255,.66);border-color:#DCE9F2}
+  .F .navi.on{background:linear-gradient(135deg,#1D6EA5,#2F49B1);color:#fff;box-shadow:0 4px 12px rgba(29,110,165,.30)}
+  .F .navi{color:#475467}
+  .F .card{background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05),0 3px 12px rgba(16,24,40,.06)}
+  .F .sc{background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .F .sct{color:#101828} .F .scm,.F .meta,.F .foot{color:#667085}
+  .F .hi{color:#101828} .F .hi2{color:#344054}
+  .F .btn{background:linear-gradient(135deg,#1D6EA5 0%,#2568C1 100%);color:#fff;box-shadow:0 4px 12px rgba(29,110,165,.28)}
+  .F .btn2{background:#fff;color:#1A6089;border:1px solid #B8D6EA}
+  .F .bar{background:#E4EFF7} .F .barf{background:linear-gradient(90deg,#208EB6,#2568C1 60%,#334DCC)}
+  .F .kv{background:#E7F2F9;color:#1A6089}
+  .F .foot{background:rgba(255,255,255,.80);border-color:#DCE9F2}
+  .F .grad{background:linear-gradient(120deg,#D6EEF8 0%,#DCE7FB 45%,#E6E1F8 78%,#F0E5F7 100%)}
+  .F .ringS{stroke:#208EB6}
+  /* 选中态与 Logo 用青→蓝紫渐变（强调），但普通按钮只到蓝 —— 保持医疗感 */
+  .F .navi.on{background:linear-gradient(135deg,#1D6EA5 0%,#2568C1 60%,#2F49B1 100%)}
+
+  /* ── E 新方案（无渐变，更克制）── */
+  .E { background:#F4F6FB; color:#101828; }
+  .E .topbar{background:#fff;border-color:#E3E9F3;color:#667085}
+  .E .logo{background:#1D407C} .E .brand b{color:#1D407C}
+  .E .nav{background:#fff;border-color:#E3E9F3}
+  .E .navi.on{background:#1D407C;color:#fff} .E .navi{color:#475467}
+  .E .card{background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05),0 3px 10px rgba(16,24,40,.05)}
+  .E .sc{background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .E .sct{color:#101828} .E .scm,.E .meta,.E .foot{color:#667085}
+  .E .hi{color:#101828} .E .hi2{color:#344054}
+  .E .btn{background:#1D407C;color:#fff} .E .btn2{background:#fff;color:#1D407C;border:1px solid #C7D7F7}
+  .E .bar{background:#E9EEF7} .E .barf{background:#2E6FE0}
+  .E .kv{background:#EDF3FE;color:#1D407C}
+  .E .foot{background:#fff;border-color:#E3E9F3}
+  .E .grad{background:linear-gradient(120deg,#EDF3FE,#F3F0FD)}
+
+  .tok { background:#fff; border-radius:12px; padding:16px 18px; color:#111827; font-size:12.5px; line-height:1.85; }
+  .sw { display:inline-block; width:22px; height:22px; border-radius:6px; vertical-align:-6px; margin-right:6px; border:1px solid rgba(0,0,0,.08); }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; color:#667085; font-size:11px; padding:4px 6px; font-weight:600; }
+  td { padding:4px 6px; }
+</style>
+</head>
+<body>
+<h1>配色 v4 · 青 · 蓝 · 紫</h1>
+<p class="sub">
+从你那张车机照片里量出来的规律：<b>强调色簇全部落在色相 205–220°、饱和 0.46–0.79</b> ——
+蓝 → 蓝紫 → 紫的<b>同一色相带家族</b>，不是一个孤立色。画面冷色像素 63.5% vs 暖色 14.5%。<br>
+按你的要求把<b>青色加进来并让它占比更大</b>：色相带扩到 <b>202° 青 → 214° 蓝 → 230° 紫</b>。<br>
+⚠️ 约束：纯青（190°）作文字只有 3.4:1 不达标，所以<b>青色不能当主按钮底</b> ——
+青的落点是<b>图表数据色 / 面板渐变 / 药丸浅底</b>，主按钮用青蓝 204°（白字 5.5:1）。
+</p>
+
+<div class="row">
+  <div class="col">
+    <div class="cap">A · 现状</div>
+    <div class="note">暖米画布 + 医疗深蓝。零阴影，卡片全靠描边。80 种颜色混用。橙色染整段正文。</div>
+    <div class="frame A">
+      <div class="topbar">
+        <div class="brand"><div class="logo">XP</div><b>XP 健康 APP</b></div>
+        <div style="display:flex;gap:6px"><span class="kv">FACE ID ② 家庭成员</span></div>
+      </div>
+      <div class="body">
+        <div class="nav">
+          <div class="navi">健康总览</div><div class="navi on">健康报告</div>
+          <div class="navi">趋势与多源</div><div class="navi">健康问答</div><div class="navi">我</div>
+        </div>
+        <div class="main">
+          <div class="grad"></div>
+          <div class="card hero">
+            <div class="heroL">
+              <div class="hi">下午好，受试者 D</div>
+              <div class="hi2">睡眠时长均值 370.1 分钟（6.2 小时）、日均 4727.2 步，均低于常见参考；静息心率后半段下降 10.8%。</div>
+              <div class="meta">周期 2025-09-01 ~ 09-30 · 可判定 5/8 维度 · 覆盖 78%</div>
+              <div style="margin-top:9px;display:flex;gap:7px"><span class="btn">查看健康报告</span><span class="btn2">生成健康报告文件</span></div>
+            </div>
+            <div>
+              <div class="ring">
+                <svg width="100" height="100"><circle cx="50" cy="50" r="41" stroke="#EFEDE7" stroke-width="9" fill="none"/><circle cx="50" cy="50" r="41" stroke="#0F766E" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="257" stroke-dashoffset="31"/></svg>
+                <div class="ringc"><div class="ringn">88</div></div>
+              </div>
+              <div class="meta" style="text-align:center;margin-top:5px">个人纵向相对分 · 非健康评级</div>
+            </div>
+          </div>
+          <div class="cards">
+            <div class="sc"><div class="sct">受试者 A</div><div class="scm">逐条记录型导出</div></div>
+            <div class="sc"><div class="sct">受试者 B</div><div class="scm">逐条记录型导出</div></div>
+            <div class="sc"><div class="sct">受试者 C</div><div class="scm">数据库表型导出</div></div>
+            <div class="sc" style="outline:2px solid #0F766E;outline-offset:-1px"><div class="sct">受试者 D</div><div class="scm">Key-Value 型导出</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>本结果仅作健康趋势参考，不构成临床诊断</span><span>端侧离线</span></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap">D · 蓝紫版（对比）</div>
+    <div class="note">
+      主色 <b>#2E6FE0</b>（纯蓝，色相 214°）。画布冷灰蓝 #F4F6FB；卡片用阴影脱离描边；顶栏/导航半透明毛玻璃；大圆角 14–16px；<b>渐变只留给信息面板底和进度条</b>，按钮/选中态用纯色。
+    </div>
+    <div class="frame D">
+      <div class="topbar">
+        <div class="brand"><div class="logo">XP</div><b>XP 健康 APP</b>
+          <span style="font-weight:600;font-size:10px;background:#EDF3FE;color:#1D407C;padding:2px 8px;border-radius:6px">HealthCopilot</span></div>
+        <div style="display:flex;gap:6px"><span class="kv">FACE ID ② 家庭成员</span></div>
+      </div>
+      <div class="body">
+        <div class="nav">
+          <div class="navi">健康总览</div><div class="navi on">健康报告</div>
+          <div class="navi">趋势与多源</div><div class="navi">健康问答</div><div class="navi">我</div>
+        </div>
+        <div class="main">
+          <div class="grad"></div>
+          <div class="card hero">
+            <div class="heroL">
+              <div class="hi">下午好，受试者 D</div>
+              <div class="hi2">睡眠时长均值 370.1 分钟（6.2 小时）、日均 4727.2 步，均低于常见参考；静息心率后半段下降 10.8%。</div>
+              <div class="meta">周期 2025-09-01 ~ 09-30 · 可判定 5/8 维度 · 覆盖 78%</div>
+              <div style="margin-top:9px;display:flex;gap:7px"><span class="btn">查看健康报告</span><span class="btn2">生成健康报告文件</span></div>
+            </div>
+            <div>
+              <div class="ring">
+                <svg width="100" height="100"><circle cx="50" cy="50" r="41" stroke="#E9EEF7" stroke-width="9" fill="none"/><circle cx="50" cy="50" r="41" stroke="url(#gd)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="257" stroke-dashoffset="31"/><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E6FE0"/><stop offset="1" stop-color="#7B6FE8"/></linearGradient></defs></svg>
+                <div class="ringc"><div class="ringn">88</div></div>
+              </div>
+              <div class="meta" style="text-align:center;margin-top:5px">个人纵向相对分 · 非健康评级</div>
+            </div>
+          </div>
+          <div class="cards">
+            <div class="sc"><div class="sct">受试者 A</div><div class="scm">逐条记录型导出</div></div>
+            <div class="sc"><div class="sct">受试者 B</div><div class="scm">逐条记录型导出</div></div>
+            <div class="sc"><div class="sct">受试者 C</div><div class="scm">数据库表型导出</div></div>
+            <div class="sc" style="outline:2px solid #2E6FE0;outline-offset:-1px"><div class="sct">受试者 D</div><div class="scm">Key-Value 型导出</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>本结果仅作健康趋势参考，不构成临床诊断</span><span>端侧离线</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col">
+    <div class="cap">F · 青 · 蓝 · 紫（青占比最大）</div>
+    <div class="note">
+      主色改<b>青蓝 #1D6EA5</b>（色相 204°，白字 5.5:1），按青→蓝→紫连续色相带铺：<br>
+      按钮渐变 青→蓝→紫；<b>面板渐变青色占最大段</b>；图表三色轮转 青/蓝/紫；药丸与浅底全部走青色系。<br>
+      文字级强调色：青 #1A6089（画布 6.3:1）/ 蓝 #2158A1 / 紫 #2F49B1。
+    </div>
+    <div class="frame F">
+      <div class="topbar">
+        <div class="brand"><div class="logo">XP</div><b>XP 健康 APP</b>
+          <span style="font-weight:600;font-size:10px;background:#E7F2F9;color:#1A6089;padding:2px 8px;border-radius:6px">HealthCopilot</span></div>
+        <div style="display:flex;gap:6px"><span class="kv">FACE ID ② 家庭成员</span></div>
+      </div>
+      <div class="body">
+        <div class="nav">
+          <div class="navi">健康总览</div><div class="navi on">健康报告</div>
+          <div class="navi">趋势与多源</div><div class="navi">健康问答</div><div class="navi">我</div>
+        </div>
+        <div class="main">
+          <div class="grad"></div>
+          <div class="card hero">
+            <div class="heroL">
+              <div class="hi">下午好，受试者 D</div>
+              <div class="hi2">睡眠时长均值 370.1 分钟（6.2 小时）、日均 4727.2 步，均低于常见参考；静息心率后半段下降 10.8%。</div>
+              <div class="meta">周期 2025-09-01 ~ 09-30 · 可判定 5/8 维度 · 覆盖 78%</div>
+              <div style="margin-top:9px;display:flex;gap:7px"><span class="btn">查看健康报告</span><span class="btn2">生成健康报告文件</span></div>
+            </div>
+            <div>
+              <div class="ring">
+                <svg width="100" height="100"><circle cx="50" cy="50" r="41" stroke="#E4EFF7" stroke-width="9" fill="none"/><circle cx="50" cy="50" r="41" stroke="url(#gf)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="257" stroke-dashoffset="31"/><defs><linearGradient id="gf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2F49B1"/><stop offset="0.45" stop-color="#2568C1"/><stop offset="1" stop-color="#22A6D4"/></linearGradient></defs></svg>
+                <div class="ringc"><div class="ringn">88</div></div>
+              </div>
+              <div class="meta" style="text-align:center;margin-top:5px">个人纵向相对分 · 非健康评级</div>
+            </div>
+          </div>
+          <div class="cards">
+            <div class="sc"><div class="sct">受试者 A</div><div class="scm">逐条记录型导出</div></div>
+            <div class="sc"><div class="sct">受试者 B</div><div class="scm">逐条记录型导出</div></div>
+            <div class="sc"><div class="sct">受试者 C</div><div class="scm">数据库表型导出</div></div>
+            <div class="sc" style="outline:2px solid #1D6EA5;outline-offset:-1px"><div class="sct">受试者 D</div><div class="scm">Key-Value 型导出</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>本结果仅作健康趋势参考，不构成临床诊断</span><span>端侧离线</span></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="cap">F 的色板 token</div>
+    <div class="note">全部经 WCAG 实算，在画布与白底上均达标。</div>
+    <div class="tok">
+      <div style="font-weight:800;font-size:14px;margin-bottom:9px">主色带（色相 204° → 230° 连续）</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#1D6EA5"></span><b>主色</b> #1D6EA5 · 204° · 白字 5.5:1 · 按钮/选中</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:linear-gradient(135deg,#1D6EA5,#2568C1,#334DCC)"></span><b>主色渐变</b> 青→蓝→紫</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#1A6089"></span><b>青色文字</b> #1A6089 · 画布 6.3:1</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#2158A1"></span><b>蓝色文字</b> #2158A1 · 画布 6.5:1</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#2F49B1"></span><b>紫色文字</b> #2F49B1 · 画布 7.2:1</div>
+      <div style="margin-bottom:10px"><span class="sw" style="background:linear-gradient(120deg,#D6EEF8,#DCE7FB,#E6E1F8,#F0E5F7)"></span><b>面板渐变</b> 青占 45% 段</div>
+
+      <div style="font-weight:800;font-size:14px;margin-bottom:9px">图表数据色（图形 ≥3:1）</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#208EB6"></span><b>数据 1</b> #208EB6 青 · 3.75:1</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#2568C1"></span><b>数据 2</b> #2568C1 蓝 · 5.5:1</div>
+      <div style="margin-bottom:10px"><span class="sw" style="background:#334DCC"></span><b>数据 3</b> #334DCC 紫 · 6.8:1</div>
+
+      <div style="font-weight:800;font-size:14px;margin-bottom:9px">表面 / 浅底</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#F2F7FB"></span><b>画布</b> #F2F7FB（带青的冷灰蓝）</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#FFFFFF"></span><b>卡片</b> #FFFFFF + 阴影</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#DCE9F2"></span><b>边框</b> #DCE9F2</div>
+      <div style="margin-bottom:10px"><span class="sw" style="background:#E7F2F9"></span><b>青色浅底</b> #E7F2F9（药丸/标签）</div>
+
+      <div style="font-weight:800;font-size:14px;margin-bottom:9px">文字 3 档</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#101828"></span><b>L1 主</b> #101828</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#344054"></span><b>L2 正文</b> #344054</div>
+      <div style="margin-bottom:10px"><span class="sw" style="background:#667085"></span><b>L3 次要/元数据</b> #667085</div>
+
+      <div style="font-weight:800;font-size:14px;margin-bottom:9px">语义色</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#0E7490"></span><b>正常</b> #0E7490 · 5.0:1</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#B54708"></span><b>需关注</b> #B54708 · 5.0:1（只做短标签）</div>
+      <div style="margin-bottom:12px"><span class="sw" style="background:#B42318"></span><b>建议就医</b> #B42318 · 6.1:1</div>
+
+      <div style="padding:10px 12px;background:#F9FAFB;border-radius:9px;color:#475467;font-size:12px;line-height:1.8">
+        <b>深色模式</b>：画布 #0E1219 / 卡片 #161B24 / 主色 #38BDF8（8.8:1）/ 蓝 #5B8DEF / 紫 #A78BFA（6.9:1）/ 青文字 #67E8F9（12.9:1）。<br>
+        <b>与配色无关、一起改的</b>：80 种颜色 → ~24 个 token；卡片改用阴影而非描边定义边界；
+        圆角 7 种 → 3 种；橙色只做短标签；间距密度提高。
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+    <div class="note">全部经 WCAG 实算，在画布与白底上均达标。</div>
+    <div class="tok">
+      <div style="font-weight:800;font-size:14px;margin-bottom:9px">浅色</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#2E6FE0"></span><b>主色</b> #2E6FE0 · 白底 4.5:1 · 按钮/强调</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:linear-gradient(120deg,#DDE8FC,#E5E2F8,#F1E5F7)"></span><b>面板渐变</b> 蓝→蓝紫→紫（只用于大面积信息卡底）</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#1D407C"></span><b>深主色</b> #1D407C · 白底 10.1:1 · 文字/Logo</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#7B6FE8"></span><b>渐变紫端</b> #7B6FE8 · 装饰用，禁作文字</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#F4F6FB"></span><b>画布</b> #F4F6FB（冷灰蓝）</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#FFFFFF"></span><b>卡片</b> #FFFFFF + 阴影（不用描边定义边界）</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#E3E9F3"></span><b>边框</b> #E3E9F3（仅次级分区）</div>
+      <div style="margin-bottom:10px"><span class="sw" style="background:#EDF3FE"></span><b>品牌浅底</b> #EDF3FE</div>
+
+      <div style="font-weight:800;font-size:14px;margin-bottom:9px">文字 3 档</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#101828"></span><b>L1 主</b> #101828 · 16.4:1</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#344054"></span><b>L2 正文</b> #344054 · 9.7:1</div>
+      <div style="margin-bottom:10px"><span class="sw" style="background:#667085"></span><b>L3 次要/元数据</b> #667085 · 4.6:1</div>
+
+      <div style="font-weight:800;font-size:14px;margin-bottom:9px">语义色</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#0E7490"></span><b>正常</b> #0E7490 · 5.0:1（青，与蓝紫区分开）</div>
+      <div style="margin-bottom:4px"><span class="sw" style="background:#B54708"></span><b>需关注</b> #B54708 · 5.0:1（只做短标签）</div>
+      <div style="margin-bottom:12px"><span class="sw" style="background:#B42318"></span><b>建议就医</b> #B42318 · 6.1:1</div>
+
+      <div style="padding:10px 12px;background:#F9FAFB;border-radius:9px;color:#475467;font-size:12px;line-height:1.8">
+        <b>与配色无关、但一起改的：</b>80 种颜色 → ~24 个 token；
+        卡片改用阴影而非描边定义边界；圆角 7 种 → 3 种（卡片 14 / 按钮 10 / 胶囊 999）；
+        橙色只做短标签不再染整段正文；间距密度提高。<br>
+        <b>深色模式</b>对应：画布 #0E1219 / 卡片 #161B24 / 主色 #5B8DEF / 强调 #A5B4FC。
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
