@@ -24,6 +24,7 @@ import {
 import { DemoNote, useReviewMode } from '../design/ReviewMode';
 import { useRealDevice } from '../design/useRealDevice';
 import { PullToRefresh } from '../design/components/PullToRefresh';
+import { SwipeBack } from '../design/components/SwipeBack';
 import type {
   DrivingMode,
   FaceProfileMode,
@@ -61,6 +62,12 @@ interface DeviceFrameProps {
   onDismissExtremeHr: () => void;
   /** 下拉刷新（仅手机竖屏生效）。 */
   onRefresh?: () => Promise<void> | void;
+  /** 左滑返回手势。 */
+  onSwipeBack?: {
+    canGoBack: boolean;
+    onBack: () => void;
+    backLabel?: string;
+  };
   children: ReactNode;
 }
 
@@ -161,6 +168,7 @@ export function DeviceFrame({
   onTriggerSocAction,
   onDismissExtremeHr,
   onRefresh,
+  onSwipeBack,
   children,
 }: DeviceFrameProps) {
   const isDark = theme === 'dark';
@@ -518,7 +526,10 @@ export function DeviceFrame({
       </div>
     );
 
-    const content = onRefresh ? (
+    // 内容区：左滑返回手势包在下拉刷新外面 ——
+    // 两个手势都要 touch 事件，但方向相反（左滑 vs 下拉），
+    // 各自判定方向后只接管自己那一种，不会互相抢。
+    const inner = onRefresh ? (
       <PullToRefresh
         onRefresh={onRefresh}
         enabled={isTouchDevice}
@@ -534,6 +545,20 @@ export function DeviceFrame({
       >
         {children}
       </div>
+    );
+
+    const content = onSwipeBack ? (
+      <SwipeBack
+        canGoBack={onSwipeBack.canGoBack}
+        onBack={onSwipeBack.onBack}
+        backLabel={onSwipeBack.backLabel}
+        className="hc-frame-body hc-safe-x flex-1 overflow-hidden py-3.5"
+        style={{ '--hc-base-x': '14px' } as React.CSSProperties}
+      >
+        {inner}
+      </SwipeBack>
+    ) : (
+      inner
     );
 
     if (isLandscape) {

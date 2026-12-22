@@ -948,6 +948,12 @@ export default function App() {
           onTriggerSocAction={handleTriggerSocAction}
           onDismissExtremeHr={() => setDrivingMode('normal_cruise')}
           onRefresh={handleRefresh}
+          onSwipeBack={{
+            // 手机 tab 是平级的，「返回」= 回到总览
+            canGoBack: activeTab !== 'overview',
+            onBack: () => setActiveTab('overview'),
+            backLabel: '总览',
+          }}
         >
           {drivingLocked ? (
             activeTab === 'voice_chat' ? (
