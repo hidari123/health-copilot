@@ -270,6 +270,21 @@ export default function App() {
     document.documentElement.style.setProperty('--fs-device', factor);
   }, [viewport, isLandscape, isRealDevice]);
 
+  /**
+   * **有效视口** —— 传给所有子页面。
+   *
+   * ⚠️ 不能直接把 viewport state 传下去：
+   *    真机上 DeviceFrame 走 isRealDevice 分支（竖屏=底部 tab，横屏=左侧竖排，
+   *    两种都是**手机版式**），但 viewport state 仍是 'car_landscape'
+   *    （那是演示用的开关，真机上不会变）。
+   *    于是子页面算出 isMobile=false，按车机版式渲染 ——
+   *    表现就是手机上出现 12 列网格、内容被压成竖排。
+   *
+   * 所以这里按「实际渲染的是哪一套版式」来算，
+   * 和 DeviceFrame 的分支条件保持一致：isRealDevice → 一律手机版式。
+   */
+  const effectiveViewport: ViewportMode = isRealDevice ? 'mobile_portrait' : viewport;
+
   const showFallbackToast = (reason: string) => {
     setFallbackNotice(reason);
     window.setTimeout(() => {
@@ -985,7 +1000,7 @@ export default function App() {
       {/* 真机上去掉演示用的外边距与内边距 —— 内容区自己管安全区 */}
       <div className={isRealDevice ? 'min-h-0 flex-1' : 'min-h-0 flex-1 px-4 py-3'}>
         <DeviceFrame
-          viewport={viewport}
+          viewport={effectiveViewport}
           theme={theme}
           activeTab={activeTab}
           onChangeTab={setActiveTab}
@@ -1034,7 +1049,7 @@ export default function App() {
                     drivingMode={drivingMode}
                     faceProfile={faceProfile}
                     cabinTempC={effectiveCabinTemp}
-                    viewport={viewport}
+                    viewport={effectiveViewport}
                     theme={theme}
                     profileSwitchToast={profileSwitchToast}
                     onNavigate={setActiveTab}
@@ -1060,7 +1075,7 @@ export default function App() {
                   /* 受试者视角的总览页：本页数据全部来自该对象的可穿戴导出，不再是主驾车端演示 */
                   <SubjectOverviewPage
                     person={exportPerson}
-                    viewport={viewport}
+                    viewport={effectiveViewport}
                     theme={theme}
                     onOpenReport={() => setActiveTab('health_report')}
                     onOpenExport={() => setHealthExportOpen(true)}
@@ -1075,7 +1090,7 @@ export default function App() {
                 <MePage
                   person={exportPerson}
                   theme={theme}
-                  viewport={viewport}
+                  viewport={effectiveViewport}
                   lastSyncAt={lastSyncAt}
                   onOpenReport={() => setActiveTab('health_report')}
                   onOpenExport={() => setHealthExportOpen(true)}
@@ -1098,7 +1113,7 @@ export default function App() {
                   onSelectRfiCombo={handleSelectRfiCombo}
                   onTriggerExtremeHrDemo={() => handleChangeDrivingMode('extreme_hr')}
                   onOpenLlmSettings={() => setLlmSettingsOpen(true)}
-                  viewport={viewport}
+                  viewport={effectiveViewport}
                   theme={theme}
                 />
               )}
@@ -1115,7 +1130,7 @@ export default function App() {
                   isRegenerating={isRegenerating}
                   streamingFactsPreview={streamingFactsPreview}
                   onRegenerateReport={handleRegenerateReport}
-                  viewport={viewport}
+                  viewport={effectiveViewport}
                   theme={theme}
                 />
               )}
@@ -1131,13 +1146,13 @@ export default function App() {
                     signalReport={processedResult.report}
                     watchConnected={effectiveWatchConnected}
                     hasMedicalHistory={effectiveHasMedical}
-                    viewport={viewport}
+                    viewport={effectiveViewport}
                     theme={theme}
                     onExport={() => setHealthExportOpen(true)}
                   />
                 ) : (
                   <HealthReportPage
-                    viewport={viewport}
+                    viewport={effectiveViewport}
                     theme={theme}
                     subjectCode={subjectCode}
                     onChangeSubject={handleChangeSubject}
@@ -1161,7 +1176,7 @@ export default function App() {
                     : `HR-${exportPerson.code}-${exportPerson.period.end.replace(/-/g, '')}`
                 }
                 theme={theme}
-                viewport={viewport}
+                viewport={effectiveViewport}
                 onClose={() => setHealthExportOpen(false)}
                 onLocalExport={handleLocalExport}
               >
@@ -1192,7 +1207,7 @@ export default function App() {
                   }}
                   onChangeOfflineDays={setWatchOfflineDays}
                   onImportCheckup={handleImportCheckup}
-                  viewport={viewport}
+                  viewport={effectiveViewport}
                   theme={theme}
                 />
               )}
@@ -1216,7 +1231,7 @@ export default function App() {
                   }}
                   onExecuteAgentTool={handleExecuteAgentTool}
                   pendingQuestion={pendingQuestion}
-                  viewport={viewport}
+                  viewport={effectiveViewport}
                   theme={theme}
                 />
               )}
@@ -1242,7 +1257,7 @@ export default function App() {
         lastTotalMs={lastTotalMs}
         auditLogs={auditLogs}
         theme={theme}
-        viewport={viewport}
+        viewport={effectiveViewport}
         watchAvailable={watchAvailable}
         watchConnected={effectiveWatchConnected}
         hasMedicalHistory={effectiveHasMedical}

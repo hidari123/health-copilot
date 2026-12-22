@@ -109,6 +109,8 @@ export function VoiceChatPage({
   const [executedActionKeys, setExecutedActionKeys] = useState<string[]>([]);
   const [expandedAuditIds, setExpandedAuditIds] = useState<string[]>([]);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  /** 消息流容器 —— 只滚它，不滚外层页面。 */
+  const messageListRef = useRef<HTMLDivElement | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   const cardSurface = isDark
@@ -161,7 +163,11 @@ export function VoiceChatPage({
   const filledSlotCount = memorySlots.filter((s) => s.filled).length;
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // ⚠️ 只滚消息流容器，**不能**用 scrollIntoView ——
+    // 它会连带滚所有祖先容器，手机上会把外层页面也滚到底，
+    // 结果对话区（现在是第一屏）被顶出可视区。
+    const el = messageListRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [messages]);
 
   useEffect(() => {
@@ -275,11 +281,15 @@ export function VoiceChatPage({
 
   return (
     /* 整屏填满：根元素 flex-1 + min-h-0，让对话窗口能占满可视高度。
-       原来固定 h-[610px]，车机屏逻辑高只有 600px —— 必然溢出要滚。 */
+       原来固定 h-[610px]，车机屏逻辑高只有 600px —— 必然溢出要滚。
+       手机上用 order-2/-1 把对话区排到前面：
+       对话是主任务，记忆板是辅助信息，不该挡在输入框上面。 */
     <div className={`grid min-h-0 flex-1 gap-4 ${isMobile ? 'grid-cols-1' : 'grid-cols-12'}`}>
       {/* 左侧精简栏：一行状态 + Agent 5 槽位记忆画像板 */}
       <div
-        className={`space-y-3 overflow-y-auto rounded-2xl border p-4 ${cardSurface} ${isMobile ? '' : 'col-span-4'}`}
+        className={`space-y-3 overflow-y-auto rounded-2xl border p-4 ${cardSurface} ${
+          isMobile ? 'order-2' : 'col-span-4'
+        }`}
       >
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-[#073A78] dark:text-white">
@@ -381,7 +391,7 @@ export function VoiceChatPage({
       {/* 右侧：极简高级双向问诊主窗口 —— 填满剩余高度 */}
       <div
         className={`flex min-h-0 flex-col overflow-hidden rounded-2xl border ${cardSurface} ${
-          isMobile ? 'h-[520px]' : 'col-span-8'
+          isMobile ? 'order-1 h-[520px]' : 'col-span-8'
         }`}
       >
         {/* 对话顶栏 */}
@@ -414,7 +424,7 @@ export function VoiceChatPage({
         </div>
 
         {/* 消息流 */}
-        <div className="flex-1 space-y-3.5 overflow-y-auto p-4">
+        <div ref={messageListRef} className="flex-1 space-y-3.5 overflow-y-auto p-4">
           {messages.map((msg) => {
             const isUser = msg.role === 'user';
             const auditExpanded = expandedAuditIds.includes(msg.id);
@@ -764,9 +774,9 @@ export function VoiceChatPage({
               placeholder={
                 isListening
                   ? '正在聆听座舱语音输入...'
-                  : '自由输入（如“昨晚只睡了5小时，今早血压142/90”）或点击左侧演示案例...'
+                  : '自由输入（如"昨晚只睡了5小时，今早血压142/90"）'
               }
-              className={`flex-1 rounded-xl border px-3.5 py-2.5 text-xs outline-none transition focus:border-[#073A78] ${
+              className={`min-w-0 flex-1 rounded-xl border px-3.5 py-2.5 text-xs outline-none transition focus:border-[#073A78] ${
                 isDark
                   ? 'border-[#24324B] bg-[#0E1525] text-white placeholder:text-ink-soft'
                   : 'border-[#E6E3DC] bg-[#FAF9F6] text-slate-900 placeholder:text-ink-muted'
@@ -777,7 +787,9 @@ export function VoiceChatPage({
               type="button"
               disabled={!input.trim() || isSending}
               onClick={() => handleSend()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#073A78] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0E4F9E] disabled:opacity-50"
+              title="发送"
+              aria-label="发送"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#073A78] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0E4F9E] disabled:opacity-50"
             >
               <Send className="h-3.5 w-3.5" />
               <span>发送</span>
