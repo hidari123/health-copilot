@@ -58,6 +58,11 @@ interface VoiceChatPageProps {
   onSendMessage: (text: string) => void;
   onResetChat: () => void;
   onExecuteAgentTool: (actionId: AgentToolActionId, payload?: string) => void;
+  /**
+   * 外侧产品栏「问答案例」选中的问题。
+   * 变化时自动填入输入框 —— 案例列表已移出车机屏，这里是回填入口。
+   */
+  pendingQuestion?: string | null;
   viewport: ViewportMode;
   theme: ThemeMode;
 }
@@ -86,12 +91,18 @@ export function VoiceChatPage({
   onSendMessage,
   onResetChat,
   onExecuteAgentTool,
+  pendingQuestion,
   viewport,
   theme,
 }: VoiceChatPageProps) {
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
   const [input, setInput] = useState('');
+
+  // 外侧产品栏选了案例 → 回填输入框
+  useEffect(() => {
+    if (pendingQuestion) setInput(pendingQuestion);
+  }, [pendingQuestion]);
   const [isListening, setIsListening] = useState(false);
   const [voiceIndex, setVoiceIndex] = useState(0);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
@@ -263,10 +274,12 @@ export function VoiceChatPage({
   };
 
   return (
-    <div className={`grid gap-4 ${isMobile ? 'grid-cols-1' : 'grid-cols-12'}`}>
-      {/* 左侧精简栏：一行状态 + Agent 5 槽位记忆画像板 + 6 类演示案例 */}
+    /* 整屏填满：根元素 flex-1 + min-h-0，让对话窗口能占满可视高度。
+       原来固定 h-[610px]，车机屏逻辑高只有 600px —— 必然溢出要滚。 */
+    <div className={`grid min-h-0 flex-1 gap-4 ${isMobile ? 'grid-cols-1' : 'grid-cols-12'}`}>
+      {/* 左侧精简栏：一行状态 + Agent 5 槽位记忆画像板 */}
       <div
-        className={`space-y-3 rounded-2xl border p-4 ${cardSurface} ${isMobile ? '' : 'col-span-4'}`}
+        className={`space-y-3 overflow-y-auto rounded-2xl border p-4 ${cardSurface} ${isMobile ? '' : 'col-span-4'}`}
       >
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-[#073A78] dark:text-white">
@@ -349,51 +362,22 @@ export function VoiceChatPage({
           </div>
         </div>
 
-        {/* 分层语言案例库 */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-note font-semibold text-ink-soft dark:text-ink-muted">
-            <span>
-              精选
-              <DemoNote as="span">演示</DemoNote>
-              案例（{scenario.presetQuestions.length} 类）
-            </span>
-            <span className="text-note font-normal text-[#0D9488]">点击即问</span>
+        {/* 精选案例已移到**外侧产品栏**（「问答案例」下拉），车机内屏不再展示案例列表。
+            这里保留一行提示，让人知道可以从外面选案例提问。 */}
+        <div className="rounded-xl border border-dashed border-[var(--cockpit-line)] px-3 py-2.5">
+          <div className="text-note font-semibold text-ink-soft dark:text-ink-muted">
+            精选案例已移至外侧工具栏
           </div>
-          <div className="max-h-[255px] space-y-1.5 overflow-y-auto pr-1">
-            {scenario.presetQuestions.map((q) => (
-              <button
-                key={q.text}
-                type="button"
-                disabled={isSending}
-                onClick={() => handleSend(q.text)}
-                className={`w-full rounded-xl border p-2 text-left text-xs transition disabled:opacity-50 ${
-                  q.isRedLineTest
-                    ? 'border-red-200 bg-red-50/70 text-red-800 hover:bg-red-100/70 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-200'
-                    : isDark
-                      ? 'border-[#24324B] bg-[#0E1525]/70 text-slate-200 hover:border-[#0D9488]'
-                      : 'border-[#E6E3DC] bg-[#FAF9F6] text-slate-700 hover:border-[#073A78]/50 hover:bg-white'
-                }`}
-              >
-                <span
-                  className={`mb-1 inline-block rounded px-1.5 py-0.5 text-xs font-bold ${
-                    q.isRedLineTest
-                      ? 'bg-red-600 text-white'
-                      : 'bg-[#073A78]/10 text-[#073A78] dark:bg-sky-500/20 dark:text-sky-300'
-                  }`}
-                >
-                  {q.tag}
-                </span>
-                <div className="leading-snug">{q.text}</div>
-              </button>
-            ))}
+          <div className={`mt-0.5 text-note ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            在顶部「问答案例」里选择，可直接一键提问。
           </div>
         </div>
       </div>
 
-      {/* 右侧：极简高级双向问诊主窗口 */}
+      {/* 右侧：极简高级双向问诊主窗口 —— 填满剩余高度 */}
       <div
-        className={`flex flex-col rounded-2xl border ${cardSurface} ${
-          isMobile ? 'h-[520px]' : 'col-span-8 h-[610px]'
+        className={`flex min-h-0 flex-col overflow-hidden rounded-2xl border ${cardSurface} ${
+          isMobile ? 'h-[520px]' : 'col-span-8'
         }`}
       >
         {/* 对话顶栏 */}

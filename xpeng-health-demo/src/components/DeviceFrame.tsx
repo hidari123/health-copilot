@@ -897,8 +897,12 @@ export function DeviceFrame({
                 </div>
               </aside>
 
-              {/* 中央核心内容区。hc-page 声明为容器查询容器。 */}
-              <main className="hc-page flex-1 overflow-y-auto p-5">{children}</main>
+              {/* 中央核心内容区。hc-page 声明为容器查询容器。
+                  flex-col + min-h-0：让子页面（如问小P）能撑满高度，
+                  而不是自己算高度导致溢出要滚。 */}
+              <main className="hc-page flex min-h-0 flex-1 flex-col overflow-y-auto p-5">
+                {children}
+              </main>
             </div>
 
             {/* 底部常驻免责条 + 隐私状态条（建议文档 4.3）：14px 常驻，不散落在各卡片底部 */}

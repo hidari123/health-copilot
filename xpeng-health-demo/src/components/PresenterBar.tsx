@@ -14,10 +14,14 @@ import {
   AlertOctagon,
   Gauge,
   Users,
+  MessageSquareHeart,
+  FileHeart,
+  ClipboardCheck,
+  Settings2,
 } from 'lucide-react';
-import { DemoOnly, useReviewMode } from '../design/ReviewMode';
+import { DemoNote, DemoOnly, useReviewMode } from '../design/ReviewMode';
 import { SCENARIO_LIST } from '../data/scenarios';
-import { PERSPECTIVES } from '../data/subjects';
+import { PERSPECTIVES, perspectiveLabel } from '../data/subjects';
 import type {
   DrivingMode,
   FontScaleLevel,
@@ -51,6 +55,12 @@ interface PresenterBarProps {
   onToggleInspector: () => void;
   llmConfig: LLMConfig;
   onOpenLlmSettings: () => void;
+  /** 跳到行程报告 / RFI 专项评测（评审工具，不进车机主导航）。 */
+  onNavigateTab: (tab: 'trip_report' | 'rfi_eval') => void;
+  /** 问答案例：选中后跳到问小P 并填入输入框。 */
+  onPickPresetQuestion: (question: string) => void;
+  /** 精选案例列表（来自当前剧本）。 */
+  presetQuestions: { id: string; label: string; question: string }[];
 }
 
 const DRIVING_MODE_OPTIONS: {
@@ -114,6 +124,9 @@ export function PresenterBar({
   onToggleInspector,
   llmConfig,
   onOpenLlmSettings,
+  onNavigateTab,
+  onPickPresetQuestion,
+  presetQuestions,
 }: PresenterBarProps) {
   const isDark = theme === 'dark';
   // 评审模式：控制产品/演示文字的显隐。真实模式（默认）隐藏。
@@ -123,6 +136,10 @@ export function PresenterBar({
   // 窄屏（手机）下工具栏折叠：实测 390px 视口下整条工具栏会溢出到 483px，
   // 且按钮文字被挤成竖排。窄屏只留「更多」按钮，其余收进抽屉。
   const [moreOpen, setMoreOpen] = useState(false);
+  // 问答案例下拉
+  const [presetOpen, setPresetOpen] = useState(false);
+  // 显示设置下拉（字号 / 视口 / 日夜）
+  const [displayOpen, setDisplayOpen] = useState(false);
   const narrow = viewport === 'mobile_portrait';
   // 单独取一份，避开 TS 对 viewport 的窄化（narrow 分支里 viewport 已被判定为 mobile_portrait）。
   const currentViewport = viewport;
@@ -165,10 +182,16 @@ export function PresenterBar({
       {/* 极简单行顶栏：主控只有「受试者视角」，视觉清爽克制。
           窄屏（手机视口）下：品牌区只留 Logo，视角切换折成下拉，
           右侧工具收进「更多」抽屉 —— 否则 390px 宽会溢出到 483px，
-          按钮文字还会被挤成竖排。 */}
-      <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-2 px-4 py-2">
-        {/* 左侧品牌与双 Logo */}
-        <div className="flex min-w-0 items-center gap-2.5">
+          按钮文字还会被挤成竖排。
+
+          ⚠️ 宽屏**不换行**：原来是 justify-between + flex-wrap，
+          三组内容各自换行，实测 1680px 宽的工具栏被撑成 3 行 114px 高。
+          改成 nowrap + 中间组 min-w-0 可收缩。 */}
+      <div className="mx-auto flex max-w-[1680px] flex-nowrap items-center justify-between gap-2 px-4 py-2">
+        {/* 左侧品牌与双 Logo。
+            shrink-0：品牌名不能被挤没（实测 h1 只剩 61px，197px 的文字被 truncate）。
+            空间真不够时靠副标题的 xl:block 隐藏来让位。 */}
+        <div className="flex shrink-0 items-center gap-2.5">
           <div className="flex shrink-0 items-center gap-2 rounded-lg bg-white/95 px-2.5 py-1 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/60">
             <img
               src="./Logo-1.png"
@@ -190,86 +213,204 @@ export function PresenterBar({
             >
               健康管家 · HealthCopilot
             </h1>
-            <p className="truncate text-note text-ink-muted">中国科学院杭州医学研究所 × 小鹏汽车</p>
+            {/* 副标题空间不够时先隐 —— 品牌名比副标题重要 */}
+            <p className="hidden truncate text-note text-ink-muted xl:block">
+              中国科学院杭州医学研究所 × 小鹏汽车
+            </p>
           </div>
         </div>
 
         {/* 中央：四人视角切换 + 车端演示控制开关。
-            两者都是演示设施（4 个受试者并存、车端演示剧本），
-            真实模式只有一个用户，不该出现 —— 所以只在评审模式渲染。 */}
-        <DemoOnly>
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            {narrow ? (
-              /* 窄屏：视角切换折成下拉，避免 4 个受试者按钮横向溢出 */
-              <select
-                value={subjectCode}
-                onChange={(e) => onChangeSubject(e.target.value as typeof subjectCode)}
-                aria-label="切换受试者视角"
-                className={`min-w-0 max-w-[9.5rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
-                  isDark
-                    ? 'border-[#24324B] bg-[#162033] text-slate-200'
-                    : 'border-[#E6E3DC] bg-white text-slate-700'
-                }`}
-              >
-                {PERSPECTIVES.map((s) => (
-                  <option key={s.code} value={s.code} title={subjectTip(s)}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <div
-                className={`flex items-center gap-1 rounded-xl p-1 ${
-                  isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
-                }`}
-              >
-                <span className="flex items-center gap-1 px-1.5 text-note font-medium text-ink-muted">
-                  <Users className="h-3.5 w-3.5" />
-                  视角
-                </span>
-                {PERSPECTIVES.map((s) => {
-                  const active = s.code === subjectCode;
-                  return (
-                    <button
-                      key={s.code}
-                      type="button"
-                      onClick={() => onChangeSubject(s.code)}
-                      title={subjectTip(s)}
-                      className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-sm font-medium transition-all ${
-                        active
-                          ? 'bg-[#073A78] text-white shadow-sm'
-                          : isDark
-                            ? 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
-                            : 'text-slate-600 hover:bg-white hover:text-[#073A78]'
-                      }`}
-                    >
-                      {s.label}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setDemoOpen((v) => !v)}
-              title="车端能力演示：剧本 S1–S4、行车工况与行程阶段（演示数据，非当前视角实测）"
-              className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
-                demoOpen
-                  ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
-                  : isDark
-                    ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
-                    : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+            ⚠️ 这两个是**功能入口**，不是产品文字 —— 必须永远可见。
+            评审模式只管「文字标注」的显隐（DemoNote），不管功能。
+            空间不够时优先压缩品牌区（它有 truncate），这里保持完整。 */}
+        <div className="flex shrink-0 flex-nowrap items-center gap-2">
+          {narrow ? (
+            /* 窄屏：视角切换折成下拉，避免 4 个受试者按钮横向溢出 */
+            <select
+              value={subjectCode}
+              onChange={(e) => onChangeSubject(e.target.value as typeof subjectCode)}
+              aria-label="切换受试者视角"
+              className={`min-w-0 max-w-[9.5rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
+                isDark
+                  ? 'border-[#24324B] bg-[#162033] text-slate-200'
+                  : 'border-[#E6E3DC] bg-white text-slate-700'
               }`}
             >
-              <Car className="h-3 w-3" />
-              <span className="hidden sm:inline">车端演示</span>
-              {demoOpen ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-            </button>
-          </div>
-        </DemoOnly>
+              {PERSPECTIVES.map((s) => (
+                <option key={s.code} value={s.code} title={subjectTip(s)}>
+                  {perspectiveLabel(s, review)}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <div
+              className={`flex shrink-0 items-center gap-1 rounded-xl p-1 ${
+                isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
+              }`}
+            >
+              <span className="flex items-center gap-1 whitespace-nowrap px-1.5 text-note font-medium text-ink-muted">
+                <Users className="h-3.5 w-3.5" />
+                视角
+              </span>
+              {PERSPECTIVES.map((s) => {
+                const active = s.code === subjectCode;
+                return (
+                  <button
+                    key={s.code}
+                    type="button"
+                    onClick={() => onChangeSubject(s.code)}
+                    title={subjectTip(s)}
+                    className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-sm font-medium transition-all ${
+                      active
+                        ? 'bg-[#073A78] text-white shadow-sm'
+                        : isDark
+                          ? 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
+                          : 'text-slate-600 hover:bg-white hover:text-[#073A78]'
+                    }`}
+                  >
+                    {perspectiveLabel(s, review)}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
-        {/* 右侧：字号 / 视口 / 日夜 / 引擎设置 / 工程透视 / 收起（窄屏换行时靠右对齐） */}
+          <button
+            type="button"
+            onClick={() => setDemoOpen((v) => !v)}
+            title="车端能力演示：剧本 S1–S4、行车工况与行程阶段（演示数据，非当前视角实测）"
+            className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+              demoOpen
+                ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
+                : isDark
+                  ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
+                  : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+            }`}
+          >
+            <Car className="h-3 w-3" />
+            <span className="hidden sm:inline">
+              车端
+              <DemoNote as="span">演示</DemoNote>
+            </span>
+            {demoOpen ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+          </button>
+
+          {/* 问答案例：车机内页不再展示案例列表，这里下拉选中即提问。
+              窄屏用原生 select，宽屏用自定义下拉（带预览文案）。 */}
+          {narrow ? (
+            <select
+              value=""
+              onChange={(e) => {
+                if (e.target.value) onPickPresetQuestion(e.target.value);
+              }}
+              aria-label="问答案例"
+              className={`min-w-0 max-w-[8rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
+                isDark
+                  ? 'border-[#24324B] bg-[#162033] text-slate-200'
+                  : 'border-[#E6E3DC] bg-white text-slate-700'
+              }`}
+            >
+              <option value="">问答案例…</option>
+              {presetQuestions.map((q) => (
+                <option key={q.id} value={q.question}>
+                  {q.label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <div className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => setPresetOpen((v) => !v)}
+                title="问答案例：选中后自动提问"
+                aria-expanded={presetOpen}
+                className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+                  presetOpen
+                    ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
+                    : isDark
+                      ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
+                      : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+                }`}
+              >
+                <MessageSquareHeart className="h-3 w-3" />
+                <span>问答案例</span>
+                {presetOpen ? (
+                  <ChevronUp className="h-3 w-3" />
+                ) : (
+                  <ChevronDown className="h-3 w-3" />
+                )}
+              </button>
+              {presetOpen && (
+                <div
+                  className={`hc-focus absolute right-0 top-[calc(100%+6px)] z-40 w-[22rem] rounded-xl border p-1 shadow-lg ${
+                    isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+                  }`}
+                >
+                  {presetQuestions.map((q) => (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => {
+                        onPickPresetQuestion(q.question);
+                        setPresetOpen(false);
+                      }}
+                      className={`block w-full rounded-lg px-2.5 py-2 text-left transition hover:bg-[var(--cockpit-sunken)] ${
+                        isDark ? 'text-slate-200' : 'text-slate-800'
+                      }`}
+                    >
+                      <div className="text-sm font-semibold">{q.label}</div>
+                      <div
+                        className={`mt-0.5 text-note ${isDark ? 'text-slate-400' : 'text-slate-500'}`}
+                      >
+                        {q.question}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* 评审工具入口：行程报告 / RFI 专项评测。
+              它们是面向内部评审的工具，不该占车机主导航（主导航保持 4–5 项），
+              但必须随时够得着 —— 所以放外侧产品栏。 */}
+          <button
+            type="button"
+            onClick={() => onNavigateTab('trip_report')}
+            title="行程报告：车端 rPPG 单次行程分析"
+            className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+              isDark
+                ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
+                : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+            }`}
+          >
+            <FileHeart className="h-3 w-3" />
+            <span className="hidden xl:inline">行程报告</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigateTab('rfi_eval')}
+            title="RFI 专项评测：面向主机厂的对标工具"
+            className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+              isDark
+                ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
+                : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+            }`}
+          >
+            <ClipboardCheck className="h-3 w-3" />
+            <span className="hidden xl:inline">
+              RFI
+              <DemoNote as="span"> 专项评测</DemoNote>
+            </span>
+          </button>
+        </div>
+
+        {/* 右侧：显示设置（字号 / 视口 / 日夜）+ 模型档位 + 工程透视 + 评审开关。
+            ⚠️ 字号/视口/日夜合成一个「显示设置」下拉 ——
+            三组平铺要 280px，加上品牌区(561)与中间组(936)共 1940px，
+            在 1680px 的窗口里会把右端裁掉（实测「特大」只显示一半）。
+            合成下拉后第一行总宽 ~1620px，一行放得下。 */}
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           {/* 窄屏：只留「更多」按钮，其余收进抽屉 */}
           {narrow && (
@@ -289,108 +430,141 @@ export function PresenterBar({
               {moreOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </button>
           )}
-          {/* 字号档位：演示用的无障碍调节，真实模式不出现 */}
-          <DemoOnly>
-            <div
-              className={`flex items-center rounded-lg border p-0.5 ${
-                isDark ? 'border-[#2B3A55] bg-[#162033]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
-              } ${narrow ? 'hidden' : ''}`}
-              title="全局字号档位：整体放大字号与间距（建议文档 4.1）"
-            >
-              {FONT_SCALE_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => onChangeFontScale(opt.id)}
-                  className={`rounded-md px-2.5 py-1 text-note font-medium transition ${
-                    fontScale === opt.id
-                      ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
-                      : 'text-ink-muted hover:text-slate-800'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </DemoOnly>
-          <div
-            className={`flex items-center rounded-lg border p-0.5 ${
-              isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
-            } ${narrow ? 'hidden' : ''}`}
-          >
+
+          {/* 显示设置：字号档位 + 视口 + 日夜 */}
+          <div className="relative shrink-0">
             <button
               type="button"
-              onClick={() => onChangeViewport('car_landscape')}
-              title="车机 16:9 横屏"
-              aria-label="车机 16:9 横屏"
-              data-hc-icon
-              className={`rounded-md p-1.5 transition ${
-                viewport === 'car_landscape'
-                  ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
-                  : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted'
+              onClick={() => setDisplayOpen((v) => !v)}
+              aria-expanded={displayOpen}
+              title="显示设置：字号档位 / 视口 / 日夜"
+              className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+                displayOpen
+                  ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
+                  : isDark
+                    ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
+                    : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
               }`}
             >
-              <Monitor className="h-3.5 w-3.5" />
+              <Settings2 className="h-3.5 w-3.5" />
+              <span>显示</span>
+              {displayOpen ? (
+                <ChevronUp className="h-3 w-3" />
+              ) : (
+                <ChevronDown className="h-3 w-3" />
+              )}
             </button>
-            <button
-              type="button"
-              onClick={() => onChangeViewport('mobile_portrait')}
-              title="手机竖屏"
-              aria-label="手机竖屏"
-              data-hc-icon
-              className={`rounded-md p-1.5 transition ${
-                viewport === 'mobile_portrait'
-                  ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
-                  : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted'
-              }`}
-            >
-              <Smartphone className="h-3.5 w-3.5" />
-            </button>
+            {displayOpen && (
+              <div
+                className={`absolute right-0 top-[calc(100%+6px)] z-40 w-[15rem] space-y-3 rounded-xl border p-3 shadow-lg ${
+                  isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+                }`}
+              >
+                {/* 字号档位 */}
+                <div>
+                  <div className="mb-1 text-note font-semibold text-ink-muted">字号档位</div>
+                  <div className="flex items-center rounded-lg border p-0.5">
+                    {FONT_SCALE_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => onChangeFontScale(opt.id)}
+                        className={`flex-1 rounded-md px-2 py-1 text-note font-medium transition ${
+                          fontScale === opt.id
+                            ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                            : 'text-ink-muted hover:text-slate-800'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 视口 */}
+                <div>
+                  <div className="mb-1 text-note font-semibold text-ink-muted">视口</div>
+                  <div className="flex items-center rounded-lg border p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => onChangeViewport('car_landscape')}
+                      title="车机 16:9 横屏"
+                      className={`flex flex-1 items-center gap-1 rounded-md px-2 py-1 text-note font-medium transition ${
+                        viewport === 'car_landscape'
+                          ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                          : 'text-ink-muted hover:text-slate-800'
+                      }`}
+                    >
+                      <Monitor className="h-3.5 w-3.5" />
+                      车机
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onChangeViewport('mobile_portrait')}
+                      title="手机竖屏"
+                      className={`flex flex-1 items-center gap-1 rounded-md px-2 py-1 text-note font-medium transition ${
+                        viewport === 'mobile_portrait'
+                          ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                          : 'text-ink-muted hover:text-slate-800'
+                      }`}
+                    >
+                      <Smartphone className="h-3.5 w-3.5" />
+                      手机
+                    </button>
+                  </div>
+                </div>
+
+                {/* 日夜 */}
+                <div>
+                  <div className="mb-1 text-note font-semibold text-ink-muted">座舱模式</div>
+                  <button
+                    type="button"
+                    onClick={onToggleTheme}
+                    className={`flex w-full items-center gap-1.5 rounded-lg border px-2 py-1.5 text-note font-medium transition ${
+                      isDark
+                        ? 'border-[#24324B] bg-[#0E1525] text-amber-300'
+                        : 'border-[#E6E3DC] bg-white text-slate-600'
+                    }`}
+                  >
+                    {isDark ? (
+                      <Moon className="h-3.5 w-3.5" />
+                    ) : (
+                      <Sun className="h-3.5 w-3.5 text-amber-500" />
+                    )}
+                    {isDark ? '夜间座舱' : '日间座舱'}
+                  </button>
+                </div>
+
+                {/* 引擎档位 */}
+                <div>
+                  <div className="mb-1 text-note font-semibold text-ink-muted">引擎档位</div>
+                  <button
+                    type="button"
+                    onClick={onOpenLlmSettings}
+                    className={`flex w-full items-center gap-1.5 rounded-lg border px-2 py-1.5 text-note font-medium transition ${
+                      llmConfig.mode === 'api'
+                        ? 'border-indigo-500/50 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                        : isDark
+                          ? 'border-[#24324B] bg-[#0E1525] text-slate-200'
+                          : 'border-[#E6E3DC] bg-white text-slate-700'
+                    }`}
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-[#0D9488]" />
+                    {llmConfig.mode === 'api'
+                      ? '国产 API'
+                      : modelTier === '10B_STANDARD'
+                        ? '基础 7B 流式'
+                        : '选装 30B 流式'}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            title={isDark ? '切换日间座舱模式' : '切换夜间座舱模式'}
-            aria-label={isDark ? '切换日间座舱模式' : '切换夜间座舱模式'}
-            data-hc-icon
-            className={`rounded-lg border p-1.5 transition ${
-              isDark
-                ? 'border-[#24324B] bg-[#162033] text-amber-300 hover:bg-[#1E2B44]'
-                : 'border-[#E6E3DC] bg-white text-slate-600 hover:bg-[#F7F6F2]'
-            } ${narrow ? 'hidden' : ''}`}
-          >
-            {isDark ? (
-              <Moon className="h-3.5 w-3.5" />
-            ) : (
-              <Sun className="h-3.5 w-3.5 text-amber-500" />
-            )}
-          </button>
-
-          {/* 模型档位配置：部署相关的内部设置，真实模式不出现 */}
-          <DemoOnly>
-            <button
-              type="button"
-              onClick={onOpenLlmSettings}
-              title="配置端侧模型档位（基础 7B / 选装 30B）与国产大模型 API"
-              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition ${
-                llmConfig.mode === 'api'
-                  ? 'border-indigo-500/50 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
-                  : isDark
-                    ? 'border-[#24324B] bg-[#162033] text-slate-200 hover:border-slate-600'
-                    : 'border-[#E6E3DC] bg-white text-slate-700 hover:border-[#073A78]/50'
-              } ${narrow ? 'hidden' : ''}`}
-            >
-              <Sparkles className="h-3.5 w-3.5 text-[#0D9488]" />
-              <span>
-                {llmConfig.mode === 'api'
-                  ? '国产 API'
-                  : modelTier === '10B_STANDARD'
-                    ? '基础 7B 流式'
-                    : '选装 30B 流式'}
-              </span>
-            </button>
-          </DemoOnly>
+          {/* 模型档位配置：部署相关设置，是功能入口，永远可见 */}
+          {/* 引擎档位：只在「显示设置」下拉里。
+              第一行放不下（品牌 561 + 中间 936 + 引擎 160 = 1657，
+              加上其他控件会超 1680，右端被裁）。 */}
 
           {/* 工程透视：内部工程工具，真实模式不出现 */}
           <DemoOnly>
@@ -531,26 +705,24 @@ export function PresenterBar({
               {isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4 text-amber-500" />}
             </button>
 
-            {/* 模型档位：部署相关的内部设置，真实模式不出现 */}
-            <DemoOnly>
-              <button
-                type="button"
-                onClick={onOpenLlmSettings}
-                title="配置端侧模型档位"
-                className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition ${
-                  isDark
-                    ? 'border-[#24324B] bg-[#162033] text-slate-200'
-                    : 'border-[#E6E3DC] bg-white text-slate-700'
-                }`}
-              >
-                <Sparkles className="h-4 w-4 text-[#0D9488]" />
-                {llmConfig.mode === 'api'
-                  ? '国产 API'
-                  : modelTier === '10B_STANDARD'
-                    ? '基础 7B 流式'
-                    : '选装 30B 流式'}
-              </button>
-            </DemoOnly>
+            {/* 模型档位：部署相关设置，是功能入口，永远可见 */}
+            <button
+              type="button"
+              onClick={onOpenLlmSettings}
+              title="配置端侧模型档位"
+              className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition ${
+                isDark
+                  ? 'border-[#24324B] bg-[#162033] text-slate-200'
+                  : 'border-[#E6E3DC] bg-white text-slate-700'
+              }`}
+            >
+              <Sparkles className="h-4 w-4 text-[#0D9488]" />
+              {llmConfig.mode === 'api'
+                ? '国产 API'
+                : modelTier === '10B_STANDARD'
+                  ? '基础 7B 流式'
+                  : '选装 30B 流式'}
+            </button>
 
             {/* 工程透视：内部工程工具，真实模式不出现 */}
             <DemoOnly>

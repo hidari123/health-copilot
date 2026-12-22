@@ -98,6 +98,92 @@
   }
 }
 
+/* ── 外侧产品栏（PresenterBar）──────────────────────────────────
+   它是**浏览器 chrome**，不在设备屏内 —— 字号不该跟着车机屏走。
+   车机正文 24px 用在工具栏上会撑成两行（实测 1680px 窗口都放不下）。
+
+   这里给它一个独立的小字号基准。⚠️ 不能用 rem —— rem 相对 html font-size，
+   改 html 基准它就跟着变，等于没隔离。
+   所以这里用 **em**：em 相对元素自身的 font-size，天然形成独立尺度。 */
+.hc-outer-toolbar {
+  font-size: 12px;
+}
+
+.hc-outer-toolbar .text-xs {
+  font-size: 1.25em;
+}
+.hc-outer-toolbar .text-sm {
+  font-size: 1.42em;
+}
+.hc-outer-toolbar .text-base {
+  font-size: 1.5em;
+}
+.hc-outer-toolbar .text-lg {
+  font-size: 1.67em;
+}
+
+/* 工具栏的内边距也要缩 —— rem 跟车机屏走会撑成两行。
+   这里把常用档位按 12px 基准重算（px-4 = 3rem → 24px 等价）。 */
+.hc-outer-toolbar .px-4 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.hc-outer-toolbar .px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}
+.hc-outer-toolbar .px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.hc-outer-toolbar .px-1\.5 {
+  padding-left: 0.375rem;
+  padding-right: 0.375rem;
+}
+.hc-outer-toolbar .py-2\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+.hc-outer-toolbar .py-2 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.hc-outer-toolbar .py-1\.5 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.hc-outer-toolbar .py-1 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+.hc-outer-toolbar .p-2 {
+  padding: 0.25rem;
+}
+.hc-outer-toolbar .p-1\.5 {
+  padding: 0.1875rem;
+}
+.hc-outer-toolbar .p-1 {
+  padding: 0.125rem;
+}
+.hc-outer-toolbar .p-0\.5 {
+  padding: 0.0625rem;
+}
+.hc-outer-toolbar .gap-2\.5 {
+  gap: 0.5rem;
+}
+.hc-outer-toolbar .gap-2 {
+  gap: 0.375rem;
+}
+.hc-outer-toolbar .gap-1\.5 {
+  gap: 0.25rem;
+}
+.hc-outer-toolbar .gap-1 {
+  gap: 0.1875rem;
+}
+.hc-outer-toolbar .gap-0\.5 {
+  gap: 0.125rem;
+}
+
 /* 字号硬性下限：任何可见文字 ≥20px（车机）/ 13.3px（手机）。
    历史遗留的 9/10/11px 任意值字号类在此统一抬到 20px，并随 --fs / --fs-device 缩放。
    层级不再靠字号表达，改由颜色 + 位置 + 图标承担。 */

@@ -32,8 +32,14 @@ export function ScoreRing({
 
   // 尺寸随容器宽度走：窄容器（手机）用小环，避免整屏只剩一个环；
   // 宽容器（车机）用大环。
-  const ringBox = size === 'sm' ? 'h-[120px] w-[120px]' : 'h-[168px] w-[168px]';
-  const ringNum = size === 'sm' ? 'text-3xl' : 'text-4xl';
+  // 'xs' 给车机首屏用 —— 168px 的环会把结论文字挤到只剩两行。
+  const ringBox =
+    size === 'xs'
+      ? 'h-[104px] w-[104px]'
+      : size === 'sm'
+        ? 'h-[120px] w-[120px]'
+        : 'h-[168px] w-[168px]';
+  const ringNum = size === 'xs' ? 'text-3xl' : size === 'sm' ? 'text-3xl' : 'text-4xl';
 
   if (value === null) {
     return (

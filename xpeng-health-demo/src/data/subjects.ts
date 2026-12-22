@@ -50,6 +50,17 @@ export function getSubject(code: string): SubjectSummary {
   return PERSPECTIVES.find((s) => s.code === code) ?? SUBJECTS[0];
 }
 
+/**
+ * 视角标签（去掉演示措辞）。
+ *
+ * 真实模式下不该出现「演示」这类内部措辞，但**入口必须还在** ——
+ * 视角切换是功能，不是文字标注。
+ */
+export function perspectiveLabel(s: SubjectSummary, review: boolean): string {
+  if (review) return s.label;
+  return s.isDemo ? '主驾' : s.label;
+}
+
 /** 是否为真实受试者（false = 主驾演示） */
 export function isRealSubject(code: string): boolean {
   return code !== DRIVER_CODE;

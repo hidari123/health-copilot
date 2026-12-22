@@ -36,7 +36,7 @@ import { DriverHealthReport } from './components/DriverHealthReport';
 import { HealthReportExportModal } from './components/HealthReportExportModal';
 import { DriverReportPreview, SubjectReportPreview } from './components/HealthReportPreview';
 import { CarDemoBanner } from './components/CarDemoBanner';
-import { DRIVER_CODE, getSubject } from './data/subjects';
+import { DRIVER_CODE, getSubject, SUBJECTS } from './data/subjects';
 import { WATCH_PERSON_REPORTS } from './data/watchReports';
 import { TrendsSourcesPage } from './components/TrendsSourcesPage';
 import { VoiceChatPage, type AgentToolActionId } from './components/VoiceChatPage';
@@ -117,7 +117,10 @@ export default function App() {
     () => new URLSearchParams(window.location.search).get('design') === '1',
   );
   const [scenarioId, setScenarioId] = useState<ScenarioId>('S2');
-  const [faceProfile, setFaceProfile] = useState<FaceProfileMode>('primary_driver');
+  // ⚠️ faceProfile 与 subjectCode 必须**初始一致** ——
+  // 不一致时顶栏高亮的主驾/家庭成员和页面内容对不上（看起来像切换失灵）。
+  // 默认：家庭成员受试者 B（默认展示的是真实受试者的可穿戴报告）。
+  const [faceProfile, setFaceProfile] = useState<FaceProfileMode>('family_member');
   const [drivingMode, setDrivingMode] = useState<DrivingMode>('normal_cruise');
   const [viewport, setViewport] = useState<ViewportMode>('car_landscape');
   const [modelTier, setModelTier] = useState<ModelTier>('10B_STANDARD');
@@ -126,17 +129,21 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [presenterCollapsed, setPresenterCollapsed] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
+  // 家庭成员上次选中的受试者 —— FACE ID 切到「家庭成员」时用它，
+  // 切回主驾再切回来不丢状态。
+  const [lastFamilySubjectCode, setLastFamilySubjectCode] = useState(
+    () => SUBJECTS[0]?.code ?? DRIVER_CODE,
+  );
   // 评审模式：行程报告与 RFI 专项评测是评审工具，真实模式不出现。
   const { review } = useReviewMode();
   // 真机（装到手机上）：不画设备框，不显示演示工具栏
   const { isRealDevice, isLandscape } = useRealDevice();
 
-  // 切到真实模式时，如果正停在评审专属页，回落到总览 —— 否则内容区会空着。
-  useEffect(() => {
-    if (!review && (activeTab === 'rfi_eval' || activeTab === 'trip_report')) {
-      setActiveTab('overview');
-    }
-  }, [review, activeTab]);
+  // ⚠️ 这里**不再**把 trip_report / rfi_eval 弹回总览。
+  // 评审工具的入口已经放到**外侧产品栏**（真实模式也可见），
+  // 用户主动点进去就是明确意图 —— 之前这个 effect 把它们弹回去，
+  // 表现就是「点了没反应」。
+  // 车机主导航仍然只有 4 项（总览/报告/趋势/问小P），评审工具不进主导航。
 
   // 全局视角：四个真实受试者 + 主驾（车端演示）。切视角不跳页，所有页面跟随当前对象
   const [subjectCode, setSubjectCode] = useState<string>('B');
@@ -280,6 +287,8 @@ export default function App() {
   // 切换全局视角：只换对象，不跳页；所有页面跟随当前对象
   const handleChangeSubject = (code: string) => {
     setSubjectCode(code);
+    // 记住家庭成员选了谁 —— 从主驾切回来时不丢状态
+    if (code !== DRIVER_CODE) setLastFamilySubjectCode(code);
   };
 
   // 切换 S1–S4 剧本（自动切回主驾档案）
@@ -308,8 +317,18 @@ export default function App() {
   };
 
   // 切换 FACE ID 乘员（主驾 vs 家庭成员，严格隔离绝不污染主驾状态）
+  //
+  // ⚠️ 语义：**切换用户身份**（2026-12-22 确认）。
+  // 所以必须同时切 subjectCode —— 否则总览页的渲染分支
+  // （isDriverView = subjectCode === DRIVER_CODE）不变，
+  // 点按钮页面看起来「没反应」。
+  // 从主驾切到家庭成员时记住当前选中的受试者，切回来不丢状态。
+  //
+  // ⚠️ 不能因为「已经是这个身份」就 early-return ——
+  //    faceProfile 与 subjectCode 可能已经不一致
+  //    （比如初始 faceProfile=主驾 但 subjectCode=B），
+  //    这时点主驾恰恰要**纠正**状态。
   const handleChangeFaceProfile = (nextFace: FaceProfileMode) => {
-    if (nextFace === faceProfile) return;
     chatAbortRef.current?.abort();
     reportAbortRef.current?.abort();
     rfiAbortRef.current?.abort();
@@ -319,6 +338,18 @@ export default function App() {
     setStreamingFactsPreview(null);
     setRfiAiReview(null);
     setFaceProfile(nextFace);
+
+    if (nextFace === 'primary_driver') {
+      // 切回主驾：回到车端演示视角
+      setSubjectCode(DRIVER_CODE);
+    } else {
+      // 切到家庭成员：记住当前选中的受试者（如果不是主驾就沿用）
+      if (subjectCode === DRIVER_CODE) {
+        setSubjectCode(lastFamilySubjectCode);
+      } else {
+        setLastFamilySubjectCode(subjectCode);
+      }
+    }
 
     const targetScenario =
       nextFace === 'family_member' ? FAMILY_MEMBER_SCENARIO : DEMO_SCENARIOS[scenarioId];
@@ -868,6 +899,21 @@ export default function App() {
     });
   };
 
+  /**
+   * 外侧产品栏「问答案例」选中 → 跳到问小P 并回填输入框。
+   * 案例列表已移出车机屏，这里是唯一的选取入口。
+   */
+  const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
+  const handlePickPresetQuestion = useCallback((question: string) => {
+    setPendingQuestion(question);
+    setActiveTab('voice_chat');
+  }, []);
+
+  /** 外侧产品栏跳到评审工具页（行程报告 / RFI）。 */
+  const handleNavigateReviewTab = useCallback((tab: 'trip_report' | 'rfi_eval') => {
+    setActiveTab(tab);
+  }, []);
+
   if (designPreview) {
     return <DesignSystemPreview theme={theme} />;
   }
@@ -904,6 +950,13 @@ export default function App() {
           onToggleInspector={() => setInspectorOpen((v) => !v)}
           llmConfig={llmConfig}
           onOpenLlmSettings={() => setLlmSettingsOpen(true)}
+          onNavigateTab={handleNavigateReviewTab}
+          onPickPresetQuestion={handlePickPresetQuestion}
+          presetQuestions={effectiveScenario.presetQuestions.map((q) => ({
+            id: q.text,
+            label: q.tag,
+            question: q.text,
+          }))}
         />
       )}
 
@@ -1162,6 +1215,7 @@ export default function App() {
                     setMessages([createWelcomeMessage(scenario, review)]);
                   }}
                   onExecuteAgentTool={handleExecuteAgentTool}
+                  pendingQuestion={pendingQuestion}
                   viewport={viewport}
                   theme={theme}
                 />

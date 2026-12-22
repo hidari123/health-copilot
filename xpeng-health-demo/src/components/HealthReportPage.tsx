@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { EChartsBox } from './EChartsBox';
 import { Collapsible, InfoTip } from '../design';
-import { DemoOnly } from '../design/ReviewMode';
+import { DemoNote } from '../design/ReviewMode';
 import {
   CoachAvatar,
   CompletenessGrid,
@@ -451,46 +451,44 @@ export function HealthReportPage({
           </div>
         </div>
 
-        {/* 受试者切换卡：演示用（4 个受试者并存只是演示场景）。
-            真实数据接入后只有 1 个用户，不需要切换 —— 所以只在评审模式显示。 */}
-        <DemoOnly>
-          <div className={`mt-3 grid gap-2 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
-            {WATCH_PERSON_REPORTS.map((p) => {
-              const active = p.code === person.code;
-              const g = GRADE_META[p.grade];
-              return (
-                <button
-                  key={p.code}
-                  type="button"
-                  onClick={() => {
-                    onChangeSubject(p.code);
-                    setToast(null);
-                  }}
-                  className={`rounded-xl border px-3 py-2 text-left transition ${
-                    active
-                      ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
-                      : isDark
-                        ? 'border-[#24324B] hover:border-slate-600'
-                        : 'border-[#E6E3DC] hover:border-slate-300'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-1">
-                    <span className="whitespace-nowrap text-sm font-semibold">{p.label}</span>
-                    <span
-                      className={`shrink-0 whitespace-nowrap rounded-full border px-1.5 py-0.5 text-note ${g.chip}`}
-                    >
-                      {g.label}
-                    </span>
-                  </div>
-                  <div className={`mt-1 text-note ${subText}`}>
-                    {p.period.start} ~ {p.period.end}
-                  </div>
-                  <div className={`text-note ${subText}`}>{p.formatLabel}</div>
-                </button>
-              );
-            })}
-          </div>
-        </DemoOnly>
+        {/* 受试者切换卡：功能入口，永远可见。
+            （真实数据接入后自然只剩 1 个用户，这里按数据源实际情况渲染。） */}
+        <div className={`mt-3 grid gap-2 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
+          {WATCH_PERSON_REPORTS.map((p) => {
+            const active = p.code === person.code;
+            const g = GRADE_META[p.grade];
+            return (
+              <button
+                key={p.code}
+                type="button"
+                onClick={() => {
+                  onChangeSubject(p.code);
+                  setToast(null);
+                }}
+                className={`rounded-xl border px-3 py-2 text-left transition ${
+                  active
+                    ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
+                    : isDark
+                      ? 'border-[#24324B] hover:border-slate-600'
+                      : 'border-[#E6E3DC] hover:border-slate-300'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <span className="whitespace-nowrap text-sm font-semibold">{p.label}</span>
+                  <span
+                    className={`shrink-0 whitespace-nowrap rounded-full border px-1.5 py-0.5 text-note ${g.chip}`}
+                  >
+                    {g.label}
+                  </span>
+                </div>
+                <div className={`mt-1 text-note ${subText}`}>
+                  {p.period.start} ~ {p.period.end}
+                </div>
+                <div className={`text-note ${subText}`}>{p.formatLabel}</div>
+              </button>
+            );
+          })}
+        </div>
 
         {/* 首屏结论区：形象 + 总分环 + 一句话总评 */}
         <div
@@ -1018,66 +1016,62 @@ export function HealthReportPage({
         )}
       </section>
 
-      {/* 屏 7 · 多人视图（家庭视图入口）
-          多人并存是演示场景 —— 真实部署只有 1 个用户 + 家庭成员。
-          整块只在评审模式显示。 */}
-      <DemoOnly>
-        <section className={`rounded-2xl border p-4 ${card}`}>
-          <div className="flex flex-wrap items-center gap-2">
-            <Users className="h-4 w-4 text-[#073A78] dark:text-sky-300" />
-            <h3 className="text-sm font-semibold">多人视图（家庭视图入口）</h3>
-            <span className={`text-note ${subText}`}>点击卡片切换当前对象</span>
-          </div>
-          <div className={`mt-3 grid gap-2 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
-            {allScores.map(({ person: p, score: s }) => {
-              const g = GRADE_META[p.grade];
-              const active = p.code === person.code;
-              return (
-                <button
-                  key={p.code}
-                  type="button"
-                  onClick={() => onChangeSubject(p.code)}
-                  className={`rounded-xl border p-3 text-left transition ${
-                    active
-                      ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
-                      : isDark
-                        ? 'border-[#24324B] hover:border-slate-600'
-                        : 'border-[#E6E3DC] hover:border-slate-300'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold">{p.label}</span>
-                    <span className={`rounded-full border px-2 py-0.5 text-xs ${g.chip}`}>
-                      {g.label}
-                    </span>
+      {/* 屏 7 · 多人视图（家庭视图入口）—— 功能入口，永远可见 */}
+      <section className={`rounded-2xl border p-4 ${card}`}>
+        <div className="flex flex-wrap items-center gap-2">
+          <Users className="h-4 w-4 text-[#073A78] dark:text-sky-300" />
+          <h3 className="text-sm font-semibold">多人视图（家庭视图入口）</h3>
+          <span className={`text-note ${subText}`}>点击卡片切换当前对象</span>
+        </div>
+        <div className={`mt-3 grid gap-2 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
+          {allScores.map(({ person: p, score: s }) => {
+            const g = GRADE_META[p.grade];
+            const active = p.code === person.code;
+            return (
+              <button
+                key={p.code}
+                type="button"
+                onClick={() => onChangeSubject(p.code)}
+                className={`rounded-xl border p-3 text-left transition ${
+                  active
+                    ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
+                    : isDark
+                      ? 'border-[#24324B] hover:border-slate-600'
+                      : 'border-[#E6E3DC] hover:border-slate-300'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold">{p.label}</span>
+                  <span className={`rounded-full border px-2 py-0.5 text-xs ${g.chip}`}>
+                    {g.label}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed">{p.copy.headline}</p>
+                <div className="mt-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className={subText}>维度覆盖</span>
+                    <span className="font-mono font-semibold">{s.coveragePct}%</span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed">{p.copy.headline}</p>
-                  <div className="mt-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className={subText}>维度覆盖</span>
-                      <span className="font-mono font-semibold">{s.coveragePct}%</span>
-                    </div>
-                    <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/70 dark:bg-slate-700/50">
-                      <div
-                        className="h-full rounded-full"
-                        style={{ width: `${s.coveragePct}%`, backgroundColor: g.ring }}
-                      />
-                    </div>
+                  <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/70 dark:bg-slate-700/50">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${s.coveragePct}%`, backgroundColor: g.ring }}
+                    />
                   </div>
-                  <div className={`mt-1.5 text-xs ${subText}`}>
-                    周期 {p.period.start} ~ {p.period.end} · 维度覆盖 {s.coveragePct}% · 需关注{' '}
-                    {s.factors.length} 项
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-          <p className={`mt-3 text-note leading-relaxed ${subText}`}>
-            当前以四位同事的数据演示多人摘要能力。家庭成员视图在车端由 FACE ID
-            档案隔离支撑：不同成员的数据分属独立档案，互不混用。
-          </p>
-        </section>
-      </DemoOnly>
+                </div>
+                <div className={`mt-1.5 text-xs ${subText}`}>
+                  周期 {p.period.start} ~ {p.period.end} · 维度覆盖 {s.coveragePct}% · 需关注{' '}
+                  {s.factors.length} 项
+                </div>
+              </button>
+            );
+          })}
+        </div>
+        <p className={`mt-3 text-note leading-relaxed ${subText}`}>
+          家庭成员视图在车端由 FACE ID 档案隔离支撑：不同成员的数据分属独立档案，互不混用。
+          <DemoNote as="span">当前为多人摘要演示数据。</DemoNote>
+        </p>
+      </section>
 
       {/* 数据源决定能反馈什么 */}
       <section className={`rounded-2xl border p-4 ${card}`}>

@@ -282,9 +282,11 @@ export function SubjectOverviewPage({
       {/* 屏序 0 · 数据完整度体检
           先说「你的数据够不够」，比先给一个误导性的低分更有用。
           4 位受试者里只有 1 位能出总分 —— 这个前置说明能避免 3/4 的误导。
-          明细默认收起，避免把焦点卡挤到折叠线以下。 */}
+          明细默认收起，避免把焦点卡挤到折叠线以下。
+          compact：压成一行 —— 展开态原来占 210px，把下面的结论卡挤出可视区。 */}
       <section className={`rounded-card border p-4 ${card}`}>
         <CoverageBar
+          compact
           pct={score.coveragePct}
           covered={person.period.validDays}
           total={person.period.days}
@@ -340,7 +342,7 @@ export function SubjectOverviewPage({
             level={score.total == null ? 'neutral' : 'ok'}
             caption="个人纵向相对分 · 非健康评级"
             reason={score.totalReason}
-            size={isMobile ? 'sm' : 'md'}
+            size={isMobile ? 'sm' : 'xs'}
             ariaLabel={
               score.total != null
                 ? `本周总分 ${score.total}，个人纵向相对分，非健康评级`

@@ -51,7 +51,7 @@ export interface ScoreRingProps {
   /** 无障碍播报文本。 */
   ariaLabel?: string;
   /** sm = 窄容器（手机竖屏），md = 宽容器（车机）。 */
-  size?: 'sm' | 'md';
+  size?: 'xs' | 'sm' | 'md';
 }
 
 /** 覆盖率。 */
@@ -78,6 +78,11 @@ export interface CoverageBarProps {
   /** 分项默认展开。false 时只显示摘要 + 展开按钮。 */
   expanded?: boolean;
   onToggle?: () => void;
+  /**
+   * 紧凑模式（车机首屏用）：压成一行，省约 150px 垂直空间。
+   * 展开态原来占 210px，把下面的结论卡挤出可视区（实测只显示 62%）。
+   */
+  compact?: boolean;
 }
 
 /** 一句话总评。 */
