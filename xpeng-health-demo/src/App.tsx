@@ -957,6 +957,8 @@ export default function App() {
             label: q.tag,
             question: q.text,
           }))}
+          cabinTempC={effectiveCabinTemp}
+          onChangeCabinTemp={(c) => setCabinTempOverride(c)}
         />
       )}
 
@@ -987,13 +989,11 @@ export default function App() {
           theme={theme}
           activeTab={activeTab}
           onChangeTab={setActiveTab}
-          cabinTempC={effectiveCabinTemp}
           userName={effectiveUser.name}
           primaryDriverName={DEMO_SCENARIOS[scenarioId].user.name}
           faceId={effectiveUser.faceId}
           faceProfile={faceProfile}
           onChangeFaceProfile={handleChangeFaceProfile}
-          modelTier={modelTier}
           drivingMode={drivingMode}
           drivingLocked={drivingLocked}
           stage={stage}

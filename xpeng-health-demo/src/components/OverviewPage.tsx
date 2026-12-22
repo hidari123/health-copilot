@@ -91,7 +91,7 @@ const STATUS_META: Record<
   normal: {
     label: '平稳',
     icon: CheckCircle2,
-    cls: 'bg-[#0D9488]/15 text-[#0D9488]',
+    cls: 'bg-[var(--cockpit-teal-bg)]/15 text-[var(--cockpit-teal)]',
   },
   attention: {
     label: '建议关注',
@@ -326,10 +326,10 @@ export function OverviewPage({
       {/* 顶部状态条：行车工况 + 覆盖度，压缩成一行胶囊 */}
       <div className="flex flex-wrap items-center gap-2 text-tag">
         {drivingMode === 'normal_cruise' && (
-          <span className="inline-flex items-center gap-2 rounded-pill bg-[#0D9488]/12 px-2.5 py-1 font-semibold text-[#0D9488]">
+          <span className="inline-flex items-center gap-2 rounded-pill bg-[var(--cockpit-teal-bg)]/12 px-2.5 py-1 font-semibold text-[var(--cockpit-teal)]">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0D9488] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0D9488]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--cockpit-teal-bg)] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--cockpit-teal-bg)]" />
             </span>
             OMS 静默守护中 · 行车不打扰
           </span>
@@ -352,7 +352,7 @@ export function OverviewPage({
             独立 UFS 家庭成员档案 · 与主驾数据严格隔离
           </span>
         )}
-        <span className="inline-flex items-center gap-1.5 rounded-pill bg-[#0D9488]/12 px-2.5 py-1 font-semibold text-[#0D9488]">
+        <span className="inline-flex items-center gap-1.5 rounded-pill bg-[var(--cockpit-teal-bg)]/12 px-2.5 py-1 font-semibold text-[var(--cockpit-teal)]">
           <CheckCircle2 className="h-3.5 w-3.5" />
           {watchConnected
             ? scenario.user.medicalHistory.length > 0
@@ -463,9 +463,9 @@ export function OverviewPage({
             disabled={!watchAvailable || !onToggleWatch}
             className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-pill border px-4 text-body font-semibold transition disabled:opacity-50 ${
               watchConnected
-                ? 'border-[#0D9488] text-[#0D9488] hover:bg-[#0D9488]/10'
+                ? 'border-[var(--cockpit-teal)] text-[var(--cockpit-teal)] hover:bg-[var(--cockpit-teal-bg)]/10'
                 : isDark
-                  ? 'border-[#2B3A55] text-slate-100 hover:border-[#0D9488]'
+                  ? 'border-[#2B3A55] text-slate-100 hover:border-[var(--cockpit-teal)]'
                   : 'border-[#E6E3DC] text-[#073A78] hover:border-[#073A78]/50 hover:bg-[#F7F6F2]'
             } ${isMobile ? 'w-full' : ''}`}
           >
@@ -577,7 +577,7 @@ export function OverviewPage({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-body font-bold text-[#073A78] dark:text-sky-300">
-                <CloudSun className="h-4 w-4 text-[#0D9488]" />
+                <CloudSun className="h-4 w-4 text-[var(--cockpit-teal)]" />
                 今日贴士
               </span>
               <span className="rounded-pill bg-emerald-500/10 px-2.5 py-0.5 text-tag font-semibold text-emerald-700 dark:text-emerald-300">
@@ -705,7 +705,7 @@ export function OverviewPage({
                       onClick={() => onNavigate('trends_sources')}
                       className={`mt-2 inline-flex h-10 w-full items-center justify-center rounded-btn border px-3 text-body font-semibold transition ${
                         isDark
-                          ? 'border-[#2B3A55] bg-[#162033] text-slate-100 hover:border-[#0D9488]'
+                          ? 'border-[#2B3A55] bg-[#162033] text-slate-100 hover:border-[var(--cockpit-teal)]'
                           : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50 hover:bg-[#F7F6F2]'
                       }`}
                     >

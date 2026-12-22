@@ -80,7 +80,7 @@ export function MetricOverviewCard({
       <button
         type="button"
         onClick={onClick}
-        className={`flex flex-col rounded-card border p-3 text-left transition hover:border-[#0D9488] ${surface}`}
+        className={`flex flex-col rounded-card border p-3 text-left transition hover:border-[var(--cockpit-teal)] ${surface}`}
       >
         {inner}
       </button>

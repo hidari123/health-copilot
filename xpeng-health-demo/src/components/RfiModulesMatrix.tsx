@@ -56,7 +56,7 @@ export function RfiModulesMatrix({
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-[#0D9488] px-2 py-0.5 text-xs font-bold text-white">
+            <span className="rounded-md bg-[var(--cockpit-teal-bg)] px-2 py-0.5 text-xs font-bold text-white">
               RFI 11 大模块边界矩阵
             </span>
             <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
@@ -122,7 +122,7 @@ export function RfiModulesMatrix({
                 mod.tier === 'car_oms'
                   ? 'bg-[#073A78]/10 text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300'
                   : mod.tier === 'watch_unlock'
-                    ? 'bg-[#0D9488]/15 text-[#0D9488]'
+                    ? 'bg-[var(--cockpit-teal-bg)]/15 text-[var(--cockpit-teal)]'
                     : mod.tier === 'medical_qa_unlock'
                       ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
                       : 'bg-slate-200/70 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
@@ -133,8 +133,8 @@ export function RfiModulesMatrix({
                   className={`flex flex-col justify-between rounded-xl border p-3 text-xs transition ${
                     activeNow
                       ? isDark
-                        ? 'border-[#0D9488]/40 bg-[#0E1525]/80'
-                        : 'border-[#0D9488]/30 bg-[#F9FCFB]'
+                        ? 'border-[var(--cockpit-teal)]/40 bg-[#0E1525]/80'
+                        : 'border-[var(--cockpit-teal)]/30 bg-[#F9FCFB]'
                       : isDark
                         ? 'border-[#24324B] bg-[#0E1525]/40 opacity-85'
                         : 'border-[#E6E3DC] bg-[#FAF9F6]'

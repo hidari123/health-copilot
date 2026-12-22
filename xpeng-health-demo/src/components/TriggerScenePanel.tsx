@@ -73,7 +73,7 @@ export function TriggerScenePanel({
       }`}
     >
       <div className="flex items-center gap-2">
-        <Bell className="h-4 w-4 text-[#0D9488]" />
+        <Bell className="h-4 w-4 text-[var(--cockpit-teal)]" />
         <h3 className="text-body font-bold text-[#073A78] dark:text-white">
           场景化触发（主动触达演示）
         </h3>
@@ -90,7 +90,7 @@ export function TriggerScenePanel({
               key={scene.id}
               className={`flex flex-wrap items-center justify-between gap-3 rounded-btn border px-3 py-2.5 ${
                 active
-                  ? 'border-[#0D9488] bg-[#0D9488]/8'
+                  ? 'border-[var(--cockpit-teal)] bg-[var(--cockpit-teal-bg)]/8'
                   : isDark
                     ? 'border-[#2B3A55] bg-[#0E1525]'
                     : 'border-[#E6E3DC] bg-[#F7F6F2]'
@@ -120,7 +120,7 @@ export function TriggerScenePanel({
                 disabled={!speechSupported}
                 className={`inline-flex h-12 shrink-0 items-center gap-1.5 rounded-btn border px-4 text-body font-semibold transition disabled:opacity-50 ${
                   isDark
-                    ? 'border-[#2B3A55] bg-[#162033] text-slate-100 hover:border-[#0D9488]'
+                    ? 'border-[#2B3A55] bg-[#162033] text-slate-100 hover:border-[var(--cockpit-teal)]'
                     : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50'
                 }`}
               >

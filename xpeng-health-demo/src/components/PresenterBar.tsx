@@ -61,6 +61,9 @@ interface PresenterBarProps {
   onPickPresetQuestion: (question: string) => void;
   /** 精选案例列表（来自当前剧本）。 */
   presetQuestions: { id: string; label: string; question: string }[];
+  /** 座舱温度（从车内顶栏移到「显示设置」下拉，可调）。 */
+  cabinTempC: number;
+  onChangeCabinTemp: (c: number) => void;
 }
 
 const DRIVING_MODE_OPTIONS: {
@@ -73,7 +76,7 @@ const DRIVING_MODE_OPTIONS: {
     id: 'normal_cruise',
     label: '巡航',
     icon: Car,
-    activeClass: 'bg-[#0D9488] text-white shadow-sm',
+    activeClass: 'bg-[var(--cockpit-teal-bg)] text-white shadow-sm',
   },
   {
     id: 'high_load',
@@ -92,7 +95,11 @@ const DRIVING_MODE_OPTIONS: {
 const STAGE_OPTIONS: { id: TripStage; label: string; activeClass: string }[] = [
   { id: 'pre_trip', label: '上车前', activeClass: 'bg-[#073A78] text-white shadow-sm' },
   { id: 'driving', label: '行驶中', activeClass: 'bg-amber-600 text-white shadow-sm' },
-  { id: 'post_trip', label: '行程后', activeClass: 'bg-[#0D9488] text-white shadow-sm' },
+  {
+    id: 'post_trip',
+    label: '行程后',
+    activeClass: 'bg-[var(--cockpit-teal-bg)] text-white shadow-sm',
+  },
   { id: 'off_duty', label: '非行驶', activeClass: 'bg-[#073A78] text-white shadow-sm' },
 ];
 
@@ -127,6 +134,8 @@ export function PresenterBar({
   onNavigateTab,
   onPickPresetQuestion,
   presetQuestions,
+  cabinTempC,
+  onChangeCabinTemp,
 }: PresenterBarProps) {
   const isDark = theme === 'dark';
   // 评审模式：控制产品/演示文字的显隐。真实模式（默认）隐藏。
@@ -161,7 +170,7 @@ export function PresenterBar({
               : 'border-[#E6E3DC] bg-white/95 text-slate-700 hover:bg-slate-50'
           }`}
         >
-          <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
+          <ShieldCheck className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
           <span className="font-semibold text-[#073A78] dark:text-sky-300">展开演示栏</span>
           <span className="text-ink-muted">·</span>
           <span className="text-xs">{activeSubject.label}</span>
@@ -535,6 +544,42 @@ export function PresenterBar({
                   </button>
                 </div>
 
+                {/* 座舱温度：原在车内顶栏，移到这里（车内顶栏只留与行车相关的）*/}
+                <div>
+                  <div className="mb-1 text-note font-semibold text-ink-muted">座舱温度</div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onChangeCabinTemp(Math.max(16, cabinTempC - 0.5))}
+                      aria-label="降低座舱温度"
+                      data-hc-icon
+                      className={`rounded-lg border px-2 py-1 text-note transition ${
+                        isDark
+                          ? 'border-[#24324B] bg-[#0E1525] text-slate-200'
+                          : 'border-[#E6E3DC] bg-white text-slate-700'
+                      }`}
+                    >
+                      −
+                    </button>
+                    <span className="flex-1 text-center font-mono text-note font-semibold text-ink">
+                      {cabinTempC.toFixed(1)}°C
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onChangeCabinTemp(Math.min(32, cabinTempC + 0.5))}
+                      aria-label="升高座舱温度"
+                      data-hc-icon
+                      className={`rounded-lg border px-2 py-1 text-note transition ${
+                        isDark
+                          ? 'border-[#24324B] bg-[#0E1525] text-slate-200'
+                          : 'border-[#E6E3DC] bg-white text-slate-700'
+                      }`}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
                 {/* 引擎档位 */}
                 <div>
                   <div className="mb-1 text-note font-semibold text-ink-muted">引擎档位</div>
@@ -549,7 +594,7 @@ export function PresenterBar({
                           : 'border-[#E6E3DC] bg-white text-slate-700'
                     }`}
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[#0D9488]" />
+                    <Sparkles className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                     {llmConfig.mode === 'api'
                       ? '国产 API'
                       : modelTier === '10B_STANDARD'
@@ -716,7 +761,7 @@ export function PresenterBar({
                   : 'border-[#E6E3DC] bg-white text-slate-700'
               }`}
             >
-              <Sparkles className="h-4 w-4 text-[#0D9488]" />
+              <Sparkles className="h-4 w-4 text-[var(--cockpit-teal)]" />
               {llmConfig.mode === 'api'
                 ? '国产 API'
                 : modelTier === '10B_STANDARD'

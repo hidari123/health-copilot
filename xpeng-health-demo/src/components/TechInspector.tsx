@@ -173,10 +173,10 @@ export function TechInspector({
           <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <Cpu className="h-3.5 w-3.5 text-[#0D9488]" />
+                <Cpu className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                 1. 端侧模型运行监控
               </span>
-              <span className="rounded-full bg-[#0D9488]/10 px-2 py-0.5 text-xs font-semibold text-[#0D9488]">
+              <span className="rounded-full bg-[var(--cockpit-teal-bg)]/10 px-2 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
                 {llmConfig.mode === 'api' ? '国产 API 联调' : '100% 本地离线'}
               </span>
             </div>
@@ -213,7 +213,7 @@ export function TechInspector({
               </div>
               <div className={`rounded-xl p-2 ${isDark ? 'bg-[#0E1525]/80' : 'bg-[#F7F6F2]'}`}>
                 <div className="text-xs text-ink-muted">实测首字 / 总耗时</div>
-                <div className="font-bold text-[#0D9488]">
+                <div className="font-bold text-[var(--cockpit-teal)]">
                   {lastTtftMs}ms / {lastTotalMs}ms
                 </div>
               </div>
@@ -225,7 +225,7 @@ export function TechInspector({
           <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <Activity className="h-3.5 w-3.5 text-[#0D9488]" />
+                <Activity className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                 2. 信号前置质控（SOC 快路径）
               </span>
               <span className="font-mono text-xs font-semibold text-ink-muted">
@@ -279,7 +279,7 @@ export function TechInspector({
             <ul className="mt-2.5 space-y-1 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
               {signalReport.diagnostics.map((d, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D9488]" />
+                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--cockpit-teal-bg)]" />
                   <span>{d}</span>
                 </li>
               ))}
@@ -290,10 +290,10 @@ export function TechInspector({
           <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <Gauge className="h-3.5 w-3.5 text-[#0D9488]" />
+                <Gauge className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                 3. 双轨评分一致性拆解器
               </span>
-              <span className="font-mono text-xs font-bold text-[#0D9488]">
+              <span className="font-mono text-xs font-bold text-[var(--cockpit-teal)]">
                 {score.isColdStartBuilding ? '建档降级' : `最终 ${score.finalScore} 分`}
               </span>
             </div>
@@ -339,7 +339,7 @@ export function TechInspector({
                 <div className="mt-2 border-t border-slate-200/70 pt-2 dark:border-[#24324B]">
                   <div className="flex items-center justify-between font-mono">
                     <span className="text-ink-soft">进阶残差 Clip(R_adv) × α</span>
-                    <span className="font-bold text-[#0D9488]">
+                    <span className="font-bold text-[var(--cockpit-teal)]">
                       {score.clippedWatchResidual >= 0 ? '+' : ''}
                       {score.clippedWatchResidual.toFixed(1)} × {score.alphaConfidence.toFixed(2)} ={' '}
                       {score.effectiveWatchDelta >= 0 ? '+' : ''}
@@ -368,7 +368,7 @@ export function TechInspector({
           <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
+                <ShieldCheck className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                 4. 安全门控与实时调度审计
               </span>
               <span
@@ -459,7 +459,7 @@ export function TechInspector({
             {/* VIP Doctor 指南原文片段 */}
             <div className="mt-2.5 border-t border-slate-200/70 pt-2 dark:border-[#24324B]">
               <div className="mb-1.5 flex items-center gap-1 text-xs font-semibold text-ink-muted">
-                <BookOpen className="h-3 w-3 text-[#0D9488]" />
+                <BookOpen className="h-3 w-3 text-[var(--cockpit-teal)]" />
                 当前报告引用 VIP Doctor 指南片段（{guidelines.length} 条）
               </div>
               <div className="space-y-1.5">
@@ -488,7 +488,7 @@ export function TechInspector({
           >
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <ClipboardCheck className="h-3.5 w-3.5 text-[#0D9488]" />
+                <ClipboardCheck className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                 5. 报告质量评测指标卡
               </span>
               <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
@@ -523,7 +523,7 @@ export function TechInspector({
               </div>
               <div className="rounded-lg bg-white/85 p-2 dark:bg-[#0E1525]/80">
                 <div className="text-xs text-ink-muted">跨端评分偏移幅度</div>
-                <div className="font-bold text-[#0D9488]">
+                <div className="font-bold text-[var(--cockpit-teal)]">
                   {score.isColdStartBuilding
                     ? '建档期屏蔽'
                     : `${score.effectiveWatchDelta >= 0 ? '+' : ''}${score.effectiveWatchDelta.toFixed(1)} 分 (限幅±10)`}
@@ -542,7 +542,7 @@ export function TechInspector({
           <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-[#073A78] dark:text-sky-300">
-                <SlidersHorizontal className="h-3.5 w-3.5 text-[#0D9488]" />
+                <SlidersHorizontal className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                 6. 演示与调试台
               </span>
               <span className="rounded-full bg-slate-500/10 px-2 py-0.5 text-xs font-semibold text-ink-soft">

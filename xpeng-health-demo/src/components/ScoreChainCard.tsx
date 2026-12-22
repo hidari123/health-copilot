@@ -87,7 +87,9 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 {score.isColdStartBuilding ? (
                   <>
-                    <span className="text-tag font-semibold text-[#0D9488]">基线建立中</span>
+                    <span className="text-tag font-semibold text-[var(--cockpit-teal)]">
+                      基线建立中
+                    </span>
                     <span className="mt-0.5 font-mono text-value font-bold text-[#073A78] dark:text-white">
                       {score.baselineDays}/7
                     </span>
@@ -100,7 +102,7 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
                       value={score.finalScore ?? 0}
                       className="font-mono text-hero font-bold text-[#073A78] dark:text-white"
                     />
-                    <span className="text-tag font-semibold text-[#0D9488]">
+                    <span className="text-tag font-semibold text-[var(--cockpit-teal)]">
                       {score.finalScore !== null && score.finalScore >= 90
                         ? '稳态优良'
                         : score.finalScore !== null && score.finalScore >= 85
@@ -125,7 +127,7 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
                 </div>
                 <div className="rounded-btn border border-[#E6E3DC] px-3 py-2 dark:border-[#2B3A55]">
                   <div className="text-tag text-ink-muted">进阶修正 α·Clip(R_adv)</div>
-                  <div className="font-mono text-value font-bold text-[#0D9488]">
+                  <div className="font-mono text-value font-bold text-[var(--cockpit-teal)]">
                     {score.effectiveWatchDelta >= 0 ? '+' : ''}
                     {score.effectiveWatchDelta.toFixed(1)}
                   </div>
@@ -177,7 +179,7 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
                   className="flex flex-wrap items-baseline justify-between gap-2 rounded-btn bg-[#F7F6F2] px-3 py-2 dark:bg-[#0E1525]"
                 >
                   <span className="text-note text-ink-soft">{reason.factor}</span>
-                  <span className="font-mono text-body font-semibold text-[#0D9488]">
+                  <span className="font-mono text-body font-semibold text-[var(--cockpit-teal)]">
                     {reason.delta >= 0 ? '+' : ''}
                     {reason.delta}
                   </span>

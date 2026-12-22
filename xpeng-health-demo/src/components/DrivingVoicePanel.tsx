@@ -101,8 +101,8 @@ export function DrivingVoicePanel({ verdict, theme }: DrivingVoicePanelProps) {
         {question && (
           <div className="mt-4 space-y-2">
             <p className="text-note text-ink-muted">你的问题：{question}</p>
-            <div className="rounded-btn bg-[#0D9488]/10 px-3 py-2.5">
-              <div className="flex items-center gap-1.5 text-tag font-semibold text-[#0D9488]">
+            <div className="rounded-btn bg-[var(--cockpit-teal-bg)]/10 px-3 py-2.5">
+              <div className="flex items-center gap-1.5 text-tag font-semibold text-[var(--cockpit-teal)]">
                 <Volume2 className="h-3.5 w-3.5" />
                 已语音回答
               </div>

@@ -47,6 +47,16 @@
   --medical-blue: #073a78;
   --medical-teal: #0d9488;
 
+  /* ── 青绿强调色 ────────────────────────────────────────────────
+     ⚠️ #0D9488 作为**文字色**只有 3.46–3.74:1，达不到 WCAG AA 正文 4.5:1；
+     但作为**图形色**（图表线条、进度条）≥3:1 达标 —— 所以图表仍用原色。
+
+     两个角色分开：
+     --cockpit-teal    文字色（浅底用深青绿 4.69:1 / 深底用亮青绿）
+     --cockpit-teal-bg 按钮底色（始终是深青绿，白字 4.69:1） */
+  --cockpit-teal: #0b7c72;
+  --cockpit-teal-bg: #0b7c72;
+
   --radius-card: 16px;
   --radius-btn: 12px;
   --radius-pill: 999px;
@@ -82,6 +92,11 @@
 
   --medical-blue: #38bdf8;
   --medical-teal: #14b8a6;
+
+  /* 深色模式下的青绿强调色：亮色底 + 深色文字，反过来正好达标。 */
+  --cockpit-teal: #5eead4;
+  /* 按钮底色保持深青绿（白字才达标），深色模式下用中调。 */
+  --cockpit-teal-bg: #0f766e;
 }
 
 @layer base {
@@ -182,6 +197,70 @@
 }
 .hc-outer-toolbar .gap-0\.5 {
   gap: 0.125rem;
+}
+
+/* ── 车机顶栏状态条 ───────────────────────────────────────────
+   顶栏是**状态条**，不是内容区 —— 22px 的正文级字号让 FACE ID 按钮
+   撑到 91px 高，挤掉了下方内容。
+   这里给独立的小字号（16px 基准）：正文 17px、标签 15px。
+   ⚠️ 同样用 em（相对自身 font-size），与 html 基准解耦。 */
+.hc-car-topbar {
+  font-size: 16px;
+}
+
+.hc-car-topbar .text-xs {
+  font-size: 0.9375em;
+}
+.hc-car-topbar .text-sm {
+  font-size: 1.0625em;
+}
+.hc-car-topbar .text-note {
+  font-size: 1em;
+}
+.hc-car-topbar .px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.hc-car-topbar .px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}
+.hc-car-topbar .py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+.hc-car-topbar .py-2\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+.hc-car-topbar .gap-2 {
+  gap: 0.5rem;
+}
+.hc-car-topbar .gap-2\.5 {
+  gap: 0.625rem;
+}
+.hc-car-topbar .gap-1 {
+  gap: 0.25rem;
+}
+
+/* ── 浅色底上的 slate 文字对比度兜底 ──────────────────────────────
+   Tailwind 的 slate-400 (#94A3B8) 在白底上只有 2.34:1、
+   slate-500 (#64748B) 在 slate-100 上只有 4.34:1 —— 都不达标。
+
+   这里统一抬高这两档（只影响浅色模式，深色模式本来就是亮色）：
+     slate-400 → #5F6B7A  (白底 5.02:1)
+     slate-500 → #556070  (slate-100 上 5.82:1)
+   ⚠️ 只在 .hc-screen 内生效 —— 外侧产品栏是浏览器 chrome，
+      不受车内可读性下限约束。 */
+.hc-screen .text-slate-400 {
+  color: #5f6b7a;
+}
+.hc-screen .text-slate-500 {
+  color: #556070;
+}
+.dark .hc-screen .text-slate-400,
+.dark .hc-screen .text-slate-500 {
+  color: inherit;
 }
 
 /* 字号硬性下限：任何可见文字 ≥20px（车机）/ 13.3px（手机）。

@@ -76,7 +76,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
               {(m.notes ?? []).map((n, i) => (
                 <p
                   key={i}
-                  className="mt-2 border-l-2 border-[#0D9488] pl-2 text-xs leading-relaxed text-ink-muted"
+                  className="mt-2 border-l-2 border-[var(--cockpit-teal)] pl-2 text-xs leading-relaxed text-ink-muted"
                 >
                   {n}
                 </p>
@@ -155,7 +155,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
                   a.level === '就医级'
                     ? 'bg-red-600'
                     : a.level === '自测级'
-                      ? 'bg-[#0D9488]'
+                      ? 'bg-[var(--cockpit-teal-bg)]'
                       : 'bg-[#073A78]'
                 }`}
               >
@@ -196,7 +196,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       <div className={`rounded-2xl border p-4 ${cardSurface}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <GitBranch className="h-4 w-4 text-[#0D9488]" />
+            <GitBranch className="h-4 w-4 text-[var(--cockpit-teal)]" />
             <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
               生成链路与规则命中明细
             </h3>

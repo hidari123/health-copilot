@@ -241,7 +241,7 @@ export function CompletenessGrid({
                   <span
                     key={d.date}
                     title={`${d.date}：${v == null ? '无数据' : v}`}
-                    className={`h-3 rounded-[2px] ${v != null ? 'bg-[#0D9488]/75' : missingCls}`}
+                    className={`h-3 rounded-[2px] ${v != null ? 'bg-[var(--cockpit-teal-bg)]/75' : missingCls}`}
                   />
                 );
               })}
@@ -262,7 +262,7 @@ export function CompletenessGrid({
       </div>
       <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
         <span className="inline-flex items-center gap-1">
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-[#0D9488]/75" />
+          <span className="h-2.5 w-2.5 rounded-[2px] bg-[var(--cockpit-teal-bg)]/75" />
           当天有数据
         </span>
         <span className="inline-flex items-center gap-1">

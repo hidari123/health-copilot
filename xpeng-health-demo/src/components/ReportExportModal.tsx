@@ -307,7 +307,7 @@ export function ReportExportModal({
                           a.level === '就医级'
                             ? 'bg-red-600'
                             : a.level === '自测级'
-                              ? 'bg-[#0D9488]'
+                              ? 'bg-[var(--cockpit-teal-bg)]'
                               : 'bg-[#073A78]'
                         }`}
                       >
@@ -373,7 +373,7 @@ export function ReportExportModal({
               type="button"
               onClick={() => deliver('pdf')}
               disabled={status.kind === 'working'}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#0D9488] bg-[#0D9488]/10 px-3.5 py-2 text-xs font-semibold text-[#0D9488] transition hover:bg-[#0D9488]/20 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--cockpit-teal)] bg-[var(--cockpit-teal-bg)]/10 px-3.5 py-2 text-xs font-semibold text-[var(--cockpit-teal)] transition hover:bg-[var(--cockpit-teal-bg)]/20 disabled:opacity-50"
             >
               <FileText className="h-3.5 w-3.5" />
               <span>发送 PDF 到车主 App</span>

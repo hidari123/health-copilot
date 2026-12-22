@@ -7,8 +7,6 @@ import {
   TrendingUp,
   MessageSquareHeart,
   Lock,
-  Thermometer,
-  WifiOff,
   Signal,
   BatteryCharging,
   UserCheck,
@@ -28,7 +26,6 @@ import { SwipeBack } from '../design/components/SwipeBack';
 import type {
   DrivingMode,
   FaceProfileMode,
-  ModelTier,
   NavTab,
   ThemeMode,
   TripStage,
@@ -46,13 +43,11 @@ interface DeviceFrameProps {
   theme: ThemeMode;
   activeTab: NavTab;
   onChangeTab: (tab: NavTab) => void;
-  cabinTempC: number;
   userName: string;
   primaryDriverName: string;
   faceId: string;
   faceProfile: FaceProfileMode;
   onChangeFaceProfile: (mode: FaceProfileMode) => void;
-  modelTier: ModelTier;
   drivingMode: DrivingMode;
   /** 行驶中锁定：车速 > 5 km/h 时禁用一切非安全级交互 */
   drivingLocked: boolean;
@@ -154,13 +149,11 @@ export function DeviceFrame({
   theme,
   activeTab,
   onChangeTab,
-  cabinTempC,
   userName,
   primaryDriverName,
   faceId,
   faceProfile,
   onChangeFaceProfile,
-  modelTier,
   drivingMode,
   drivingLocked,
   stage,
@@ -371,7 +364,7 @@ export function DeviceFrame({
   // 「演示乘员」是演示场景的占位名，真实模式不显示这个名字。
   const faceIdSwitcher = (
     <div
-      className={`flex items-center gap-1 rounded-xl border p-0.5 text-note ${
+      className={`hc-car-topbar flex items-center gap-1 rounded-xl border p-0.5 text-note ${
         isDark ? 'border-[#24324B] bg-[#0E1525]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
       }`}
     >
@@ -399,7 +392,7 @@ export function DeviceFrame({
         disabled={drivingLocked}
         className={`flex items-center gap-1 rounded-lg px-2 py-1 font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
           faceProfile === 'family_member'
-            ? 'bg-[#0D9488] text-white shadow-sm'
+            ? 'bg-[var(--cockpit-teal-bg)] text-white shadow-sm'
             : isDark
               ? 'text-slate-300 hover:bg-slate-800'
               : 'text-slate-600 hover:bg-white'
@@ -470,7 +463,7 @@ export function DeviceFrame({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <span className="text-sm font-bold text-[#073A78] dark:text-sky-300">XP 车主 APP</span>
-            <span className="rounded bg-[#0D9488]/10 px-1.5 py-0.5 text-xs font-semibold text-[#0D9488]">
+            <span className="rounded bg-[var(--cockpit-teal-bg)]/10 px-1.5 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
               HealthCopilot
             </span>
           </div>
@@ -645,7 +638,7 @@ export function DeviceFrame({
                 <div className="h-4 w-24 rounded-full bg-slate-900" />
                 <div className="flex items-center gap-1.5">
                   <Signal className="h-3.5 w-3.5" />
-                  <BatteryCharging className="h-3.5 w-3.5 text-[#0D9488]" />
+                  <BatteryCharging className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                 </div>
               </div>
 
@@ -664,7 +657,7 @@ export function DeviceFrame({
                       <span className="text-sm font-bold text-[#073A78] dark:text-sky-300">
                         XP 车主 APP
                       </span>
-                      <span className="rounded bg-[#0D9488]/10 px-1.5 py-0.5 text-xs font-semibold text-[#0D9488]">
+                      <span className="rounded bg-[var(--cockpit-teal-bg)]/10 px-1.5 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
                         HealthCopilot
                       </span>
                     </div>
@@ -704,7 +697,7 @@ export function DeviceFrame({
                     disabled={drivingLocked}
                     className={`rounded-lg px-2 py-1 font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                       faceProfile === 'family_member'
-                        ? 'bg-[#0D9488] text-white'
+                        ? 'bg-[var(--cockpit-teal-bg)] text-white'
                         : isDark
                           ? 'bg-[#0E1525] text-slate-300'
                           : 'bg-[#F3F1EC] text-slate-600'
@@ -802,9 +795,10 @@ export function DeviceFrame({
           >
             {socOverlay}
 
-            {/* 车机顶栏状态条 */}
+            {/* 车机顶栏状态条。hc-car-topbar：独立的小字号基准，
+                避免 FACE ID 按钮把顶栏撑到 91px 高、挤掉下方内容。 */}
             <div
-              className={`flex flex-wrap items-center justify-between gap-2 border-b px-5 py-2.5 text-xs ${
+              className={`hc-car-topbar flex flex-wrap items-center justify-between gap-2 border-b px-5 py-2.5 text-xs ${
                 isDark
                   ? 'border-[#24324B] bg-[#162033] text-slate-300'
                   : 'border-[#E6E3DC] bg-white text-slate-600'
@@ -816,31 +810,31 @@ export function DeviceFrame({
                     XP
                   </span>
                   <span className="font-bold text-[#073A78] dark:text-white">XP 健康 APP</span>
-                  <span className="text-slate-300 dark:text-slate-600">|</span>
-                  <span className="rounded-md bg-[#0D9488]/10 px-2 py-0.5 text-xs font-semibold text-[#0D9488]">
+                  {/* 分隔符是纯装饰 —— aria-hidden 让读屏跳过。
+                      视觉上也用边框色而非 slate-300（白底上只有 1.48:1）。 */}
+                  <span aria-hidden className="text-slate-400 dark:text-slate-600">
+                    |
+                  </span>
+                  <span className="rounded-md bg-[var(--cockpit-teal-bg)]/10 px-2 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
                     HealthCopilot 端侧医疗引擎
                   </span>
                 </div>
                 {faceIdSwitcher}
               </div>
 
-              <div className="flex items-center gap-3.5 text-xs">
+              <div className="flex items-center gap-2.5 text-xs">
+                {/* 行程阶段：行车状态的核心指示，必须留在车内屏 */}
                 <span className="rounded-pill bg-[#073A78]/10 px-2 py-0.5 font-semibold text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300">
                   {STAGE_LABEL[stage]}
                 </span>
-                <span className="flex items-center gap-1">
-                  <Thermometer className="h-3.5 w-3.5 text-[#0D9488]" />
-                  座舱 {cabinTempC.toFixed(1)}°C
-                </span>
-                <span className="flex items-center gap-1">
-                  <WifiOff className="h-3.5 w-3.5 text-[#073A78] dark:text-sky-400" />
-                  {modelTier === '10B_STANDARD' ? '基础 7B 端侧离线' : '选装 30B 端侧离线'}
-                </span>
+                {/* 隐私状态：说明数据隔离，有意义 */}
                 <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
                   <Lock className="h-3 w-3" />
-                  <DemoNote as="span">{userName}</DemoNote>
-                  <DemoNote as="span">（UFS 隔离）</DemoNote>
+                  端侧加密
                 </span>
+                {/* ⚠️ 座舱温度与模型档位已移到**外侧产品栏**的「显示设置」下拉。
+                    车内顶栏原本一行塞了 7 组信息（Logo/引擎/FACE ID/阶段/温度/模型/锁），
+                    视觉噪音大且抢注意力 —— 车内屏只留与行车直接相关的。 */}
               </div>
             </div>
 
@@ -915,7 +909,7 @@ export function DeviceFrame({
             >
               <span>本结果仅作健康趋势参考，不构成临床诊断</span>
               <span className="flex items-center gap-1.5">
-                <Lock className="h-3.5 w-3.5 text-[#0D9488]" />
+                <Lock className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                 端侧离线 · 数据本地加密
                 {drivingLocked && ' · 行车中交互已锁定'}
               </span>

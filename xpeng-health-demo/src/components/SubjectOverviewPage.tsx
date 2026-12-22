@@ -262,8 +262,8 @@ export function SubjectOverviewPage({
     <div className="space-y-3.5">
       {/* 状态条：数据源 / 周期 / 覆盖 */}
       <div className="flex flex-wrap items-center gap-2 text-tag">
-        <span className="inline-flex items-center gap-1.5 rounded-pill bg-[#0D9488]/12 px-2.5 py-1 font-semibold text-[#0D9488]">
-          <span className="h-2 w-2 rounded-full bg-[#0D9488]" />
+        <span className="inline-flex items-center gap-1.5 rounded-pill bg-[var(--cockpit-teal-bg)]/12 px-2.5 py-1 font-semibold text-[var(--cockpit-teal)]">
+          <span className="h-2 w-2 rounded-full bg-[var(--cockpit-teal-bg)]" />
           可穿戴数据 · {person.formatLabel}
           <DemoNote as="span"> · 非车端实测</DemoNote>
         </span>
@@ -364,7 +364,7 @@ export function SubjectOverviewPage({
           <button
             type="button"
             onClick={onOpenExport}
-            className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-pill border border-[#0D9488] px-4 text-body font-semibold text-[#0D9488] transition hover:bg-[#0D9488]/10 ${
+            className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-pill border border-[var(--cockpit-teal)] px-4 text-body font-semibold text-[var(--cockpit-teal)] transition hover:bg-[var(--cockpit-teal-bg)]/10 ${
               isMobile ? 'w-full' : ''
             }`}
           >

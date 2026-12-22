@@ -154,7 +154,7 @@ export function LLMSettingsModal({
         {/* 顶栏 */}
         <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-[#24324B]">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[#0D9488]" />
+            <Sparkles className="h-4 w-4 text-[var(--cockpit-teal)]" />
             <div>
               <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                 国产大模型多引擎接入中心（OpenAI 兼容网关）
@@ -220,7 +220,7 @@ export function LLMSettingsModal({
             >
               <div className="flex items-center justify-between">
                 <span className="font-bold text-[#073A78] dark:text-white">内置智能体兜底模式</span>
-                <span className="rounded-full bg-[#0D9488]/15 px-2 py-0.5 text-xs font-semibold text-[#0D9488]">
+                <span className="rounded-full bg-[var(--cockpit-teal-bg)]/15 px-2 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
                   零依赖推荐
                 </span>
               </div>
@@ -234,7 +234,7 @@ export function LLMSettingsModal({
               onClick={() => setDraft((p) => ({ ...p, mode: 'api' }))}
               className={`rounded-xl border p-3 text-left transition ${
                 draft.mode === 'api'
-                  ? 'border-[#0D9488] bg-[#0D9488]/5 ring-1 ring-[#0D9488]'
+                  ? 'border-[var(--cockpit-teal)] bg-[var(--cockpit-teal-bg)]/5 ring-1 ring-[#0D9488]'
                   : isDark
                     ? 'border-[#24324B] bg-[#0E1525]/60 hover:border-slate-600'
                     : 'border-[#E6E3DC] bg-[#FAF9F6] hover:border-slate-300'
@@ -271,7 +271,7 @@ export function LLMSettingsModal({
                     {savedProfiles.map((p) => (
                       <div
                         key={p.id}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#0D9488]/40 bg-[#0D9488]/10 px-2 py-1 text-xs font-medium text-[#073A78] dark:text-teal-200"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--cockpit-teal)]/40 bg-[var(--cockpit-teal-bg)]/10 px-2 py-1 text-xs font-medium text-[#073A78] dark:text-teal-200"
                       >
                         <button
                           type="button"
@@ -401,7 +401,7 @@ export function LLMSettingsModal({
                 <div>
                   <label className="mb-1 flex items-center justify-between font-semibold text-slate-600 dark:text-slate-300">
                     <span>采样温度</span>
-                    <span className="font-mono text-[#0D9488]">
+                    <span className="font-mono text-[var(--cockpit-teal)]">
                       {(draft.temperature ?? 0.3).toFixed(1)}
                     </span>
                   </label>
@@ -426,7 +426,7 @@ export function LLMSettingsModal({
                     type="button"
                     disabled={testing}
                     onClick={handleTest}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#0D9488] bg-[#0D9488]/10 px-3 py-1.5 text-xs font-semibold text-[#0D9488] transition hover:bg-[#0D9488]/20 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--cockpit-teal)] bg-[var(--cockpit-teal-bg)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--cockpit-teal)] transition hover:bg-[var(--cockpit-teal-bg)]/20 disabled:opacity-50"
                   >
                     {testing ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />

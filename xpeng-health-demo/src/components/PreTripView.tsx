@@ -27,14 +27,14 @@ export function PreTripView({ scenario, theme, cabinTempC }: PreTripViewProps) {
           上车前 · 不主动打扰
         </span>
         <span className="inline-flex items-center gap-1.5 text-tag text-ink-soft">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
+          <ShieldCheck className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
           端侧离线 · 数据本地加密
         </span>
       </div>
 
       <div className={`rounded-card border p-5 ${surface}`}>
         <div className="flex items-center gap-2">
-          <CloudSun className="h-5 w-5 text-[#0D9488]" />
+          <CloudSun className="h-5 w-5 text-[var(--cockpit-teal)]" />
           <h2 className="text-title font-bold text-[#073A78] dark:text-white">今日环境贴士</h2>
           <span className="rounded-pill bg-emerald-500/10 px-2.5 py-0.5 text-tag font-semibold text-emerald-700 dark:text-emerald-300">
             {scenario.aqiText}

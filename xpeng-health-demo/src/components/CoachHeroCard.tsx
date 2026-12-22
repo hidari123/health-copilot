@@ -36,8 +36,8 @@ const LEVEL_STYLE: Record<
   good: {
     label: '状态平稳',
     icon: CheckCircle2,
-    iconWrap: 'bg-[#0D9488]/12 text-[#0D9488]',
-    tag: 'bg-[#0D9488]/12 text-[#0D9488]',
+    iconWrap: 'bg-[var(--cockpit-teal-bg)]/12 text-[var(--cockpit-teal)]',
+    tag: 'bg-[var(--cockpit-teal-bg)]/12 text-[var(--cockpit-teal)]',
   },
   watch: {
     label: '需要关注',

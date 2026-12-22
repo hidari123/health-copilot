@@ -314,7 +314,7 @@ export function VoiceChatPage({
             {score.isColdStartBuilding ? '建档期' : `${score.finalScore}分`}
           </span>
           <div className="flex items-center gap-1 text-xs">
-            <span className="rounded bg-[#0D9488]/10 px-1.5 py-0.5 font-semibold text-[#0D9488]">
+            <span className="rounded bg-[var(--cockpit-teal-bg)]/10 px-1.5 py-0.5 font-semibold text-[var(--cockpit-teal)]">
               {watchConnected ? '已联手表' : '纯车端'}
             </span>
             {hasMedicalHistory && (
@@ -328,21 +328,23 @@ export function VoiceChatPage({
         {/* Agent 实时多轮问诊记忆画像板 */}
         <div
           className={`rounded-xl border p-2.5 text-xs ${
-            isDark ? 'border-[#0D9488]/35 bg-[#0E1525]/70' : 'border-[#0D9488]/25 bg-[#F4FBF9]'
+            isDark
+              ? 'border-[var(--cockpit-teal)]/35 bg-[#0E1525]/70'
+              : 'border-[var(--cockpit-teal)]/25 bg-[#F4FBF9]'
           }`}
         >
           <div className="mb-1.5 flex items-center justify-between">
             <span className="flex items-center gap-1 text-xs font-bold text-[#073A78] dark:text-sky-300">
-              <BrainCircuit className="h-3.5 w-3.5 text-[#0D9488]" />
+              <BrainCircuit className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
               多轮问诊记忆槽位
             </span>
-            <span className="font-mono text-xs font-bold text-[#0D9488]">
+            <span className="font-mono text-xs font-bold text-[var(--cockpit-teal)]">
               {filledSlotCount}/5 已采集
             </span>
           </div>
           <div className="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
             <div
-              className="h-full rounded-full bg-[#0D9488] transition-all duration-500"
+              className="h-full rounded-full bg-[var(--cockpit-teal-bg)] transition-all duration-500"
               style={{ width: `${Math.max(10, (filledSlotCount / 5) * 100)}%` }}
             />
           </div>
@@ -352,7 +354,9 @@ export function VoiceChatPage({
                 <span className="text-ink-soft dark:text-ink-muted">{slot.label}</span>
                 <span
                   className={`rounded px-1.5 py-0.5 font-medium ${
-                    slot.filled ? 'bg-[#0D9488]/15 font-semibold text-[#0D9488]' : 'text-ink-muted'
+                    slot.filled
+                      ? 'bg-[var(--cockpit-teal-bg)]/15 font-semibold text-[var(--cockpit-teal)]'
+                      : 'text-ink-muted'
                   }`}
                 >
                   {slot.value}
@@ -445,7 +449,7 @@ export function VoiceChatPage({
                 >
                   {/* 动态思考动画（首字返回前） */}
                   {!isUser && msg.isStreaming && !msg.content && (
-                    <div className="flex items-center gap-2 py-1 text-xs font-medium text-[#0D9488]">
+                    <div className="flex items-center gap-2 py-1 text-xs font-medium text-[var(--cockpit-teal)]">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       <span>正在检索 UFS 档案 → 融合多轮记忆 → 匹配指南与安全门控...</span>
                     </div>
@@ -466,7 +470,7 @@ export function VoiceChatPage({
                   {/* 主角 ①：清晰正文 */}
                   {msg.content && <div className="whitespace-pre-wrap">{msg.content}</div>}
                   {msg.isStreaming && msg.content && (
-                    <span className="ml-1 inline-block h-3.5 w-1.5 animate-pulse bg-[#0D9488] align-middle" />
+                    <span className="ml-1 inline-block h-3.5 w-1.5 animate-pulse bg-[var(--cockpit-teal-bg)] align-middle" />
                   )}
 
                   {/* 主角 ②：结构化 30 秒复诊卡 + 一键工具与座舱联动 */}
@@ -530,7 +534,7 @@ export function VoiceChatPage({
                             {done ? (
                               <CheckCircle2 className="h-3.5 w-3.5" />
                             ) : (
-                              <Zap className="h-3.5 w-3.5 text-[#0D9488]" />
+                              <Zap className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                             )}
                             <span>{done ? `${act.label}（已执行）` : act.label}</span>
                           </button>
@@ -544,14 +548,14 @@ export function VoiceChatPage({
                     <div
                       className={`mt-2.5 space-y-2 rounded-xl border p-2.5 text-xs ${
                         isDark
-                          ? 'border-[#0D9488]/35 bg-[#0D9488]/10 text-teal-100'
-                          : 'border-[#0D9488]/25 bg-[#F0FAF8] text-[#073A78]'
+                          ? 'border-[var(--cockpit-teal)]/35 bg-[var(--cockpit-teal-bg)]/10 text-teal-100'
+                          : 'border-[var(--cockpit-teal)]/25 bg-[#F0FAF8] text-[#073A78]'
                       }`}
                     >
                       <div className="flex items-start gap-1.5">
-                        <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0D9488]" />
+                        <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--cockpit-teal)]" />
                         <div>
-                          <span className="font-bold text-[#0D9488]">智能体追问：</span>
+                          <span className="font-bold text-[var(--cockpit-teal)]">智能体追问：</span>
                           <span>{msg.followUpQuestion}</span>
                         </div>
                       </div>
@@ -566,11 +570,11 @@ export function VoiceChatPage({
                               onClick={() => handleSend(reply)}
                               className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-left text-xs font-medium transition disabled:opacity-50 ${
                                 isDark
-                                  ? 'border-[#0D9488]/50 bg-[#0E1525]/80 text-teal-200 hover:bg-[#0D9488]/25'
-                                  : 'border-[#0D9488]/40 bg-white text-[#073A78] hover:border-[#073A78] hover:bg-[#F5F9FD]'
+                                  ? 'border-[var(--cockpit-teal)]/50 bg-[#0E1525]/80 text-teal-200 hover:bg-[var(--cockpit-teal-bg)]/25'
+                                  : 'border-[var(--cockpit-teal)]/40 bg-white text-[#073A78] hover:border-[#073A78] hover:bg-[#F5F9FD]'
                               }`}
                             >
-                              <Sparkles className="h-2.5 w-2.5 shrink-0 text-[#0D9488]" />
+                              <Sparkles className="h-2.5 w-2.5 shrink-0 text-[var(--cockpit-teal)]" />
                               <span>{reply}</span>
                             </button>
                           ))}
@@ -589,7 +593,7 @@ export function VoiceChatPage({
                             onClick={() => toggleAuditExpanded(msg.id)}
                             className="inline-flex items-center gap-1 rounded-full bg-slate-200/60 px-2.5 py-0.5 font-medium text-slate-600 transition hover:bg-slate-200 hover:text-[#073A78] dark:bg-slate-800 dark:text-slate-300"
                           >
-                            <Cpu className="h-3 w-3 text-[#0D9488]" />
+                            <Cpu className="h-3 w-3 text-[var(--cockpit-teal)]" />
                             <span>
                               {msg.agentSteps ? `${msg.agentSteps.length} 步推理` : '安全溯源'}
                               {msg.traceability?.rate != null
@@ -614,7 +618,7 @@ export function VoiceChatPage({
                         >
                           {speakingId === msg.id ? (
                             <>
-                              <VolumeX className="h-3 w-3 text-[#0D9488]" />
+                              <VolumeX className="h-3 w-3 text-[var(--cockpit-teal)]" />
                               <span>停止</span>
                             </>
                           ) : (
@@ -641,7 +645,7 @@ export function VoiceChatPage({
                               </div>
                               {msg.agentSteps.map((step, idx) => (
                                 <div key={idx} className="flex items-start gap-1.5 leading-snug">
-                                  <span className="font-mono font-bold text-[#0D9488]">
+                                  <span className="font-mono font-bold text-[var(--cockpit-teal)]">
                                     {idx + 1}.
                                   </span>
                                   <span>{step}</span>
@@ -666,8 +670,8 @@ export function VoiceChatPage({
                                 <span>{msg.provenance.sourceRecord}</span>
                               </div>
                               <div className="flex items-center gap-1.5">
-                                <Clock className="h-3 w-3 shrink-0 text-[#0D9488]" />
-                                <strong className="text-[#0D9488]">数据时段：</strong>
+                                <Clock className="h-3 w-3 shrink-0 text-[var(--cockpit-teal)]" />
+                                <strong className="text-[var(--cockpit-teal)]">数据时段：</strong>
                                 <span>{msg.provenance.timeWindow}</span>
                               </div>
                               <div className="flex items-start gap-1.5">
@@ -685,7 +689,7 @@ export function VoiceChatPage({
                               {msg.citations.map((c) => (
                                 <span
                                   key={c}
-                                  className="inline-flex items-center gap-1 rounded-full bg-[#0D9488]/10 px-2 py-0.5 font-medium text-[#0D9488]"
+                                  className="inline-flex items-center gap-1 rounded-full bg-[var(--cockpit-teal-bg)]/10 px-2 py-0.5 font-medium text-[var(--cockpit-teal)]"
                                 >
                                   <BookOpen className="h-2.5 w-2.5" />
                                   {c}
@@ -720,7 +724,7 @@ export function VoiceChatPage({
                 </div>
 
                 {isUser && (
-                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0D9488] text-white">
+                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--cockpit-teal-bg)] text-white">
                     <User className="h-3.5 w-3.5" />
                   </div>
                 )}

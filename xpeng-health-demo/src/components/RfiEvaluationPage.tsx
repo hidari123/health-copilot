@@ -174,7 +174,7 @@ export function RfiEvaluationPage({
                 <ClipboardCheck className="h-3 w-3" />
                 小鹏健康管家 RFI 专业评测版
               </span>
-              <span className="rounded-full bg-[#0D9488]/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0D9488]">
+              <span className="rounded-full bg-[var(--cockpit-teal-bg)]/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--cockpit-teal)]">
                 目标量产：2028-09-30
               </span>
               <span className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
@@ -197,7 +197,7 @@ export function RfiEvaluationPage({
             <button
               type="button"
               onClick={onOpenLlmSettings}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#0D9488] bg-[#0D9488]/10 px-3 py-1.5 text-xs font-semibold text-[#0D9488] transition hover:bg-[#0D9488]/20"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--cockpit-teal)] bg-[var(--cockpit-teal-bg)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--cockpit-teal)] transition hover:bg-[var(--cockpit-teal-bg)]/20"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>切换国产大模型 API</span>
@@ -228,7 +228,7 @@ export function RfiEvaluationPage({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
-              <Layers className="h-4 w-4 text-[#0D9488]" />
+              <Layers className="h-4 w-4 text-[var(--cockpit-teal)]" />
               <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                 一、健康报告一致性实测台（RFI B46 · 同一用户：{user.name}）
               </h3>
@@ -243,7 +243,7 @@ export function RfiEvaluationPage({
             type="button"
             disabled={isReviewGenerating}
             onClick={onGenerateRfiReview}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0B7C72] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--cockpit-teal-bg)] px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0B7C72] disabled:opacity-50"
           >
             {isReviewGenerating ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -363,11 +363,11 @@ export function RfiEvaluationPage({
           <div
             className={`mt-3 rounded-xl border p-3.5 text-xs leading-relaxed ${
               isDark
-                ? 'border-[#0D9488]/40 bg-[#0E1525]/80 text-slate-200'
-                : 'border-[#0D9488]/30 bg-[#F4FBF9] text-slate-700'
+                ? 'border-[var(--cockpit-teal)]/40 bg-[#0E1525]/80 text-slate-200'
+                : 'border-[var(--cockpit-teal)]/30 bg-[#F4FBF9] text-slate-700'
             }`}
           >
-            <div className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#0D9488]">
+            <div className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[var(--cockpit-teal)]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>
                 大模型 RFI B46 一致性交叉评估结论（
@@ -412,7 +412,7 @@ export function RfiEvaluationPage({
               onClick={() => setModuleView('vision_plus_wearable')}
               className={`rounded-lg px-3 py-1 font-medium transition ${
                 moduleView === 'vision_plus_wearable'
-                  ? 'bg-[#0D9488] text-white shadow-sm'
+                  ? 'bg-[var(--cockpit-teal-bg)] text-white shadow-sm'
                   : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted'
               }`}
             >
@@ -439,7 +439,7 @@ export function RfiEvaluationPage({
                       m.tier === 'car_oms'
                         ? 'bg-[#073A78]/10 text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300'
                         : m.tier === 'watch_unlock'
-                          ? 'bg-[#0D9488]/15 text-[#0D9488]'
+                          ? 'bg-[var(--cockpit-teal-bg)]/15 text-[var(--cockpit-teal)]'
                           : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
                     }`}
                   >
@@ -463,7 +463,7 @@ export function RfiEvaluationPage({
       <div className={`grid gap-4 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
         <section className={`rounded-2xl border p-4 ${cardSurface}`}>
           <div className="mb-2.5 flex items-center gap-2">
-            <Watch className="h-4 w-4 text-[#0D9488]" />
+            <Watch className="h-4 w-4 text-[var(--cockpit-teal)]" />
             <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
               三、多源设备接入能力（RFI E10–E18）
             </h3>
@@ -485,7 +485,7 @@ export function RfiEvaluationPage({
                 <span
                   className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
                     d.status === 'connected_demo'
-                      ? 'bg-[#0D9488] text-white'
+                      ? 'bg-[var(--cockpit-teal-bg)] text-white'
                       : 'bg-[#073A78]/10 text-[#073A78] dark:bg-sky-500/15 dark:text-sky-300'
                   }`}
                 >
@@ -499,7 +499,7 @@ export function RfiEvaluationPage({
         <section className={`flex flex-col justify-between rounded-2xl border p-4 ${cardSurface}`}>
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-[#0D9488]" />
+              <Cpu className="h-4 w-4 text-[var(--cockpit-teal)]" />
               <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                 四、实时异常识别与量产工程规格（B48–B51）
               </h3>
@@ -509,10 +509,12 @@ export function RfiEvaluationPage({
               <div className={`rounded-xl p-3 ${isDark ? 'bg-[#0E1525]/70' : 'bg-[#F7F6F2]'}`}>
                 <div className="flex items-center justify-between font-semibold text-[#073A78] dark:text-sky-300">
                   <span className="flex items-center gap-1.5">
-                    <Activity className="h-3.5 w-3.5 text-[#0D9488]" />
+                    <Activity className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                     B48 实时异常识别与 SOC 快路径
                   </span>
-                  <span className="font-mono text-xs text-[#0D9488]">12ms 零模型延迟</span>
+                  <span className="font-mono text-xs text-[var(--cockpit-teal)]">
+                    12ms 零模型延迟
+                  </span>
                 </div>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
                   当前实测覆盖率 {signalReport.hrCoveragePct}%，冷启动过滤
@@ -530,7 +532,7 @@ export function RfiEvaluationPage({
 
               <div className={`rounded-xl p-3 ${isDark ? 'bg-[#0E1525]/70' : 'bg-[#F7F6F2]'}`}>
                 <div className="flex items-center gap-1.5 font-semibold text-[#073A78] dark:text-sky-300">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                   B49–B51 模型量化、端侧部署与量产节点
                 </div>
                 <ul className="mt-1.5 space-y-1 text-xs text-slate-600 dark:text-slate-300">

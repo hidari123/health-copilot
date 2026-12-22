@@ -444,7 +444,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
             <>
               <div className="relative h-3 w-full rounded-full bg-slate-200/70 dark:bg-slate-700">
                 <div
-                  className="absolute top-0 h-3 rounded-full bg-[#0D9488]/25"
+                  className="absolute top-0 h-3 rounded-full bg-[var(--cockpit-teal-bg)]/25"
                   style={{ left: `${scale.bandLeft}%`, width: `${scale.bandWidth}%` }}
                 />
                 <div

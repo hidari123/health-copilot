@@ -153,7 +153,7 @@ export function RespirationSynthPanel({
       active
         ? 'border-[#073A78] bg-[#073A78] text-white'
         : isDark
-          ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[#0D9488]'
+          ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[var(--cockpit-teal)]'
           : 'border-[#E6E3DC] bg-white text-slate-700 hover:border-[#073A78]/50'
     }`;
 
@@ -164,7 +164,7 @@ export function RespirationSynthPanel({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-body font-bold text-[#073A78] dark:text-sky-300">
-            <Wind className="h-4 w-4 text-[#0D9488]" />
+            <Wind className="h-4 w-4 text-[var(--cockpit-teal)]" />
             呼吸数据合成器
           </span>
           <span className="rounded-pill bg-amber-500/15 px-2.5 py-0.5 text-tag font-semibold text-amber-800 dark:text-amber-300">
@@ -173,7 +173,7 @@ export function RespirationSynthPanel({
           <span
             className={`rounded-pill px-2.5 py-0.5 text-tag font-semibold ${
               applied
-                ? 'bg-[#0D9488]/15 text-[#0D9488]'
+                ? 'bg-[var(--cockpit-teal-bg)]/15 text-[var(--cockpit-teal)]'
                 : 'bg-slate-200/70 text-ink-soft dark:bg-slate-700 dark:text-ink-muted'
             }`}
           >
@@ -188,7 +188,7 @@ export function RespirationSynthPanel({
               onClick={onReset}
               className={`inline-flex items-center gap-1 rounded-btn border px-3 py-1.5 text-tag font-semibold transition ${
                 isDark
-                  ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[#0D9488]'
+                  ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[var(--cockpit-teal)]'
                   : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50'
               }`}
             >
@@ -201,7 +201,7 @@ export function RespirationSynthPanel({
             onClick={() => setExpanded((v) => !v)}
             className={`inline-flex items-center gap-1 rounded-btn border px-3 py-1.5 text-tag font-semibold transition ${
               isDark
-                ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[#0D9488]'
+                ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[var(--cockpit-teal)]'
                 : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50'
             }`}
           >
@@ -299,7 +299,7 @@ export function RespirationSynthPanel({
               </div>
             </div>
             <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
-              <div className="font-mono text-body font-bold text-[#0D9488]">
+              <div className="font-mono text-body font-bold text-[var(--cockpit-teal)]">
                 {preview.coSecEstimate} 秒
               </div>
               <div className="text-tag text-ink-muted">同向共现估算（门槛 300 秒）</div>
@@ -322,7 +322,7 @@ export function RespirationSynthPanel({
               disabled={!applied}
               className={`inline-flex h-11 items-center gap-1.5 rounded-btn border px-4 text-body font-semibold transition disabled:opacity-50 ${
                 isDark
-                  ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[#0D9488]'
+                  ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[var(--cockpit-teal)]'
                   : 'border-[#E6E3DC] bg-white text-[#073A78] hover:border-[#073A78]/50'
               }`}
             >
@@ -334,7 +334,7 @@ export function RespirationSynthPanel({
               onClick={() => onChangeParams({ ...params, seed: params.seed + 1 })}
               className={`inline-flex h-11 items-center gap-1.5 rounded-btn border px-3 text-body font-semibold transition ${
                 isDark
-                  ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[#0D9488]'
+                  ? 'border-[#2B3A55] bg-slate-900/60 text-slate-200 hover:border-[var(--cockpit-teal)]'
                   : 'border-[#E6E3DC] bg-white text-slate-700 hover:border-[#073A78]/50'
               }`}
             >

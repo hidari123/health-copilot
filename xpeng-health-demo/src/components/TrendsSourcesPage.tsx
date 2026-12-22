@@ -317,12 +317,12 @@ export function TrendsSourcesPage({
         <div className={`rounded-2xl border p-4 ${cardSurface}`}>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <MoonStar className="h-4 w-4 text-[#0D9488]" />
+              <MoonStar className="h-4 w-4 text-[var(--cockpit-teal)]" />
               <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                 24 小时昼夜心率节律（智能手表已解锁）
               </h3>
             </div>
-            <span className="rounded-full bg-[#0D9488]/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0D9488]">
+            <span className="rounded-full bg-[var(--cockpit-teal-bg)]/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--cockpit-teal)]">
               昼夜心率差 {scenario.user.watchData.dayNightHrDiffBpm} bpm · 夜间均睡{' '}
               {scenario.user.watchData.avgSleepHours}h
             </span>
@@ -341,7 +341,7 @@ export function TrendsSourcesPage({
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="rounded-xl bg-[#0D9488]/10 p-2.5 text-[#0D9488]">
+                <div className="rounded-xl bg-[var(--cockpit-teal-bg)]/10 p-2.5 text-[var(--cockpit-teal)]">
                   <Watch className="h-5 w-5" />
                 </div>
                 <div>
@@ -364,8 +364,8 @@ export function TrendsSourcesPage({
                   !watchAvailable
                     ? 'cursor-not-allowed bg-slate-100 text-ink-muted dark:bg-slate-800'
                     : watchConnected
-                      ? 'bg-[#0D9488] text-white shadow-sm hover:bg-[#0B7C72]'
-                      : 'border border-[#0D9488] bg-[#0D9488]/10 text-[#0D9488] hover:bg-[#0D9488]/20'
+                      ? 'bg-[var(--cockpit-teal-bg)] text-white shadow-sm hover:bg-[#0B7C72]'
+                      : 'border border-[var(--cockpit-teal)] bg-[var(--cockpit-teal-bg)]/10 text-[var(--cockpit-teal)] hover:bg-[var(--cockpit-teal-bg)]/20'
                 }`}
               >
                 {watchConnected ? '已融合 · 点击断开' : '一键连接融合'}
@@ -401,11 +401,11 @@ export function TrendsSourcesPage({
                   >
                     <div className="mb-2 flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-xs font-bold text-[#073A78] dark:text-sky-300">
-                        <Radio className="h-3.5 w-3.5 text-[#0D9488]" />
+                        <Radio className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                         断流平滑衰减模拟 α(t) = e^(-0.08t)
                       </span>
                       {!score.isColdStartBuilding && (
-                        <span className="font-mono text-xs font-bold text-[#0D9488]">
+                        <span className="font-mono text-xs font-bold text-[var(--cockpit-teal)]">
                           当前评分：
                           <AnimatedNumber value={score.finalScore ?? 0} className="text-sm" />
                         </span>
@@ -446,7 +446,7 @@ export function TrendsSourcesPage({
                       </span>
                       <span>
                         有效残差 ={' '}
-                        <strong className="text-[#0D9488]">
+                        <strong className="text-[var(--cockpit-teal)]">
                           {score.effectiveWatchDelta >= 0 ? '+' : ''}
                           {score.effectiveWatchDelta.toFixed(1)} 分
                         </strong>
@@ -638,8 +638,8 @@ export function TrendsSourcesPage({
                     className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
                       isDemo
                         ? isDark
-                          ? 'border-[#0D9488]/50 bg-[#0E1525]/80'
-                          : 'border-[#0D9488]/40 bg-[#F2FBF9]'
+                          ? 'border-[var(--cockpit-teal)]/50 bg-[#0E1525]/80'
+                          : 'border-[var(--cockpit-teal)]/40 bg-[#F2FBF9]'
                         : isDark
                           ? 'border-[#24324B] bg-[#0E1525]/50'
                           : 'border-[#E6E3DC] bg-[#FAF9F6]'
@@ -651,7 +651,7 @@ export function TrendsSourcesPage({
                         <span
                           className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
                             isDemo
-                              ? 'bg-[#0D9488] text-white'
+                              ? 'bg-[var(--cockpit-teal-bg)] text-white'
                               : isDark
                                 ? 'bg-slate-800 text-sky-300'
                                 : 'bg-[#073A78]/10 text-[#073A78]'
@@ -687,7 +687,7 @@ export function TrendsSourcesPage({
           >
             <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#0D9488]" />
+                <Sparkles className="h-4 w-4 text-[var(--cockpit-teal)]" />
                 <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                   端侧体检报告 PDF 结构化解析
                 </h3>
@@ -707,11 +707,11 @@ export function TrendsSourcesPage({
                   <label
                     className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition ${
                       isDark
-                        ? 'border-slate-700 bg-slate-900/50 hover:border-[#0D9488]'
-                        : 'border-slate-300 bg-slate-50 hover:border-[#0D9488]'
+                        ? 'border-slate-700 bg-slate-900/50 hover:border-[var(--cockpit-teal)]'
+                        : 'border-slate-300 bg-slate-50 hover:border-[var(--cockpit-teal)]'
                     }`}
                   >
-                    <FileUp className="h-8 w-8 text-[#0D9488]" />
+                    <FileUp className="h-8 w-8 text-[var(--cockpit-teal)]" />
                     <span className="mt-2 text-xs font-semibold">
                       点击选择本地体检 PDF / 图片（仅在本地浏览器解析，不上云）
                     </span>
@@ -727,7 +727,7 @@ export function TrendsSourcesPage({
                     />
                   </label>
 
-                  <div className="flex items-center justify-between rounded-xl bg-[#0D9488]/10 p-3">
+                  <div className="flex items-center justify-between rounded-xl bg-[var(--cockpit-teal-bg)]/10 p-3">
                     <div className="text-xs">
                       <div className="font-semibold text-[#073A78] dark:text-sky-300">
                         或一键加载内置脱敏体检样例
@@ -739,7 +739,7 @@ export function TrendsSourcesPage({
                     <button
                       type="button"
                       onClick={() => startMockParse('演示乘员_2026年度体检报告_脱敏.pdf')}
-                      className="rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B7C72]"
+                      className="rounded-lg bg-[var(--cockpit-teal-bg)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B7C72]"
                     >
                       加载样例
                     </button>
@@ -749,7 +749,7 @@ export function TrendsSourcesPage({
 
               {parseStage === 'parsing' && (
                 <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <Loader2 className="h-9 w-9 animate-spin text-[#0D9488]" />
+                  <Loader2 className="h-9 w-9 animate-spin text-[var(--cockpit-teal)]" />
                   <p className="mt-3 text-sm font-semibold text-[#073A78] dark:text-white">
                     正在端侧解析：{selectedFileName}
                   </p>

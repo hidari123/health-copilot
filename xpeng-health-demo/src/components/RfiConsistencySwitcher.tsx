@@ -80,7 +80,7 @@ export function RfiConsistencySwitcher({
     <section
       className={`rounded-2xl border-2 p-4 transition-all ${
         isDark
-          ? 'border-[#0D9488]/40 bg-gradient-to-r from-[#162033] via-[#14253B] to-[#132939] text-slate-100'
+          ? 'border-[var(--cockpit-teal)]/40 bg-gradient-to-r from-[#162033] via-[#14253B] to-[#132939] text-slate-100'
           : 'border-[#073A78]/20 bg-gradient-to-r from-white via-[#F5F9FD] to-[#F0FAF8] text-slate-900 shadow-sm'
       }`}
     >
@@ -94,7 +94,7 @@ export function RfiConsistencySwitcher({
           </h3>
         </div>
 
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#0D9488]/15 px-2.5 py-0.5 text-xs font-semibold text-[#0D9488]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--cockpit-teal-bg)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--cockpit-teal)]">
           <ShieldCheck className="h-3.5 w-3.5" />
           {score.isColdStartBuilding
             ? '冷启动建档期 · 跨组合不强行打分'
@@ -127,7 +127,7 @@ export function RfiConsistencySwitcher({
                   : active
                     ? 'border-[#073A78] bg-[#073A78] text-white shadow-md ring-2 ring-[#073A78]/25 dark:border-sky-400 dark:bg-[#0E4F9E]'
                     : isDark
-                      ? 'border-[#24324B] bg-[#0E1525]/70 text-slate-200 hover:border-[#0D9488]'
+                      ? 'border-[#24324B] bg-[#0E1525]/70 text-slate-200 hover:border-[var(--cockpit-teal)]'
                       : 'border-[#E6E3DC] bg-white/95 text-slate-800 hover:border-[#073A78]/50 hover:shadow-sm'
               }`}
             >
@@ -145,7 +145,11 @@ export function RfiConsistencySwitcher({
                 </span>
                 <Icon
                   className={`h-4 w-4 ${
-                    active ? 'text-teal-200' : disabled ? 'text-ink-muted' : 'text-[#0D9488]'
+                    active
+                      ? 'text-teal-200'
+                      : disabled
+                        ? 'text-ink-muted'
+                        : 'text-[var(--cockpit-teal)]'
                   }`}
                 />
               </div>

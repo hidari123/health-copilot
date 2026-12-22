@@ -367,7 +367,7 @@ export function TripReportPage({
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft dark:text-ink-muted">
                 <span className="flex items-center gap-1">
-                  <CalendarClock className="h-3.5 w-3.5 text-[#0D9488]" />
+                  <CalendarClock className="h-3.5 w-3.5 text-[var(--cockpit-teal)]" />
                   {scenario.tripDate} {scenario.tripTimeRange}（{scenario.tripDurationMin} 分钟）
                 </span>
                 <span className="flex items-center gap-1">
@@ -395,7 +395,7 @@ export function TripReportPage({
                 }`}
               >
                 <div className="text-xs text-ink-muted">有效心率均值</div>
-                <div className="font-mono text-sm font-bold text-[#0D9488]">
+                <div className="font-mono text-sm font-bold text-[var(--cockpit-teal)]">
                   {signalReport.meanHrValid ?? '--'} bpm
                 </div>
               </div>
@@ -508,7 +508,7 @@ export function TripReportPage({
         <div className={`rounded-2xl border p-5 ${cardSurface}`}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#0D9488]" />
+              <Sparkles className="h-4 w-4 text-[var(--cockpit-teal)]" />
               <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
                 HealthCopilot 四段式受控解读
               </h3>
@@ -550,7 +550,7 @@ export function TripReportPage({
               <p className="text-slate-700 dark:text-slate-200">
                 {streamingFactsPreview !== null ? streamingFactsPreview : activeReport.facts}
                 {isRegenerating && (
-                  <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-[#0D9488] align-middle" />
+                  <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-[var(--cockpit-teal-bg)] align-middle" />
                 )}
               </p>
             </div>
@@ -595,7 +595,7 @@ export function TripReportPage({
                             onClick={() =>
                               setExpandedCitationId(isExpanded ? null : `${idx}_${adv.citationId}`)
                             }
-                            className="inline-flex items-center gap-1 rounded-full bg-[#0D9488]/10 px-2.5 py-1 text-xs font-semibold text-[#0D9488] transition hover:bg-[#0D9488]/20"
+                            className="inline-flex items-center gap-1 rounded-full bg-[var(--cockpit-teal-bg)]/10 px-2.5 py-1 text-xs font-semibold text-[var(--cockpit-teal)] transition hover:bg-[var(--cockpit-teal-bg)]/20"
                           >
                             <BookOpen className="h-3 w-3" />
                             <span>{adv.citation}</span>
@@ -607,7 +607,7 @@ export function TripReportPage({
                           </button>
                           {isExpanded && snippet && (
                             <div
-                              className={`mt-2 rounded-lg border-l-2 border-[#0D9488] px-3 py-2 text-xs ${
+                              className={`mt-2 rounded-lg border-l-2 border-[var(--cockpit-teal)] px-3 py-2 text-xs ${
                                 isDark
                                   ? 'bg-slate-800/80 text-slate-300'
                                   : 'bg-teal-50/60 text-slate-600'
