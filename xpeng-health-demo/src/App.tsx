@@ -129,7 +129,7 @@ export default function App() {
   // 评审模式：行程报告与 RFI 专项评测是评审工具，真实模式不出现。
   const { review } = useReviewMode();
   // 真机（装到手机上）：不画设备框，不显示演示工具栏
-  const { isRealDevice } = useRealDevice();
+  const { isRealDevice, isLandscape } = useRealDevice();
 
   // 切到真实模式时，如果正停在评审专属页，回落到总览 —— 否则内容区会空着。
   useEffect(() => {
@@ -249,14 +249,19 @@ export default function App() {
   }, [fontScale]);
 
   // 设备字号系数：车机与手机用两套字号阶梯。
-  // 车机 xs 20 / base 24，手机 xs 16 / base 19 —— 同一套 rem 阶梯按设备缩放。
+  // 车机 xs 20 / base 24，手机竖屏 xs 16 / base 19 —— 同一套 rem 阶梯按设备缩放。
   // 系数 0.8 = 16/20，保证手机最小档（text-xs）也是 16px 而不是 13px。
+  // 手机横屏空间更多（844px 宽），用 0.9：最小档 18px，比竖屏舒适。
+  //
+  // ⚠️ 真机时按**实际视口**判定，不能看 viewport state ——
+  //    那个 state 是演示用的「切视口」开关，真机上不会变。
   useEffect(() => {
-    document.documentElement.style.setProperty(
-      '--fs-device',
-      viewport === 'mobile_portrait' ? '0.8' : '1',
-    );
-  }, [viewport]);
+    const isPhoneViewport = isRealDevice
+      ? window.innerWidth <= 1200 && window.innerHeight <= 600
+      : viewport === 'mobile_portrait';
+    const factor = isPhoneViewport ? (isLandscape ? '0.9' : '0.8') : '1';
+    document.documentElement.style.setProperty('--fs-device', factor);
+  }, [viewport, isLandscape, isRealDevice]);
 
   const showFallbackToast = (reason: string) => {
     setFallbackNotice(reason);

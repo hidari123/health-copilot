@@ -15,6 +15,8 @@ import { useEffect, useState } from 'react';
 export interface RealDeviceInfo {
   /** 是否运行在真机浏览器里（而不是桌面演示）。 */
   isRealDevice: boolean;
+  /** 横屏（宽 > 高）。 */
+  isLandscape: boolean;
   /** 顶部安全区高度（px）。 */
   safeTop: number;
   /** 底部安全区高度（px）。 */
@@ -49,6 +51,7 @@ function readInsets(): {
 export function useRealDevice(): RealDeviceInfo {
   const [info, setInfo] = useState<RealDeviceInfo>(() => ({
     isRealDevice: false,
+    isLandscape: false,
     ...readInsets(),
   }));
 
@@ -62,13 +65,23 @@ export function useRealDevice(): RealDeviceInfo {
           : false;
       const insets = readInsets();
 
-      // 真机判定：窄视口 或 触摸设备 且 确实存在安全区
+      // 真机判定（任一成立）：
+      // 1. 触摸设备 + 窄视口（竖屏手机）
+      // 2. 触摸设备 + 矮视口（横屏手机，高度通常 < 600px）
+      // 3. 存在安全区内边距（浏览器已声明 viewport-fit=cover 且真机有刘海）
+      //
+      // ⚠️ 不能只看宽度：横屏手机是 844×390，比很多平板还宽，
+      // 只按 narrow 判定会把横屏真机误当成桌面。
       const narrow = vw <= 520;
+      const short = vh <= 600 && vw <= 1200;
       const hasSafeArea = insets.safeTop > 0 || insets.safeBottom > 0;
-      // 有底部安全区（Home 条）基本就说明是带 Home 条的手机
-      const isRealDevice = (narrow && coarse) || (hasSafeArea && vh > 0);
+      const isRealDevice = (coarse && (narrow || short)) || (hasSafeArea && vh > 0);
 
-      setInfo({ isRealDevice, ...insets });
+      setInfo({
+        isRealDevice,
+        isLandscape: vw > vh,
+        ...insets,
+      });
     };
 
     update();

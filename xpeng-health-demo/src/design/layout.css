@@ -292,6 +292,11 @@ py-*），
   padding-right: calc(var(--hc-safe-right) + var(--hc-base-x, 0px));
 }
 
+/* 只有左侧安全区（横屏、刘海在左边） */
+.hc-safe-left {
+  padding-left: calc(var(--hc-safe-left) + var(--hc-base-left, 0px));
+}
+
 /* 底部 tab 栏：Home 条之上。基础 12px 是原本 pb-4 的量级。 */
 .hc-tab-safe {
   padding-bottom: calc(var(--hc-safe-bottom) + 12px);

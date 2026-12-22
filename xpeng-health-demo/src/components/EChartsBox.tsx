@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as echarts from 'echarts';
 import type { EChartsOption } from 'echarts';
 import { usePrintMode } from '../design/print';
@@ -93,14 +93,27 @@ export function EChartsBox({ option, className = 'h-64 w-full' }: EChartsBoxProp
   // 打印时强制浅色 —— 深底画布打印出来是墨块
   const isPrinting = usePrintMode();
 
-  // 设备字号系数：车机 1，手机 0.8（与 CSS 的 --fs-device 保持一致）
-  const factor = useMemo(() => {
-    const raw =
-      typeof window === 'undefined'
-        ? 1
-        : getComputedStyle(document.documentElement).getPropertyValue('--fs-device').trim();
-    const n = Number(raw);
-    return Number.isFinite(n) && n > 0 ? n : 1;
+  // 设备字号系数：车机 1，手机竖屏 0.8，横屏 0.9（与 CSS 的 --fs-device 保持一致）
+  // 订阅变化 —— 切视口或转屏后要重算，不能只在挂载时读一次。
+  const [factor, setFactor] = useState(1);
+  useEffect(() => {
+    const read = () => {
+      const raw =
+        typeof window === 'undefined'
+          ? 1
+          : getComputedStyle(document.documentElement).getPropertyValue('--fs-device').trim();
+      const n = Number(raw);
+      setFactor(Number.isFinite(n) && n > 0 ? n : 1);
+    };
+    read();
+    // --fs-device 变化不触发 resize 事件，用 MutationObserver 盯 html 的 style
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    window.addEventListener('resize', read);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener('resize', read);
+    };
   }, []);
 
   const scaledOption = useMemo(() => {
