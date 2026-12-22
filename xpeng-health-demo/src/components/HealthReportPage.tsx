@@ -787,27 +787,33 @@ export function HealthReportPage({
                     isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50'
                   }`}
                 >
+                  {/* 扣分因子行三段式：
+                     ① 因子名（正文 24px 粗）+ 右对齐扣分徽标
+                     ② 依据（正文 24px）
+                     ③ 归属维度 / 权重（元数据 20px，L3）
+                     ⚠️ 原来整块 text-xs（22px），因子名和依据同档，
+                     读不出「哪个是名字」。 */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-semibold">{f.label}</span>
+                    <span className="text-body font-semibold">{f.label}</span>
                     {f.kind === 'watch' ? (
-                      <span className="shrink-0 rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-tag font-semibold text-hc-ink-soft dark:text-hc-d-ink-soft">
+                      <span className="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-tag font-semibold text-hc-ink-soft dark:text-hc-d-ink-soft">
                         观察 · 不扣分
                       </span>
                     ) : (
-                      <span className="shrink-0 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-tag font-semibold text-amber-700">
+                      <span className="shrink-0 whitespace-nowrap rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-tag font-semibold text-amber-700">
                         −{f.impact} 分
                       </span>
                     )}
                   </div>
-                  <div className={`mt-1 ${subText}`}>依据：{f.basis}</div>
-                  <div className={`mt-0.5 ${subText}`}>
+                  <div className={`mt-1 text-body ${subText}`}>依据：{f.basis}</div>
+                  <div className={`mt-0.5 text-meta ${metaText}`}>
                     归属维度：{f.dimTitle} · 权重 {Math.round((DIM_WEIGHTS[f.dimKey] ?? 0) * 100)}%
                   </div>
                 </div>
               ))}
             </div>
           )}
-          <p className={`mt-2 text-xs leading-relaxed ${subText}`}>
+          <p className={`mt-2 text-body leading-relaxed ${subText}`}>
             扣分规则：维度整体偏离常见参考扣 10 分（提示）/ 22 分（关注）；单项趋势变化幅度 ≥{' '}
             {TREND_THRESHOLD_PCT}% 且方向明确不利时扣 8 分，单维度趋势扣分封顶 24
             分。方向含义需结合场景判断的指标（如静息心率、日均心率、呼吸率）只列为观察项，不扣分；反方向的变化视为改善，不列入清单。数据质量问题不扣分，单独列在「口径与数据质量」。
@@ -893,13 +899,21 @@ export function HealthReportPage({
                     {rows.map((r) => {
                       const src = fieldSource(person.code, r.field);
                       return (
-                        <div key={r.field} className="text-xs">
+                        /* 维度明细行三段式：
+                           ① 指标名（正文档 24px）+ 右对齐数值（正文档 24px）
+                           ② 天数（元数据档 20px）
+                           ③ 来源（元数据档 20px，L3）
+                           ⚠️ 原来整个行是 text-xs（22px），指标名和数值挤在同一档，
+                           读起来分不清哪个是名称哪个是值。 */
+                        <div key={r.field}>
                           <div className="flex items-baseline justify-between gap-2">
-                            <span className={subText}>{r.label}</span>
-                            <span className="font-medium">
+                            <span className="text-body text-hc-ink-soft dark:text-hc-d-ink-soft">
+                              {r.label}
+                            </span>
+                            <span className="text-body font-semibold text-hc-ink dark:text-hc-d-ink">
                               {fmt(r.value, Number.isInteger(r.value as number) ? 0 : 1)}
                               {r.days != null && (
-                                <span className={`ml-1 ${subText}`}>· {r.days} 天</span>
+                                <span className={`ml-1 text-meta ${metaText}`}>· {r.days} 天</span>
                               )}
                             </span>
                           </div>
@@ -908,13 +922,13 @@ export function HealthReportPage({
                               来源：{src.label}（{src.file}）{src.note ? ` · ${src.note}` : ''}
                             </div>
                           )}
-                          {r.note && <div className={`text-xs ${subText}`}>{r.note}</div>}
+                          {r.note && <div className={`text-body ${subText}`}>{r.note}</div>}
                         </div>
                       );
                     })}
                   </div>
                 ) : (
-                  <p className={`mt-2 text-xs ${subText}`}>
+                  <p className={`mt-2 text-body ${subText}`}>
                     {d.status === 'insufficient'
                       ? '有效天数不足 7 天，本维度不判定'
                       : '本次未接入该维度数据'}
