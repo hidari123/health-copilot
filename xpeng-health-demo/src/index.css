@@ -359,8 +359,16 @@
    之前只覆盖了 text-xs/sm/base/lg，漏了 note/tag/body/title/value/hero
    六个语义档 —— 那批就是「老年机」的来源。
 
-   ⚠️ 第四阶段：Tailwind 的 text-xs/sm/base 档位已重排（24/26/28px），
-   这里按**相对比例**重新折算，保持工具栏内部的比例关系不变。 */
+   ⚠️ 第四阶段：Tailwind 的 text-xs/sm/base 档位已重排（22/24/26px），
+   这里按**相对比例**重新折算。
+
+   ⚠️⚠️ **比例必须保持和改版前一致** —— 这套数值是按
+   「工具栏内容 1643px 放得进 1680px 窗口」实测校准的，
+   容器查询的三个阈值（1560 / 1460 / 1300px）也依赖它。
+   改版时把 text-sm 从 1em 提到 1.08em、text-base 从 1.08em 提到 1.15em，
+   结果 1280px 窗口下 scrollW=1289 > clientW=1280，
+   最右端的「收起演示顶栏」被裁掉 9px。
+   → 恢复改版前的比例，语义档按同一比例映射。 */
 .hc-outer-toolbar {
   font-size: 13px;
 }
@@ -369,15 +377,16 @@
   font-size: 1em;
 }
 .hc-outer-toolbar .text-sm {
-  font-size: 1.08em;
+  font-size: 1em;
 }
 .hc-outer-toolbar .text-base {
-  font-size: 1.15em;
+  font-size: 1.08em;
 }
 .hc-outer-toolbar .text-lg {
-  font-size: 1.31em;
+  font-size: 1.23em;
 }
-/* ── 语义档（之前漏掉的那些）── */
+/* ── 语义档（之前漏掉的那些）──
+   按同一比例映射：meta/tag 最弱 → note → body → verdict → title → value → hero */
 .hc-outer-toolbar .text-meta {
   font-size: 0.92em;
 }
@@ -388,13 +397,13 @@
   font-size: 1em;
 }
 .hc-outer-toolbar .text-body {
-  font-size: 1.08em;
+  font-size: 1em;
 }
 .hc-outer-toolbar .text-verdict {
-  font-size: 1.23em;
+  font-size: 1.08em;
 }
 .hc-outer-toolbar .text-title {
-  font-size: 1.31em;
+  font-size: 1.23em;
 }
 .hc-outer-toolbar .text-value {
   font-size: 1.6em;
