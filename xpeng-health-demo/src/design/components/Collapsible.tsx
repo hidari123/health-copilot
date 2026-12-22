@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import { usePrintMode } from '../print';
 import '../states.css';
 
 /**
@@ -11,6 +12,9 @@ import '../states.css';
  * 展开状态由调用方控制（受控）还是内部管（不受控）都行：
  * - 不传 expanded → 内部自管
  * - 传 expanded → 受控，便于「展开全部/收起全部」这类批量操作
+ *
+ * 打印时强制展开：打印媒体下内容必须全部可见（用浏览器自带的
+ * Ctrl+P 也一样），否则打印出来只有标题没有内容。
  */
 export interface CollapsibleProps {
   /** 折叠时可见的标题行。 */
@@ -36,10 +40,14 @@ export function Collapsible({
   className = '',
 }: CollapsibleProps) {
   const [inner, setInner] = useState(defaultExpanded);
-  const isOpen = expanded ?? inner;
+  const isPrinting = usePrintMode();
   const contentId = useId();
 
+  // 打印时永远展开（无论受控还是非受控）
+  const isOpen = isPrinting || (expanded ?? inner);
+
   const toggle = () => {
+    if (isPrinting) return;
     const next = !isOpen;
     if (expanded === undefined) setInner(next);
     onExpandedChange?.(next);
@@ -56,11 +64,12 @@ export function Collapsible({
       >
         <span className="min-w-0 flex-1 text-[0.9375rem] font-semibold text-ink">{title}</span>
         {hint != null && <span className="shrink-0 text-[0.875rem] text-ink-muted">{hint}</span>}
-        {isOpen ? (
-          <ChevronUp className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-        ) : (
-          <ChevronDown className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-        )}
+        {!isPrinting &&
+          (isOpen ? (
+            <ChevronUp className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+          ) : (
+            <ChevronDown className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+          ))}
       </button>
       {isOpen && (
         <div id={contentId} className="mt-1.5">

@@ -394,7 +394,7 @@ export function DeviceFrame({
 
   // 屏幕框下方的尺寸说明条（位于缩放框之外，不参与缩放）
   const screenCaption = (
-    <p className="shrink-0 pb-1 pt-0.5 text-center text-xs text-ink-muted">
+    <p className="hc-screen-caption shrink-0 pb-1 pt-0.5 text-center text-xs text-ink-muted">
       {screen.label} · 当前缩放 {Math.round(scale * 100)}%
     </p>
   );
@@ -490,7 +490,7 @@ export function DeviceFrame({
 
         {/* 底部 tab：Home 条之上 */}
         <nav
-          className={`hc-tab-safe hc-safe-x grid border-t px-2 pt-2 ${
+          className={`hc-tab-bar hc-tab-safe hc-safe-x grid border-t px-2 pt-2 ${
             isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
           }`}
           style={
@@ -532,14 +532,14 @@ export function DeviceFrame({
   if (viewport === 'mobile_portrait') {
     return (
       <div className="flex h-full w-full flex-col">
-        <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
+        <div ref={stageRef} className="hc-stage relative min-h-0 flex-1 overflow-hidden">
           <div
             style={{
               width: outerW,
               height: outerH,
               transform: `translate(-50%, -50%) scale(${scale})`,
             }}
-            className="absolute left-1/2 top-1/2 rounded-[44px] bg-slate-900 p-[8px] shadow-2xl ring-1 ring-slate-800"
+            className="hc-device-frame absolute left-1/2 top-1/2 rounded-[44px] bg-slate-900 p-[8px] shadow-2xl ring-1 ring-slate-800"
           >
             <div
               className={`hc-screen relative flex h-full w-full flex-col overflow-hidden rounded-[36px] transition-colors ${
@@ -646,7 +646,7 @@ export function DeviceFrame({
 
               {/* 手机底部 Tab 栏。hc-tab-safe：Home 条会挡住 tab 图标。 */}
               <nav
-                className={`hc-tab-safe grid border-t px-2 pt-2 ${
+                className={`hc-tab-bar hc-tab-safe grid border-t px-2 pt-2 ${
                   isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
                 }`}
                 style={{ gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))` }}
@@ -687,14 +687,14 @@ export function DeviceFrame({
   // 默认：车机横屏（小鹏 P7 中控屏 14.96 英寸 · 2400×1200 · 2:1 的屏幕框）
   return (
     <div className="flex h-full w-full flex-col">
-      <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
+      <div ref={stageRef} className="hc-stage relative min-h-0 flex-1 overflow-hidden">
         <div
           style={{
             width: outerW,
             height: outerH,
             transform: `translate(-50%, -50%) scale(${scale})`,
           }}
-          className="absolute left-1/2 top-1/2 rounded-[24px] bg-slate-900 p-[6px] shadow-2xl ring-1 ring-slate-800"
+          className="hc-device-frame absolute left-1/2 top-1/2 rounded-[24px] bg-slate-900 p-[6px] shadow-2xl ring-1 ring-slate-800"
         >
           <div
             className={`hc-screen relative flex h-full w-full flex-col overflow-hidden rounded-[18px] transition-colors ${
@@ -748,11 +748,11 @@ export function DeviceFrame({
             {/* 车机主体：左侧导航栏 + 中央内容区 */}
             <div className="flex flex-1 overflow-hidden">
               <aside
-                className={`flex w-56 shrink-0 flex-col justify-between border-r p-3 ${
+                className={`hc-nav-rail flex w-56 shrink-0 flex-col justify-between border-r p-3 ${
                   isDark ? 'border-[#24324B] bg-[#162033]/85' : 'border-[#E6E3DC] bg-white/95'
                 }`}
               >
-                <nav className="space-y-1.5">
+                <nav className="hc-tab-bar space-y-1.5">
                   {navItems.map((item) => {
                     const Icon = item.icon;
                     const active = activeTab === item.id;

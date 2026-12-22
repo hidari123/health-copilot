@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useReviewMode } from './design/ReviewMode';
 import { useRealDevice } from './design/useRealDevice';
+import { printReport } from './design/print';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { DEMO_SCENARIOS } from './data/scenarios';
 import { FAMILY_MEMBER_SCENARIO } from './data/familyMemberScenario';
@@ -833,6 +834,19 @@ export default function App() {
     });
   };
 
+  const handlePrintReport = () => {
+    printReport({
+      title: isDriverView ? '车端健康报告' : `${exportPerson.label} · 健康报告`,
+      subtitle: isDriverView
+        ? `${effectiveScenario.tripDate} · ${effectiveScenario.tripDurationMin} 分钟行程`
+        : `${exportPerson.period.start} ~ ${exportPerson.period.end} · 可穿戴`,
+      reportNo: isDriverView
+        ? `HR-DRIVER-${effectiveScenario.tripDate.replace(/-/g, '')}`
+        : `HR-${exportPerson.code}-${exportPerson.period.end.replace(/-/g, '')}`,
+      generatedAt: new Date().toLocaleString('zh-CN', { hour12: false }),
+    });
+  };
+
   if (designPreview) {
     return <DesignSystemPreview theme={theme} />;
   }
@@ -983,7 +997,7 @@ export default function App() {
                   viewport={viewport}
                   onOpenReport={() => setActiveTab('health_report')}
                   onOpenExport={() => setHealthExportOpen(true)}
-                  onOpenPrint={() => setHealthExportOpen(true)}
+                  onOpenPrint={handlePrintReport}
                 />
               )}
 
@@ -1046,6 +1060,7 @@ export default function App() {
                     subjectCode={subjectCode}
                     onChangeSubject={handleChangeSubject}
                     onExport={() => setHealthExportOpen(true)}
+                    onPrint={handlePrintReport}
                   />
                 ))}
 

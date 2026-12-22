@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import './design/layout.css';
+import './design/print.css';
 import App from './App';
 import { ReviewModeProvider } from './design/ReviewMode';
 

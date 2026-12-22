@@ -9,6 +9,7 @@ import {
   ChevronUp,
   Cpu,
   FileDown,
+  Printer,
   Hourglass,
   Info,
   Layers,
@@ -59,6 +60,8 @@ interface HealthReportPageProps {
   onChangeSubject: (code: string) => void;
   /** 打开「生成健康报告文件」 */
   onExport: () => void;
+  /** 打印 / 存为 PDF */
+  onPrint: () => void;
 }
 
 const STATUS_META: Record<WatchDimStatus, { label: string; chip: string }> = {
@@ -213,6 +216,7 @@ export function HealthReportPage({
   subjectCode,
   onChangeSubject,
   onExport,
+  onPrint,
 }: HealthReportPageProps) {
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
@@ -427,14 +431,24 @@ export function HealthReportPage({
             <Sparkles className="h-4 w-4 text-emerald-600" />
             <h2 className="text-sm font-semibold">健康报告 · 多源汇总</h2>
           </div>
-          <button
-            type="button"
-            onClick={onExport}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#073A78] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0E4F9E]"
-          >
-            <FileDown className="h-3.5 w-3.5" />
-            <span>生成健康报告文件</span>
-          </button>
+          <div className="hc-print-hide flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onPrint}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold transition hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              <span>打印 / 存为 PDF</span>
+            </button>
+            <button
+              type="button"
+              onClick={onExport}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#073A78] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0E4F9E]"
+            >
+              <FileDown className="h-3.5 w-3.5" />
+              <span>生成健康报告文件</span>
+            </button>
+          </div>
         </div>
 
         {/* 受试者切换卡：演示用（4 个受试者并存只是演示场景）。

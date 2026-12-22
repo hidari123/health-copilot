@@ -1,0 +1,152 @@
+/**
+ * 打印样式（报告打印 / 存为 PDF）
+ *
+ * 目标：打印出来的是**一份可归档的健康报告**，而不是网页截图。
+ *
+ * 关键处理：
+ * 1. 隐藏导航与演示工具栏（但保留内容容器 —— 之前误把 .hc-screen 一起
+ *    隐藏，结果打印出来是空白页）
+ * 2. 展开所有折叠区（Collapsible 用 usePrintMode 判断，打印媒体下强制展开）
+ * 3. 强制浅色（深色模式打印出来是墨块，且耗墨）
+ * 4. 卡片不跨页断开
+ * 5. A4 页边距
+ * 6. ECharts 画布重绘成浅色（见 EChartsBox 的 toLightOption）
+ */
+
+@media print {
+  /* ── 页面设置 ──────────────────────────────────────────────── */
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    /* 保留背景色（状态色块、图表底色） */
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* ── 隐藏：导航与演示外壳 ─────────────────────────────────────
+     ⚠️ 只隐藏「导航」与「纯装饰」。
+     .hc-stage / .hc-device-frame / .hc-screen 是内容容器 ——
+     隐藏它们（哪怕只是 display:none）内容就整个消失了（实测踩过：打印空白页）。
+     正确做法是保留元素、去掉装饰（圆角/边框/阴影/缩放/溢出限制）。 */
+  .hc-outer-toolbar,
+  .hc-tab-bar,
+  .hc-nav-rail,
+  .hc-screen-caption,
+  .hc-tip,
+  button[data-hc-icon] {
+    display: none !important;
+  }
+
+  /* 舞台：解除缩放与溢出限制，铺满纸张 */
+  .hc-stage {
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    position: static !important;
+  }
+
+  /* 设备框外壳去掉圆角/边框/阴影/缩放，内容铺满纸张 */
+  .hc-device-frame {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    transform: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .hc-screen {
+    border-radius: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* 内容区解除高度/滚动限制 */
+  .hc-frame-body,
+  .hc-page,
+  .hc-content {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+
+  /* App 外层：去掉演示用的边距与固定高度 */
+  #root > div {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  /* 打印时把链接降级为普通文本 */
+  a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+  }
+
+  /* 隐藏纯装饰性按钮（导出/打印/重置等），保留有语义的 */
+  .hc-print-hide {
+    display: none !important;
+  }
+
+  /* ── 分页控制 ───────────────────────────────────────────────── */
+  section,
+  article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  canvas {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* ── 打印页眉 ───────────────────────────────────────────────── */
+  .hc-print-header {
+    display: block !important;
+  }
+
+  /* 强制浅色：深色模式的背景/文字翻回来 */
+  .dark {
+    background-color: #fff !important;
+    color: #0f172a !important;
+  }
+}
+
+/* 默认隐藏打印页眉（屏幕上不显示） */
+.hc-print-header {
+  display: none;
+}
