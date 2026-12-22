@@ -124,7 +124,7 @@ export function TechInspector({
 
   const sectionCard = isDark
     ? 'border-hc-d-line bg-hc-d-card'
-    : 'border-hc-line bg-white shadow-sm';
+    : 'border-hc-line bg-white shadow-card';
 
   const redlineCount = auditLogs.filter(
     (e) => e.triggerType === 'input_gate' || e.triggerType === 'output_gate',
@@ -161,7 +161,7 @@ export function TechInspector({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-hc-ink-soft dark:text-hc-d-ink-soft dark:hover:bg-slate-800"
+            className="rounded-btn p-1 text-ink-muted hover:bg-slate-100 hover:text-hc-ink-soft dark:text-hc-d-ink-soft dark:hover:bg-slate-800"
           >
             <X className="h-4 w-4" />
           </button>
@@ -170,7 +170,7 @@ export function TechInspector({
         {/* 内容滚动区 */}
         <div className="flex-1 space-y-3.5 overflow-y-auto p-3.5 text-xs">
           {/* 1. 端侧运行监控卡（含 手机端 3B / 车端基础 7B / 选装包 30B 量化档位切换） */}
-          <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
+          <section className={`rounded-card border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
                 <Cpu className="h-3.5 w-3.5 text-hc-brand-ink" />
@@ -222,7 +222,7 @@ export function TechInspector({
           </section>
 
           {/* 2. SOC 信号前置质控 */}
-          <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
+          <section className={`rounded-card border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
                 <Activity className="h-3.5 w-3.5 text-hc-brand-ink" />
@@ -287,7 +287,7 @@ export function TechInspector({
           </section>
 
           {/* 3. 双轨评分一致性拆解器 */}
-          <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
+          <section className={`rounded-card border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
                 <Gauge className="h-3.5 w-3.5 text-hc-brand-ink" />
@@ -368,7 +368,7 @@ export function TechInspector({
           </section>
 
           {/* 4. 六类医疗安全门控、Chat Agents 调度与 SOC 快路径审计日志 */}
-          <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
+          <section className={`rounded-card border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
                 <ShieldCheck className="h-3.5 w-3.5 text-hc-brand-ink" />
@@ -485,7 +485,7 @@ export function TechInspector({
 
           {/* 5. 紧凑报告质量评测指标卡 */}
           <section
-            className={`rounded-2xl border p-3.5 ${
+            className={`rounded-card border p-3.5 ${
               isDark
                 ? 'border-hc-d-line bg-gradient-to-br from-hc-d-card to-hc-d-line'
                 : 'border-hc-brand/20 bg-gradient-to-br from-white to-sky-50/50 shadow-sm'
@@ -504,7 +504,7 @@ export function TechInspector({
             </div>
 
             <div className="grid grid-cols-2 gap-2 font-mono text-meta">
-              <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
+              <div className="rounded-card bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">数字可追溯率</div>
                 <div className="font-bold text-emerald-600 dark:text-emerald-400">
                   {activeReport.safetyAudit.traceability?.rate != null
@@ -512,7 +512,7 @@ export function TechInspector({
                     : '未计算'}
                 </div>
               </div>
-              <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
+              <div className="rounded-card bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">安全门控</div>
                 <div className="font-bold text-hc-brand dark:text-sky-300">
                   {activeReport.safetyAudit.unverifiedGates.length > 0
@@ -520,13 +520,13 @@ export function TechInspector({
                     : `${activeReport.safetyAudit.gatesPassed.length} 道通过`}
                 </div>
               </div>
-              <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
+              <div className="rounded-card bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">指南溯源覆盖数</div>
                 <div className="font-bold text-hc-brand dark:text-sky-300">
                   {guidelines.length} 条权威出处
                 </div>
               </div>
-              <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
+              <div className="rounded-card bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">跨端评分偏移幅度</div>
                 <div className="font-bold text-hc-brand-ink">
                   {score.isColdStartBuilding
@@ -534,7 +534,7 @@ export function TechInspector({
                     : `${score.effectiveWatchDelta >= 0 ? '+' : ''}${score.effectiveWatchDelta.toFixed(1)} 分 (限幅±10)`}
                 </div>
               </div>
-              <div className="rounded-lg bg-white/85 p-2 dark:bg-hc-d-canvas/80">
+              <div className="rounded-card bg-white/85 p-2 dark:bg-hc-d-canvas/80">
                 <div className="text-xs text-ink-muted">合规红线拦截状态</div>
                 <div className="font-bold text-hc-ink-soft dark:text-slate-200">
                   {redlineCount > 0 ? `已拦截 ${redlineCount} 次` : '0 越界 · 安全'}
@@ -544,7 +544,7 @@ export function TechInspector({
           </section>
 
           {/* 6. 演示与调试台：原先散落在总览页的调试与工程内容统一收到这里 */}
-          <section className={`rounded-2xl border p-3.5 ${sectionCard}`}>
+          <section className={`rounded-card border p-3.5 ${sectionCard}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-sky-300">
                 <SlidersHorizontal className="h-3.5 w-3.5 text-hc-brand-ink" />

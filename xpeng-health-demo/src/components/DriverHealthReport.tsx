@@ -46,7 +46,7 @@ export function DriverHealthReport({
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
   // L2 次要正文（比 muted 深一档）；真正的元数据另用 text-ink-muted
   const subText = isDark ? 'text-hc-ink-soft dark:text-hc-d-ink-soft' : 'text-hc-ink-soft';
   const inner = isDark ? 'border-hc-d-line' : 'border-hc-line';
@@ -74,7 +74,7 @@ export function DriverHealthReport({
   return (
     <div className="space-y-4">
       {/* 对象、数据源覆盖与结论 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-emerald-600" />
@@ -84,7 +84,7 @@ export function DriverHealthReport({
           <button
             type="button"
             onClick={onExport}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-hc-brand-hover"
+            className="inline-flex items-center gap-1.5 rounded-btn bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-hc-brand-hover"
           >
             <FileDown className="h-3.5 w-3.5" />
             <span>生成健康报告文件</span>
@@ -153,7 +153,7 @@ export function DriverHealthReport({
       </section>
 
       {/* 关键指标 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <Activity className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">关键指标</h3>
@@ -176,7 +176,7 @@ export function DriverHealthReport({
       </section>
 
       {/* 模块摘要 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <Activity className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">
@@ -200,7 +200,7 @@ export function DriverHealthReport({
       </section>
 
       {/* 建议 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">建议与行动</h3>
@@ -216,7 +216,7 @@ export function DriverHealthReport({
       </section>
 
       {/* 边界 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">数据边界</h3>

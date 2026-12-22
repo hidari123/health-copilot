@@ -337,7 +337,7 @@ export function StatTrio({ values, unit }: { values: number[]; unit: string }) {
   return (
     <div className="grid grid-cols-4 gap-1 text-center">
       {items.map((i) => (
-        <div key={i.k} className="rounded-lg bg-slate-100/70 px-1 py-1 dark:bg-slate-800/60">
+        <div key={i.k} className="rounded-btn bg-slate-100/70 px-1 py-1 dark:bg-slate-800/60">
           <div className="font-mono text-meta font-semibold">{i.v}</div>
           <div className="truncate text-meta text-ink-muted" title={`${i.k}（${unit}）`}>
             {i.k}

@@ -31,10 +31,10 @@ export function RfiDeviceMatrix({
   const cardSurface = isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white';
 
   return (
-    <section className={`rounded-2xl border p-4 ${cardSurface}`}>
+    <section className={`rounded-card border p-4 ${cardSurface}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-hc-brand px-2 py-0.5 text-note font-bold text-white">
+          <span className="rounded-btn bg-hc-brand px-2 py-0.5 text-note font-bold text-white">
             RFI 多源生态 · E10–E18
           </span>
           <h3

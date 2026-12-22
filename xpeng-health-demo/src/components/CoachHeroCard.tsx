@@ -85,7 +85,7 @@ export function CoachHeroCard({
 
   const surface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
 
   return (
     <section className={`rounded-card border p-5 ${surface}`}>

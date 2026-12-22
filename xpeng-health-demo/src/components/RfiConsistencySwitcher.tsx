@@ -78,7 +78,7 @@ export function RfiConsistencySwitcher({
 
   return (
     <section
-      className={`rounded-2xl border-2 p-4 transition-all ${
+      className={`rounded-card border-2 p-4 transition-all ${
         isDark
           ? 'border-hc-brand-ink/40 bg-gradient-to-r from-hc-d-card via-hc-d-line to-hc-d-line text-slate-100'
           : 'border-hc-brand/20 bg-gradient-to-r from-white via-hc-sunken to-[#F0FAF8] text-hc-ink dark:text-hc-d-ink shadow-sm'
@@ -86,7 +86,7 @@ export function RfiConsistencySwitcher({
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-hc-brand px-2 py-0.5 text-xs font-bold tracking-wide text-white">
+          <span className="rounded-btn bg-hc-brand px-2 py-0.5 text-xs font-bold tracking-wide text-white">
             RFI 核心评测 · B46
           </span>
           <h3 className="text-sm font-bold text-hc-brand dark:text-white">

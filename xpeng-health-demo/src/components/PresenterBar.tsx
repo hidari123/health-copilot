@@ -206,7 +206,7 @@ export function PresenterBar({
             shrink-0：品牌名不能被挤没（实测 h1 只剩 61px，197px 的文字被 truncate）。
             空间真不够时靠副标题的 xl:block 隐藏来让位。 */}
         <div className="flex shrink-0 items-center gap-2.5">
-          <div className="flex shrink-0 items-center gap-2 rounded-lg bg-white/95 px-2.5 py-1 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/60">
+          <div className="flex shrink-0 items-center gap-2 rounded-btn bg-white/95 px-2.5 py-1 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/60">
             <img
               src="./Logo-1.png"
               alt="中国科学院杭州医学研究所"
@@ -551,13 +551,13 @@ export function PresenterBar({
                 {/* 字号档位 */}
                 <div>
                   <div className="mb-1 text-note font-semibold text-ink-muted">字号档位</div>
-                  <div className="flex items-center rounded-lg border p-0.5">
+                  <div className="flex items-center rounded-btn border p-0.5">
                     {FONT_SCALE_OPTIONS.map((opt) => (
                       <button
                         key={opt.id}
                         type="button"
                         onClick={() => onChangeFontScale(opt.id)}
-                        className={`flex-1 rounded-md px-2 py-1 text-note font-medium transition ${
+                        className={`flex-1 rounded-btn px-2 py-1 text-note font-medium transition ${
                           fontScale === opt.id
                             ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                             : 'text-ink-muted hover:text-slate-800'
@@ -572,12 +572,12 @@ export function PresenterBar({
                 {/* 视口 */}
                 <div>
                   <div className="mb-1 text-note font-semibold text-ink-muted">视口</div>
-                  <div className="flex items-center rounded-lg border p-0.5">
+                  <div className="flex items-center rounded-btn border p-0.5">
                     <button
                       type="button"
                       onClick={() => onChangeViewport('car_landscape')}
                       title="车机 16:9 横屏"
-                      className={`flex flex-1 items-center gap-1 rounded-md px-2 py-1 text-note font-medium transition ${
+                      className={`flex flex-1 items-center gap-1 rounded-btn px-2 py-1 text-note font-medium transition ${
                         viewport === 'car_landscape'
                           ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                           : 'text-ink-muted hover:text-slate-800'
@@ -590,7 +590,7 @@ export function PresenterBar({
                       type="button"
                       onClick={() => onChangeViewport('mobile_portrait')}
                       title="手机竖屏"
-                      className={`flex flex-1 items-center gap-1 rounded-md px-2 py-1 text-note font-medium transition ${
+                      className={`flex flex-1 items-center gap-1 rounded-btn px-2 py-1 text-note font-medium transition ${
                         viewport === 'mobile_portrait'
                           ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                           : 'text-ink-muted hover:text-slate-800'
@@ -764,7 +764,7 @@ export function PresenterBar({
                   key={opt.id}
                   type="button"
                   onClick={() => onChangeFontScale(opt.id)}
-                  className={`rounded-md px-3 py-2 text-sm font-medium transition ${
+                  className={`rounded-btn px-3 py-2 text-sm font-medium transition ${
                     fontScale === opt.id
                       ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                       : 'text-ink-muted hover:text-slate-800'
@@ -787,7 +787,7 @@ export function PresenterBar({
                 title="车机 16:9 横屏"
                 aria-label="车机 16:9 横屏"
                 data-hc-icon
-                className={`rounded-md p-2 transition ${
+                className={`rounded-btn p-2 transition ${
                   currentViewport === 'car_landscape'
                     ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                     : 'text-ink-soft'
@@ -801,7 +801,7 @@ export function PresenterBar({
                 title="手机竖屏"
                 aria-label="手机竖屏"
                 data-hc-icon
-                className={`rounded-md p-2 transition ${
+                className={`rounded-btn p-2 transition ${
                   currentViewport === 'mobile_portrait'
                     ? 'bg-white text-hc-brand shadow-sm dark:bg-slate-700 dark:text-white'
                     : 'text-ink-soft'

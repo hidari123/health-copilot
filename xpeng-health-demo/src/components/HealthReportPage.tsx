@@ -261,7 +261,7 @@ export function HealthReportPage({
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
   /* 文字 3 档层级：
      L1 主   --hc-ink      #101828   标题 / 结论 / 主数值
      L2 正文 --hc-ink-soft #344054   次要正文（说明、归因、描述）
@@ -467,7 +467,7 @@ export function HealthReportPage({
   return (
     <div className="space-y-4">
       {/* 屏 1 · 首屏结论：总分环 + 状态色 + 一句话总评 + 需关注入口 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-emerald-600" />
@@ -477,7 +477,7 @@ export function HealthReportPage({
             <button
               type="button"
               onClick={onPrint}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold transition hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-btn border border-slate-300 px-3 py-1.5 text-xs font-semibold transition hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>打印 / 存为 PDF</span>
@@ -485,7 +485,7 @@ export function HealthReportPage({
             <button
               type="button"
               onClick={onExport}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-hc-brand-hover"
+              className="inline-flex items-center gap-1.5 rounded-btn bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-hc-brand-hover"
             >
               <FileDown className="h-3.5 w-3.5" />
               <span>生成健康报告文件</span>
@@ -515,16 +515,27 @@ export function HealthReportPage({
                       : 'border-hc-line hover:border-slate-300'
                 }`}
               >
+                {/* 标题 + 评级药丸。
+                    药丸不能被折成两行（「数 据 不 足」），但也不能把标题挤没。
+                    做法：标题 truncate + 药丸 shrink-0，
+                    宽度不够时让药丸整体换到下一行（flex-wrap）。 */}
                 <div className="flex flex-wrap items-center justify-between gap-1">
-                  <span className="whitespace-nowrap text-sm font-semibold">{p.label}</span>
+                  <span className="truncate text-sm font-semibold">{p.label}</span>
                   <span
                     className={`shrink-0 whitespace-nowrap rounded-full border px-1.5 py-0.5 text-tag ${g.chip}`}
                   >
                     {g.label}
                   </span>
                 </div>
+                {/* ⚠️ 日期必须**分两行**显示。
+                    四张卡并排时单卡内可用宽只有 ~150px，
+                    「2025-03-31 ~ 2025-04-30」单行需要 ~175px ——
+                    nowrap 会溢出到卡片外面（实测），
+                    不 nowrap 会断成「2025-03-31 ~ 2025-04-」/「30」这种更糟的断法。
+                    拆成「起始」/「结束」两行，字号用 text-meta（20px）。 */}
                 <div className={`mt-1 text-meta leading-tight ${metaText}`}>
-                  {p.period.start} ~ {p.period.end}
+                  {p.period.start}
+                  <br />~ {p.period.end}
                 </div>
                 <div className={`text-meta ${metaText}`}>{p.formatLabel}</div>
               </button>
@@ -538,27 +549,31 @@ export function HealthReportPage({
             isDark ? 'border-hc-d-line' : 'border-hc-line'
           }`}
         >
+          {/* 教练形象用评级色（小面积，语义明确）；
+              总分环用**主色** —— 环表达的是「分数」，评级由旁边的药丸承担。
+              之前环和形象都是评级色，一屏里出现两个大橙色块，
+              既抢注意力又违反「橙色只做短标签」。 */}
           <CoachAvatar accent={grade.ring} isDark={isDark} size={isMobile ? 60 : 72} />
           {score.total != null ? (
             <ScoreRing
               value={score.total}
               size={isMobile ? 84 : 96}
-              color={grade.ring}
+              color={cp.brand}
               trackColor={trackColor}
               centerLabel={String(score.total)}
               centerSub="总分"
-              textColor={isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)'}
+              textColor={isDark ? 'var(--hc-ink)' : 'var(--hc-ink)'}
               subColor={isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)'}
             />
           ) : (
             <ScoreRing
               value={score.coveragePct}
               size={isMobile ? 84 : 96}
-              color={grade.ring}
+              color={cp.brand}
               trackColor={trackColor}
               centerLabel={`${score.coveragePct}%`}
               centerSub="维度覆盖"
-              textColor={isDark ? 'var(--hc-sunken)' : 'var(--hc-ink)'}
+              textColor={isDark ? 'var(--hc-ink)' : 'var(--hc-ink)'}
               subColor={isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)'}
             />
           )}
@@ -581,7 +596,7 @@ export function HealthReportPage({
                 onClick={() =>
                   anomalyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }
-                className="rounded-lg border border-amber-400 px-2.5 py-1 text-xs font-semibold text-amber-700 transition hover:bg-amber-50 dark:text-amber-300"
+                className="rounded-btn border border-amber-400 px-2.5 py-1 text-xs font-semibold text-amber-700 transition hover:bg-amber-50 dark:text-amber-300"
               >
                 {needCount > 0 ? `本周期发现 ${needCount} 项需关注` : '本周期未见需关注项'}
               </button>
@@ -674,7 +689,7 @@ export function HealthReportPage({
       </section>
 
       {/* 屏 2 · 异常摘要（置顶，可从首屏跳转） */}
-      <section ref={anomalyRef} className={`rounded-2xl border p-4 ${card}`}>
+      <section ref={anomalyRef} className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-amber-600" />
           <h3 className="text-sm font-semibold">异常摘要</h3>
@@ -718,7 +733,7 @@ export function HealthReportPage({
       </section>
 
       {/* 屏 3 · 分维与因子：得分环 + 扣分因子清单 + 数据来源标识 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
           <Activity className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">分维与因子</h3>
@@ -926,7 +941,7 @@ export function HealthReportPage({
 
       {/* 屏 4 · 数据趋势对比（个人基线带）
           默认收起 —— 三张趋势图是 L2 明细，展开后会把首屏结论挤下去。 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <Collapsible
           title={
             <span className="flex items-center gap-2">
@@ -980,7 +995,7 @@ export function HealthReportPage({
 
       {/* 屏 5 · 健康模块趋势对比 */}
       {/* 屏 5 · 健康模块趋势对比（默认收起） */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <Collapsible
           title={
             <span className="flex items-center gap-2">
@@ -1024,7 +1039,7 @@ export function HealthReportPage({
       </section>
 
       {/* 屏 6 · 建议与行动 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">建议与行动</h3>
@@ -1041,7 +1056,7 @@ export function HealthReportPage({
                 <button
                   type="button"
                   onClick={() => setToast(`已加入待办：${a.title}（演示）`)}
-                  className="rounded-lg border border-emerald-500 px-2.5 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-50"
+                  className="rounded-btn border border-emerald-500 px-2.5 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-50"
                 >
                   {a.actionLabel}
                 </button>
@@ -1052,14 +1067,14 @@ export function HealthReportPage({
           ))}
         </div>
         {toast && (
-          <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs text-emerald-700">
+          <p className="mt-2 rounded-btn bg-emerald-50 px-3 py-1.5 text-xs text-emerald-700">
             {toast}
           </p>
         )}
       </section>
 
       {/* 屏 7 · 多人视图（家庭视图入口）—— 功能入口，永远可见 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
           <Users className="h-4 w-4 text-hc-brand dark:text-sky-300" />
           <h3 className="text-sm font-semibold">多人视图（家庭视图入口）</h3>
@@ -1116,7 +1131,7 @@ export function HealthReportPage({
       </section>
 
       {/* 数据源决定能反馈什么 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
           <Layers className="h-4 w-4 text-emerald-600" />
           <h3 className="text-sm font-semibold">数据源与可反馈范围</h3>
@@ -1171,7 +1186,7 @@ export function HealthReportPage({
       </section>
 
       {/* 同一维度、不同数据源 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
           <ArrowLeftRight className="h-4 w-4 text-hc-brand dark:text-sky-300" />
           <h3 className="text-sm font-semibold">同一维度，不同数据源</h3>
@@ -1219,7 +1234,7 @@ export function HealthReportPage({
       </section>
 
       {/* 同龄人对比与生物年龄（占位） */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
           <Hourglass className="h-4 w-4 text-hc-ink-mute dark:text-hc-d-ink-mute" />
           <h3 className="text-sm font-semibold">同龄人对比与生物年龄</h3>
@@ -1257,7 +1272,7 @@ export function HealthReportPage({
 
       {/* 补数据指引 */}
       {fixList.length > 0 && (
-        <section className={`rounded-2xl border p-4 ${card}`}>
+        <section className={`rounded-card border p-4 ${card}`}>
           <div className="flex flex-wrap items-center gap-2">
             <ListChecks className="h-4 w-4 text-amber-600" />
             <h3 className="text-sm font-semibold">把这份报告补全</h3>
@@ -1282,7 +1297,7 @@ export function HealthReportPage({
 
       {/* 数据边界与未接入项 + 口径与数据质量
           默认收起 —— 这是 L3 证据层，深究时才看。 */}
-      <section className={`rounded-2xl border p-4 ${card}`}>
+      <section className={`rounded-card border p-4 ${card}`}>
         <Collapsible
           title={
             <span className="flex items-center gap-2">

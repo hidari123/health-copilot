@@ -89,13 +89,13 @@ export function SubjectReportPreview({
           subColor={subColor}
         />
         <div className="grid min-w-[200px] flex-1 grid-cols-2 gap-2 sm:grid-cols-3">
-          <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
+          <div className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
             <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
               {score.total != null ? `${score.total} 分` : '不给总分'}
             </div>
             <div className="text-xs text-ink-muted">周期总分（仅作趋势参考）</div>
           </div>
-          <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
+          <div className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
             <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
               {score.coveragePct}%
             </div>
@@ -103,7 +103,7 @@ export function SubjectReportPreview({
               可判定维度覆盖（{score.countedDims}/{score.dimCount}）
             </div>
           </div>
-          <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
+          <div className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
             <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
               {score.factors.length} 项
             </div>
@@ -134,7 +134,7 @@ export function SubjectReportPreview({
               return (
                 <div
                   key={m.field as string}
-                  className="rounded-xl border border-slate-200/70 p-2 text-xs text-ink-muted dark:border-slate-700"
+                  className="rounded-card border border-slate-200/70 p-2 text-xs text-ink-muted dark:border-slate-700"
                 >
                   {m.label}：本次未接入
                 </div>
@@ -144,7 +144,7 @@ export function SubjectReportPreview({
             return (
               <div
                 key={m.field as string}
-                className="rounded-xl border border-slate-200/70 p-2 dark:border-slate-700"
+                className="rounded-card border border-slate-200/70 p-2 dark:border-slate-700"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold">{m.label}</span>
@@ -248,7 +248,7 @@ export function DriverReportPreview({
             value: score.isColdStartBuilding ? '建档中' : `${score.finalScore} 分`,
           },
         ].map((k) => (
-          <div key={k.label} className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
+          <div key={k.label} className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
             <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
               {k.value}
             </div>

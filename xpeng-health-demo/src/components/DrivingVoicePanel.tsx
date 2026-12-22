@@ -65,7 +65,7 @@ export function DrivingVoicePanel({ verdict, theme }: DrivingVoicePanelProps) {
 
   const surface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
 
   return (
     <div className="space-y-4">

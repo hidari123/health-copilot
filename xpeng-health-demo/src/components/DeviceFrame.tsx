@@ -226,7 +226,7 @@ export function DeviceFrame({
     <div
       className={`pointer-events-auto my-auto w-full ${
         viewport === 'mobile_portrait' ? 'max-w-[380px]' : 'max-w-lg'
-      } rounded-3xl border-2 border-red-500/80 p-3.5 sm:p-4 shadow-2xl ${
+      } rounded-card border-2 border-red-500/80 p-3.5 sm:p-4 shadow-2xl ${
         isDark ? 'bg-hc-d-card text-slate-100' : 'bg-white text-hc-ink dark:text-hc-d-ink'
       }`}
     >
@@ -259,7 +259,7 @@ export function DeviceFrame({
           type="button"
           onClick={onDismissExtremeHr}
           title="解除模拟并返回静默巡航"
-          className="rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-hc-ink-soft dark:text-hc-d-ink-soft dark:hover:bg-slate-800"
+          className="rounded-btn p-1 text-ink-muted hover:bg-slate-100 hover:text-hc-ink-soft dark:text-hc-d-ink-soft dark:hover:bg-slate-800"
         >
           <X className="h-4 w-4" />
         </button>
@@ -267,7 +267,7 @@ export function DeviceFrame({
 
       {/* 关键异常指标 */}
       <div
-        className={`mt-3 grid grid-cols-2 gap-3 rounded-2xl border p-3 ${
+        className={`mt-3 grid grid-cols-2 gap-3 rounded-card border p-3 ${
           isDark ? 'border-red-900/60 bg-red-950/30' : 'border-red-100 bg-red-50/80'
         }`}
       >
@@ -328,7 +328,7 @@ export function DeviceFrame({
       </div>
 
       {executedSocActions.length > 0 && (
-        <div className="mt-3 rounded-xl bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+        <div className="mt-3 rounded-btn bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
           最新座舱联动反馈：
           {
             SOC_RECOVERY_ACTIONS.find(
@@ -343,7 +343,7 @@ export function DeviceFrame({
         <button
           type="button"
           onClick={onDismissExtremeHr}
-          className="rounded-xl bg-hc-brand px-4 py-2 text-xs font-semibold text-white hover:bg-hc-brand-hover"
+          className="rounded-btn bg-hc-brand px-4 py-2 text-xs font-semibold text-white hover:bg-hc-brand-hover"
         >
           解除模拟 · 返回静默巡航
         </button>
@@ -814,7 +814,7 @@ export function DeviceFrame({
             >
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-hc-brand text-xs font-bold text-white">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-btn bg-hc-brand text-xs font-bold text-white">
                     XP
                   </span>
                   <span className="font-bold text-hc-brand dark:text-white">XP 健康 APP</span>
@@ -826,7 +826,7 @@ export function DeviceFrame({
                   >
                     |
                   </span>
-                  <span className="rounded-md bg-hc-brand/10 px-2 py-0.5 text-xs font-semibold text-hc-brand-ink">
+                  <span className="rounded-btn bg-hc-brand/10 px-2 py-0.5 text-xs font-semibold text-hc-brand-ink">
                     HealthCopilot 端侧医疗引擎
                   </span>
                 </div>
@@ -887,7 +887,7 @@ export function DeviceFrame({
                     isDark ? 'border-hc-d-line bg-hc-d-canvas/80' : 'border-hc-line bg-hc-canvas'
                   }`}
                 >
-                  <div className="rounded-lg bg-white/95 p-1.5 shadow-sm">
+                  <div className="rounded-btn bg-white/95 p-1.5 shadow-sm">
                     <img
                       src="./Logo-2.png"
                       alt="人工智能与智慧医疗中心"

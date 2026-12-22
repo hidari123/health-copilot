@@ -103,6 +103,41 @@ export default {
           4: 'var(--data-4)',
         },
       },
+      /* ══ 间距阶梯（第四阶段）══════════════════════════════════════
+         实测（改前）：
+           总览页  gap 4px×13 · 8px×11 · 6px×6   ← 4+8 占 75%
+           报告页  gap 8px×79 · 12px×10 · 4px×8   ← 8px 占 78%
+         配合 24px 正文，行高:间距 ≈ 1:0.33 —— 看着很挤。
+
+         ⚠️ **只改 gap，不改 padding / margin** ——
+         Tailwind 的 gap 和 p/m 共用 theme.spacing，一起改会让全局版式失控
+         （实测：gap-2 从 8 提到 12，受试者卡日期就换行）。
+         gap 只控制**兄弟元素之间的间距**，不影响任何元素的宽高，
+         所以单独放大是安全的。
+
+         新 gap 阶梯：
+           gap-1   4 → 6px    同组标签之间
+           gap-1.5 6 → 8px    药丸与文字
+           gap-2   8 → 12px   相关元素之间
+           gap-2.5 10 → 14px  卡片内分组
+           gap-3   12 → 16px  卡片内分区
+           gap-4   16 → 24px  卡片之间
+
+         同时提供语义档名（按角色而不是数字）：
+           gap-sp-tight 6 · gap-sp-rel 12 · gap-sp-block 16 · gap-sp-sec 24
+         */
+      gap: {
+        1: '0.375rem', // 6px（原 4px）
+        1.5: '0.5rem', // 8px（原 6px）
+        2: '0.75rem', // 12px（原 8px）
+        2.5: '0.875rem', // 14px（原 10px）
+        3: '1rem', // 16px（原 12px）
+        4: '1.5rem', // 24px（原 16px）
+        'sp-tight': '0.375rem',
+        'sp-rel': '0.75rem',
+        'sp-block': '1rem',
+        'sp-sec': '1.5rem',
+      },
       fontSize: {
         /* 车机字号阶梯（2026-12-21 方案）：
            实测原阶梯正文 14px，车机建议 ≥28px —— 现状小一半。
@@ -178,10 +213,22 @@ export default {
         hero: ['4.25rem', { lineHeight: '1.05' }], // 68px Hero 数值
       },
       borderRadius: {
-        // 建议文档 2.2：圆角体系统一为 卡片 16 / 按钮 12 / 胶囊 999
+        /* 圆角体系统一为 卡片 16 / 按钮 12 / 胶囊 999
+           ⚠️ 第四阶段：实测发现实际用了 7 种（rounded-lg/xl/2xl/md/full/pill/card/btn）。
+           这里定义 3 个语义档 + 保留 Tailwind 默认类供局部微调。
+           语义档优先用：rounded-card（卡）/ rounded-btn（按钮）/ rounded-pill（胶囊）。 */
         card: '16px',
         btn: '12px',
         pill: '999px',
+        // 兼容旧调用点（rounded-2xl → 16px）
+        '2xl': '16px',
+      },
+      boxShadow: {
+        /* 两级阴影：卡片（贴纸感）和浮层（弹窗/下拉）
+           实测：改之前全库 border 630 处 vs shadow-sm 70 处 ——
+           几乎全靠 1px 描边定义边界，页面看着「平」「挤」。 */
+        card: 'var(--hc-shadow-card)',
+        pop: 'var(--hc-shadow-pop)',
       },
       fontFamily: {
         sans: ['"PingFang SC"', '"Microsoft YaHei"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],

@@ -145,7 +145,7 @@ export function LLMSettingsModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4 backdrop-blur-sm">
       <div
-        className={`my-auto w-full max-w-2xl rounded-2xl border p-5 shadow-2xl ${
+        className={`my-auto w-full max-w-2xl rounded-card border p-5 shadow-2xl ${
           isDark
             ? 'border-hc-d-line bg-hc-d-card text-slate-100'
             : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink'
@@ -167,7 +167,7 @@ export function LLMSettingsModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-ink-muted hover:bg-slate-100 hover:text-hc-ink-soft dark:text-hc-d-ink-soft dark:hover:bg-slate-800"
+            className="rounded-btn p-1 text-ink-muted hover:bg-slate-100 hover:text-hc-ink-soft dark:text-hc-d-ink-soft dark:hover:bg-slate-800"
           >
             <X className="h-4 w-4" />
           </button>
@@ -175,15 +175,15 @@ export function LLMSettingsModal({
 
         <div className="mt-4 space-y-3.5 text-xs">
           {/* 端侧模型规格档位 */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 px-3 py-2 dark:border-hc-d-line">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-btn border border-slate-200/80 px-3 py-2 dark:border-hc-d-line">
             <span className="font-semibold text-hc-ink-soft dark:text-slate-300">
               端侧参考规格档位（RFI B49）
             </span>
-            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5 dark:bg-hc-d-canvas">
+            <div className="flex items-center gap-1 rounded-btn bg-slate-100 p-0.5 dark:bg-hc-d-canvas">
               <button
                 type="button"
                 onClick={() => onChangeModelTier('10B_STANDARD')}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                className={`rounded-btn px-2.5 py-1 text-xs font-semibold transition ${
                   modelTier === '10B_STANDARD'
                     ? 'bg-hc-brand text-white shadow-sm'
                     : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted'
@@ -194,7 +194,7 @@ export function LLMSettingsModal({
               <button
                 type="button"
                 onClick={() => onChangeModelTier('30B_PRO')}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                className={`rounded-btn px-2.5 py-1 text-xs font-semibold transition ${
                   modelTier === '30B_PRO'
                     ? 'bg-hc-brand text-white shadow-sm'
                     : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted'
@@ -255,7 +255,7 @@ export function LLMSettingsModal({
           {/* 国产 API 配置详情 */}
           {draft.mode === 'api' && (
             <div
-              className={`space-y-3 rounded-2xl border p-4 ${
+              className={`space-y-3 rounded-card border p-4 ${
                 isDark ? 'border-hc-d-line bg-hc-d-canvas/70' : 'border-hc-line bg-hc-sunken'
               }`}
             >
@@ -269,7 +269,7 @@ export function LLMSettingsModal({
                     {savedProfiles.map((p) => (
                       <div
                         key={p.id}
-                        className="inline-flex items-center gap-1 rounded-lg border border-hc-brand-ink/40 bg-hc-brand/10 px-2 py-1 text-xs font-medium text-hc-brand dark:text-teal-200"
+                        className="inline-flex items-center gap-1 rounded-btn border border-hc-brand-ink/40 bg-hc-brand/10 px-2 py-1 text-xs font-medium text-hc-brand dark:text-teal-200"
                       >
                         <button
                           type="button"
@@ -424,7 +424,7 @@ export function LLMSettingsModal({
                     type="button"
                     disabled={testing}
                     onClick={handleTest}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-hc-brand-ink bg-hc-brand/10 px-3 py-1.5 text-xs font-semibold text-hc-brand-ink transition hover:bg-hc-brand/20 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-btn border border-hc-brand-ink bg-hc-brand/10 px-3 py-1.5 text-xs font-semibold text-hc-brand-ink transition hover:bg-hc-brand/20 disabled:opacity-50"
                   >
                     {testing ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -437,7 +437,7 @@ export function LLMSettingsModal({
                   <button
                     type="button"
                     onClick={handleSaveAsProfile}
-                    className="inline-flex items-center gap-1 rounded-xl border border-hc-brand/30 bg-white px-3 py-1.5 text-xs font-semibold text-hc-brand transition hover:bg-slate-50 dark:border-sky-500/40 dark:bg-hc-d-card dark:text-sky-300"
+                    className="inline-flex items-center gap-1 rounded-btn border border-hc-brand/30 bg-white px-3 py-1.5 text-xs font-semibold text-hc-brand transition hover:bg-slate-50 dark:border-sky-500/40 dark:bg-hc-d-card dark:text-sky-300"
                   >
                     <BookmarkPlus className="h-3.5 w-3.5" />
                     <span>存为常用档案</span>
@@ -474,14 +474,14 @@ export function LLMSettingsModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-slate-50 dark:border-hc-d-line dark:text-slate-300"
+              className="rounded-btn border border-slate-200 px-3.5 py-2 text-xs font-medium text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-slate-50 dark:border-hc-d-line dark:text-slate-300"
             >
               取消
             </button>
             <button
               type="button"
               onClick={handleConfirm}
-              className="rounded-xl bg-hc-brand px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-hc-brand-hover"
+              className="rounded-btn bg-hc-brand px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-hc-brand-hover"
             >
               保存并应用至全系统
             </button>

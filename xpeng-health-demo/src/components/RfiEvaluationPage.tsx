@@ -70,7 +70,7 @@ export function RfiEvaluationPage({
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
 
   // 实时演算 RFI B46 同一用户的 4 种输入组合一致性结果
   const fourComboRows = useMemo(() => {
@@ -161,7 +161,7 @@ export function RfiEvaluationPage({
     <div className="space-y-4">
       {/* 顶部专业评测总览横幅 */}
       <section
-        className={`rounded-2xl border p-4 ${
+        className={`rounded-card border p-4 ${
           isDark
             ? 'border-hc-d-line bg-gradient-to-r from-hc-d-card via-hc-d-line to-hc-d-line text-slate-100'
             : 'border-hc-brand/20 bg-gradient-to-r from-white via-hc-sunken to-[#F0FAF8] text-hc-ink dark:text-hc-d-ink shadow-sm'
@@ -170,7 +170,7 @@ export function RfiEvaluationPage({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-md bg-hc-brand px-2.5 py-0.5 text-xs font-bold text-white">
+              <span className="inline-flex items-center gap-1 rounded-btn bg-hc-brand px-2.5 py-0.5 text-xs font-bold text-white">
                 <ClipboardCheck className="h-3 w-3" />
                 小鹏健康管家 RFI 专业评测版
               </span>
@@ -197,7 +197,7 @@ export function RfiEvaluationPage({
             <button
               type="button"
               onClick={onOpenLlmSettings}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-hc-brand-ink bg-hc-brand/10 px-3 py-1.5 text-xs font-semibold text-hc-brand-ink transition hover:bg-hc-brand/20"
+              className="inline-flex items-center gap-1.5 rounded-btn border border-hc-brand-ink bg-hc-brand/10 px-3 py-1.5 text-xs font-semibold text-hc-brand-ink transition hover:bg-hc-brand/20"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>切换国产大模型 API</span>
@@ -205,7 +205,7 @@ export function RfiEvaluationPage({
             <button
               type="button"
               onClick={handleCopyRfiSnapshot}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-hc-brand-hover"
+              className="inline-flex items-center gap-1.5 rounded-btn bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-hc-brand-hover"
             >
               {copiedSummary ? (
                 <>
@@ -224,7 +224,7 @@ export function RfiEvaluationPage({
       </section>
 
       {/* 一、RFI B46 核心考点：同一用户四组合一致性并排实测表 + 大模型交叉审查 */}
-      <section className={`rounded-2xl border p-4 ${cardSurface}`}>
+      <section className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
@@ -243,7 +243,7 @@ export function RfiEvaluationPage({
             type="button"
             disabled={isReviewGenerating}
             onClick={onGenerateRfiReview}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-hc-brand-ink disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-btn bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-hc-brand-ink disabled:opacity-50"
           >
             {isReviewGenerating ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -381,7 +381,7 @@ export function RfiEvaluationPage({
       </section>
 
       {/* 二、RFI E20–E45 11 大健康模块「仅视觉 vs 视觉+穿戴」双口径矩阵 */}
-      <section className={`rounded-2xl border p-4 ${cardSurface}`}>
+      <section className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-bold text-hc-brand dark:text-white">
@@ -461,7 +461,7 @@ export function RfiEvaluationPage({
 
       {/* 三、多源设备清单 + 实时异常识别与量产规格汇总（RFI E10–E18 / B48–B51） */}
       <div className={`grid gap-4 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
-        <section className={`rounded-2xl border p-4 ${cardSurface}`}>
+        <section className={`rounded-card border p-4 ${cardSurface}`}>
           <div className="mb-2.5 flex items-center gap-2">
             <Watch className="h-4 w-4 text-hc-brand-ink" />
             <h3 className="text-sm font-bold text-hc-brand dark:text-white">
@@ -496,7 +496,7 @@ export function RfiEvaluationPage({
           </div>
         </section>
 
-        <section className={`flex flex-col justify-between rounded-2xl border p-4 ${cardSurface}`}>
+        <section className={`flex flex-col justify-between rounded-card border p-4 ${cardSurface}`}>
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <Cpu className="h-4 w-4 text-hc-brand-ink" />
@@ -521,7 +521,7 @@ export function RfiEvaluationPage({
                 <button
                   type="button"
                   onClick={onTriggerExtremeHrDemo}
-                  className="mt-2 inline-flex items-center gap-1 rounded-lg bg-red-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-red-700"
+                  className="mt-2 inline-flex items-center gap-1 rounded-btn bg-red-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-red-700"
                 >
                   <Zap className="h-3 w-3" />
                   <span>立即演练 SOC 极端心率预警弹窗</span>

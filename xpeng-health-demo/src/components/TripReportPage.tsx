@@ -87,7 +87,7 @@ export function TripReportPage({
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
 
   const chartOption = useMemo<EChartsOption>(() => {
     const timestamps = processedPoints.map((p) => p.timestamp);
@@ -356,7 +356,7 @@ export function TripReportPage({
     <>
       <div className="space-y-4">
         {/* 行程元信息头 */}
-        <div className={`rounded-2xl border p-4 ${cardSurface}`}>
+        <div className={`rounded-card border p-4 ${cardSurface}`}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -406,7 +406,7 @@ export function TripReportPage({
               <button
                 type="button"
                 onClick={() => setExportOpen(true)}
-                className="inline-flex items-center gap-1.5 self-center rounded-xl bg-hc-brand px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-hc-brand-hover"
+                className="inline-flex items-center gap-1.5 self-center rounded-btn bg-hc-brand px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-hc-brand-hover"
               >
                 <Send className="h-3.5 w-3.5" />
                 <span>生成并发送健康报告</span>
@@ -416,7 +416,7 @@ export function TripReportPage({
         </div>
 
         {/* ECharts 多通道趋势图卡片 */}
-        <div className={`rounded-2xl border p-4 ${cardSurface}`}>
+        <div className={`rounded-card border p-4 ${cardSurface}`}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-bold text-hc-brand dark:text-white">
@@ -436,7 +436,7 @@ export function TripReportPage({
 
             {/* 通道叠加控制项 */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1 dark:border-slate-700">
+              <label className="flex cursor-pointer items-center gap-1.5 rounded-btn border border-slate-200 px-2.5 py-1 dark:border-slate-700">
                 <input
                   type="checkbox"
                   checked={showPrvOverlay}
@@ -470,7 +470,7 @@ export function TripReportPage({
 
               {isS1 && (
                 <>
-                  <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-200 bg-red-50/60 px-2.5 py-1 text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
+                  <label className="flex cursor-pointer items-center gap-1.5 rounded-btn border border-red-200 bg-red-50/60 px-2.5 py-1 text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
                     <input
                       type="checkbox"
                       checked={showFrozenHighlight}
@@ -479,7 +479,7 @@ export function TripReportPage({
                     />
                     <span>69–73s 冻结帧</span>
                   </label>
-                  <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/60 px-2.5 py-1 text-indigo-700 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-indigo-300">
+                  <label className="flex cursor-pointer items-center gap-1.5 rounded-btn border border-indigo-200 bg-indigo-50/60 px-2.5 py-1 text-indigo-700 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-indigo-300">
                     <input
                       type="checkbox"
                       checked={showPhaseLagCurve}
@@ -497,7 +497,7 @@ export function TripReportPage({
 
           {/* 口径提示：浅橙底 + 橙色小标题（短标签），正文走 L2 */}
           {signalReport.rmssdExceedsEcgNorm && (
-            <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-hc-ink-soft dark:text-hc-d-ink-soft">
+            <div className="mt-2.5 flex items-start gap-2 rounded-btn bg-amber-500/10 px-3 py-2 text-xs text-hc-ink-soft dark:text-hc-d-ink-soft">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
               <span>
                 <strong className="text-amber-800 dark:text-amber-300">PRV 口径提示：</strong>
@@ -510,7 +510,7 @@ export function TripReportPage({
         </div>
 
         {/* 四段式受控端侧医疗大模型解读卡片 */}
-        <div className={`rounded-2xl border p-5 ${cardSurface}`}>
+        <div className={`rounded-card border p-5 ${cardSurface}`}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <Sparkles className="h-4 w-4 text-hc-brand-ink" />
@@ -539,7 +539,7 @@ export function TripReportPage({
               type="button"
               disabled={isRegenerating}
               onClick={onRegenerateReport}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-hc-brand/30 bg-hc-brand/5 px-3 py-1.5 text-xs font-semibold text-hc-brand transition hover:bg-hc-brand/10 disabled:opacity-50 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300"
+              className="inline-flex items-center gap-1.5 rounded-btn border border-hc-brand/30 bg-hc-brand/5 px-3 py-1.5 text-xs font-semibold text-hc-brand transition hover:bg-hc-brand/10 disabled:opacity-50 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRegenerating ? 'animate-spin' : ''}`} />
               <span>{isRegenerating ? '端侧流式生成中...' : '重新生成解读'}</span>
@@ -636,7 +636,7 @@ export function TripReportPage({
 
                 ⚠️ 橙色只做短标签：卡片保留浅橙底（表示「边界提示」），
                 标题用橙（短标签），整段正文走 L2。 */}
-            <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3 dark:border-amber-900/50 dark:bg-amber-950/30">
+            <div className="rounded-card border border-amber-200 bg-amber-50/80 p-3 dark:border-amber-900/50 dark:bg-amber-950/30">
               <div className="mb-1 text-xs font-bold text-amber-800 dark:text-amber-300">
                 ④ 明确就医与非诊断边界提示
               </div>
@@ -648,7 +648,7 @@ export function TripReportPage({
 
           {/* 报告页脚双 Logo 联合署名 */}
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/70 pt-3.5 dark:border-slate-800">
-            <div className="flex items-center gap-2.5 rounded-xl bg-white px-3 py-1.5 ring-1 ring-slate-200/80">
+            <div className="flex items-center gap-2.5 rounded-btn bg-white px-3 py-1.5 ring-1 ring-slate-200/80">
               <img
                 src="./Logo-1.png"
                 alt="中国科学院杭州医学研究所"

@@ -189,7 +189,7 @@ export function OverviewPage({
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
   // L2 次要正文（比 muted 深一档）；真正的元数据另用 text-ink-muted
   const subText = 'text-ink-soft dark:text-hc-d-ink-soft';
   const bandColor = isDark ? '#38BDF8' : '#208EB6';

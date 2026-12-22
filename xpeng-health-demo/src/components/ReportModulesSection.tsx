@@ -27,14 +27,14 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
   const subSurface = isDark ? 'bg-slate-900/60' : 'bg-slate-50/90';
   const muted = 'text-ink-soft dark:text-ink-muted';
 
   return (
     <div className="space-y-4">
       {/* 模块明细 */}
-      <div className={`rounded-2xl border p-4 ${cardSurface}`}>
+      <div className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-3">
           <h3 className="text-sm font-bold text-hc-brand dark:text-white">报告正文 · 模块明细</h3>
           <p className={`text-xs ${muted}`}>
@@ -85,7 +85,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       </div>
 
       {/* 需就医三条条件逐条状态 */}
-      <div className={`rounded-2xl border p-4 ${cardSurface}`}>
+      <div className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-2.5 flex items-center gap-2">
           <ShieldAlert className="h-4 w-4 text-amber-600" />
           <h3 className="text-sm font-bold text-hc-brand dark:text-white">
@@ -138,7 +138,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       </div>
 
       {/* 原因与三层建议 */}
-      <div className={`rounded-2xl border p-4 ${cardSurface}`}>
+      <div className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-2.5">
           <h3 className="text-sm font-bold text-hc-brand dark:text-white">原因与三层建议</h3>
           <p className={`text-xs ${muted}`}>
@@ -171,7 +171,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       </div>
 
       {/* 数据与边界声明 */}
-      <div className={`rounded-2xl border p-4 ${cardSurface}`}>
+      <div className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-2.5">
           <h3 className="text-sm font-bold text-hc-brand dark:text-white">数据与边界声明</h3>
           <p className={`text-xs ${muted}`}>全局口径，不依赖任何单一模块</p>
@@ -185,14 +185,14 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
           ))}
         </dl>
         {/* 免责声明：浅橙底表示「边界提示」，正文走 L2（橙色只做短标签）*/}
-        <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3 text-xs text-hc-ink-soft dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-hc-d-ink-soft">
+        <div className="mt-3 rounded-card border border-amber-200 bg-amber-50/80 p-3 text-xs text-hc-ink-soft dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-hc-d-ink-soft">
           <strong className="text-amber-800 dark:text-amber-300">免责声明：</strong>
           {data.disclaimer}
         </div>
       </div>
 
       {/* 生成链路与规则命中明细（默认折叠） */}
-      <div className={`rounded-2xl border p-4 ${cardSurface}`}>
+      <div className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <GitBranch className="h-4 w-4 text-hc-brand-ink" />
@@ -293,7 +293,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       </div>
 
       {/* 三条底线 */}
-      <div className={`rounded-2xl border p-4 ${cardSurface}`}>
+      <div className={`rounded-card border p-4 ${cardSurface}`}>
         <h3 className="mb-2.5 text-sm font-bold text-hc-brand dark:text-white">三条底线</h3>
         <div className={`grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
           {data.bottomLines.map((b) => (

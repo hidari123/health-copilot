@@ -60,7 +60,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
 
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
-    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm';
+    : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
 
   const { judged, baseline } = useMemo(() => {
     const b: TripBaseline = {
@@ -252,7 +252,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
   }, [periodRows]);
 
   return (
-    <section className={`rounded-2xl border p-4 ${cardSurface}`}>
+    <section className={`rounded-card border p-4 ${cardSurface}`}>
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="text-sm font-bold text-hc-brand dark:text-white">

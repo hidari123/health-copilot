@@ -46,7 +46,7 @@ export function RfiModulesMatrix({
 
   return (
     <section
-      className={`rounded-2xl border p-4 transition-colors ${
+      className={`rounded-card border p-4 transition-colors ${
         isDark
           ? 'border-hc-d-line bg-hc-d-card text-slate-100'
           : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-sm'
@@ -56,7 +56,7 @@ export function RfiModulesMatrix({
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-hc-brand px-2 py-0.5 text-xs font-bold text-white">
+            <span className="rounded-btn bg-hc-brand px-2 py-0.5 text-xs font-bold text-white">
               RFI 11 大模块边界矩阵
             </span>
             <h3 className="text-sm font-bold text-hc-brand dark:text-white">
