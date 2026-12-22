@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReviewMode } from './design/ReviewMode';
 import { useRealDevice } from './design/useRealDevice';
 import { printReport } from './design/print';
@@ -203,6 +203,22 @@ export default function App() {
   const effectiveWatchConnected = watchAvailable && watchConnected;
   const effectiveHasMedical = !isFamilyMode && importedMedicalOverride;
   const effectiveCabinTemp = cabinTempOverride ?? scenario.cabinTempC;
+
+  /** 最近一次数据同步时间（下拉刷新后更新）。 */
+  const [lastSyncAt, setLastSyncAt] = useState<Date | null>(null);
+
+  /**
+   * 下拉刷新。
+   *
+   * 端侧场景没有网络请求 —— 「刷新」是重新读取本地数据源
+   * （可穿戴导出文件、体检报告 PDF）并重算分数。
+   * 这里用短延时模拟读取耗时，让指示器与骨架有意义；
+   * 真实接入时换成实际的本地文件读取。
+   */
+  const handleRefresh = useCallback(async () => {
+    await new Promise((r) => setTimeout(r, 650));
+    setLastSyncAt(new Date());
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -926,6 +942,7 @@ export default function App() {
           executedSocActions={executedSocActions}
           onTriggerSocAction={handleTriggerSocAction}
           onDismissExtremeHr={() => setDrivingMode('normal_cruise')}
+          onRefresh={handleRefresh}
         >
           {drivingLocked ? (
             activeTab === 'voice_chat' ? (
@@ -995,6 +1012,7 @@ export default function App() {
                   person={exportPerson}
                   theme={theme}
                   viewport={viewport}
+                  lastSyncAt={lastSyncAt}
                   onOpenReport={() => setActiveTab('health_report')}
                   onOpenExport={() => setHealthExportOpen(true)}
                   onOpenPrint={handlePrintReport}

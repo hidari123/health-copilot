@@ -18,6 +18,8 @@ interface MePageProps {
   person: WatchPersonReport;
   theme: ThemeMode;
   viewport: ViewportMode;
+  /** 最近一次数据同步时间（下拉刷新后更新）。 */
+  lastSyncAt?: Date | null;
   onOpenReport: () => void;
   onOpenExport: () => void;
   onOpenPrint: () => void;
@@ -33,6 +35,7 @@ export function MePage({
   person,
   theme,
   viewport,
+  lastSyncAt,
   onOpenReport,
   onOpenExport,
   onOpenPrint,
@@ -71,9 +74,15 @@ export function MePage({
       key: 'source',
       icon: Database,
       label: '数据来源与授权',
-      value: person.formatLabel,
+      value: lastSyncAt
+        ? `${person.formatLabel} · ${lastSyncAt.toLocaleTimeString('zh-CN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          })} 同步`
+        : person.formatLabel,
       onClick: onOpenReport,
-      tip: '可穿戴设备的导出数据。断开授权后不再接收新记录，已有数据仍保留在端侧。',
+      tip: '可穿戴设备的导出数据。断开授权后不再接收新记录，已有数据仍保留在端侧。手机端下拉可重新读取本地数据源。',
     },
     {
       key: 'export',

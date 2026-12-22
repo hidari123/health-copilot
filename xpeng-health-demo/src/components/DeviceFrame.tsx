@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { DemoNote, useReviewMode } from '../design/ReviewMode';
 import { useRealDevice } from '../design/useRealDevice';
+import { PullToRefresh } from '../design/components/PullToRefresh';
 import type {
   DrivingMode,
   FaceProfileMode,
@@ -58,6 +59,8 @@ interface DeviceFrameProps {
   executedSocActions: string[];
   onTriggerSocAction: (action: SocActionRecord) => void;
   onDismissExtremeHr: () => void;
+  /** 下拉刷新（仅手机竖屏生效）。 */
+  onRefresh?: () => Promise<void> | void;
   children: ReactNode;
 }
 
@@ -157,6 +160,7 @@ export function DeviceFrame({
   executedSocActions,
   onTriggerSocAction,
   onDismissExtremeHr,
+  onRefresh,
   children,
 }: DeviceFrameProps) {
   const isDark = theme === 'dark';
@@ -165,6 +169,16 @@ export function DeviceFrame({
   const navItems = review ? NAV_ITEMS : NAV_ITEMS.filter((n) => !n.reviewOnly);
   // 真机（装到手机上）不画设备框装饰，直接铺满视口。
   const { isRealDevice } = useRealDevice();
+  // 下拉刷新只在触摸设备上有意义（鼠标拖拽不是刷新语义）
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(pointer: coarse)');
+    const on = () => setIsTouchDevice(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
 
   // 屏幕框：固定逻辑尺寸 + 整体等比缩放，页面本身不滚动，内容只在屏幕框内滚动
   const stageRef = useRef<HTMLDivElement>(null);
@@ -468,13 +482,24 @@ export function DeviceFrame({
           </div>
         </div>
 
-        {/* 内容区 */}
-        <div
-          className="hc-frame-body hc-safe-x flex-1 overflow-y-auto py-3.5"
-          style={{ '--hc-base-x': '14px' } as React.CSSProperties}
-        >
-          {children}
-        </div>
+        {/* 内容区。真机上支持下拉刷新（触摸设备）。 */}
+        {onRefresh ? (
+          <PullToRefresh
+            onRefresh={onRefresh}
+            enabled={isTouchDevice}
+            className="hc-frame-body hc-safe-x flex-1 overflow-hidden py-3.5"
+            style={{ '--hc-base-x': '14px' } as React.CSSProperties}
+          >
+            {children}
+          </PullToRefresh>
+        ) : (
+          <div
+            className="hc-frame-body hc-safe-x flex-1 overflow-y-auto py-3.5"
+            style={{ '--hc-base-x': '14px' } as React.CSSProperties}
+          >
+            {children}
+          </div>
+        )}
 
         {/* 免责条 */}
         <div
@@ -571,6 +596,7 @@ export function DeviceFrame({
                 }`}
               >
                 <div className="flex items-center justify-between">
+                  {' '}
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="text-sm font-bold text-[#073A78] dark:text-sky-300">
@@ -630,8 +656,19 @@ export function DeviceFrame({
 
               {/* 手机内容区。
                   hc-frame-body 声明为容器查询容器 —— 布局按内容实际宽度算，
-                  而不是按浏览器窗口宽度（否则桌面窗口里看手机框会误判成宽屏）。 */}
-              <div className="hc-frame-body flex-1 overflow-y-auto px-3.5 py-3.5">{children}</div>
+                  而不是按浏览器窗口宽度（否则桌面窗口里看手机框会误判成宽屏）。
+                  有 onRefresh 时套下拉刷新（只有触摸设备 + 窄视口才真正响应）。 */}
+              {onRefresh ? (
+                <PullToRefresh
+                  onRefresh={onRefresh}
+                  enabled={isTouchDevice}
+                  className="hc-frame-body flex-1 overflow-hidden px-3.5 py-3.5"
+                >
+                  {children}
+                </PullToRefresh>
+              ) : (
+                <div className="hc-frame-body flex-1 overflow-y-auto px-3.5 py-3.5">{children}</div>
+              )}
 
               {/* 手机端底部常驻免责条 + 隐私状态条 */}
               <div
