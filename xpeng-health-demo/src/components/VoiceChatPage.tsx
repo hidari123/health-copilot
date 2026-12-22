@@ -311,24 +311,29 @@ export function VoiceChatPage({
           </button>
         </div>
 
-        {/* 极简一行乘员与数据源状态 */}
+        {/* 极简一行乘员与数据源状态
+            ⚠️ 窄面板里两种极端都不行：
+              flex-wrap →「纯车端」徽标孤零零掉到第二行
+              truncate  →「65.9 bpm · 91分」被截成「65.9 bpm · ...」
+            解法：信息本身用**元数据档 20px**（本来就该小），
+            徽标允许换行但整行不再 split。 */}
         <div
-          className={`flex flex-wrap items-center justify-between gap-1.5 rounded-xl px-2.5 py-2 text-note ${
+          className={`flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-meta ${
             isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'
           }`}
         >
-          <span className="font-semibold text-hc-brand dark:text-sky-300">
+          <span className="min-w-0 font-semibold text-hc-brand dark:text-sky-300">
             {/* 「演示乘员」是演示占位名，真实模式不显示 */}
             <DemoNote as="span">{scenario.user.name} · </DemoNote>
             {signalReport.meanHrValid ?? '--'} bpm ·{' '}
             {score.isColdStartBuilding ? '建档期' : `${score.finalScore}分`}
           </span>
-          <div className="flex items-center gap-1 text-xs">
-            <span className="rounded bg-hc-brand/10 px-1.5 py-0.5 font-semibold text-hc-brand-ink">
+          <div className="flex shrink-0 items-center gap-1 text-xs">
+            <span className="whitespace-nowrap rounded bg-hc-brand/10 px-1.5 py-0.5 font-semibold text-hc-brand-ink">
               {watchConnected ? '已联手表' : '纯车端'}
             </span>
             {hasMedicalHistory && (
-              <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-semibold text-amber-700 dark:text-amber-300">
+              <span className="whitespace-nowrap rounded bg-amber-500/15 px-1.5 py-0.5 font-semibold text-amber-700 dark:text-amber-300">
                 含病史
               </span>
             )}
@@ -343,12 +348,15 @@ export function VoiceChatPage({
               : 'border-hc-brand-ink/25 bg-[#F4FBF9]'
           }`}
         >
-          <div className="mb-1.5 flex items-center justify-between">
-            <span className="flex items-center gap-1 text-xs font-bold text-hc-brand dark:text-sky-300">
-              <BrainCircuit className="h-3.5 w-3.5 text-hc-brand-ink" />
-              多轮问诊记忆槽位
+          {/* 标题行：窄面板里不能硬挤一行 —— 「多轮问诊记忆槽位」和
+              「0/5 已采集」各占一半会把标题折成两行（实测「已槽位」被拆开）。
+              做法：标题缩短 + 计数 shrink-0 不折行。 */}
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <span className="flex min-w-0 items-center gap-1 text-xs font-bold text-hc-brand dark:text-sky-300">
+              <BrainCircuit className="h-3.5 w-3.5 shrink-0 text-hc-brand-ink" />
+              <span className="truncate">记忆槽位</span>
             </span>
-            <span className="font-mono text-meta font-bold text-hc-brand-ink">
+            <span className="shrink-0 whitespace-nowrap font-mono text-meta font-bold text-hc-brand-ink">
               {filledSlotCount}/5 已采集
             </span>
           </div>

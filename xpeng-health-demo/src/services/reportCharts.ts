@@ -131,6 +131,9 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
       {
         type: 'value',
         name: 'bpm',
+        nameLocation: 'middle',
+        nameRotate: 90,
+        nameGap: 40,
         nameTextStyle: { color: '#667085', fontSize: 10 },
         splitLine: { lineStyle: { color: '#EAF2F8', type: 'dashed' } },
         axisLabel: { color: '#667085', fontSize: 10 },
@@ -138,6 +141,9 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
       {
         type: 'value',
         name: 'ms / 次分',
+        nameLocation: 'middle',
+        nameRotate: 90,
+        nameGap: 40,
         nameTextStyle: { color: '#667085', fontSize: 10 },
         splitLine: { show: false },
         axisLabel: { color: '#667085', fontSize: 10 },
@@ -179,6 +185,9 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
       {
         type: 'value',
         name: 'bpm',
+        nameLocation: 'middle',
+        nameRotate: 90,
+        nameGap: 40,
         nameTextStyle: { color: '#667085', fontSize: 10 },
         splitLine: { lineStyle: { color: '#EAF2F8', type: 'dashed' } },
         axisLabel: { color: '#667085', fontSize: 10 },
@@ -187,6 +196,9 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
       {
         type: 'value',
         name: 'ms',
+        nameLocation: 'middle',
+        nameRotate: 90,
+        nameGap: 40,
         nameTextStyle: { color: '#667085', fontSize: 10 },
         splitLine: { show: false },
         axisLabel: { color: '#667085', fontSize: 10 },

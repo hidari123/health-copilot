@@ -121,7 +121,12 @@ export function TripReportPage({
           label: {
             color: cc.text,
             fontSize: 16,
-            position: 'insideTop',
+            /* ⚠️ 原来用 insideTop —— 冷启动区贴在时间轴**左端**，
+               它的顶部正好落在 y 轴刻度旁边，文字和刻度叠在一起
+               （实测「30」和「冷启动过滤区」重叠）。
+               改到 insideBottom：文字落在阴影区内部，远离坐标轴。 */
+            position: 'insideBottom',
+            offset: [0, -4],
           },
         },
         { xAxis: coldStartEndLabel },
@@ -319,6 +324,12 @@ export function TripReportPage({
         {
           type: 'value',
           name: 'bpm',
+          /* ⚠️ 轴名默认在轴的顶端（nameLocation 'end'），会**和 legend 重叠**
+             —— 实测「心率 (bpm)」和 legend 叠在一起。
+             改成轴中部（middle）+ 旋转 90°，既避开 legend 也是常规做法。 */
+          nameLocation: 'middle',
+          nameGap: isMobile ? 30 : 42,
+          nameRotate: 90,
           nameTextStyle: { color: textColor, fontSize: 16 },
           min: (v) => Math.max(45, Math.floor(v.min - 4)),
           max: (v) => Math.ceil(v.max + 4),
@@ -329,6 +340,9 @@ export function TripReportPage({
           type: 'value',
           name: showRespOverlay && !showPrvOverlay ? '次/分' : 'ms',
           show: showPrvOverlay || (showRespOverlay && signalReport.hasRespiratoryChannel),
+          nameLocation: 'middle',
+          nameGap: isMobile ? 26 : 38,
+          nameRotate: 90,
           nameTextStyle: { color: textColor, fontSize: 16 },
           splitLine: { show: false },
           axisLabel: { color: textColor, fontSize: 16 },
