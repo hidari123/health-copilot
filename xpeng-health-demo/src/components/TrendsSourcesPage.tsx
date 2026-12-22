@@ -2,8 +2,6 @@ import { useMemo, useState } from 'react';
 import type { EChartsOption } from 'echarts';
 import {
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Code2,
   FileText,
   FileUp,
@@ -19,7 +17,6 @@ import { EChartsBox } from './EChartsBox';
 import { CrossTripPanel } from './CrossTripPanel';
 import { AnimatedNumber } from './AnimatedNumber';
 import { DemoNote, DemoOnly } from '../design/ReviewMode';
-import { RFI_DEVICE_ECOSYSTEM } from '../data/rfiMatrix';
 import type {
   DemoScenario,
   DualTrackScoreBreakdown,
@@ -75,7 +72,6 @@ export function TrendsSourcesPage({
   const isMobile = viewport === 'mobile_portrait';
   const [period, setPeriod] = useState<PeriodKey>('daily');
   const [showWatchJson, setShowWatchJson] = useState(false);
-  const [showDeviceMatrix, setShowDeviceMatrix] = useState(false);
 
   // 体检报告 PDF 模拟解析弹窗状态
   const [modalOpen, setModalOpen] = useState(false);
@@ -595,85 +591,10 @@ export function TrendsSourcesPage({
         </div>
       </div>
 
-      {/* RFI 全品类多源穿戴与家用体检设备接入矩阵（默认折叠，按需展开）
-          这是面向主机厂的对标矩阵，不是产品功能 —— 只在评审模式显示。 */}
-      <DemoOnly>
-        <section className={`rounded-2xl border p-4 ${cardSurface}`}>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-[#073A78] px-2 py-0.5 text-note font-bold text-white">
-                RFI 多源生态 · E10–E18
-              </span>
-              <h3 className="text-sm font-bold text-[#073A78] dark:text-white">
-                支持 8 大类穿戴与家用体检设备（已联调 3 类 · 协议可扩展 5 类）
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowDeviceMatrix((v) => !v)}
-              className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                isDark
-                  ? 'border-[#24324B] bg-[#0E1525] text-sky-300 hover:bg-slate-800'
-                  : 'border-[#E6E3DC] bg-[#F7F6F2] text-[#073A78] hover:bg-slate-100'
-              }`}
-            >
-              <span>{showDeviceMatrix ? '收起设备清单' : '展开设备矩阵'}</span>
-              {showDeviceMatrix ? (
-                <ChevronUp className="h-3.5 w-3.5" />
-              ) : (
-                <ChevronDown className="h-3.5 w-3.5" />
-              )}
-            </button>
-          </div>
-
-          {showDeviceMatrix && (
-            <div
-              className={`mt-3.5 grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-4'}`}
-            >
-              {RFI_DEVICE_ECOSYSTEM.map((dev) => {
-                const isDemo = dev.status === 'connected_demo';
-                return (
-                  <div
-                    key={dev.id}
-                    className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
-                      isDemo
-                        ? isDark
-                          ? 'border-[var(--cockpit-teal)]/50 bg-[#0E1525]/80'
-                          : 'border-[var(--cockpit-teal)]/40 bg-[#F2FBF9]'
-                        : isDark
-                          ? 'border-[#24324B] bg-[#0E1525]/50'
-                          : 'border-[#E6E3DC] bg-[#FAF9F6]'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-1.5">
-                        <span className="font-bold text-[#073A78] dark:text-white">{dev.name}</span>
-                        <span
-                          className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
-                            isDemo
-                              ? 'bg-[var(--cockpit-teal-bg)] text-white'
-                              : isDark
-                                ? 'bg-slate-800 text-sky-300'
-                                : 'bg-[#073A78]/10 text-[#073A78]'
-                          }`}
-                        >
-                          {dev.statusLabel}
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
-                        {dev.signals}
-                      </p>
-                    </div>
-                    <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-[#24324B]">
-                      通道：{dev.protocol}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-      </DemoOnly>
+      {/* RFI 全品类多源穿戴与家用体检设备接入矩阵。
+          ⚠️ 已挪到**外侧产品栏**（2026-12-22 第三阶段）——
+          它是 RFI 答复材料（8 大类设备接入状态），不该在车机内屏占版面，
+          但按「不要删功能」的要求，内容一点没少，入口在外侧栏随时可开。 */}
 
       {/* 体检报告 PDF 模拟解析弹窗 */}
       {modalOpen && (

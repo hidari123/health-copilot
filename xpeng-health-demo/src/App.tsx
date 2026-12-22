@@ -924,10 +924,13 @@ export default function App() {
     setActiveTab('voice_chat');
   }, []);
 
-  /** 外侧产品栏跳到评审工具页（行程报告 / RFI）。 */
-  const handleNavigateReviewTab = useCallback((tab: 'trip_report' | 'rfi_eval') => {
-    setActiveTab(tab);
-  }, []);
+  /** 外侧产品栏跳到评审工具页（健康报告 / 行程报告 / RFI）。 */
+  const handleNavigateReviewTab = useCallback(
+    (tab: 'health_report' | 'trip_report' | 'rfi_eval') => {
+      setActiveTab(tab);
+    },
+    [],
+  );
 
   if (designPreview) {
     return <DesignSystemPreview theme={theme} />;

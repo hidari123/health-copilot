@@ -35,13 +35,21 @@ export function ScoreRing({
   // 'xs' 给车机首屏用 —— 168px 的环会把结论文字挤到只剩两行。
   const ringBox =
     size === 'xs'
-      ? 'h-[104px] w-[104px]'
+      ? 'h-[104px] w-[104px] shrink-0'
       : size === 'sm'
-        ? 'h-[120px] w-[120px]'
-        : 'h-[168px] w-[168px]';
+        ? 'h-[120px] w-[120px] shrink-0'
+        : 'h-[168px] w-[168px] shrink-0';
   const ringNum = size === 'xs' ? 'text-3xl' : size === 'sm' ? 'text-3xl' : 'text-4xl';
 
   if (value === null) {
+    // ⚠️ 不给总分时**不能把理由塞进圆环**。
+    // 圆环是放一个数字的容器，104px 里塞一整句理由会：
+    //   1. 把「不给总分」断成「不给总 / 分」
+    //   2. 理由文字溢出到环外，压住下方的 caption
+    // （实测：环实测 139px，文字外溢，caption 被覆盖）
+    //
+    // 改成：环里只放「不给总分」四个字（能放下），
+    // 理由和口径说明移到环外，与 caption 同级。
     return (
       <div className="flex flex-col items-center gap-2" aria-labelledby={titleId}>
         <div
@@ -49,13 +57,13 @@ export function ScoreRing({
           role="img"
           aria-label={ariaLabel ?? '本期不给总分'}
         >
-          <div className="px-3">
-            <div className="text-xs font-semibold text-ink-muted">不给总分</div>
-            <div className="mt-1 text-xs leading-snug text-ink-muted">
-              {reason ?? '本期数据不足以判定'}
-            </div>
-          </div>
+          <div className="text-xs font-semibold leading-tight text-ink-muted">不给总分</div>
         </div>
+        {reason && (
+          <div className="max-w-[13rem] text-center text-xs leading-[1.5] text-ink-muted">
+            {reason}
+          </div>
+        )}
         <div className="text-center text-xs leading-[1.5] text-ink-muted">{caption}</div>
       </div>
     );

@@ -16,10 +16,13 @@ import {
   Users,
   MessageSquareHeart,
   FileHeart,
+  FileText,
   ClipboardCheck,
   Settings2,
+  Watch,
 } from 'lucide-react';
 import { DemoNote, DemoOnly, useReviewMode } from '../design/ReviewMode';
+import { RfiDeviceMatrix } from './RfiDeviceMatrix';
 import { SCENARIO_LIST } from '../data/scenarios';
 import { PERSPECTIVES, perspectiveLabel } from '../data/subjects';
 import type {
@@ -56,7 +59,7 @@ interface PresenterBarProps {
   llmConfig: LLMConfig;
   onOpenLlmSettings: () => void;
   /** 跳到行程报告 / RFI 专项评测（评审工具，不进车机主导航）。 */
-  onNavigateTab: (tab: 'trip_report' | 'rfi_eval') => void;
+  onNavigateTab: (tab: 'health_report' | 'trip_report' | 'rfi_eval') => void;
   /** 问答案例：选中后跳到问小P 并填入输入框。 */
   onPickPresetQuestion: (question: string) => void;
   /** 精选案例列表（来自当前剧本）。 */
@@ -149,6 +152,8 @@ export function PresenterBar({
   const [presetOpen, setPresetOpen] = useState(false);
   // 显示设置下拉（字号 / 视口 / 日夜）
   const [displayOpen, setDisplayOpen] = useState(false);
+  // RFI 多源设备矩阵下拉（2026-12-22 从趋势页挪到外侧产品栏）
+  const [deviceMatrixOpen, setDeviceMatrixOpen] = useState(false);
   const narrow = viewport === 'mobile_portrait';
   // 单独取一份，避开 TS 对 viewport 的窄化（narrow 分支里 viewport 已被判定为 mobile_portrait）。
   const currentViewport = viewport;
@@ -223,7 +228,7 @@ export function PresenterBar({
               健康管家 · HealthCopilot
             </h1>
             {/* 副标题空间不够时先隐 —— 品牌名比副标题重要 */}
-            <p className="hidden truncate text-note text-ink-muted xl:block">
+            <p className="hc-bar-brand-sub hidden truncate text-note text-ink-muted xl:block">
               中国科学院杭州医学研究所 × 小鹏汽车
             </p>
           </div>
@@ -240,7 +245,7 @@ export function PresenterBar({
               value={subjectCode}
               onChange={(e) => onChangeSubject(e.target.value as typeof subjectCode)}
               aria-label="切换受试者视角"
-              className={`min-w-0 max-w-[9.5rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
+              className={`hc-bar-perspective-select min-w-0 max-w-[9.5rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
                 isDark
                   ? 'border-[#24324B] bg-[#162033] text-slate-200'
                   : 'border-[#E6E3DC] bg-white text-slate-700'
@@ -253,43 +258,61 @@ export function PresenterBar({
               ))}
             </select>
           ) : (
-            <div
-              className={`flex shrink-0 items-center gap-1 rounded-xl p-1 ${
-                isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
-              }`}
-            >
-              <span className="flex items-center gap-1 whitespace-nowrap px-1.5 text-note font-medium text-ink-muted">
-                <Users className="h-3.5 w-3.5" />
-                视角
-              </span>
-              {PERSPECTIVES.map((s) => {
-                const active = s.code === subjectCode;
-                return (
-                  <button
-                    key={s.code}
-                    type="button"
-                    onClick={() => onChangeSubject(s.code)}
-                    title={subjectTip(s)}
-                    className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-sm font-medium transition-all ${
-                      active
-                        ? 'bg-[#073A78] text-white shadow-sm'
-                        : isDark
-                          ? 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
-                          : 'text-slate-600 hover:bg-white hover:text-[#073A78]'
-                    }`}
-                  >
+            /* 宽屏：按钮组 + 一个「窄了就用这个」的下拉（CSS 容器查询切换） */
+            <>
+              <select
+                value={subjectCode}
+                onChange={(e) => onChangeSubject(e.target.value as typeof subjectCode)}
+                aria-label="切换受试者视角"
+                className={`hc-bar-perspective-select min-w-0 max-w-[9.5rem] rounded-lg border px-2 py-1.5 text-sm font-medium ${
+                  isDark
+                    ? 'border-[#24324B] bg-[#162033] text-slate-200'
+                    : 'border-[#E6E3DC] bg-white text-slate-700'
+                }`}
+              >
+                {PERSPECTIVES.map((s) => (
+                  <option key={s.code} value={s.code} title={subjectTip(s)}>
                     {perspectiveLabel(s, review)}
-                  </button>
-                );
-              })}
-            </div>
+                  </option>
+                ))}
+              </select>
+              <div
+                className={`hc-bar-perspective-buttons flex shrink-0 items-center gap-1 rounded-xl p-1 ${
+                  isDark ? 'bg-[#162033]' : 'bg-[#F3F1EC]'
+                }`}
+              >
+                <span className="flex items-center gap-1 whitespace-nowrap px-1.5 text-note font-medium text-ink-muted">
+                  <Users className="h-3.5 w-3.5" />
+                  数据源
+                </span>
+                {PERSPECTIVES.map((s) => {
+                  const active = s.code === subjectCode;
+                  return (
+                    <button
+                      key={s.code}
+                      type="button"
+                      onClick={() => onChangeSubject(s.code)}
+                      title={subjectTip(s)}
+                      className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-sm font-medium transition-all ${
+                        active
+                          ? 'bg-[#073A78] text-white shadow-sm'
+                          : isDark
+                            ? 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
+                            : 'text-slate-600 hover:bg-white hover:text-[#073A78]'
+                      }`}
+                    >
+                      {perspectiveLabel(s, review)}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
           )}
-
           <button
             type="button"
             onClick={() => setDemoOpen((v) => !v)}
             title="车端能力演示：剧本 S1–S4、行车工况与行程阶段（演示数据，非当前视角实测）"
-            className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
               demoOpen
                 ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
                 : isDark
@@ -304,7 +327,6 @@ export function PresenterBar({
             </span>
             {demoOpen ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
           </button>
-
           {/* 问答案例：车机内页不再展示案例列表，这里下拉选中即提问。
               窄屏用原生 select，宽屏用自定义下拉（带预览文案）。 */}
           {narrow ? (
@@ -334,7 +356,7 @@ export function PresenterBar({
                 onClick={() => setPresetOpen((v) => !v)}
                 title="问答案例：选中后自动提问"
                 aria-expanded={presetOpen}
-                className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+                className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
                   presetOpen
                     ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
                     : isDark
@@ -380,39 +402,96 @@ export function PresenterBar({
               )}
             </div>
           )}
+          {/* 评审工具入口：健康报告 / 行程报告 / RFI 专项评测。
+              它们是跨页跳转入口或面向内部评审的工具，不该占车机主导航
+              （主导航保持 4–5 项），但必须随时够得着 —— 所以放外侧产品栏。
 
-          {/* 评审工具入口：行程报告 / RFI 专项评测。
-              它们是面向内部评审的工具，不该占车机主导航（主导航保持 4–5 项），
-              但必须随时够得着 —— 所以放外侧产品栏。 */}
+              ⚠️ 「查看健康报告」原来在 CarDemoBanner 里（评审模式可见）。
+              它是**功能入口**，不该跟着产品说明文字一起消失；
+              但也不能留在车机屏里 —— 块级常驻会把手机端问小P 的
+              520px 对话区顶出视口（实测回归）。所以挪到这里。 */}
+          <button
+            type="button"
+            onClick={() => onNavigateTab('health_report')}
+            title="查看健康报告"
+            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+              isDark
+                ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
+                : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+            }`}
+          >
+            <FileText className="h-3 w-3" />
+            <span className="hc-bar-label-optional hidden xl:inline">健康报告</span>
+          </button>
           <button
             type="button"
             onClick={() => onNavigateTab('trip_report')}
             title="行程报告：车端 rPPG 单次行程分析"
-            className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
               isDark
                 ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
                 : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
             }`}
           >
             <FileHeart className="h-3 w-3" />
-            <span className="hidden xl:inline">行程报告</span>
-          </button>
+            <span className="hc-bar-label-optional hidden xl:inline">行程报告</span>
+          </button>{' '}
           <button
             type="button"
             onClick={() => onNavigateTab('rfi_eval')}
             title="RFI 专项评测：面向主机厂的对标工具"
-            className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
               isDark
                 ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
                 : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
             }`}
           >
             <ClipboardCheck className="h-3 w-3" />
-            <span className="hidden xl:inline">
+            <span className="hc-bar-label-optional hidden xl:inline">
               RFI
               <DemoNote as="span"> 专项评测</DemoNote>
             </span>
           </button>
+          {/* RFI 多源设备矩阵（8 大类设备接入状态）。
+              原在趋势与多源页底部 —— 是 RFI 答复材料，不该占车机内屏版面，
+              按「不要删功能、可以挪到外侧产品栏」的要求挪到这里。 */}
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setDeviceMatrixOpen((v) => !v)}
+              aria-expanded={deviceMatrixOpen}
+              title="RFI 多源生态 · 8 大类穿戴与家用体检设备接入矩阵"
+              className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+                deviceMatrixOpen
+                  ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
+                  : isDark
+                    ? 'border-[#24324B] bg-[#162033] text-slate-300 hover:border-slate-600'
+                    : 'border-[#E6E3DC] bg-white text-slate-600 hover:text-[#073A78]'
+              }`}
+            >
+              <Watch className="h-3 w-3" />
+              <span className="hc-bar-label-optional hidden xl:inline">设备矩阵</span>
+              {deviceMatrixOpen ? (
+                <ChevronUp className="h-3 w-3" />
+              ) : (
+                <ChevronDown className="h-3 w-3" />
+              )}
+            </button>
+            {deviceMatrixOpen && (
+              <div
+                className={`absolute right-0 top-[calc(100%+6px)] z-40 w-[min(58rem,92vw)] rounded-xl border p-3 shadow-lg ${
+                  isDark ? 'border-[#24324B] bg-[#162033]' : 'border-[#E6E3DC] bg-white'
+                }`}
+              >
+                <RfiDeviceMatrix
+                  theme={theme}
+                  expanded
+                  onToggle={() => setDeviceMatrixOpen(false)}
+                  compact
+                />
+              </div>
+            )}
+          </div>
         </div>
 
         {/* 右侧：显示设置（字号 / 视口 / 日夜）+ 模型档位 + 工程透视 + 评审开关。
@@ -447,7 +526,7 @@ export function PresenterBar({
               onClick={() => setDisplayOpen((v) => !v)}
               aria-expanded={displayOpen}
               title="显示设置：字号档位 / 视口 / 日夜"
-              className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+              className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
                 displayOpen
                   ? 'border-[#073A78] bg-[#073A78]/10 text-[#073A78] dark:text-sky-300'
                   : isDark
@@ -673,30 +752,28 @@ export function PresenterBar({
       {narrow && moreOpen && (
         <div className="border-t border-[var(--cockpit-line)] bg-[var(--cockpit-canvas)] px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">
-            {/* 字号档位：演示用的无障碍调节，真实模式不出现 */}
-            <DemoOnly>
-              <div
-                className={`flex items-center rounded-lg border p-0.5 ${
-                  isDark ? 'border-[#2B3A55] bg-[#162033]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
-                }`}
-                title="全局字号档位"
-              >
-                {FONT_SCALE_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => onChangeFontScale(opt.id)}
-                    className={`rounded-md px-3 py-2 text-sm font-medium transition ${
-                      fontScale === opt.id
-                        ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
-                        : 'text-ink-muted hover:text-slate-800'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </DemoOnly>
+            {/* 字号档位：无障碍调节，是功能入口，永远可见 */}
+            <div
+              className={`flex items-center rounded-lg border p-0.5 ${
+                isDark ? 'border-[#2B3A55] bg-[#162033]' : 'border-[#E6E3DC] bg-[#F3F1EC]'
+              }`}
+              title="全局字号档位"
+            >
+              {FONT_SCALE_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onChangeFontScale(opt.id)}
+                  className={`rounded-md px-3 py-2 text-sm font-medium transition ${
+                    fontScale === opt.id
+                      ? 'bg-white text-[#073A78] shadow-sm dark:bg-slate-700 dark:text-white'
+                      : 'text-ink-muted hover:text-slate-800'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
 
             {/* 视口 */}
             <div
