@@ -680,17 +680,20 @@ export function HealthReportPage({
             {sources.map((s) => (
               <div
                 key={s.label}
-                className={`flex items-start justify-between gap-2 rounded-xl border px-3 py-2 text-xs ${
+                className={`flex items-start justify-between gap-2 rounded-xl border px-3 py-2 ${
                   isDark ? 'border-hc-d-line' : 'border-hc-line'
                 }`}
               >
                 <div className="min-w-0">
-                  <div className="font-semibold">{s.label}</div>
+                  {/* ⚠️ 第六阶段：数据源名原来继承父级 text-xs（20px），
+                      状态药丸显式 text-tag（22px）—— 药丸比名字大。
+                      改：名字 text-emph（26px），药丸 text-meta（20px）。 */}
+                  <div className="text-emph font-semibold">{s.label}</div>
                   {/* 第五阶段：truncate → line-clamp-2（实测「未接入车端行程数据」少 27px） */}
                   <div className={`line-clamp-2 leading-snug ${subText}`}>{s.note}</div>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full border px-2 py-0.5 text-tag ${
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-meta ${
                     s.state === '已接入'
                       ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                       : 'border-slate-200 bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute'
@@ -703,28 +706,31 @@ export function HealthReportPage({
           </div>
         </div>
 
-        {/* 生成链路：时序模型（工具）→ 健康大模型（总结） */}
+        {/* 生成链路：时序模型（工具）→ 健康大模型（总结）
+            ⚠️ 第六阶段：原来 5 个文本全是 text-xs（20px）——
+            「时序模型（工具）」和说明文字完全一样大，看不出链路结构。
+            改：两个节点名 text-emph（26px），说明 text-meta（20px）。 */}
         <div
-          className={`mt-3 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
+          className={`mt-3 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 ${
             isDark ? 'border-hc-d-line' : 'border-hc-line'
           }`}
         >
-          <span className="inline-flex items-center gap-1 font-semibold text-hc-brand dark:text-sky-300">
+          <span className="inline-flex items-center gap-1 text-emph font-semibold text-hc-brand dark:text-sky-300">
             <Cpu className="h-3.5 w-3.5" />
             时序模型（工具）
           </span>
-          <span className={subText}>
+          <span className={`text-meta ${metaText}`}>
             按序列类型分别建模：心率 / 血氧 / 睡眠 / 活动各自出趋势与异常
           </span>
-          <span className={subText}>→</span>
-          <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-300">
+          <span className={`text-meta ${metaText}`}>→</span>
+          <span className="inline-flex items-center gap-1 text-emph font-semibold text-emerald-700 dark:text-emerald-300">
             <Sparkles className="h-3.5 w-3.5" />
             健康大模型
           </span>
-          <span className={subText}>汇总多源结果，生成结论、建议与报告文件</span>
+          <span className={`text-meta ${metaText}`}>汇总多源结果，生成结论、建议与报告文件</span>
         </div>
 
-        <p className={`mt-2 text-xs ${subText}`}>{person.copy.sourceNote}</p>
+        <p className={`mt-2 text-meta ${metaText}`}>{person.copy.sourceNote}</p>
       </section>
 
       {/* 屏 2 · 异常摘要（置顶，可从首屏跳转） */}
@@ -789,12 +795,14 @@ export function HealthReportPage({
           <div
             className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
           >
-            <div className="text-xs font-semibold">维度得分雷达</div>
-            <p className={`mt-0.5 text-xs ${subText}`}>只画可判定的维度；越靠外越接近满分 100</p>
+            {/* ⚠️ 第六阶段：图表卡标题 text-xs（20px），
+                和下面的说明文字一样大。改：标题 text-emph（26px），说明 20px。 */}
+            <div className="text-emph font-semibold">维度得分雷达</div>
+            <p className={`mt-0.5 text-meta ${metaText}`}>只画可判定的维度；越靠外越接近满分 100</p>
             {radarOption ? (
               <EChartsBox option={radarOption} className="mt-2 h-56 w-full" />
             ) : (
-              <p className={`mt-3 text-xs ${subText}`}>
+              <p className={`mt-3 text-meta ${metaText}`}>
                 可判定维度不足 3 个，不画雷达图（见下方维度卡）
               </p>
             )}
@@ -802,23 +810,23 @@ export function HealthReportPage({
           <div
             className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
           >
-            <div className="text-xs font-semibold">扣分影响幅度</div>
-            <p className={`mt-0.5 text-xs ${subText}`}>
+            <div className="text-emph font-semibold">扣分影响幅度</div>
+            <p className={`mt-0.5 text-meta ${metaText}`}>
               条长 = 该因子扣了多少分；单维度趋势扣分封顶 24 分
             </p>
             {impactOption ? (
               <EChartsBox option={impactOption} className="mt-2 h-56 w-full" />
             ) : (
-              <p className={`mt-3 text-xs ${subText}`}>本周期没有扣分因子</p>
+              <p className={`mt-3 text-meta ${metaText}`}>本周期没有扣分因子</p>
             )}
           </div>
         </div>
 
         {/* 扣分因子清单 */}
         <div className="mt-3">
-          <div className="text-xs font-semibold">扣分因子清单（{score.factors.length}）</div>
+          <div className="text-emph font-semibold">扣分因子清单（{score.factors.length}）</div>
           {score.factors.length === 0 ? (
-            <p className={`mt-2 text-xs ${subText}`}>本周期没有达到扣分阈值的因子。</p>
+            <p className={`mt-2 text-meta ${metaText}`}>本周期没有达到扣分阈值的因子。</p>
           ) : (
             <div className="mt-2 space-y-1.5">
               {score.factors.map((f) => (
@@ -1155,17 +1163,20 @@ export function HealthReportPage({
               className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold">{a.title}</span>
+                {/* ⚠️ 第六阶段：原来标题/正文/依据全是 text-xs（20px），
+                    4 个文本一个字号，完全没有层级。
+                    改三段式：标题 26px / 正文 20px / 依据 20px 灰。 */}
+                <span className="text-emph font-semibold">{a.title}</span>
                 <button
                   type="button"
                   onClick={() => setToast(`已加入待办：${a.title}（演示）`)}
-                  className="rounded-btn border border-emerald-500 px-2.5 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-50"
+                  className="rounded-btn border border-emerald-500 px-2.5 py-1 text-meta font-medium text-emerald-700 transition hover:bg-emerald-50"
                 >
                   {a.actionLabel}
                 </button>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed">{a.text}</p>
-              <p className={`mt-1 text-xs ${subText}`}>依据：{a.basis}</p>
+              <p className="mt-1.5 text-body leading-relaxed">{a.text}</p>
+              <p className={`mt-1 text-meta ${metaText}`}>依据：{a.basis}</p>
             </div>
           ))}
         </div>
@@ -1246,12 +1257,15 @@ export function HealthReportPage({
               key={tier.tier}
               className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
             >
-              <div className="text-xs font-semibold">{tier.tier}</div>
+              {/* ⚠️ 第六阶段：层级名继承 text-xs（20px），
+                  覆盖药丸显式 text-tag（22px）—— 药丸比标题大。
+                  改：层级名 text-emph（26px），药丸 text-meta（20px）。 */}
+              <div className="text-emph font-semibold">{tier.tier}</div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {tier.status(person.code).map((it) => (
                   <span
                     key={it.label}
-                    className={`rounded-full border px-2 py-0.5 text-tag ${
+                    className={`rounded-full border px-2 py-0.5 text-meta ${
                       it.state === '已覆盖'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                         : it.state === '部分覆盖'
@@ -1301,14 +1315,17 @@ export function HealthReportPage({
             return (
               <div
                 key={row.dim}
-                className={`rounded-xl border p-3 text-xs ${
+                className={`rounded-xl border p-3 ${
                   isDark ? 'border-hc-d-line' : 'border-hc-line'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-tag font-semibold">{row.dim}</span>
+                  {/* ⚠️ 第六阶段：维度名继承 text-xs（20px），
+                      状态药丸显式 text-tag（22px）—— 药丸比名字大。
+                      改：维度名 text-emph（26px），药丸 text-meta（20px）。 */}
+                  <span className="text-emph font-semibold">{row.dim}</span>
                   <span
-                    className={`rounded-full border px-2 py-0.5 text-tag ${
+                    className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-meta ${
                       avail === '有'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                         : avail === '部分'
@@ -1355,23 +1372,25 @@ export function HealthReportPage({
         <div className="hc-grid-wrap mt-3">
           <div className="hc-grid-auto hc-cols-2 gap-2">
             <div
-              className={`rounded-xl border border-dashed p-3 text-xs ${
+              className={`rounded-xl border border-dashed p-3 ${
                 isDark ? 'border-hc-d-line' : 'border-hc-line'
               }`}
             >
               <div className="flex items-center gap-1.5">
-                <div className="font-semibold">相比同龄人</div>
+                {/* ⚠️ 第六阶段：标题继承 text-xs（20px），摘要也是 20px，
+                    两个文本完全一样大。改：标题 text-emph（26px），摘要 20px。 */}
+                <div className="text-emph font-semibold">相比同龄人</div>
                 <InfoTip text="需要按年龄、性别分层的参考人群常模。当前没有参考人群数据，本版不给任何数值，也不做「优于 / 低于同龄人」的判断。" />
               </div>
               <p className={`mt-1 leading-relaxed ${subText}`}>本版不估算 · 缺参考人群常模</p>
             </div>
             <div
-              className={`rounded-xl border border-dashed p-3 text-xs ${
+              className={`rounded-xl border border-dashed p-3 ${
                 isDark ? 'border-hc-d-line' : 'border-hc-line'
               }`}
             >
               <div className="flex items-center gap-1.5">
-                <div className="font-semibold">生物年龄</div>
+                <div className="text-emph font-semibold">生物年龄</div>
                 <InfoTip text="需要经过验证的生物年龄模型与人群校准。当前没有该模型，本版不估算，不给「生理年龄比实际年龄小几岁」这类结论。" />
               </div>
               <p className={`mt-1 leading-relaxed ${subText}`}>本版不估算 · 缺生物年龄模型</p>
@@ -1389,20 +1408,23 @@ export function HealthReportPage({
         <section className={`rounded-card border p-4 ${card}`}>
           <div className="flex flex-wrap items-center gap-2">
             <ListChecks className="h-4 w-4 text-amber-600" />
-            <h3 className="text-sm font-semibold">把这份报告补全</h3>
-            <span className={`text-xs ${subText}`}>缺什么 → 怎么补 → 补完能解锁什么</span>
+            <h3 className="text-verdict font-semibold">把这份报告补全</h3>
+            <span className={`text-meta ${metaText}`}>缺什么 → 怎么补 → 补完能解锁什么</span>
           </div>
           <div className="mt-3 space-y-1.5">
             {fixList.map((f) => (
               <div
                 key={`${f.what}-${f.unlock}`}
-                className={`rounded-lg border px-3 py-2 text-xs ${
+                className={`rounded-lg border px-3 py-2 ${
                   isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50'
                 }`}
               >
-                <span className="font-semibold">{f.what}</span>
-                <div className={`mt-0.5 ${subText}`}>怎么补：{f.how}</div>
-                <div className={`mt-0.5 ${subText}`}>解锁：{f.unlock}</div>
+                {/* ⚠️ 第六阶段：原来 3 个文本全是 text-xs（20px），
+                    「缺什么」和「怎么补」一样大，看不出这是标题。
+                    改：缺什么 text-emph（26px），怎么补/解锁 20px 灰。 */}
+                <span className="text-emph font-semibold">{f.what}</span>
+                <div className={`mt-0.5 text-body leading-snug ${subText}`}>怎么补：{f.how}</div>
+                <div className={`mt-0.5 text-meta ${metaText}`}>解锁：{f.unlock}</div>
               </div>
             ))}
           </div>

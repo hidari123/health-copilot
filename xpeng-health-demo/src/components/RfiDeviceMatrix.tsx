@@ -74,7 +74,7 @@ export function RfiDeviceMatrix({
               return (
                 <div
                   key={dev.id}
-                  className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
+                  className={`flex flex-col justify-between rounded-xl border p-3 ${
                     isDemo
                       ? isDark
                         ? 'border-hc-brand-ink/50 bg-hc-d-canvas/80'
@@ -87,12 +87,15 @@ export function RfiDeviceMatrix({
                   <div>
                     <div className="flex items-start justify-between gap-1.5">
                       {/* 设备名不换行 —— 竖排的「安卓智能手 / 表」很难读。
-                          名字比状态药丸重要，名字长了就让药丸换行到下面。 */}
-                      <span className="min-w-0 font-bold text-hc-brand dark:text-white">
+                          名字比状态药丸重要，名字长了就让药丸换行到下面。
+                          ⚠️ 第六阶段：设备名原来继承父级 text-xs（20px），
+                          状态药丸显式 text-tag（22px）—— 药丸比名字大。
+                          改：设备名 text-emph（26px），药丸 text-meta（20px）。 */}
+                      <span className="min-w-0 text-emph font-semibold text-hc-brand dark:text-white">
                         {dev.name}
                       </span>
                       <span
-                        className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-tag font-semibold ${
+                        className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-meta font-semibold ${
                           isDemo
                             ? 'bg-hc-brand text-white'
                             : isDark
@@ -103,11 +106,11 @@ export function RfiDeviceMatrix({
                         {dev.statusLabel}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
+                    <p className="mt-1.5 text-body leading-relaxed text-ink-soft dark:text-ink-muted">
                       {dev.signals}
                     </p>
                   </div>
-                  <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-hc-d-line">
+                  <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-meta text-ink-muted dark:border-hc-d-line">
                     通道：{dev.protocol}
                   </div>
                 </div>

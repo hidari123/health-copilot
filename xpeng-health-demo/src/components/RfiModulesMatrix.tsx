@@ -132,7 +132,7 @@ export function RfiModulesMatrix({
                 return (
                   <div
                     key={mod.id}
-                    className={`flex flex-col justify-between rounded-xl border p-3 text-xs transition ${
+                    className={`flex flex-col justify-between rounded-xl border p-3 transition ${
                       activeNow
                         ? isDark
                           ? 'border-hc-brand-ink/40 bg-hc-d-canvas/80'
@@ -144,20 +144,23 @@ export function RfiModulesMatrix({
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-1.5">
-                        <div className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-white">
+                        {/* ⚠️ 第六阶段：标题原来继承父级 text-xs（20px），
+                            状态徽标显式 text-tag（22px）—— 徽标比标题大。
+                            改：模块名 text-emph（26px），徽标 text-meta（20px）。 */}
+                        <div className="flex min-w-0 items-center gap-1.5 text-emph font-semibold text-hc-brand dark:text-white">
                           <span className="font-mono text-meta text-ink-muted">
                             {String(mod.index).padStart(2, '0')}
                           </span>
-                          <span>{mod.name}</span>
+                          <span className="truncate">{mod.name}</span>
                         </div>
                         <span
-                          className={`rounded-full px-2 py-0.5 text-tag font-semibold ${badgeColor}`}
+                          className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-meta font-semibold ${badgeColor}`}
                         >
                           {mod.tierLabel}
                         </span>
                       </div>
 
-                      <p className="text-xs leading-relaxed text-hc-ink-soft dark:text-slate-300">
+                      <p className="text-body leading-relaxed text-hc-ink-soft dark:text-slate-300">
                         <strong className="text-hc-brand dark:text-sky-300">
                           {watchConnected || hasMedicalHistory ? '多源能力：' : '车端视觉：'}
                         </strong>

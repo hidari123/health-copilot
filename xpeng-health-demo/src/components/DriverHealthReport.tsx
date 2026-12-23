@@ -100,14 +100,16 @@ export function DriverHealthReport({
             {sources.map((s) => (
               <div
                 key={s.label}
-                className={`flex items-start justify-between gap-2 rounded-xl border px-3 py-2 text-xs ${inner}`}
+                className={`flex items-start justify-between gap-2 rounded-xl border px-3 py-2 ${inner}`}
               >
                 <div className="min-w-0">
-                  <div className="font-semibold">{s.label}</div>
+                  {/* ⚠️ 第六阶段：名字继承 text-xs（20px），药丸显式 text-tag（22px）
+                      —— 药丸比名字大。改：名字 text-emph（26px），药丸 text-meta（20px）。 */}
+                  <div className="text-emph font-semibold">{s.label}</div>
                   <div className={`line-clamp-2 leading-snug ${subText}`}>{s.note}</div>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full border px-2 py-0.5 text-tag ${
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-meta ${
                     s.state === '已接入'
                       ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                       : 'border-slate-200 bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute'

@@ -429,17 +429,21 @@ export function RfiEvaluationPage({
             {RFI_11_HEALTH_MODULES.map((m) => (
               <div
                 key={m.id}
-                className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
+                className={`flex flex-col justify-between rounded-xl border p-3 ${
                   isDark ? 'border-hc-d-line bg-hc-d-canvas/60' : 'border-hc-line bg-hc-sunken'
                 }`}
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="font-bold text-hc-brand dark:text-white">
+                    {/* ⚠️ 第六阶段：标题原来**继承**父级的 text-xs（20px），
+                        而状态徽标显式写 text-tag（22px）—— 徽标比标题还大，
+                        视线先被徽标抓住，看不出重点。
+                        改：标题 text-emph（26px），徽标 text-meta（20px）。 */}
+                    <span className="text-emph font-semibold text-hc-brand dark:text-white">
                       {String(m.index).padStart(2, '0')} {m.name}
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-tag font-semibold ${
+                      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-meta font-semibold ${
                         m.tier === 'car_oms'
                           ? 'bg-hc-brand/10 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
                           : m.tier === 'watch_unlock'
@@ -450,11 +454,11 @@ export function RfiEvaluationPage({
                       {m.tierLabel}
                     </span>
                   </div>
-                  <p className="text-xs leading-relaxed text-hc-ink-soft dark:text-slate-300">
+                  <p className="text-body leading-relaxed text-hc-ink-soft dark:text-slate-300">
                     {moduleView === 'vision_only' ? m.carVisionCapability : m.watchFusionCapability}
                   </p>
                 </div>
-                <div className="mt-2 flex items-start gap-1 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-hc-d-line">
+                <div className="mt-2 flex items-start gap-1 border-t border-slate-200/60 pt-1.5 text-meta text-ink-muted dark:border-hc-d-line">
                   <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0 text-amber-500" />
                   <span>{m.honestBoundary}</span>
                 </div>
@@ -473,7 +477,7 @@ export function RfiEvaluationPage({
               三、多源设备接入能力（RFI E10–E18）
             </h3>
           </div>
-          <div className="space-y-1.5 text-xs">
+          <div className="space-y-1.5">
             {RFI_DEVICE_ECOSYSTEM.map((d) => (
               <div
                 key={d.id}
@@ -482,13 +486,21 @@ export function RfiEvaluationPage({
                 }`}
               >
                 <div className="min-w-0">
-                  <div className="font-semibold text-hc-brand dark:text-white">{d.name}</div>
+                  {/* ⚠️ 第六阶段：设备名继承 text-xs（20px），
+                      通道说明显式 text-note（22px）—— 说明比名字大；
+                      状态药丸也是 text-tag（22px）。
+                      改：设备名 text-emph（26px），说明/药丸 text-meta（20px）。 */}
+                  <div className="text-emph font-semibold text-hc-brand dark:text-white">
+                    {d.name}
+                  </div>
                   {/* 接入方式是关键信息（厂商 App / 协议 / 授权方式），
                       截断等于没写。允许换行。 */}
-                  <div className="hc-reason text-note text-ink-muted">{d.protocol}</div>
+                  <div className="hc-reason text-meta leading-snug text-ink-muted">
+                    {d.protocol}
+                  </div>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 text-tag font-semibold ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-meta font-semibold ${
                     d.status === 'connected_demo'
                       ? 'bg-hc-brand text-white'
                       : 'bg-hc-brand/10 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
