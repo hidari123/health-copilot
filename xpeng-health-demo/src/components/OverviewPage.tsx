@@ -572,15 +572,15 @@ export function OverviewPage({
         {drivingMode === 'high_load' ? (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-body font-bold text-hc-ink dark:text-hc-d-ink">
+              <span className="flex items-center gap-1.5 text-emph font-bold text-hc-ink dark:text-hc-d-ink">
                 <PauseCircle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                 高负荷工况 · 贴士已暂缓
               </span>
-              <span className="rounded-pill bg-amber-500/20 px-2.5 py-0.5 text-tag font-semibold text-amber-900 dark:text-amber-200">
+              <span className="rounded-pill bg-amber-500/20 px-2.5 py-0.5 text-meta font-semibold text-amber-900 dark:text-amber-200">
                 待低负荷释放
               </span>
             </div>
-            <p className="text-note leading-relaxed text-hc-ink-soft dark:text-hc-d-ink-soft">
+            <p className="text-body leading-relaxed text-hc-ink-soft dark:text-hc-d-ink-soft">
               识别到高速变道 /
               复杂路况等高驾驶负荷场景，非紧急环境健康贴士已暂缓推送，待驻车或低负荷巡航后释放。
             </p>
@@ -588,16 +588,19 @@ export function OverviewPage({
         ) : (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-body font-bold text-hc-brand dark:text-sky-300">
+              {/* ⚠️ 第六阶段：标题 text-body（20px）= 正文 text-body（20px），
+                  贴士标题和贴士内容一样大；天气元数据 text-tag（22px）反而更大。
+                  改：标题 text-emph（26px），正文 20px，元数据 20px 灰。 */}
+              <span className="flex items-center gap-1.5 text-emph font-bold text-hc-brand dark:text-sky-300">
                 <CloudSun className="h-4 w-4 text-hc-brand-ink" />
                 今日贴士
               </span>
-              <span className="rounded-pill bg-emerald-500/10 px-2.5 py-0.5 text-tag font-semibold text-emerald-700 dark:text-emerald-300">
+              <span className="rounded-pill bg-emerald-500/10 px-2.5 py-0.5 text-meta font-semibold text-emerald-700 dark:text-emerald-300">
                 {scenario.aqiText}
               </span>
             </div>
             <p className="text-body leading-relaxed text-ink-soft">{scenario.weatherTip}</p>
-            <p className={`text-tag ${subText}`}>
+            <p className={`text-meta ${subText}`}>
               {scenario.outsideWeather} · 座舱 {cabinTempC.toFixed(1)}°C
             </p>
           </div>

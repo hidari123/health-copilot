@@ -46,13 +46,24 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
           {data.modules.map((m) => (
             <div key={m.id} className={`rounded-xl p-3.5 ${subSurface}`}>
               <div className="mb-2 flex flex-wrap items-center gap-2">
-                <span className="rounded bg-hc-brand px-1.5 py-0.5 text-xs font-bold text-white">
+                {/* ⚠️ 第六阶段：原来整卡 18 个文本全是 text-xs（20px）——
+                    序号「01」、模块名「基础健康检测」、档位「正常」、
+                    每行指标名/值、脚注全是一个字号，完全看不出结构。
+                    改三段式：
+                      模块名 26px（emph）
+                      序号 / 档位 20px（meta）
+                      指标名/值 20px（body，数值加粗等宽）
+                      脚注 20px 灰（meta）
+                */}
+                <span className="rounded bg-hc-brand px-1.5 py-0.5 font-mono text-meta font-bold text-white">
                   {m.index}
                 </span>
-                <span className="text-xs font-bold text-hc-brand dark:text-sky-300">{m.title}</span>
+                <span className="text-emph font-semibold text-hc-brand dark:text-sky-300">
+                  {m.title}
+                </span>
                 {m.grade && (
                   <span
-                    className={`rounded-full px-2 py-0.5 text-tag font-semibold ${gradeChip(m.grade)}`}
+                    className={`rounded-full px-2 py-0.5 text-meta font-semibold ${gradeChip(m.grade)}`}
                   >
                     {m.grade}
                   </span>
@@ -62,10 +73,10 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
                 {m.rows.map((r) => (
                   <div
                     key={r.label}
-                    className="flex flex-wrap items-baseline justify-between gap-2 text-xs"
+                    className="flex flex-wrap items-baseline justify-between gap-2 text-body"
                   >
                     <dt className={muted}>{r.label}</dt>
-                    <dd className="text-right font-medium text-hc-ink-soft dark:text-slate-200">
+                    <dd className="text-right font-medium tabular-nums text-hc-ink-soft dark:text-slate-200">
                       {r.value}
                     </dd>
                   </div>
@@ -74,7 +85,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
               {(m.notes ?? []).map((n, i) => (
                 <p
                   key={i}
-                  className="mt-2 border-l-2 border-hc-brand-ink pl-2 text-xs leading-relaxed text-ink-muted"
+                  className="mt-2 border-l-2 border-hc-brand-ink pl-2 text-meta leading-relaxed text-ink-muted"
                 >
                   {n}
                 </p>
@@ -140,8 +151,10 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       {/* 原因与三层建议 */}
       <div className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-2.5">
-          <h3 className="text-sm font-bold text-hc-brand dark:text-white">原因与三层建议</h3>
-          <p className={`text-xs ${muted}`}>
+          {/* ⚠️ 第六阶段：标题 text-sm（24px）与说明 text-xs（20px）只差 20%，
+              分不出层级。改：标题 text-verdict（30px），说明 20px。 */}
+          <h3 className="text-verdict font-bold text-hc-brand dark:text-white">原因与三层建议</h3>
+          <p className={`text-meta ${muted}`}>
             行为级先做、自测级连续观察、就医级只描述生理情形不点名疾病
           </p>
         </div>
@@ -149,7 +162,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
           {data.advice.map((a, i) => (
             <div key={i} className={`flex items-start gap-2.5 rounded-xl p-3 ${subSurface}`}>
               <span
-                className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-semibold text-white ${
+                className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-meta font-semibold text-white ${
                   a.level === '就医级'
                     ? 'bg-red-600'
                     : a.level === '自测级'
@@ -159,10 +172,10 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
               >
                 {a.level}
               </span>
-              <div className="text-xs leading-relaxed text-hc-ink-soft dark:text-slate-200">
+              <div className="text-body leading-relaxed text-hc-ink-soft dark:text-slate-200">
                 {a.text}
                 {a.source && (
-                  <div className="mt-1 text-xs text-ink-muted">指南出处：{a.source}</div>
+                  <div className="mt-1 text-meta text-ink-muted">指南出处：{a.source}</div>
                 )}
               </div>
             </div>
@@ -173,19 +186,20 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       {/* 数据与边界声明 */}
       <div className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-2.5">
-          <h3 className="text-sm font-bold text-hc-brand dark:text-white">数据与边界声明</h3>
-          <p className={`text-xs ${muted}`}>全局口径，不依赖任何单一模块</p>
+          {/* ⚠️ 第六阶段：标题 24px / 说明 20px 只差 20%。改：标题 text-verdict（30px）。 */}
+          <h3 className="text-verdict font-bold text-hc-brand dark:text-white">数据与边界声明</h3>
+          <p className={`text-meta ${muted}`}>全局口径，不依赖任何单一模块</p>
         </div>
         <dl className="space-y-1.5">
           {data.dataBoundary.map((r) => (
-            <div key={r.label} className="flex flex-wrap items-baseline gap-2 text-xs">
-              <dt className="w-32 shrink-0 text-xs text-ink-muted">{r.label}</dt>
+            <div key={r.label} className="flex flex-wrap items-baseline gap-2 text-body">
+              <dt className="w-32 shrink-0 text-meta text-ink-muted">{r.label}</dt>
               <dd className="flex-1 text-hc-ink-soft dark:text-slate-200">{r.value}</dd>
             </div>
           ))}
         </dl>
         {/* 免责声明：浅橙底表示「边界提示」，正文走 L2（橙色只做短标签）*/}
-        <div className="mt-3 rounded-card border border-amber-200 bg-amber-50/80 p-3 text-xs text-hc-ink-soft dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-hc-d-ink-soft">
+        <div className="mt-3 rounded-card border border-amber-200 bg-amber-50/80 p-3 text-body text-hc-ink-soft dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-hc-d-ink-soft">
           <strong className="text-amber-800 dark:text-amber-300">免责声明：</strong>
           {data.disclaimer}
         </div>
@@ -224,7 +238,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
             {data.pipeline.map((p) => (
               <div
                 key={p.step}
-                className={`rounded-xl border p-2.5 text-note ${
+                className={`rounded-xl border p-2.5 ${
                   p.hit
                     ? 'border-amber-300 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/30'
                     : isDark
@@ -232,9 +246,14 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
                       : 'border-slate-200/80 bg-slate-50/70'
                 }`}
               >
-                <div className="font-mono text-note text-ink-muted">{p.step}</div>
-                <div className="font-semibold text-hc-brand dark:text-sky-300">{p.title}</div>
-                <div className={`mt-0.5 ${muted}`}>{p.detail}</div>
+                {/* ⚠️ 第六阶段：原来 3 个文本全是 text-note（22px）——
+                    「STEP 1」「逐拍数据」「45 点，缺失值不插补」完全一样大。
+                    改三段式：步骤名 26px / 阶段名 20px / 说明 20px 灰。 */}
+                <div className="font-mono text-meta text-ink-muted">{p.step}</div>
+                <div className="text-emph font-semibold text-hc-brand dark:text-sky-300">
+                  {p.title}
+                </div>
+                <div className={`mt-0.5 text-meta ${muted}`}>{p.detail}</div>
               </div>
             ))}
           </div>
@@ -294,14 +313,16 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
 
       {/* 三条底线 */}
       <div className={`rounded-card border p-4 ${cardSurface}`}>
-        <h3 className="mb-2.5 text-sm font-bold text-hc-brand dark:text-white">三条底线</h3>
+        {/* ⚠️ 第六阶段：标题 24px / 底线名 20px / 说明 20px。
+            改：标题 text-verdict（30px），底线名 text-emph（26px），说明 20px。 */}
+        <h3 className="mb-2.5 text-verdict font-bold text-hc-brand dark:text-white">三条底线</h3>
         <div className={`grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
           {data.bottomLines.map((b) => (
             <div key={b.title} className={`rounded-xl p-3 ${subSurface}`}>
-              <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">
+              <div className="mb-1 text-emph font-bold text-hc-brand dark:text-sky-300">
                 {b.title}
               </div>
-              <p className={`text-xs leading-relaxed ${muted}`}>{b.text}</p>
+              <p className={`text-body leading-relaxed ${muted}`}>{b.text}</p>
             </div>
           ))}
         </div>

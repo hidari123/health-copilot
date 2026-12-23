@@ -522,23 +522,28 @@ export function RfiEvaluationPage({
               </h3>
             </div>
 
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2">
+              {/* ⚠️ 第六阶段：原来 3 个文本全是 text-xs（20px）——
+                  标题「B48 实时异常识别与 SOC 快路径」、「12ms 零模型延迟」、
+                  演练按钮完全一样大。改：标题 26px，其余 20px。 */}
               <div className={`rounded-xl p-3 ${isDark ? 'bg-hc-d-canvas/70' : 'bg-hc-canvas'}`}>
-                <div className="flex items-center justify-between font-semibold text-hc-brand dark:text-sky-300">
-                  <span className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-emph font-semibold text-hc-brand dark:text-sky-300">
                     <Activity className="h-3.5 w-3.5 text-hc-brand-ink" />
                     B48 实时异常识别与 SOC 快路径
                   </span>
-                  <span className="font-mono text-meta text-hc-brand-ink">12ms 零模型延迟</span>
+                  <span className="shrink-0 font-mono text-meta text-hc-brand-ink">
+                    12ms 零模型延迟
+                  </span>
                 </div>
-                <p className="mt-1 text-xs text-hc-ink-soft dark:text-slate-300">
+                <p className="mt-1 text-body leading-relaxed text-hc-ink-soft dark:text-slate-300">
                   当前实测覆盖率 {signalReport.hrCoveragePct}%，冷启动过滤
                   ≤30s；极端心率持续异常绕过大模型毫秒级触发预警与座舱联动。
                 </p>
                 <button
                   type="button"
                   onClick={onTriggerExtremeHrDemo}
-                  className="mt-2 inline-flex items-center gap-1 rounded-btn bg-red-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-red-700"
+                  className="mt-2 inline-flex items-center gap-1 rounded-btn bg-red-600 px-2.5 py-1 text-meta font-semibold text-white hover:bg-red-700"
                 >
                   <Zap className="h-3 w-3" />
                   <span>立即演练 SOC 极端心率预警弹窗</span>
@@ -546,7 +551,7 @@ export function RfiEvaluationPage({
               </div>
 
               <div className={`rounded-xl p-3 ${isDark ? 'bg-hc-d-canvas/70' : 'bg-hc-canvas'}`}>
-                <div className="flex items-center gap-1.5 font-semibold text-hc-brand dark:text-sky-300">
+                <div className="flex items-center gap-1.5 text-emph font-semibold text-hc-brand dark:text-sky-300">
                   <ShieldCheck className="h-3.5 w-3.5 text-hc-brand-ink" />
                   B49–B51 模型量化、端侧部署与量产节点
                 </div>

@@ -493,13 +493,17 @@ export function SubjectOverviewPage({
         <section className={`rounded-card border p-3.5 ${card}`}>
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-emerald-600" />
-            <h3 className="text-body font-bold">今日贴士</h3>
+            {/* ⚠️ 第六阶段：标题 text-body（20px）与贴士标题 text-body（20px）
+                完全一样大，看不出哪个是分区名。
+                改：分区名 text-verdict（30px），贴士标题 text-emph（26px），
+                正文/依据 20px。 */}
+            <h3 className="text-verdict font-bold">今日贴士</h3>
           </div>
-          <p className="mt-1.5 text-body font-semibold">{person.copy.advice[0].title}</p>
-          <p className={`mt-0.5 text-note leading-relaxed ${subText}`}>
+          <p className="mt-1.5 text-emph font-semibold">{person.copy.advice[0].title}</p>
+          <p className={`mt-0.5 text-body leading-relaxed ${subText}`}>
             {person.copy.advice[0].text}
           </p>
-          <p className={`mt-1 text-tag ${subText}`}>依据：{person.copy.advice[0].basis}</p>
+          <p className={`mt-1 text-meta ${metaText}`}>依据：{person.copy.advice[0].basis}</p>
         </section>
       )}
 
@@ -510,9 +514,9 @@ export function SubjectOverviewPage({
           onClick={() => setShowDetail((v) => !v)}
           className="flex w-full items-center justify-between gap-2 text-left"
         >
-          <span className="text-body font-bold">
+          <span className="text-verdict font-bold">
             数据边界与口径
-            <span className={`ml-2 text-tag font-normal ${subText}`}>
+            <span className={`ml-2 text-meta font-normal ${subText}`}>
               未接入 {person.excluded.length} 项 · 口径说明 {person.notes.length} 条
             </span>
           </span>

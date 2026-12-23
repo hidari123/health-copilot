@@ -394,14 +394,16 @@ export function TripReportPage({
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2 text-xs">
+            <div className="flex flex-wrap gap-2">
               <div
                 className={`rounded-xl border px-3 py-1.5 ${
                   isDark ? 'border-slate-700 bg-slate-900/60' : 'border-slate-200 bg-slate-50'
                 }`}
               >
                 <div className="text-meta text-ink-muted">心率有效覆盖率</div>
-                <div className="font-mono text-sm font-bold text-hc-brand dark:text-sky-300">
+                {/* ⚠️ 第六阶段：数值 text-sm（24px）比标签 text-meta（20px）只大 20%，
+                    分不出主次。改：数值 text-emph（26px）+ 等宽数字。 */}
+                <div className="font-mono text-emph font-bold tabular-nums text-hc-brand dark:text-sky-300">
                   {signalReport.hrCoveragePct}%（{signalReport.validHrCount}/
                   {signalReport.totalPoints}）
                 </div>
@@ -412,7 +414,7 @@ export function TripReportPage({
                 }`}
               >
                 <div className="text-meta text-ink-muted">有效心率均值</div>
-                <div className="font-mono text-sm font-bold text-hc-brand-ink">
+                <div className="font-mono text-emph font-bold tabular-nums text-hc-brand-ink">
                   {signalReport.meanHrValid ?? '--'} bpm
                 </div>
               </div>
@@ -433,23 +435,25 @@ export function TripReportPage({
         <div className={`rounded-card border p-4 ${cardSurface}`}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+              {/* ⚠️ 第六阶段：标题 text-sm（24px）比说明 text-xs（20px）只大 20%。
+                  改：标题 text-verdict（30px），说明 text-meta（20px）。 */}
+              <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
                 行程多通道生命体征趋势
               </h3>
-              <p className="text-xs text-ink-soft dark:text-ink-muted">
+              <p className="text-meta text-ink-soft dark:text-ink-muted">
                 {isS1
                   ? '真实加载 example.csv（181s）：已自动标注 0–30s 冷启动区、69–73s 冻结帧与 22s 滑窗相位差'
                   : '绿色阴影为个人静息心率 ±10% 安全带，浅灰区为前 30s 冷启动过滤区'}
               </p>
               {respSynthNote && (
-                <p className="mt-1 inline-block rounded-full bg-amber-500/15 px-2.5 py-0.5 text-tag font-semibold text-amber-800 dark:text-amber-300">
+                <p className="mt-1 inline-block rounded-full bg-amber-500/15 px-2.5 py-0.5 text-meta font-semibold text-amber-800 dark:text-amber-300">
                   呼吸通道：{respSynthNote}
                 </p>
               )}
             </div>
 
             {/* 通道叠加控制项 */}
-            <div className="flex flex-wrap items-center gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2 text-meta">
               <label className="flex cursor-pointer items-center gap-1.5 rounded-btn border border-slate-200 px-2.5 py-1 dark:border-slate-700">
                 <input
                   type="checkbox"
@@ -528,15 +532,18 @@ export function TripReportPage({
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <Sparkles className="h-4 w-4 text-hc-brand-ink" />
-              <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+              {/* ⚠️ 第六阶段：标题 text-sm（24px），两个徽标 text-tag（22px）——
+                  徽标只比标题小 2px，等于没有层级。
+                  改：标题 text-verdict（30px），两个徽标 text-meta（20px）。 */}
+              <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
                 HealthCopilot 四段式受控解读
               </h3>
-              <span className="rounded-full bg-hc-brand/10 px-2 py-0.5 text-tag font-semibold text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
+              <span className="rounded-full bg-hc-brand/10 px-2 py-0.5 text-meta font-semibold text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
                 {modelTier === '10B_STANDARD' ? '基础 7B 蒸馏版' : '选装 30B 增强版'} ·{' '}
                 {activeReport.latencyMs}ms
               </span>
               <span
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-tag font-semibold ${
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-meta font-semibold ${
                   activeReport.safetyAudit.unverifiedGates.length > 0
                     ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
                     : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'

@@ -1191,8 +1191,10 @@ export function HealthReportPage({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
           <Users className="h-4 w-4 text-hc-brand dark:text-sky-300" />
-          <h3 className="text-sm font-semibold">多人视图（家庭视图入口）</h3>
-          <span className={`text-note ${subText}`}>点击卡片切换当前对象</span>
+          {/* ⚠️ 第六阶段：标题 text-sm（24px），说明 text-note（22px）只差 2px。
+              改：标题 text-verdict（30px），说明 text-meta（20px）。 */}
+          <h3 className="text-verdict font-semibold">多人视图（家庭视图入口）</h3>
+          <span className={`text-meta ${metaText}`}>点击卡片切换当前对象</span>
         </div>
         <div className={`mt-3 grid gap-2 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
           {allScores.map(({ person: p, score: s }) => {
@@ -1283,18 +1285,20 @@ export function HealthReportPage({
         </div>
         {UNUSED_EXPORTS[person.code]?.length ? (
           <div className="mt-3">
-            <div className="text-xs font-semibold">导出中存在但本版未纳入结论的数据</div>
+            {/* ⚠️ 第六阶段：分区标题 20px / 未纳入卡 3 个文本全 20px。
+                改：分区标题 text-emph（26px），文件名 20px 灰，说明 20px。 */}
+            <div className="text-emph font-semibold">导出中存在但本版未纳入结论的数据</div>
             <div className="mt-2 space-y-1.5">
               {UNUSED_EXPORTS[person.code].map((u) => (
                 <div
                   key={u.file}
-                  className={`rounded-lg border px-3 py-2 text-xs ${
+                  className={`rounded-lg border px-3 py-2 ${
                     isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50'
                   }`}
                 >
-                  <span className="font-semibold">{u.label}</span>
-                  <span className={`ml-2 ${subText}`}>{u.file}</span>
-                  <div className={`mt-0.5 ${subText}`}>{u.why}</div>
+                  <span className="text-body font-semibold">{u.label}</span>
+                  <span className={`ml-2 text-meta ${metaText}`}>{u.file}</span>
+                  <div className={`mt-0.5 text-meta ${metaText}`}>{u.why}</div>
                 </div>
               ))}
             </div>

@@ -263,24 +263,30 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
           </p>
         </div>
         <div
-          className={`flex flex-wrap items-center rounded-xl p-1 text-xs ${
+          className={`flex flex-wrap items-center rounded-xl p-1 ${
             isDark ? 'bg-slate-800' : 'bg-slate-100'
           }`}
         >
-          {METRICS.map((m) => (
-            <button
-              key={m.key}
-              type="button"
-              onClick={() => setMetric(m.key)}
-              className={`rounded-lg px-2.5 py-1 font-medium transition ${
-                metric === m.key
-                  ? 'bg-hc-brand text-white shadow-sm'
-                  : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
-              }`}
-            >
-              {m.label}
-            </button>
-          ))}
+          {METRICS.map((m) => {
+            const active = metric === m.key;
+            return (
+              <button
+                key={m.key}
+                type="button"
+                onClick={() => setMetric(m.key)}
+                aria-pressed={active}
+                className={`rounded-lg px-2.5 py-1 font-medium transition ${
+                  active
+                    ? 'bg-hc-brand text-white shadow-sm'
+                    : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
+                }`}
+              >
+                {/* ⚠️ 第六阶段：原来 4 个指标全是 text-xs（20px），
+                    选中项只靠背景色区分。改：选中项 text-emph（26px）。 */}
+                <span className={active ? 'text-emph' : 'text-meta'}>{m.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -424,23 +430,30 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
       {/* 选中行程：纵向基线刻度 */}
       {selected && (
         <div
-          className={`mt-3 rounded-xl border p-3 text-xs ${
+          className={`mt-3 rounded-xl border p-3 ${
             isDark ? 'border-slate-700/80 bg-slate-900/40' : 'border-slate-200/80 bg-slate-50/70'
           }`}
         >
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-bold text-hc-brand dark:text-sky-300">
+            {/* ⚠️ 第六阶段：原来整卡 11 个文本全是 text-xs（20px）——
+                标题「纵向基线对比」、刻度数字 58 / 70、「基线 64 bpm ±10%」、
+                结论段完全一样大。改三段式：
+                  标题 26px（emph）
+                  刻度数字 20px 等宽（meta）
+                  结论段 20px（body）
+            */}
+            <span className="text-emph font-semibold text-hc-brand dark:text-sky-300">
               纵向基线对比 · {selected.trip.name}（{selected.trip.date}）
             </span>
             {selected.j.directions.length > 0 && (
-              <span className="text-xs text-ink-soft dark:text-ink-muted">
+              <span className="text-meta text-ink-soft dark:text-ink-muted">
                 命中方向：{selected.j.directions.join('、')}
               </span>
             )}
           </div>
 
           {baseline.building ? (
-            <p className="text-xs text-ink-muted">
+            <p className="text-body text-ink-muted">
               个人基线建档中（已累计 {baseline.days} 天，不足 7 天），本段不做纵向对比。
             </p>
           ) : scale ? (
@@ -455,12 +468,12 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                   style={{ left: `${scale.pos}%` }}
                 />
               </div>
-              <div className="mt-1 flex justify-between font-mono text-meta text-ink-muted">
+              <div className="mt-1 flex justify-between font-mono text-meta tabular-nums text-ink-muted">
                 <span>{scale.lo.toFixed(0)}</span>
                 <span>基线 {baseline.hr} bpm ±10%</span>
                 <span>{scale.hi.toFixed(0)}</span>
               </div>
-              <p className="mt-1.5 text-xs text-ink-soft dark:text-ink-muted">
+              <p className="mt-1.5 text-body leading-relaxed text-ink-soft dark:text-ink-muted">
                 本段心率均值 {fmt(selected.j.hrMean)} bpm，落在个人基线区间 {scale.lo.toFixed(0)}–
                 {scale.hi.toFixed(0)} bpm {selected.j.outOfBaseline ? '之外' : '之内'}
                 {scale.pct != null
@@ -470,7 +483,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
               </p>
             </>
           ) : (
-            <p className="text-xs text-ink-muted">本段无心率有效数据，无法做纵向对比。</p>
+            <p className="text-body text-ink-muted">本段无心率有效数据，无法做纵向对比。</p>
           )}
 
           {/* 需就医条件逐条状态 */}
@@ -502,26 +515,32 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
       {/* 周期汇总 */}
       <div className="mt-4">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-hc-brand dark:text-white">周期汇总</h3>
+          <h3 className="text-verdict font-bold text-hc-brand dark:text-white">周期汇总</h3>
           <div
-            className={`flex items-center rounded-xl p-1 text-xs ${
+            className={`flex items-center rounded-xl p-1 ${
               isDark ? 'bg-slate-800' : 'bg-slate-100'
             }`}
           >
-            {PERIODS.map((p) => (
-              <button
-                key={p.key}
-                type="button"
-                onClick={() => setPeriod(p.key)}
-                className={`rounded-lg px-2.5 py-1 font-medium transition ${
-                  period === p.key
-                    ? 'bg-hc-brand text-white shadow-sm'
-                    : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
+            {PERIODS.map((p) => {
+              const active = period === p.key;
+              return (
+                <button
+                  key={p.key}
+                  type="button"
+                  onClick={() => setPeriod(p.key)}
+                  aria-pressed={active}
+                  className={`rounded-lg px-2.5 py-1 font-medium transition ${
+                    active
+                      ? 'bg-hc-brand text-white shadow-sm'
+                      : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
+                  }`}
+                >
+                  {/* ⚠️ 第六阶段：3 个周期全是 text-xs（20px），选中项只靠背景色区分。
+                      改：选中项 text-emph（26px）。 */}
+                  <span className={active ? 'text-emph' : 'text-meta'}>{p.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 

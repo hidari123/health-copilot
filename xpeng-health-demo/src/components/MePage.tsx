@@ -164,13 +164,16 @@ export function MePage({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-hc-brand" aria-hidden="true" />
-          <span className="text-body font-semibold">关于与口径版本</span>
+          {/* ⚠️ 第六阶段：标题 text-body（20px）与下面的说明 text-note（22px）
+              几乎同档 —— 说明文字反而比标题大。
+              改：标题 text-verdict（30px），说明 20px，版本号 20px 灰。 */}
+          <span className="text-verdict font-semibold">关于与口径版本</span>
         </div>
-        <p className="mt-2 text-note leading-[1.6] text-ink-soft">
+        <p className="mt-2 text-body leading-[1.7] text-ink-soft">
           本结果仅作健康趋势参考，不构成临床诊断。分数是个人纵向相对分，不是健康评级；
           缺测不按零计入，未参与计算的维度显示「不判定」。
         </p>
-        <div className="mt-2 flex items-center gap-2 text-note text-ink-muted">
+        <div className="mt-2 flex items-center gap-2 text-meta text-ink-muted">
           <FileHeart className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>HC-W3.0 · D · {person.period.end}</span>
           <DemoOnly>

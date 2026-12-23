@@ -294,24 +294,30 @@ export function TrendsSourcesPage({
             </p>
           </div>
           <div
-            className={`flex items-center rounded-xl p-1 text-xs ${
+            className={`flex items-center rounded-xl p-1 ${
               isDark ? 'bg-slate-800' : 'bg-slate-100'
             }`}
           >
             {(['daily', 'weekly', 'monthly'] as PeriodKey[]).map((key) => {
               const label = key === 'daily' ? '近 7 日' : key === 'weekly' ? '近 4 周' : '近 4 月';
+              const active = period === key;
               return (
                 <button
                   key={key}
                   type="button"
                   onClick={() => setPeriod(key)}
+                  aria-pressed={active}
                   className={`rounded-lg px-3 py-1 font-medium transition ${
-                    period === key
+                    active
                       ? 'bg-hc-brand text-white shadow-sm'
                       : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
                   }`}
                 >
-                  {label}
+                  {/* ⚠️ 第六阶段：原来 3 个选项全是 text-xs（20px），
+                      选中项只靠背景色区分 —— 字号完全一样，
+                      段控件本身没有任何层级。
+                      改：**选中项 text-emph（26px）**，未选中 text-meta（20px）。 */}
+                  <span className={active ? 'text-emph' : 'text-meta'}>{label}</span>
                 </button>
               );
             })}
@@ -362,10 +368,13 @@ export function TrendsSourcesPage({
                   <Watch className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+                  {/* ⚠️ 第六阶段：标题 text-sm（24px）与说明 text-xs（20px）
+                      只差 20%，按钮 text-xs（20px）。
+                      改：标题 text-verdict（30px），说明 20px，按钮 20px。 */}
+                  <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
                     安卓可穿戴融合（智能手表）
                   </h3>
-                  <p className="text-xs text-ink-soft dark:text-ink-muted">
+                  <p className="text-meta text-ink-soft dark:text-ink-muted">
                     {scenario.user.watchData
                       ? scenario.user.watchData.deviceName
                       : '当前 S1 样本无关联腕戴设备'}
@@ -377,7 +386,7 @@ export function TrendsSourcesPage({
                 type="button"
                 disabled={!watchAvailable}
                 onClick={onToggleWatch}
-                className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-xl px-3 py-1.5 text-meta font-semibold transition ${
                   !watchAvailable
                     ? 'cursor-not-allowed bg-slate-100 text-ink-muted dark:bg-slate-800'
                     : watchConnected
@@ -510,16 +519,19 @@ export function TrendsSourcesPage({
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+                  {/* ⚠️ 第六阶段：标题 text-sm（24px）、说明 text-xs（20px）、
+                      状态药丸 text-tag（22px）—— 药丸比说明大，比标题只小 2px。
+                      改：标题 text-verdict（30px），说明 20px，药丸 20px。 */}
+                  <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
                     体检报告与既往病史档案
                   </h3>
-                  <p className="text-xs text-ink-soft dark:text-ink-muted">
+                  <p className="text-meta text-ink-soft dark:text-ink-muted">
                     支持 PDF / 图片端侧结构化解析，动态激活 L3 慢病专项
                   </p>
                 </div>
               </div>
               <span
-                className={`rounded-full px-2.5 py-0.5 text-tag font-semibold ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-meta font-semibold ${
                   hasMedicalHistory
                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                     : 'bg-slate-100 text-ink-soft dark:bg-slate-800 dark:text-ink-muted'

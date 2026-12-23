@@ -292,7 +292,9 @@ export function VoiceChatPage({
         }`}
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-hc-brand dark:text-white">
+          {/* ⚠️ 第六阶段：面板标题 text-sm（24px）→ text-verdict（30px），
+              与下面的「记忆槽位」（26px）拉开层级。 */}
+          <h2 className="text-verdict font-bold text-hc-brand dark:text-white">
             Agent 记忆板
             <DemoNote as="span">与演示案例</DemoNote>
           </h2>
@@ -343,9 +345,16 @@ export function VoiceChatPage({
           </div>
         </div>
 
-        {/* Agent 实时多轮问诊记忆画像板 */}
+        {/* Agent 实时多轮问诊记忆画像板
+            ⚠️ 第六阶段：原来 12 个文本全是 text-xs（20px）——
+            「记忆槽位」「0/5 已采集」、5 个槽位名、5 个「待采集」完全一样大。
+            改三段式：
+              面板标题 26px（emph）
+              槽位名 20px（body）
+              计数 / 待采集 20px 灰（meta）
+        */}
         <div
-          className={`rounded-xl border p-2.5 text-xs ${
+          className={`rounded-xl border p-2.5 ${
             isDark
               ? 'border-hc-brand-ink/35 bg-hc-d-canvas/70'
               : 'border-hc-brand-ink/25 bg-[#F4FBF9]'
@@ -355,7 +364,7 @@ export function VoiceChatPage({
               「0/5 已采集」各占一半会把标题折成两行（实测「已槽位」被拆开）。
               做法：标题缩短 + 计数 shrink-0 不折行。 */}
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span className="flex min-w-0 items-center gap-1 text-xs font-bold text-hc-brand dark:text-sky-300">
+            <span className="flex min-w-0 items-center gap-1 text-emph font-bold text-hc-brand dark:text-sky-300">
               <BrainCircuit className="h-3.5 w-3.5 shrink-0 text-hc-brand-ink" />
               <span className="truncate">记忆槽位</span>
             </span>
@@ -371,10 +380,10 @@ export function VoiceChatPage({
           </div>
           <div className="grid grid-cols-1 gap-1">
             {memorySlots.map((slot) => (
-              <div key={slot.label} className="flex items-center justify-between text-xs">
+              <div key={slot.label} className="flex items-center justify-between text-body">
                 <span className="text-ink-soft dark:text-ink-muted">{slot.label}</span>
                 <span
-                  className={`rounded px-1.5 py-0.5 font-medium ${
+                  className={`rounded px-1.5 py-0.5 text-meta font-medium ${
                     slot.filled
                       ? 'bg-hc-brand/15 font-semibold text-hc-brand-ink'
                       : 'text-ink-muted'
@@ -569,7 +578,7 @@ export function VoiceChatPage({
                   {/* 主角 ③：智能体主动追问 + 快捷多轮回复芯片 */}
                   {!isUser && !msg.isStreaming && msg.followUpQuestion && (
                     <div
-                      className={`mt-2.5 space-y-2 rounded-xl border p-2.5 text-xs ${
+                      className={`mt-2.5 space-y-2 rounded-xl border p-2.5 ${
                         isDark
                           ? 'border-hc-brand-ink/35 bg-hc-brand/10 text-teal-100'
                           : 'border-hc-brand-ink/25 bg-[#F0FAF8] text-hc-brand'
@@ -577,8 +586,12 @@ export function VoiceChatPage({
                     >
                       <div className="flex items-start gap-1.5">
                         <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-hc-brand-ink" />
-                        <div>
-                          <span className="font-bold text-hc-brand-ink">智能体追问：</span>
+                        <div className="text-body">
+                          {/* ⚠️ 第六阶段：「智能体追问：」和追问内容一样大。
+                              改：追问标签 text-emph（26px），内容 20px。 */}
+                          <span className="text-emph font-bold text-hc-brand-ink">
+                            智能体追问：
+                          </span>
                           <span>{msg.followUpQuestion}</span>
                         </div>
                       </div>
