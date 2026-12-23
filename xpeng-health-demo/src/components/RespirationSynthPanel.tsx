@@ -127,7 +127,7 @@ export function RespirationSynthPanel({
         data: timestamps,
         boundaryGap: false,
         axisLine: { lineStyle: { color: gridLine } },
-        axisLabel: { color: textColor, fontSize: 16 },
+        axisLabel: { color: textColor, fontSize: 16, hideOverlap: true },
       },
       yAxis: [
         {
@@ -140,7 +140,7 @@ export function RespirationSynthPanel({
           nameGap: 34,
           nameTextStyle: { color: textColor, fontSize: 16 },
           splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
-          axisLabel: { color: textColor, fontSize: 16 },
+          axisLabel: { color: textColor, fontSize: 16, hideOverlap: true },
         },
         {
           type: 'value',
@@ -151,7 +151,7 @@ export function RespirationSynthPanel({
           nameGap: 34,
           nameTextStyle: { color: textColor, fontSize: 16 },
           splitLine: { show: false },
-          axisLabel: { color: textColor, fontSize: 16 },
+          axisLabel: { color: textColor, fontSize: 16, hideOverlap: true },
         },
       ],
       series: [rrSeries, hrSeries] as EChartsOption['series'],

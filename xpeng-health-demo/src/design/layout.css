@@ -154,6 +154,40 @@
   }
 }
 
+/* ── hc-cols-wide：宽卡专用 —— 窄容器始终 1 列 ─────────────────
+   ⚠️ 第七阶段 G-6（实测：手机竖屏 386px）
+
+   手机上总览页的「健康模块」卡（心血管稳态 / 自主神经与压力 / …）在
+   2 列栅格下每列只有 188px，装不下「图标 + 标题 + 状态药丸」：
+
+     图标 30 + gap 8 + 标题 37.9 + gap 8 + 药丸 99.2 = 188
+                                             ↑ 「建议关注」18px×4 字占 53%
+
+   标题只剩 37.9px = 26px 字号 × 1.46 字/行 → **每行只放 1 个字 → 竖排**
+   实测「自主神经与压力」26px 宽 37.9px 高 223.9px 7 行。
+
+   而且药丸 whitespace-nowrap 撑到 right=387.3 > 视口 386px
+   → 外层出现**横向滚动条**。
+
+   修法：这类**标题长 + 带药丸**的卡在容器 <520px 时一律 1 列。
+   1 列时内容宽 ~350px：图标 30 + 标题 182 + 药丸 72 = 300 ✓ 放得下。
+
+   ⚠️ 用容器查询而不是媒体查询 —— 媒体查询评估**浏览器窗口**
+   （演示时 1680px），会误判成宽屏（第五阶段踩过这个坑）。 */
+.hc-grid-auto.hc-cols-wide {
+  grid-template-columns: 1fr;
+}
+@container hcgrid (min-width: 520px) {
+  .hc-grid-auto.hc-cols-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container hcgrid (min-width: 900px) {
+  .hc-grid-auto.hc-cols-wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* 容器 ≥640px：3 列 */
 @container hcgrid (min-width: 640px) {
   .hc-grid-auto.hc-cols-3,

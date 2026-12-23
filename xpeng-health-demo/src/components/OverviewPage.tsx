@@ -620,9 +620,13 @@ export function OverviewPage({
 
         {/* ⚠️ 第五阶段：原来 `lg:grid-cols-3` 是**媒体查询** ——
            它评估浏览器窗口宽度（演示 1680px）而不是设备框宽度，
-           于是 3 列挤进手机框。改用容器查询。 */}
+           于是 3 列挤进手机框。改用容器查询。
+           ⚠️ 第七阶段 G-6：hc-cols-wide —— 窄容器（<520px）**始终 1 列**。
+           实测手机 386px 下 2 列时每列只有 188px，
+           「建议关注」药丸占 53%，标题被挤到 37.9px（1.46 字/行）→ 竖排 7 行，
+           药丸还撑到 right=387.3 > 视口 386px → 横向滚动条。 */}
         <div className="hc-grid-wrap">
-          <div className="hc-grid-auto hc-cols-3 gap-2.5">
+          <div className="hc-grid-auto hc-cols-wide gap-2.5">
             {modules.map((mod) => {
               const Icon = MODULE_ICONS[mod.id];
               const meta = STATUS_META[mod.status];

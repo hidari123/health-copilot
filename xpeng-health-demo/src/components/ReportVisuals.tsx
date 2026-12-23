@@ -205,9 +205,13 @@ export function DimStatusStrip({
                   style={{ backgroundColor: color }}
                 />
               )}
-              {/* ⚠️ 第五阶段：维度名从 text-xs（22px）提到 text-emph（26px）——
-                  它是这条状态卡的主标题。状态标签保持 text-meta（20px）。 */}
-              <div className="truncate text-emph font-semibold leading-tight">{d.title}</div>
+              {/* ⚠️ 第七阶段：维度名 text-emph（26px）→ text-body（20px）。
+                  状态条是**一行 8 张**的小卡，每张 ~140px 宽 ——
+                  26px 的名字（「心血管与心率」6 字 ≈ 156px）根本放不下，
+                  实测被 truncate 截掉。而且 8 张卡各一个 26px 粗体名，
+                  整排全是大字，反而看不出哪个维度重要。
+                  现在 20px，一行扫过去能看全 8 个名字。 */}
+              <div className="truncate text-body font-semibold leading-tight">{d.title}</div>
               <div className="mt-0.5 flex items-baseline justify-between gap-1">
                 <span
                   className={`font-mono text-lg font-bold tabular-nums ${hasScore ? '' : 'text-ink-muted'}`}
@@ -215,7 +219,7 @@ export function DimStatusStrip({
                 >
                   {d.score != null ? d.score : '—'}
                 </span>
-                <span className="truncate text-meta text-ink-muted">
+                <span className="truncate text-fine text-ink-muted">
                   {DIM_STATUS_LABEL[d.status]}
                 </span>
               </div>
@@ -332,7 +336,7 @@ export function SleepStructureBar({
           ) : null,
         )}
       </div>
-      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-fine text-ink-muted">
         {parts.map((p) => (
           <span key={p.key} className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} />

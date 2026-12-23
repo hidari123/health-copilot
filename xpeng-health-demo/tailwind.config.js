@@ -63,9 +63,10 @@ export default {
           card: 'var(--hc-card)',
           sunken: 'var(--hc-sunken)',
           line: 'var(--hc-line)',
-          /* ── 文字 3 档 ── */
+          /* ── 文字 4 档（第七阶段：新增 ink-mid） ── */
           ink: 'var(--hc-ink)',
           'ink-soft': 'var(--hc-ink-soft)',
+          'ink-mid': 'var(--hc-ink-mid)',
           'ink-mute': 'var(--hc-ink-mute)',
           /* ── 语义色 ── */
           vital: 'var(--hc-vital)',
@@ -85,6 +86,7 @@ export default {
           'd-card': 'var(--hc-d-card)',
           'd-ink': 'var(--hc-d-ink)',
           'd-ink-soft': 'var(--hc-d-ink-soft)',
+          'd-ink-mid': 'var(--hc-d-ink-mid)',
           'd-ink-mute': 'var(--hc-d-ink-mute)',
           'd-line': 'var(--hc-d-line)',
           'd-sunken': 'var(--hc-d-sunken)',
@@ -209,22 +211,32 @@ export default {
               人眼分不出来。实测报告页 276 个文本里 94% 挤在 20–24px 三档内，
               就是「字体都一个大小」的根因。
 
-           现在按**比率**重排，每档差 25–30%：
-              20 : 26 : 32 : 48  =  1 : 1.3 : 1.6 : 2.4
+           ⚠️ 第七阶段再调整（实测依据）：
+              维度卡实测（血氧卡 593.6×599.5px）发现 **20px 也不够细** ——
+              指标名 20px 和说明 20px 是同一个颜色 rgb(52,64,84)，
+              4 个语义层挤在一档里，读者分不出标签和解释。
+              所以在 20px 下面再开一档 **fine 17px**。
+
+           现在的比率阶梯：
+              48 : 40 : 32 : 26 : 20 : 17  =  2.82 : 2.35 : 1.88 : 1.53 : 1.18 : 1
 
            meta   20px 元数据：来源 / 时间戳 / 文件名 / 表格单元 / 口径注释
            tag    22px 标签 / 药丸 / 状态徽标
            body   20px 正文：描述 / 归因 / 建议（第五阶段从 24px 降下来）
-           emph   26px 强调：指标名 / 数值 / 因子名（新增档，层级关键）
+           fine   17px 辅助说明：指标解释 / 权重 / 参与计算（第七阶段新增）
+           emph   26px 强调：指标名 / 因子名
+           number 40px 指标数值：维度卡里的主数值（第七阶段新增，唯一锚点）
            verdict 30px 结论：需要被注意的那句话（整段）
            title  32px 卡片标题 / 模块名 / 维度名
            value  48px 卡片主数值
            hero   68px Hero 数值 */
         meta: ['1.25rem', { lineHeight: '1.7' }], // 20px 元数据（车机硬下限）
+        fine: ['1.0625rem', { lineHeight: '1.65' }], // 17px 辅助说明（第七阶段新增）
         tag: ['1.375rem', { lineHeight: '1.7' }], // 22px 标签 / 药丸
         note: ['1.375rem', { lineHeight: '1.7' }], // 22px 次要说明 / 口径注释
         body: ['1.25rem', { lineHeight: '1.7' }], // 20px 正文（第五阶段 24 → 20）
         emph: ['1.625rem', { lineHeight: '1.5' }], // 26px 强调（新增）
+        number: ['1.875rem', { lineHeight: '1.25' }], // 30px 指标数值（第七阶段新增，唯一的大元素）
         verdict: ['1.875rem', { lineHeight: '1.55' }], // 30px 结论
         title: ['2rem', { lineHeight: '1.45' }], // 32px 卡片标题
         value: ['3rem', { lineHeight: '1.1' }], // 48px 卡片主数值

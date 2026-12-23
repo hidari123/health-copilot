@@ -318,7 +318,21 @@ export function TripReportPage({
         data: timestamps,
         boundaryGap: false,
         axisLine: { lineStyle: { color: gridLine } },
-        axisLabel: { color: textColor, fontSize: 16 },
+        /* ⚠️ 第七阶段 G-7：加 hideOverlap。
+           实测手机竖屏（386px 框）里 7 个时间标签
+           （01:36:01 / 01:36:21 / 01:36:41 …）**全部叠在一起**，
+           曲线图上方糊成一片黑。
+           原因：这里没设 interval / hideOverlap —— 标签全都要画。
+           对比：CrossTripPanel.tsx:137 有 interval:3，
+                HealthReportPage.tsx:324 有 interval:4，
+                只有这张图漏了。
+           hideOverlap 是 ECharts 5 原生的：自动跳过与相邻标签重叠的那个。 */
+        axisLabel: {
+          color: textColor,
+          fontSize: 16,
+          hideOverlap: true,
+          interval: isMobile ? 'auto' : 2,
+        },
       },
       yAxis: [
         {
@@ -334,7 +348,7 @@ export function TripReportPage({
           min: (v) => Math.max(45, Math.floor(v.min - 4)),
           max: (v) => Math.ceil(v.max + 4),
           splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
-          axisLabel: { color: textColor, fontSize: 16 },
+          axisLabel: { color: textColor, fontSize: 16, hideOverlap: true },
         },
         {
           type: 'value',
@@ -345,7 +359,7 @@ export function TripReportPage({
           nameRotate: 90,
           nameTextStyle: { color: textColor, fontSize: 16 },
           splitLine: { show: false },
-          axisLabel: { color: textColor, fontSize: 16 },
+          axisLabel: { color: textColor, fontSize: 16, hideOverlap: true },
         },
       ],
       series,

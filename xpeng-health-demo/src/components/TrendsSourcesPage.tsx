@@ -141,7 +141,7 @@ export function TrendsSourcesPage({
         type: 'category',
         data: labels,
         axisLine: { lineStyle: { color: gridLine } },
-        axisLabel: { color: textColor, fontSize: 16 },
+        axisLabel: { color: textColor, fontSize: 16, hideOverlap: true },
       },
       yAxis: [
         {
@@ -154,7 +154,7 @@ export function TrendsSourcesPage({
           max: (v) => Math.ceil(v.max + 4),
           nameTextStyle: { color: textColor, fontSize: 18, align: 'left' },
           splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
-          axisLabel: { color: textColor, fontSize: 18 },
+          axisLabel: { color: textColor, fontSize: 18, hideOverlap: true },
         },
         {
           type: 'value',
@@ -163,7 +163,7 @@ export function TrendsSourcesPage({
           nameGap: 12,
           nameTextStyle: { color: textColor, fontSize: 18, align: 'right' },
           splitLine: { show: false },
-          axisLabel: { color: textColor, fontSize: 18 },
+          axisLabel: { color: textColor, fontSize: 18, hideOverlap: true },
         },
       ],
       series: [
@@ -221,7 +221,7 @@ export function TrendsSourcesPage({
         type: 'category',
         data: data.map((d) => d.hour),
         axisLine: { lineStyle: { color: gridLine } },
-        axisLabel: { color: textColor, fontSize: 16 },
+        axisLabel: { color: textColor, fontSize: 16, hideOverlap: true },
       },
       yAxis: {
         type: 'value',
@@ -230,7 +230,7 @@ export function TrendsSourcesPage({
         max: 90,
         nameTextStyle: { color: textColor, fontSize: 16 },
         splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
-        axisLabel: { color: textColor, fontSize: 16 },
+        axisLabel: { color: textColor, fontSize: 16, hideOverlap: true },
       },
       series: [
         {

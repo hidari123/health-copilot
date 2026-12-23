@@ -298,6 +298,11 @@ export function HealthReportPage({
      真正的元数据靠 `text-meta` 类 + L3 显式指定。 */
   const subText = isDark ? 'text-hc-ink-soft dark:text-hc-d-ink-soft' : 'text-hc-ink-soft';
   const metaText = isDark ? 'text-hc-ink-mute dark:text-hc-d-ink-mute' : 'text-hc-ink-mute';
+  /* ⚠️ 第七阶段新增：中间档（解释 / 说明）。
+     实测维度卡里 4 个语义层（权重 / 参与计算 / 指标名 / 指标说明）
+     全是同一个颜色 rgb(52,64,84) —— 读者分不出标签和解释。
+     现在：指标名 L2-soft(9.7:1) / 说明 L2-mid(7.2:1) / 元数据 L3-mute(4.6:1)。 */
+  const midText = isDark ? 'text-hc-ink-mid dark:text-hc-d-ink-mid' : 'text-hc-ink-mid';
   // ⚠️ ECharts 走 canvas 2D —— **不认 CSS 变量**（非法值会被静默忽略，
   //    保留上一次的颜色 → 图表变黑且不报错）。所以图表颜色一律取硬编码 hex。
   const cp = canvasPalette(isDark);
@@ -327,7 +332,7 @@ export function HealthReportPage({
       yAxis: {
         type: 'value',
         scale: true,
-        axisLabel: { color: axisColor, fontSize: 16 },
+        axisLabel: { color: axisColor, fontSize: 16, hideOverlap: true },
         splitLine: { lineStyle: { color: gridColor } },
       },
       series: [
@@ -429,7 +434,7 @@ export function HealthReportPage({
       xAxis: {
         type: 'value',
         max: 24,
-        axisLabel: { color: axisColor, fontSize: 16 },
+        axisLabel: { color: axisColor, fontSize: 16, hideOverlap: true },
         splitLine: { lineStyle: { color: gridColor } },
       },
       yAxis: {
@@ -924,15 +929,21 @@ export function HealthReportPage({
                 className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    {/* 第五阶段：维度名从 text-tag（22px）提到 text-title（32px）——
-                        它是这张卡的标题，不该和权重、药丸同档。 */}
-                    <span className="text-title font-semibold">{d.title}</span>
-                    <span className={`rounded-full border px-2 py-0.5 text-tag ${meta.chip}`}>
+                  <div className="flex min-w-0 items-center gap-2">
+                    {/* ⚠️ 第七阶段：维度名 text-title（32px）→ text-emph（26px）。
+                        报告页有 **8 张**维度卡，8 个 32px 的名字并排，
+                        全是大字，反而看不出哪个维度重要 ——
+                        而且和「维度状态」条里的同名（26px → 20px）不一致。
+                        现在两层都对齐：状态条 20px / 维度卡 26px。
+                        报告页真正的标题是「健康报告 · 多源汇总」（32px）。 */}
+                    <span className="text-emph font-semibold">{d.title}</span>
+                    <span
+                      className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-meta ${meta.chip}`}
+                    >
                       {meta.label}
                     </span>
                   </div>
-                  <span className={`text-meta ${subText}`}>
+                  <span className={`shrink-0 whitespace-nowrap text-fine ${metaText}`}>
                     权重 {Math.round((DIM_WEIGHTS[d.key] ?? 0) * 100)}%
                   </span>
                 </div>
@@ -941,12 +952,15 @@ export function HealthReportPage({
                   {/* 维度得分环用**该维度自己的状态色**（DIM_STATUS_COLOR），
                       不是受试者整体评级色 —— 之前用 GRADE_META[person.grade].ring，
                       结果「关注」的受试者所有维度环都是橙色，连 100 分的维度也是橙的，
-                      既误导又违反「橙色只做短标签」。 */}
+                      既误导又违反「橙色只做短标签」。
+                      ⚠️ 第七阶段：环 56px → 72px。
+                      实测 594px 宽的卡里唯一图形只有 56px（9%），没有图形锚点。
+                      （先试过 96px，卡片从 599px 涨到 781px，太肿，回退到 72px。） */}
                   {dimScore?.counted ? (
                     <ScoreRing
                       value={dimScore.score}
-                      size={56}
-                      stroke={7}
+                      size={72}
+                      stroke={8}
                       color={DIM_STATUS_COLOR[d.status]}
                       trackColor={trackColor}
                       centerLabel={String(dimScore.score)}
@@ -955,8 +969,8 @@ export function HealthReportPage({
                   ) : (
                     <ScoreRing
                       value={null}
-                      size={56}
-                      stroke={7}
+                      size={72}
+                      stroke={8}
                       color="var(--hc-ink-mute)"
                       trackColor={trackColor}
                       centerLabel="—"
@@ -965,55 +979,66 @@ export function HealthReportPage({
                   )}
                   <div className="min-w-0 flex-1">
                     {dimScore?.counted ? (
-                      <p className={`text-xs ${subText}`}>
+                      <p className={`text-fine ${metaText}`}>
                         参与计算 · 扣分因子 {dimScore.factors.length} 条
                       </p>
                     ) : (
-                      <p className={`text-xs ${subText}`}>
+                      <p className={`text-fine ${metaText}`}>
                         未参与计算：{dimScore?.skipReason ?? '本维度不判定'}
                       </p>
                     )}
-                    {d.reason && <p className={`mt-1 text-meta ${metaText}`}>口径：{d.reason}</p>}
+                    {d.reason && <p className={`mt-1 text-fine ${metaText}`}>口径：{d.reason}</p>}
                   </div>
                 </div>
 
                 {rows.length > 0 ? (
                   <>
-                    <div className="mt-2 space-y-1">
+                    {/* ⚠️ 第七阶段 G-1：间距语义装正。
+                       原来 `space-y-1`（4px）加在**指标组之间**，组内（指标行→说明）是 0px
+                       —— 实测组内 0px / 组间 5.3px，读者分不出说明属于上面还是独立一行。
+                       现在：组间 16px，组内 4px。**不加分隔线** —— 加了反而更碎。 */}
+                    <div className="mt-2 space-y-3">
                       {rows.map((r) => {
                         return (
-                          /* 维度明细行三段式：
-                             ① 指标名（强调 26px）+ 右对齐数值（强调 26px，等宽数字）
-                             ② 天数（元数据档 20px）
-                             ③ 说明（正文 20px，L2）
-                             ⚠️ 原来整个行是 text-xs（22px），指标名和数值挤在同一档，
-                             读起来分不清哪个是名称哪个是值。
-                             ⚠️ 第五阶段：指标名与数值提到 text-emph（26px）——
-                             正文降到 20px 后，两者差 30%，一眼能分出主次。
-                             ⚠️ 第五阶段：来源行从每条指标下方一行（报告页共 15 处，
-                             sleep.csv 重复 4 次）改为**整卡只在底部汇总一次**。 */
+                          /* 维度明细行（第七阶段）：
+                             ① 指标名在左，20px —— 降为标签（原来 26px，与数值同档）
+                             ② 数值在右，30px，等宽加粗 —— 全卡唯一的大元素
+                             ③ 说明在下一行，17px，L2-mid 灰 —— 原来 20px 且与指标名同色
+                             ④ 天数跟在数值后，17px w400（原来继承 w600，
+                               和数值一样重，粘成「96.4· 27 天」一个字符串）
+
+                             ⚠️ **内容全部展示**：不压缩、不折叠、不加问号提示。
+                                用户明确要求：「不要搞那些问号提示…内容都展示上去」。
+                                说明仍是完整原文（21–31 字），只是降到 17px。 */
                           <div key={r.field}>
                             <div className="flex items-baseline justify-between gap-2">
-                              <span className="text-emph text-hc-ink-soft dark:text-hc-d-ink-soft">
+                              <span className="text-body font-medium text-hc-ink-soft dark:text-hc-d-ink-soft">
                                 {r.label}
                               </span>
-                              <span className="text-emph font-semibold tabular-nums text-hc-ink dark:text-hc-d-ink">
+                              <span className="text-number font-bold tabular-nums text-hc-ink dark:text-hc-d-ink">
                                 {fmt(r.value, Number.isInteger(r.value as number) ? 0 : 1)}
                                 {r.days != null && (
-                                  <span className={`ml-1 text-meta tabular-nums ${metaText}`}>
-                                    · {r.days} 天
+                                  <span
+                                    className={`ml-1.5 text-fine font-normal tabular-nums ${metaText}`}
+                                  >
+                                    {r.days} 天
                                   </span>
                                 )}
                               </span>
                             </div>
-                            {r.note && <div className={`text-body ${subText}`}>{r.note}</div>}
+                            {r.note && (
+                              <div className={`mt-1 text-fine leading-relaxed ${midText}`}>
+                                {r.note}
+                              </div>
+                            )}
                           </div>
                         );
                       })}
                     </div>
                     {cardSources.length > 0 && (
-                      /* 来源汇总：整卡只出现一次 */
-                      <div className={`mt-2 text-meta ${metaText}`}>
+                      /* 来源汇总：整卡只出现一次，完整展示（不折叠、不加问号）。
+                         ⚠️ 第七阶段：20px → 17px（行高也变小，占比从 30% 降到 ~22%）。 */
+                      <div className={`mt-3 text-fine leading-relaxed ${metaText}`}>
                         来源：{cardSources.join(' · ')}
                       </div>
                     )}

@@ -142,7 +142,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
         name: metricMeta.unit,
         nameTextStyle: { color: textColor, fontSize: 16 },
         splitLine: { lineStyle: { color: gridLine, type: 'dashed' } },
-        axisLabel: { color: textColor, fontSize: 16 },
+        axisLabel: { color: textColor, fontSize: 16, hideOverlap: true },
         scale: true,
       },
       series: [

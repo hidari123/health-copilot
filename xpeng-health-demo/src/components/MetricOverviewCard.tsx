@@ -47,7 +47,11 @@ export function MetricOverviewCard({
       <div className="flex items-center justify-between gap-1">
         <span className="inline-flex min-w-0 items-center gap-1.5">
           <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: iconColor }} />
-          <span className="truncate text-tag font-semibold">{label}</span>
+          {/* ⚠️ 第七阶段：text-tag（22px）→ text-body（20px）。
+              实测手机竖屏里「PRV（RMSSD）」被 truncate 截掉 4px
+              （scrollWidth 137 / clientWidth 133）—— 标题比数值还大是反的，
+              数值才是主角（text-value 48px）。 */}
+          <span className="truncate text-body font-semibold">{label}</span>
         </span>
         <ChevronRight className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
       </div>
