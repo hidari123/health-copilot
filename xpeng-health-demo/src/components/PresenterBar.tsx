@@ -219,16 +219,25 @@ export function PresenterBar({
               className="h-4 w-auto max-w-[105px] object-contain"
             />
           </div>
-          <div className="hidden min-w-0 md:block">
+          <div className="hidden min-w-0 max-w-[11rem] md:block">
+            {/* ⚠️ 第六阶段：品牌名原来 text-sm（13px）= 副标题 text-note（13px），
+                全栏 19 个文本一个字号。改：品牌名 text-title（16px），
+                副标题 text-meta（11px）—— 品牌与说明拉开 45%。
+
+                ⚠️ max-w-[11rem]：品牌名放大后整块变宽（实测 184px，
+                由 11px 的副标题「中国科学院杭州医学研究所 × 小鹏汽车」撑出来的），
+                在 1280px 窗口下把「收起演示顶栏」挤出可视区 3px。
+                限宽 + truncate —— 品牌名本来就比副标题重要，
+                宁可截副标题也不能挤掉功能入口。 */}
             <h1
-              className={`truncate text-sm font-bold tracking-tight ${
+              className={`truncate text-title font-bold tracking-tight ${
                 isDark ? 'text-white' : 'text-hc-brand'
               }`}
             >
               健康管家 · HealthCopilot
             </h1>
             {/* 副标题空间不够时先隐 —— 品牌名比副标题重要 */}
-            <p className="hc-bar-brand-sub hidden truncate text-note text-ink-muted xl:block">
+            <p className="hc-bar-brand-sub hidden truncate text-meta text-ink-muted xl:block">
               中国科学院杭州医学研究所 × 小鹏汽车
             </p>
           </div>
@@ -281,7 +290,9 @@ export function PresenterBar({
                   isDark ? 'bg-hc-d-card' : 'bg-hc-sunken'
                 }`}
               >
-                <span className="flex items-center gap-1 whitespace-nowrap px-1.5 text-note font-medium text-ink-muted">
+                {/* 「数据源」是一级入口的分组标签 —— 用 text-meta（11px）最弱，
+                    不与按钮抢眼。 */}
+                <span className="flex items-center gap-1 whitespace-nowrap px-1.5 text-meta font-medium text-ink-muted">
                   <Users className="h-3.5 w-3.5" />
                   数据源
                 </span>
@@ -293,7 +304,8 @@ export function PresenterBar({
                       type="button"
                       onClick={() => onChangeSubject(s.code)}
                       title={subjectTip(s)}
-                      className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-sm font-medium transition-all ${
+                      aria-pressed={active}
+                      className={`whitespace-nowrap rounded-lg px-2.5 py-1 font-medium transition-all ${
                         active
                           ? 'bg-hc-brand text-white shadow-sm'
                           : isDark
@@ -301,7 +313,12 @@ export function PresenterBar({
                             : 'text-hc-ink-soft dark:text-hc-d-ink-soft hover:bg-white hover:text-hc-brand'
                       }`}
                     >
-                      {perspectiveLabel(s, review)}
+                      {/* ⚠️ 第六阶段：一级入口（受试者视角）原来 text-sm（13px），
+                          和二级入口完全一样大。改：**选中项 text-body（14px）**，
+                          未选中 text-note（13px）—— 当前对象一眼可辨。 */}
+                      <span className={active ? 'text-body' : 'text-note'}>
+                        {perspectiveLabel(s, review)}
+                      </span>
                     </button>
                   );
                 })}
@@ -312,7 +329,7 @@ export function PresenterBar({
             type="button"
             onClick={() => setDemoOpen((v) => !v)}
             title="车端能力演示：剧本 S1–S4、行车工况与行程阶段（演示数据，非当前视角实测）"
-            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-tag font-medium transition ${
               demoOpen
                 ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                 : isDark
@@ -356,7 +373,7 @@ export function PresenterBar({
                 onClick={() => setPresetOpen((v) => !v)}
                 title="问答案例：选中后自动提问"
                 aria-expanded={presetOpen}
-                className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+                className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-tag font-medium transition ${
                   presetOpen
                     ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                     : isDark
@@ -414,7 +431,7 @@ export function PresenterBar({
             type="button"
             onClick={() => onNavigateTab('health_report')}
             title="查看健康报告"
-            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-tag font-medium transition ${
               isDark
                 ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
                 : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
@@ -427,7 +444,7 @@ export function PresenterBar({
             type="button"
             onClick={() => onNavigateTab('trip_report')}
             title="行程报告：车端 rPPG 单次行程分析"
-            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-tag font-medium transition ${
               isDark
                 ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
                 : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
@@ -440,7 +457,7 @@ export function PresenterBar({
             type="button"
             onClick={() => onNavigateTab('rfi_eval')}
             title="RFI 专项评测：面向主机厂的对标工具"
-            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+            className={`hc-bar-compact-icon flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-tag font-medium transition ${
               isDark
                 ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
                 : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
@@ -461,7 +478,7 @@ export function PresenterBar({
               onClick={() => setDeviceMatrixOpen((v) => !v)}
               aria-expanded={deviceMatrixOpen}
               title="RFI 多源生态 · 8 大类穿戴与家用体检设备接入矩阵"
-              className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+              className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-tag font-medium transition ${
                 deviceMatrixOpen
                   ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                   : isDark
@@ -526,7 +543,7 @@ export function PresenterBar({
               onClick={() => setDisplayOpen((v) => !v)}
               aria-expanded={displayOpen}
               title="显示设置：字号档位 / 视口 / 日夜"
-              className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-note font-medium transition ${
+              className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-tag font-medium transition ${
                 displayOpen
                   ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
                   : isDark

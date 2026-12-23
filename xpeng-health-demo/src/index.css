@@ -393,9 +393,21 @@
   font-size: 1.23em;
 }
 /* ── 语义档（之前漏掉的那些）──
-   按同一比例映射：meta/tag 最弱 → note → body → verdict → title → value → hero */
+   按同一比例映射：meta/tag 最弱 → note → body → verdict → title → value → hero
+
+   ⚠️ 第六阶段：原来 text-xs 和 text-sm **都是 1em**，
+   加上语义档最小只到 0.92em —— 实测整个外侧栏 **19 个文本全是 13px**，
+   只有「加粗」这一个区分维度。
+   现在把档位拉开：
+     0.85em（11px）最弱   副标题
+     0.92em（12px）弱     meta / tag（二级入口、徽标）
+     1em   （13px）基准   note / body / text-xs / text-sm
+     1.08em（14px）       verdict
+     1.23em（16px）       title（品牌名）
+   ⚠️ 仍然受「1643px 放得进 1680px」校准约束，
+   改完必须跑 probe-bar.js 验 8 个宽度。 */
 .hc-outer-toolbar .text-meta {
-  font-size: 0.92em;
+  font-size: 0.85em;
 }
 .hc-outer-toolbar .text-tag {
   font-size: 0.92em;
@@ -404,10 +416,10 @@
   font-size: 1em;
 }
 .hc-outer-toolbar .text-body {
-  font-size: 1em;
+  font-size: 1.08em;
 }
 .hc-outer-toolbar .text-verdict {
-  font-size: 1.08em;
+  font-size: 1.15em;
 }
 .hc-outer-toolbar .text-title {
   font-size: 1.23em;

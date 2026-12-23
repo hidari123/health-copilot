@@ -234,6 +234,9 @@ export function SubjectOverviewPage({
     : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
   // L2 次要正文（比 muted 深一档）；真正的元数据另用 text-ink-muted
   const subText = 'text-ink-soft dark:text-hc-d-ink-soft';
+  // ⚠️ 第六阶段：新增 —— 元数据（依据/口径/版本号）用最弱一档灰，
+  // 与 L2 正文拉开一档，层级才立得住。
+  const metaText = 'text-ink-muted dark:text-hc-d-ink-mute';
   const bandColor = isDark ? '#38BDF8' : '#208EB6';
 
   // 健康概览：按优先级取前 5 个有逐日数据的指标
