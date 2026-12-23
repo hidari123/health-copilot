@@ -359,19 +359,30 @@ export function TrendsSourcesPage({
 
       {/* 多源数据接入与解析管理区 */}
       <div className={`grid gap-4 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
-        {/* 智能手表多源融合 + 断流衰减模拟器 */}
-        <div className={`flex flex-col justify-between rounded-card border p-4 ${cardSurface}`}>
+        {/* 智能手表多源融合 + 断流衰减模拟器
+            ⚠️ 第六阶段：hc-grid-wrap 让这张卡成为**容器查询**的容器 ——
+            标题用 hc-card-title，窄容器（手机框 451px）自动降到 26px，
+            避免 30px 时「安卓可穿戴融合（智能手表）」折成两行。
+            注意：不能用媒体查询，它评估的是浏览器窗口（演示 1680px）。 */}
+        <div
+          className={`hc-grid-wrap flex flex-col justify-between rounded-card border p-4 ${cardSurface}`}
+        >
           <div className="space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <div className="rounded-card bg-hc-brand/10 p-2.5 text-hc-brand-ink">
+            {/* ⚠️ 第六阶段：flex-wrap + 标题块 flex-1 min-w-0 ——
+                实测**演示框**两列栅格下每张卡只有 ~350px，
+                图标 + 标题 + 按钮挤一行，标题被压成 3 行。
+                hc-card-head / hc-card-head-main / hc-card-head-icon 是
+                容器查询的挂钩：窄容器（≤520px）下标题块独占整行、图标缩小。 */}
+            <div className="hc-card-head flex flex-wrap items-start justify-between gap-2">
+              <div className="hc-card-head-main flex min-w-0 flex-1 items-center gap-2.5">
+                <div className="hc-card-head-icon shrink-0 rounded-card bg-hc-brand/10 p-2.5 text-hc-brand-ink">
                   <Watch className="h-5 w-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   {/* ⚠️ 第六阶段：标题 text-sm（24px）与说明 text-xs（20px）
                       只差 20%，按钮 text-xs（20px）。
-                      改：标题 text-verdict（30px），说明 20px，按钮 20px。 */}
-                  <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
+                      改：标题 hc-card-title（窄 22px / 中 26px / 宽 30px），说明 20px。 */}
+                  <h3 className="hc-card-title text-hc-brand dark:text-white">
                     安卓可穿戴融合（智能手表）
                   </h3>
                   <p className="text-meta text-ink-soft dark:text-ink-muted">
@@ -386,7 +397,7 @@ export function TrendsSourcesPage({
                 type="button"
                 disabled={!watchAvailable}
                 onClick={onToggleWatch}
-                className={`rounded-xl px-3 py-1.5 text-meta font-semibold transition ${
+                className={`shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-meta font-semibold transition ${
                   !watchAvailable
                     ? 'cursor-not-allowed bg-slate-100 text-ink-muted dark:bg-slate-800'
                     : watchConnected
@@ -510,19 +521,25 @@ export function TrendsSourcesPage({
           </div>
         </div>
 
-        {/* 体检报告与既往病史导入卡 */}
-        <div className={`flex flex-col justify-between rounded-card border p-4 ${cardSurface}`}>
+        {/* 体检报告与既往病史导入卡
+            ⚠️ 第六阶段：hc-grid-wrap 让这张卡成为容器查询的容器（见上面说明）。 */}
+        <div
+          className={`hc-grid-wrap flex flex-col justify-between rounded-card border p-4 ${cardSurface}`}
+        >
           <div className="space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <div className="rounded-card bg-hc-brand/10 p-2.5 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
+            {/* ⚠️ 第六阶段：同上面那张卡 —— 容器查询挂钩让窄容器下
+                标题块独占整行、状态药丸换到下一行。 */}
+            <div className="hc-card-head flex flex-wrap items-start justify-between gap-2">
+              <div className="hc-card-head-main flex min-w-0 flex-1 items-center gap-2.5">
+                <div className="hc-card-head-icon shrink-0 rounded-card bg-hc-brand/10 p-2.5 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
                   <FileText className="h-5 w-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   {/* ⚠️ 第六阶段：标题 text-sm（24px）、说明 text-xs（20px）、
                       状态药丸 text-tag（22px）—— 药丸比说明大，比标题只小 2px。
-                      改：标题 text-verdict（30px），说明 20px，药丸 20px。 */}
-                  <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
+                      改：标题 hc-card-title（窄 22px / 中 26px / 宽 30px），
+                      说明 20px，药丸 20px。 */}
+                  <h3 className="hc-card-title text-hc-brand dark:text-white">
                     体检报告与既往病史档案
                   </h3>
                   <p className="text-meta text-ink-soft dark:text-ink-muted">

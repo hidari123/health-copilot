@@ -205,6 +205,64 @@
   grid-column: 1 / -1;
 }
 
+/* ── 卡片标题按容器宽度降级 ─────────────────────────────────────
+   ⚠️ 第六阶段：卡片标题提到 text-verdict（30px）后，
+   在演示框手机（451px）里「安卓可穿戴融合（智能手表）」、
+   「体检报告与既往病史档案」会**折成两行**（实测 2 处）。
+
+   注意：不能用媒体查询 —— 它评估**浏览器窗口**宽度（演示时 1680px），
+   不是设备框宽度，媒体查询会误判成宽屏而不降级。
+   这里用容器查询：窄容器降到 text-emph（26px），宽容器用 text-verdict（30px）。
+
+   用法：<h3 class="hc-card-title">…</h3>
+   （父级需要有 hc-grid-wrap 或 .hc-container 才能作为查询容器） */
+.hc-card-title {
+  font-size: 1.625rem; /* 26px = text-emph */
+  line-height: 1.5;
+  font-weight: 700;
+}
+@container hcgrid (min-width: 640px) {
+  .hc-card-title {
+    font-size: 1.875rem; /* 30px = text-verdict */
+    line-height: 1.55;
+  }
+}
+
+/* 窄容器再降一档到 22px ——
+   实测手机框 451px 里，标题 + 图标 + 状态药丸/按钮挤一行，
+   标题只剩 256px，「安卓可穿戴融合（智能手表）」会折成 2 行，
+   「一键连接融合」按钮也被挤成 2 行（「一键连接融」/「合」）。
+   按钮已改成 flex-wrap（窄时换到下一行），标题再加一档保险。 */
+@container hcgrid (max-width: 520px) {
+  .hc-card-title {
+    font-size: 1.375rem; /* 22px */
+    line-height: 1.45;
+  }
+}
+
+/* 窄容器：标题块独占一行，图标缩小 ——
+   ⚠️ 实测**演示框**里（不是真机 452px 视口）：
+   两列栅格下每张卡只有 ~350px，图标 + 标题 + 按钮挤一行，
+   标题被压成 3 行（「安卓可穿戴融合（智」/「能手表）」）。
+   原因：flex-wrap 只在**整体放不下**时才换行，而按钮 shrink-0，
+   标题块 flex-1 min-w-0 会被压到极窄而不是换行。
+   修法：窄容器下标题块改**整行**（flex-basis 100%），图标缩小。 */
+@container hcgrid (max-width: 520px) {
+  .hc-card-head {
+    flex-wrap: wrap;
+  }
+  .hc-card-head > .hc-card-head-main {
+    flex-basis: 100%;
+  }
+  .hc-card-head-icon {
+    padding: 0.4rem;
+  }
+  .hc-card-head-icon > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
 /* ── 窄容器降级：hc-cols-3 在 <640px 时降到 2 列 ───────────────
    上面的 @container 只定义了 ≥320px → 2 列。
    这里给 hc-cols-3 补一条 ≥640px → 3 列（已在上面定义），
