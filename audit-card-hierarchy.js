@@ -50,27 +50,37 @@ const PAGES = [
       const scope = document.querySelector('.hc-page') || document.body;
 
       // 候选卡片：有圆角 + 边框/背景 + 至少 3 个文本叶子
+      // ⚠️ 第六阶段：只认**自己有表面**的容器（圆角 / 边框 / 非透明背景）。
+      //    裸的 flex 行（只是排版容器，没有自己的表面）不算卡 ——
+      //    否则它会被当成一张「卡」单独评估，
+      //    报出「3 个文本全 20px」的假阳性（比如 RFI 的标题行、
+      //    报告的生成链路条），而真正的卡片是有层级的。
       const cands = [...scope.querySelectorAll('div, section, article, li')].filter((e) => {
         const cs = getComputedStyle(e);
         const r = e.getBoundingClientRect();
         if (r.width < 120 || r.height < 60) return false;
-        const hasSurface =
+        const hasOwnSurface =
           cs.borderRadius !== '0px' ||
           cs.borderTopWidth !== '0px' ||
           cs.backgroundColor !== 'rgba(0, 0, 0, 0)';
-        if (!hasSurface) return false;
+        if (!hasOwnSurface) return false;
         const leaves = [...e.querySelectorAll('*')].filter(
           (x) => x.children.length === 0 && (x.textContent || '').trim(),
         );
         return leaves.length >= 3;
       });
 
-      // 去掉「父卡包含子卡」—— 只留最内层的
-      const inner = cands.filter(
-        (e) => !cands.some((o) => o !== e && e.contains(o)),
+      // ⚠️ 第六阶段：取**最外层**的卡（有自己的表面且包含其它卡），
+      //    不是最内层。
+      //    原因：最内层往往是「标题行 + 正文」的裸 flex 容器，
+      //    它自己只有 3 个文本叶子，会被单独评估成「单一字号」，
+      //    但真正的层级在**父卡**的标题上（26px）+ 内层的说明（20px）。
+      //    取最外层 = 评估整张卡的完整层级，才是用户看到的东西。
+      const outermost = cands.filter(
+        (e) => !cands.some((o) => o !== e && o.contains(e)),
       );
 
-      return inner.map((e) => {
+      return outermost.map((e) => {
         const leaves = [...e.querySelectorAll('*')].filter(
           (x) => x.children.length === 0 && (x.textContent || '').trim(),
         );

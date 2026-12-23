@@ -78,7 +78,7 @@ export function DriverHealthReport({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-emerald-600" />
-            <h2 className="text-sm font-semibold">健康报告 · 多源汇总</h2>
+            <h2 className="text-verdict font-semibold">健康报告 · 多源汇总</h2>
             <span className={`text-xs ${subText}`}>主驾 · 车端演示数据</span>
           </div>
           <button
@@ -164,7 +164,7 @@ export function DriverHealthReport({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <Activity className="h-4 w-4 text-emerald-600" />
-          <h3 className="text-sm font-semibold">关键指标</h3>
+          <h3 className="text-verdict font-semibold">关键指标</h3>
         </div>
         <div className={`mt-3 grid gap-2 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
           {[
@@ -187,7 +187,7 @@ export function DriverHealthReport({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <Activity className="h-4 w-4 text-emerald-600" />
-          <h3 className="text-sm font-semibold">
+          <h3 className="text-verdict font-semibold">
             已接入模块（{unlocked.length}/{modules.length}）
           </h3>
         </div>
@@ -211,7 +211,7 @@ export function DriverHealthReport({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-emerald-600" />
-          <h3 className="text-sm font-semibold">建议与行动</h3>
+          <h3 className="text-verdict font-semibold">建议与行动</h3>
         </div>
         <ul className="mt-3 space-y-2">
           {activeReport.actionableAdvice.map((a, i) => (
@@ -227,7 +227,7 @@ export function DriverHealthReport({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          <h3 className="text-sm font-semibold">数据边界</h3>
+          <h3 className="text-verdict font-semibold">数据边界</h3>
         </div>
         <ul className="mt-3 space-y-1.5">
           <li className="flex gap-2 text-xs leading-relaxed">

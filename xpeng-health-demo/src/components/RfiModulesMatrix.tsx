@@ -59,7 +59,7 @@ export function RfiModulesMatrix({
             <span className="rounded-btn bg-hc-brand px-2 py-0.5 text-xs font-bold text-white">
               RFI 11 大模块边界矩阵
             </span>
-            <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+            <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
               医学严谨性声明：分源解锁 · 拒绝无依据硬编
             </h3>
           </div>

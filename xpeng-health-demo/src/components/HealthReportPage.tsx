@@ -1250,7 +1250,7 @@ export function HealthReportPage({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
           <Layers className="h-4 w-4 text-emerald-600" />
-          <h3 className="text-sm font-semibold">数据源与可反馈范围</h3>
+          <h3 className="text-verdict font-semibold">数据源与可反馈范围</h3>
           <span className={`text-meta ${metaText}`}>接了哪一路数据，就能反馈哪一类健康维度</span>
         </div>
         <div className="mt-3 space-y-2">
@@ -1296,7 +1296,9 @@ export function HealthReportPage({
                     isDark ? 'border-hc-d-line bg-slate-900/40' : 'border-hc-line bg-slate-50'
                   }`}
                 >
-                  <span className="text-body font-semibold">{u.label}</span>
+                  {/* ⚠️ 第六阶段：文件名/说明是元数据（20px 灰），
+                      名称是标题 → 必须比元数据大一档（26px）。 */}
+                  <span className="text-emph font-semibold">{u.label}</span>
                   <span className={`ml-2 text-meta ${metaText}`}>{u.file}</span>
                   <div className={`mt-0.5 text-meta ${metaText}`}>{u.why}</div>
                 </div>
@@ -1310,7 +1312,7 @@ export function HealthReportPage({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
           <ArrowLeftRight className="h-4 w-4 text-hc-brand dark:text-sky-300" />
-          <h3 className="text-sm font-semibold">同一维度，不同数据源</h3>
+          <h3 className="text-verdict font-semibold">同一维度，不同数据源</h3>
           <span className={`text-meta ${metaText}`}>手表能覆盖车端基础三项到什么程度</span>
         </div>
         <div className="mt-3 space-y-2">
@@ -1365,7 +1367,7 @@ export function HealthReportPage({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
           <Hourglass className="h-4 w-4 text-hc-ink-mute dark:text-hc-d-ink-mute" />
-          <h3 className="text-sm font-semibold">同龄人对比与生物年龄</h3>
+          <h3 className="text-verdict font-semibold">同龄人对比与生物年龄</h3>
           <span className="rounded-full border border-slate-300 px-2 py-0.5 text-tag text-hc-ink-mute dark:text-hc-d-ink-mute">
             待接入
           </span>

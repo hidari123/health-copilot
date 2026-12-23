@@ -255,7 +255,7 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
     <section className={`rounded-card border p-4 ${cardSurface}`}>
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="text-sm font-bold text-hc-brand dark:text-white">
+          <h2 className="text-verdict font-bold text-hc-brand dark:text-white">
             全部行程横向比较（跨行程）
           </h2>
           <p className="text-xs text-ink-soft dark:text-ink-muted">

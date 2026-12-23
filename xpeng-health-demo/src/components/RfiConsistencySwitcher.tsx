@@ -89,7 +89,7 @@ export function RfiConsistencySwitcher({
           <span className="rounded-btn bg-hc-brand px-2 py-0.5 text-xs font-bold tracking-wide text-white">
             RFI 核心评测 · B46
           </span>
-          <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+          <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
             同一用户（{userName}）四组合输入一致性实时对照
           </h3>
         </div>

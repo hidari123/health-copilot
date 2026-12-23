@@ -229,7 +229,7 @@ export function RfiEvaluationPage({
           <div>
             <div className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-hc-brand-ink" />
-              <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+              <h3 className="text-title font-bold text-hc-brand dark:text-white">
                 一、健康报告一致性实测台（RFI B46 · 同一用户：{user.name}）
               </h3>
             </div>
@@ -384,7 +384,7 @@ export function RfiEvaluationPage({
       <section className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+            <h3 className="text-title font-bold text-hc-brand dark:text-white">
               二、11 大健康模块能力与医学边界对照（RFI E20–E45）
             </h3>
             <p className="text-xs text-ink-soft dark:text-ink-muted">
@@ -473,7 +473,7 @@ export function RfiEvaluationPage({
         <section className={`rounded-card border p-4 ${cardSurface}`}>
           <div className="mb-2.5 flex items-center gap-2">
             <Watch className="h-4 w-4 text-hc-brand-ink" />
-            <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+            <h3 className="text-title font-bold text-hc-brand dark:text-white">
               三、多源设备接入能力（RFI E10–E18）
             </h3>
           </div>
@@ -517,7 +517,9 @@ export function RfiEvaluationPage({
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <Cpu className="h-4 w-4 text-hc-brand-ink" />
-              <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+              {/* ⚠️ 第六阶段：屏级标题 text-sm（24px）与里面的卡片标题 26px
+                  差不多大 —— 分不清哪层更大。改：屏级标题 text-title（32px）。 */}
+              <h3 className="text-title font-bold text-hc-brand dark:text-white">
                 四、实时异常识别与量产工程规格（B48–B51）
               </h3>
             </div>

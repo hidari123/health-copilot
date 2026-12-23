@@ -283,13 +283,17 @@ export function TrendsSourcesPage({
   return (
     <div className="space-y-4">
       {/* 多周期趋势图 */}
-      <div className={`rounded-card border p-4 ${cardSurface}`}>
+      <div className={`hc-grid-wrap rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-bold text-hc-brand dark:text-white">
+          <div className="min-w-0">
+            {/* ⚠️ 第六阶段：标题 30px 在**演示框**（451px 设备框）里
+                「多周期生理漂移与 PRV 恢复趋势」会折成 2 行。
+                改用 hc-card-title（容器查询：窄 22px / 宽 30px）。
+                注意：不能用媒体查询，它评估浏览器窗口（演示 1680px）。 */}
+            <h2 className="hc-card-title text-hc-brand dark:text-white">
               多周期生理漂移与 PRV 恢复趋势
             </h2>
-            <p className="text-xs text-ink-soft dark:text-ink-muted">
+            <p className="text-meta text-ink-soft dark:text-ink-muted">
               基于个人静息基线纵向比对，追踪日 / 周 / 月恢复曲线
             </p>
           </div>
@@ -341,7 +345,7 @@ export function TrendsSourcesPage({
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <MoonStar className="h-4 w-4 text-hc-brand-ink" />
-              <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+              <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
                 24 小时昼夜心率节律（智能手表已解锁）
               </h3>
             </div>
@@ -663,7 +667,7 @@ export function TrendsSourcesPage({
             <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-hc-brand-ink" />
-                <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+                <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
                   端侧体检报告 PDF 结构化解析
                 </h3>
               </div>

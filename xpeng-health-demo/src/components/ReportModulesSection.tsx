@@ -36,7 +36,9 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       {/* 模块明细 */}
       <div className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-3">
-          <h3 className="text-sm font-bold text-hc-brand dark:text-white">报告正文 · 模块明细</h3>
+          <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
+            报告正文 · 模块明细
+          </h3>
           <p className={`text-xs ${muted}`}>
             每个模块只写有依据的条目；数据不足时标「无法判定」，不写「正常」
           </p>
@@ -99,7 +101,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
       <div className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-2.5 flex items-center gap-2">
           <ShieldAlert className="h-4 w-4 text-amber-600" />
-          <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+          <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
             需就医三条条件逐条状态
           </h3>
         </div>
@@ -210,7 +212,7 @@ export function ReportModulesSection({ data, theme, viewport }: ReportModulesSec
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <GitBranch className="h-4 w-4 text-hc-brand-ink" />
-            <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+            <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
               生成链路与规则命中明细
             </h3>
           </div>

@@ -153,7 +153,9 @@ export function TechInspector({
           }`}
         >
           <div>
-            <h2 className="text-sm font-bold text-hc-brand dark:text-white">工程与安全透视面板</h2>
+            <h2 className="text-verdict font-bold text-hc-brand dark:text-white">
+              工程与安全透视面板
+            </h2>
             <p className="text-xs text-ink-muted">
               SOC 质控 / 双轨评分 / XCCP2.0 量化监控 / F2 与 Chat Agents 审计
             </p>

@@ -156,7 +156,7 @@ export function LLMSettingsModal({
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-hc-brand-ink" />
             <div>
-              <h3 className="text-sm font-bold text-hc-brand dark:text-white">
+              <h3 className="text-verdict font-bold text-hc-brand dark:text-white">
                 国产大模型多引擎接入中心（OpenAI 兼容网关）
               </h3>
               <p className="text-xs text-ink-muted">
