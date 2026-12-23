@@ -139,17 +139,22 @@ export function MePage({
               key={r.key}
               type="button"
               onClick={r.onClick}
-              className={`hc-focus flex w-full items-center gap-3 rounded-[10px] px-3 py-3 text-left transition hover:bg-hc-sunken ${
+              className={`hc-focus flex w-full items-start gap-3 rounded-[10px] px-3 py-3 text-left transition hover:bg-hc-sunken ${
                 i > 0 ? 'border-t border-hc-line' : ''
               }`}
             >
-              <Icon className="h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />
-              <span className="min-w-0 flex-1 text-body font-medium text-ink">{r.label}</span>
-              {r.value && (
-                <span className="max-w-[45%] truncate text-note text-ink-muted">{r.value}</span>
-              )}
+              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />
+              {/* 第五阶段：原来 label 和 value 在同一行挤 —— 手机框里
+                 「数据来源与授权」被压到 56px 宽（需 136px），竖排 6 行。
+                 现在窄屏时 value 换到第二行，label 给足宽度。 */}
+              <span className="min-w-0 flex-1">
+                <span className="block text-body font-medium text-ink">{r.label}</span>
+                {r.value && (
+                  <span className="mt-0.5 block text-note text-ink-muted">{r.value}</span>
+                )}
+              </span>
               {r.tip && <InfoTip text={r.tip} align="right" />}
-              <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+              <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
             </button>
           );
         })}

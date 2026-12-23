@@ -292,27 +292,31 @@ export function RespirationSynthPanel({
             <EChartsBox option={chartOption} className={isMobile ? 'h-52 w-full' : 'h-56 w-full'} />
           </div>
 
-          {/* 读数 */}
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
-              <div className="font-mono text-body font-bold text-hc-brand dark:text-white">
-                {fmt(preview.baselineRr)} 次/分
+          {/* 读数
+              ⚠️ 第五阶段：`sm:grid-cols-3` 是**媒体查询** —— 演示时窗口 1680px
+              会误命中，3 列挤进设备框。改用容器查询。 */}
+          <div className="hc-grid-wrap">
+            <div className="hc-grid-auto hc-cols-3 gap-2">
+              <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
+                <div className="font-mono text-body font-bold text-hc-brand dark:text-white">
+                  {fmt(preview.baselineRr)} 次/分
+                </div>
+                <div className="text-tag text-ink-muted">合成个人呼吸基线</div>
               </div>
-              <div className="text-tag text-ink-muted">合成个人呼吸基线</div>
-            </div>
-            <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
-              <div className="font-mono text-body font-bold text-hc-brand dark:text-white">
-                {fmt(preview.meanRr)} 次/分
+              <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
+                <div className="font-mono text-body font-bold text-hc-brand dark:text-white">
+                  {fmt(preview.meanRr)} 次/分
+                </div>
+                <div className="text-tag text-ink-muted">
+                  本次均值（{fmt(preview.minRr)}–{fmt(preview.maxRr)}）
+                </div>
               </div>
-              <div className="text-tag text-ink-muted">
-                本次均值（{fmt(preview.minRr)}–{fmt(preview.maxRr)}）
+              <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
+                <div className="font-mono text-body font-bold text-hc-brand-ink">
+                  {preview.coSecEstimate} 秒
+                </div>
+                <div className="text-tag text-ink-muted">同向共现估算（门槛 300 秒）</div>
               </div>
-            </div>
-            <div className={`rounded-btn px-3 py-2 ${subSurface}`}>
-              <div className="font-mono text-body font-bold text-hc-brand-ink">
-                {preview.coSecEstimate} 秒
-              </div>
-              <div className="text-tag text-ink-muted">同向共现估算（门槛 300 秒）</div>
             </div>
           </div>
 

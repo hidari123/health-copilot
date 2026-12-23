@@ -411,29 +411,33 @@ export function TrendsSourcesPage({
                       )}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-                      {OFFLINE_OPTIONS.map((opt) => {
-                        const active = watchConnected && watchOfflineDays === opt.days;
-                        return (
-                          <button
-                            key={opt.days}
-                            type="button"
-                            disabled={!watchConnected}
-                            onClick={() => onChangeOfflineDays(opt.days)}
-                            className={`rounded-lg px-2 py-1.5 text-xs font-medium transition ${
-                              !watchConnected
-                                ? 'cursor-not-allowed bg-slate-200/50 text-ink-muted dark:bg-slate-800/50'
-                                : active
-                                  ? 'bg-hc-brand text-white shadow-sm'
-                                  : isDark
-                                    ? 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                                    : 'bg-white text-hc-ink-soft dark:text-hc-d-ink-soft ring-1 ring-slate-200 hover:bg-slate-100'
-                            }`}
-                          >
-                            {opt.label}
-                          </button>
-                        );
-                      })}
+                    {/* ⚠️ 第五阶段：`sm:grid-cols-4` 是**媒体查询** —— 演示时窗口
+                       1680px 会误命中，4 列挤进设备框。改用容器查询。 */}
+                    <div className="hc-grid-wrap">
+                      <div className="hc-grid-auto hc-cols-4 gap-1.5">
+                        {OFFLINE_OPTIONS.map((opt) => {
+                          const active = watchConnected && watchOfflineDays === opt.days;
+                          return (
+                            <button
+                              key={opt.days}
+                              type="button"
+                              disabled={!watchConnected}
+                              onClick={() => onChangeOfflineDays(opt.days)}
+                              className={`rounded-lg px-2 py-1.5 text-xs font-medium transition ${
+                                !watchConnected
+                                  ? 'cursor-not-allowed bg-slate-200/50 text-ink-muted dark:bg-slate-800/50'
+                                  : active
+                                    ? 'bg-hc-brand text-white shadow-sm'
+                                    : isDark
+                                      ? 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                                      : 'bg-white text-hc-ink-soft dark:text-hc-d-ink-soft ring-1 ring-slate-200 hover:bg-slate-100'
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
 
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-meta text-ink-soft dark:text-ink-muted">

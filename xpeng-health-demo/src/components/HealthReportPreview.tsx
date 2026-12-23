@@ -88,26 +88,30 @@ export function SubjectReportPreview({
           textColor={textColor}
           subColor={subColor}
         />
-        <div className="grid min-w-[200px] flex-1 grid-cols-2 gap-2 sm:grid-cols-3">
-          <div className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
-            <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
-              {score.total != null ? `${score.total} 分` : '不给总分'}
+        {/* ⚠️ 第五阶段：`sm:grid-cols-3` 是**媒体查询** —— 演示时窗口 1680px
+           会误命中，3 列挤进设备框。改用容器查询。 */}
+        <div className="hc-grid-wrap min-w-[200px] flex-1">
+          <div className="hc-grid-auto hc-cols-3 gap-2">
+            <div className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
+              <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
+                {score.total != null ? `${score.total} 分` : '不给总分'}
+              </div>
+              <div className="text-xs text-ink-muted">周期总分（仅作趋势参考）</div>
             </div>
-            <div className="text-xs text-ink-muted">周期总分（仅作趋势参考）</div>
-          </div>
-          <div className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
-            <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
-              {score.coveragePct}%
+            <div className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
+              <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
+                {score.coveragePct}%
+              </div>
+              <div className="text-xs text-ink-muted">
+                可判定维度覆盖（{score.countedDims}/{score.dimCount}）
+              </div>
             </div>
-            <div className="text-xs text-ink-muted">
-              可判定维度覆盖（{score.countedDims}/{score.dimCount}）
+            <div className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
+              <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
+                {score.factors.length} 项
+              </div>
+              <div className="text-xs text-ink-muted">本周期需关注</div>
             </div>
-          </div>
-          <div className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
-            <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
-              {score.factors.length} 项
-            </div>
-            <div className="text-xs text-ink-muted">本周期需关注</div>
           </div>
         </div>
       </div>
@@ -125,43 +129,47 @@ export function SubjectReportPreview({
         <div className="mb-1 text-xs font-bold text-hc-brand dark:text-sky-300">
           逐日趋势（迷你图，蓝底为个人参考带）
         </div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          {PREVIEW_TRENDS.map((m) => {
-            const values = person.daily
-              .filter((d) => d[m.field] != null)
-              .map((d) => d[m.field] as number);
-            if (values.length < 2) {
+        {/* ⚠️ 第五阶段：`sm:grid-cols-3` 是**媒体查询** —— 演示时窗口 1680px
+           会误命中，3 列挤进设备框。改用容器查询。 */}
+        <div className="hc-grid-wrap">
+          <div className="hc-grid-auto hc-cols-3 gap-2">
+            {PREVIEW_TRENDS.map((m) => {
+              const values = person.daily
+                .filter((d) => d[m.field] != null)
+                .map((d) => d[m.field] as number);
+              if (values.length < 2) {
+                return (
+                  <div
+                    key={m.field as string}
+                    className="rounded-card border border-slate-200/70 p-2 text-xs text-ink-muted dark:border-slate-700"
+                  >
+                    {m.label}：本次未接入
+                  </div>
+                );
+              }
+              const mean = values.reduce((s, v) => s + v, 0) / values.length;
               return (
                 <div
                   key={m.field as string}
-                  className="rounded-card border border-slate-200/70 p-2 text-xs text-ink-muted dark:border-slate-700"
+                  className="rounded-card border border-slate-200/70 p-2 dark:border-slate-700"
                 >
-                  {m.label}：本次未接入
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold">{m.label}</span>
+                    <MiniTrend
+                      values={values}
+                      color={color}
+                      bandColor={bandColor}
+                      width={96}
+                      height={30}
+                    />
+                  </div>
+                  <div className="mt-1 text-xs text-ink-muted">
+                    均值 {mean.toFixed(1)} {m.unit} · 有效 {values.length} 天
+                  </div>
                 </div>
               );
-            }
-            const mean = values.reduce((s, v) => s + v, 0) / values.length;
-            return (
-              <div
-                key={m.field as string}
-                className="rounded-card border border-slate-200/70 p-2 dark:border-slate-700"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold">{m.label}</span>
-                  <MiniTrend
-                    values={values}
-                    color={color}
-                    bandColor={bandColor}
-                    width={96}
-                    height={30}
-                  />
-                </div>
-                <div className="mt-1 text-xs text-ink-muted">
-                  均值 {mean.toFixed(1)} {m.unit} · 有效 {values.length} 天
-                </div>
-              </div>
-            );
-          })}
+            })}
+          </div>
         </div>
       </div>
 
@@ -239,22 +247,26 @@ export function DriverReportPreview({
 
       <p className="text-sm font-semibold leading-relaxed">{verdict.headline}</p>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {[
-          { label: '心率有效覆盖率', value: `${signalReport.hrCoveragePct}%` },
-          { label: '有效心率均值', value: `${signalReport.meanHrValid ?? '--'} bpm` },
-          {
-            label: '综合评分',
-            value: score.isColdStartBuilding ? '建档中' : `${score.finalScore} 分`,
-          },
-        ].map((k) => (
-          <div key={k.label} className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
-            <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
-              {k.value}
+      {/* ⚠️ 第五阶段：`sm:grid-cols-3` 是**媒体查询** —— 演示时窗口 1680px
+         会误命中，3 列挤进设备框。改用容器查询。 */}
+      <div className="hc-grid-wrap">
+        <div className="hc-grid-auto hc-cols-3 gap-2">
+          {[
+            { label: '心率有效覆盖率', value: `${signalReport.hrCoveragePct}%` },
+            { label: '有效心率均值', value: `${signalReport.meanHrValid ?? '--'} bpm` },
+            {
+              label: '综合评分',
+              value: score.isColdStartBuilding ? '建档中' : `${score.finalScore} 分`,
+            },
+          ].map((k) => (
+            <div key={k.label} className="rounded-btn bg-slate-50 px-3 py-2 dark:bg-slate-900/60">
+              <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
+                {k.value}
+              </div>
+              <div className="text-xs text-ink-muted">{k.label}</div>
             </div>
-            <div className="text-xs text-ink-muted">{k.label}</div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       <div>

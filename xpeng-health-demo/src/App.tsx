@@ -137,7 +137,15 @@ export default function App() {
   // 评审模式：行程报告与 RFI 专项评测是评审工具，真实模式不出现。
   const { review } = useReviewMode();
   // 真机（装到手机上）：不画设备框，不显示演示工具栏
-  const { isRealDevice, isLandscape } = useRealDevice();
+  const { isRealDevice, isLandscape: realIsLandscape } = useRealDevice();
+
+  /* 第五阶段修复：`isLandscape` 原来直接用 useRealDevice 的值，而它按
+     **浏览器窗口**的宽高比算 —— 演示时窗口是 1680×1050（横屏），
+     但设备框是 386×816（竖屏），于是竖屏演示框用了横屏的字号系数 0.9。
+     真机时按实际视口算（本来就对），演示时按 viewport state 算。
+     ⚠️ ViewportMode 目前只有 'car_landscape' | 'mobile_portrait'，
+        没有手机横屏档 —— 演示时手机视口一定是竖屏。 */
+  const isLandscape = isRealDevice ? realIsLandscape : false;
 
   // ⚠️ 这里**不再**把 trip_report / rfi_eval 弹回总览。
   // 评审工具的入口已经放到**外侧产品栏**（真实模式也可见），
@@ -262,10 +270,17 @@ export default function App() {
   //
   // ⚠️ 真机时按**实际视口**判定，不能看 viewport state ——
   //    那个 state 是演示用的「切视口」开关，真机上不会变。
+  //
+  // ⚠️ 第五阶段修复：原来按 `innerWidth <= 1200 && innerHeight <= 600` 判手机，
+  //    而**竖屏手机的 innerHeight 是 664–932**（比 600 大得多），
+  //    所以竖屏真机永远判为「非手机」→ --fs-device = 1 → 手机用车机字号
+  //    （实测 iPhone 14 竖屏 390×664：--fs-device=1，正文 22px）。
+  //    改成**按宽度判**：竖屏手机 390–430，横屏手机 844–932，都 ≤900；
+  //    平板（≥768 竖屏 / 1024 横屏）用 768 会误伤，所以取 900。
   useEffect(() => {
     const isPhoneViewport = isRealDevice
-      ? window.innerWidth <= 1200 && window.innerHeight <= 600
-      : viewport === 'mobile_portrait';
+      ? window.innerWidth <= 900
+      : viewport === 'mobile_portrait' || window.innerWidth <= 900;
     const factor = isPhoneViewport ? (isLandscape ? '0.9' : '0.8') : '1';
     document.documentElement.style.setProperty('--fs-device', factor);
   }, [viewport, isLandscape, isRealDevice]);

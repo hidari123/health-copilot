@@ -63,51 +63,57 @@ export function RfiDeviceMatrix({
       </div>
 
       {expanded && (
-        <div className="mt-3.5 grid gap-2.5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {RFI_DEVICE_ECOSYSTEM.map((dev) => {
-            const isDemo = dev.status === 'connected_demo';
-            return (
-              <div
-                key={dev.id}
-                className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
-                  isDemo
-                    ? isDark
-                      ? 'border-hc-brand-ink/50 bg-hc-d-canvas/80'
-                      : 'border-hc-brand-ink/40 bg-[#F2FBF9]'
-                    : isDark
-                      ? 'border-hc-d-line bg-hc-d-canvas/50'
-                      : 'border-hc-line bg-hc-sunken'
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-1.5">
-                    {/* 设备名不换行 —— 竖排的「安卓智能手 / 表」很难读。
-                        名字比状态药丸重要，名字长了就让药丸换行到下面。 */}
-                    <span className="min-w-0 font-bold text-hc-brand dark:text-white">
-                      {dev.name}
-                    </span>
-                    <span
-                      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-tag font-semibold ${
-                        isDemo
-                          ? 'bg-hc-brand text-white'
-                          : isDark
-                            ? 'bg-slate-800 text-sky-300'
-                            : 'bg-hc-brand/10 text-hc-brand'
-                      }`}
-                    >
-                      {dev.statusLabel}
-                    </span>
+        /* ⚠️ 第五阶段：`sm:grid-cols-2 lg:grid-cols-4` 是**媒体查询** ——
+           演示时窗口 1680px 会误命中，4 列挤进设备框（每列 ~100px），
+           设备名被压成竖排（「安卓智能手 / 表」）。改用容器查询：
+           <320px → 1 列 | ≥320px → 2 列 | ≥640px → 3 列 | ≥900px → 4 列 */
+        <div className="hc-grid-wrap mt-3.5">
+          <div className="hc-grid-auto hc-cols-4 gap-2.5">
+            {RFI_DEVICE_ECOSYSTEM.map((dev) => {
+              const isDemo = dev.status === 'connected_demo';
+              return (
+                <div
+                  key={dev.id}
+                  className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
+                    isDemo
+                      ? isDark
+                        ? 'border-hc-brand-ink/50 bg-hc-d-canvas/80'
+                        : 'border-hc-brand-ink/40 bg-[#F2FBF9]'
+                      : isDark
+                        ? 'border-hc-d-line bg-hc-d-canvas/50'
+                        : 'border-hc-line bg-hc-sunken'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-1.5">
+                      {/* 设备名不换行 —— 竖排的「安卓智能手 / 表」很难读。
+                          名字比状态药丸重要，名字长了就让药丸换行到下面。 */}
+                      <span className="min-w-0 font-bold text-hc-brand dark:text-white">
+                        {dev.name}
+                      </span>
+                      <span
+                        className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-tag font-semibold ${
+                          isDemo
+                            ? 'bg-hc-brand text-white'
+                            : isDark
+                              ? 'bg-slate-800 text-sky-300'
+                              : 'bg-hc-brand/10 text-hc-brand'
+                        }`}
+                      >
+                        {dev.statusLabel}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
+                      {dev.signals}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-ink-soft dark:text-ink-muted">
-                    {dev.signals}
-                  </p>
+                  <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-hc-d-line">
+                    通道：{dev.protocol}
+                  </div>
                 </div>
-                <div className="mt-2 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-hc-d-line">
-                  通道：{dev.protocol}
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       )}
     </section>

@@ -112,47 +112,55 @@ export function ModuleGrid({ modules }: ModuleGridProps) {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {modules.map((m) => {
-        const isEmpty = m.status === 'empty' || m.status === 'not-judged' || m.status === 'missing';
-        return (
-          <article
-            key={m.key}
-            className={`rounded-[12px] border border-hc-line bg-hc-card p-4 ${
-              isEmpty ? 'hc-stripe' : ''
-            }`}
-          >
-            <h3 className="text-sm font-semibold text-ink">{m.title}</h3>
-            {m.summary && <p className="mt-1 text-xs leading-[1.55] text-ink-soft">{m.summary}</p>}
-            {isEmpty && (
-              <>
-                <p className="mt-1.5 text-xs text-ink-muted">
-                  {statusText[m.status]}
-                  {m.needs && m.needs.length > 0 && (
-                    <>
-                      <br />
-                      需要：{m.needs.join('、')}
-                    </>
+    /* ⚠️ 第五阶段：`sm:grid-cols-2 lg:grid-cols-3` 是**媒体查询** ——
+       它评估浏览器窗口宽度而不是设备框宽度，演示时窗口 1680px 会误命中，
+       3 列挤进手机框。改用容器查询：
+       <320px → 1 列 | ≥320px → 2 列 | ≥640px → 3 列 */
+    <div className="hc-grid-wrap">
+      <div className="hc-grid-auto hc-cols-3 gap-3">
+        {modules.map((m) => {
+          const isEmpty = m.status === 'empty' || m.status === 'not-judged' || m.status === 'missing';
+          return (
+            <article
+              key={m.key}
+              className={`rounded-[12px] border border-hc-line bg-hc-card p-4 ${
+                isEmpty ? 'hc-stripe' : ''
+              }`}
+            >
+              <h3 className="text-sm font-semibold text-ink">{m.title}</h3>
+              {m.summary && (
+                <p className="mt-1 text-xs leading-[1.55] text-ink-soft">{m.summary}</p>
+              )}
+              {isEmpty && (
+                <>
+                  <p className="mt-1.5 text-xs text-ink-muted">
+                    {statusText[m.status]}
+                    {m.needs && m.needs.length > 0 && (
+                      <>
+                        <br />
+                        需要：{m.needs.join('、')}
+                      </>
+                    )}
+                  </p>
+                  {m.action && (
+                    <button
+                      type="button"
+                      onClick={m.action.onClick}
+                      className="hc-focus mt-2 inline-flex items-center gap-1 text-xs font-medium text-hc-brand hover:underline"
+                    >
+                      {m.action.label}
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
                   )}
-                </p>
-                {m.action && (
-                  <button
-                    type="button"
-                    onClick={m.action.onClick}
-                    className="hc-focus mt-2 inline-flex items-center gap-1 text-xs font-medium text-hc-brand hover:underline"
-                  >
-                    {m.action.label}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                )}
-              </>
-            )}
-            {!isEmpty && m.status === 'partial' && (
-              <p className="mt-1.5 text-xs text-hc-notice">部分数据</p>
-            )}
-          </article>
-        );
-      })}
+                </>
+              )}
+              {!isEmpty && m.status === 'partial' && (
+                <p className="mt-1.5 text-xs text-hc-notice">部分数据</p>
+              )}
+            </article>
+          );
+        })}
+      </div>
     </div>
   );
 }

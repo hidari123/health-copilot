@@ -137,6 +137,23 @@
   }
 }
 
+/* ── hc-cols-1：窄容器保持 1 列 ─────────────────────────────────
+   第五阶段实测：数据源卡（标题 + 说明 + 状态药丸）在手机框里
+   2 列时每列只剩 55px，「未接入车端行程数据」被压成竖排。
+
+   hc-cols-1 的语义是「容器够宽（≥520px）才分列，否则始终 1 列」——
+   用于内部文字较长的卡片。 */
+@container hcgrid (min-width: 520px) {
+  .hc-grid-auto.hc-cols-1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container hcgrid (min-width: 760px) {
+  .hc-grid-auto.hc-cols-1 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* 容器 ≥640px：3 列 */
 @container hcgrid (min-width: 640px) {
   .hc-grid-auto.hc-cols-3,
@@ -176,6 +193,22 @@
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 }
+
+/* ── 跨列 ───────────────────────────────────────────────────────
+   替代 `sm:col-span-2`（媒体查询）—— 同样会在演示框里误命中。
+
+   语义：「容器够宽时这一项占满整行，否则与其它项并列」。
+   窄屏（<640px）时 hc-cols-3 是 2 列，跨列会让它占 2 列 = 整行；
+   宽屏（≥640px）时 3 列，跨列 = 3 列 = 整行。
+   所以两种情况都是整行，用 grid-column: 1 / -1 最直接。 */
+.hc-col-span-full {
+  grid-column: 1 / -1;
+}
+
+/* ── 窄容器降级：hc-cols-3 在 <640px 时降到 2 列 ───────────────
+   上面的 @container 只定义了 ≥320px → 2 列。
+   这里给 hc-cols-3 补一条 ≥640px → 3 列（已在上面定义），
+   同时保证 <320px 时是 1 列（.hc-grid-auto 默认）。 */
 
 /* ── 触控目标下限 ───────────────────────────────────────────────
    车机 56px、手机 44px。用 CSS 约束而非逐个改，避免漏。

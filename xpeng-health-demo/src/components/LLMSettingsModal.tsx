@@ -320,100 +320,109 @@ export function LLMSettingsModal({
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block font-semibold text-hc-ink-soft dark:text-slate-300">
-                    Base URL（OpenAI 兼容）
-                  </label>
-                  <input
-                    type="text"
-                    value={draft.baseUrl}
-                    onChange={(e) => setDraft((p) => ({ ...p, baseUrl: e.target.value }))}
-                    placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1"
-                    className={`w-full rounded-xl border px-3 py-2 font-mono text-meta outline-none focus:border-hc-brand ${
-                      isDark
-                        ? 'border-hc-d-line bg-hc-d-card text-white'
-                        : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink'
-                    }`}
-                  />
-                </div>
-
-                <div>
-                  <label className="mb-1 block font-semibold text-hc-ink-soft dark:text-slate-300">
-                    Model Name / 接入点 ID
-                  </label>
-                  <input
-                    type="text"
-                    value={draft.modelName}
-                    onChange={(e) => setDraft((p) => ({ ...p, modelName: e.target.value }))}
-                    placeholder="qwen-plus / deepseek-chat / glm-4-plus"
-                    className={`w-full rounded-xl border px-3 py-2 font-mono text-meta outline-none focus:border-hc-brand ${
-                      isDark
-                        ? 'border-hc-d-line bg-hc-d-card text-white'
-                        : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink'
-                    }`}
-                  />
-                </div>
-              </div>
-
-              {/* API Key + 温度 */}
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                <div className="sm:col-span-2">
-                  <div className="mb-1 flex items-center justify-between">
-                    <label className="font-semibold text-hc-ink-soft dark:text-slate-300">
-                      API Key（仅存本机浏览器 localStorage）
+              {/* ⚠️ 第五阶段：`sm:grid-cols-2` 是**媒体查询** ——
+                 它评估浏览器窗口宽度（演示 1680px）而不是设备框宽度，
+                 弹窗渲染在屏幕框内，2 列会挤进手机框。改用容器查询。 */}
+              <div className="hc-grid-wrap">
+                <div className="hc-grid-auto hc-cols-2 gap-2.5">
+                  <div>
+                    <label className="mb-1 block font-semibold text-hc-ink-soft dark:text-slate-300">
+                      Base URL（OpenAI 兼容）
                     </label>
-                    {draft.apiKey && (
-                      <button
-                        type="button"
-                        onClick={handleClearKey}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:underline dark:text-red-400"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                        清空
-                      </button>
-                    )}
-                  </div>
-                  <div className="relative">
                     <input
-                      type={showKey ? 'text' : 'password'}
-                      value={draft.apiKey}
-                      onChange={(e) => setDraft((p) => ({ ...p, apiKey: e.target.value }))}
-                      placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx"
-                      className={`w-full rounded-xl border py-2 pl-3 pr-9 font-mono text-meta outline-none focus:border-hc-brand ${
+                      type="text"
+                      value={draft.baseUrl}
+                      onChange={(e) => setDraft((p) => ({ ...p, baseUrl: e.target.value }))}
+                      placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1"
+                      className={`w-full rounded-xl border px-3 py-2 font-mono text-meta outline-none focus:border-hc-brand ${
                         isDark
                           ? 'border-hc-d-line bg-hc-d-card text-white'
                           : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink'
                       }`}
                     />
-                    <button
-                      type="button"
-                      onClick={() => setShowKey((v) => !v)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-hc-ink-soft dark:text-hc-d-ink-soft"
-                    >
-                      {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block font-semibold text-hc-ink-soft dark:text-slate-300">
+                      Model Name / 接入点 ID
+                    </label>
+                    <input
+                      type="text"
+                      value={draft.modelName}
+                      onChange={(e) => setDraft((p) => ({ ...p, modelName: e.target.value }))}
+                      placeholder="qwen-plus / deepseek-chat / glm-4-plus"
+                      className={`w-full rounded-xl border px-3 py-2 font-mono text-meta outline-none focus:border-hc-brand ${
+                        isDark
+                          ? 'border-hc-d-line bg-hc-d-card text-white'
+                          : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink'
+                      }`}
+                    />
                   </div>
                 </div>
+              </div>
 
-                <div>
-                  <label className="mb-1 flex items-center justify-between font-semibold text-hc-ink-soft dark:text-slate-300">
-                    <span>采样温度</span>
-                    <span className="font-mono text-hc-brand-ink">
-                      {(draft.temperature ?? 0.3).toFixed(1)}
-                    </span>
-                  </label>
-                  <input
-                    type="range"
-                    min="0"
-                    max="0.8"
-                    step="0.1"
-                    value={draft.temperature ?? 0.3}
-                    onChange={(e) =>
-                      setDraft((p) => ({ ...p, temperature: Number(e.target.value) }))
-                    }
-                    className="mt-2.5 w-full accent-hc-brand"
-                  />
+              {/* API Key + 温度
+                  ⚠️ 第五阶段：`sm:grid-cols-3` + `sm:col-span-2` 是**媒体查询** ——
+                  同样会误命中。改容器查询后 API Key 占满一行、温度另起一行。 */}
+              <div className="hc-grid-wrap">
+                <div className="hc-grid-auto hc-cols-3 gap-2.5">
+                  <div className="hc-col-span-full">
+                    <div className="mb-1 flex items-center justify-between">
+                      <label className="font-semibold text-hc-ink-soft dark:text-slate-300">
+                        API Key（仅存本机浏览器 localStorage）
+                      </label>
+                      {draft.apiKey && (
+                        <button
+                          type="button"
+                          onClick={handleClearKey}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:underline dark:text-red-400"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                          清空
+                        </button>
+                      )}
+                    </div>
+                    <div className="relative">
+                      <input
+                        type={showKey ? 'text' : 'password'}
+                        value={draft.apiKey}
+                        onChange={(e) => setDraft((p) => ({ ...p, apiKey: e.target.value }))}
+                        placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx"
+                        className={`w-full rounded-xl border py-2 pl-3 pr-9 font-mono text-meta outline-none focus:border-hc-brand ${
+                          isDark
+                            ? 'border-hc-d-line bg-hc-d-card text-white'
+                            : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink'
+                        }`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowKey((v) => !v)}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-hc-ink-soft dark:text-hc-d-ink-soft"
+                      >
+                        {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 flex items-center justify-between font-semibold text-hc-ink-soft dark:text-slate-300">
+                      <span>采样温度</span>
+                      <span className="font-mono text-hc-brand-ink">
+                        {(draft.temperature ?? 0.3).toFixed(1)}
+                      </span>
+                    </label>
+                    <input
+                      type="range"
+                      min="0"
+                      max="0.8"
+                      step="0.1"
+                      value={draft.temperature ?? 0.3}
+                      onChange={(e) =>
+                        setDraft((p) => ({ ...p, temperature: Number(e.target.value) }))
+                      }
+                      className="mt-2.5 w-full accent-hc-brand"
+                    />
+                  </div>
                 </div>
               </div>
 

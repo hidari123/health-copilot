@@ -93,9 +93,10 @@ export function DriverHealthReport({
 
         {/* ⚠️ 第五阶段：原来用 `sm:grid-cols-3`（**媒体查询**）——
            它评估浏览器窗口宽度（演示 1680px）而不是设备框宽度（449px），
-           手机框里 3 列被压到 0px 宽。改用容器查询。 */}
+           手机框里 3 列被压到 0px 宽。改用容器查询。
+           容器 <520px 走 1 列（内部文字长，2 列只剩 55px）。 */}
         <div className="hc-grid-wrap mt-3">
-          <div className="hc-grid-auto hc-cols-3 gap-2">
+          <div className="hc-grid-auto hc-cols-1 gap-2">
             {sources.map((s) => (
               <div
                 key={s.label}

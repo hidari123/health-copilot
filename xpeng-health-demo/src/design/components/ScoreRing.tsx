@@ -36,23 +36,29 @@ export function ScoreRing({
 
   /* 尺寸档（实际渲染像素，不是逻辑像素）：
      'xs' 车机首屏 —— 104px 太���，92 分的环在 1200×600 的屏上根本抓不住视线，
-          144px 是「一眼能看见」的下限（描边 12px，环内数字 44px）。
-     'sm' 手机 120px
+          144px 是「一眼能看见」的下限（描边 12px，环内数字 52px）。
+     'sm' 手机 —— 120px 在 390px 宽的真机上溢出视口 11px
+          （演示框里 133px 物理，溢出 17px），降到 96px。
      'md' 大环 168px
-     环越大描边也要相对粗一点，否则视觉重量不够。 */
+     环越大描边也要相对粗一点，否则视觉重量不够。
+
+     ⚠️ 第五阶段：手机端环会溢出屏幕框 —— 环是固定像素，不随 --fs-device 缩放，
+     所以必须在手机档单独给更小的值。 */
   const ringBox =
     size === 'xs'
       ? 'h-[144px] w-[144px] shrink-0'
       : size === 'sm'
-        ? 'h-[120px] w-[120px] shrink-0'
+        ? 'h-[96px] w-[96px] shrink-0'
         : 'h-[168px] w-[168px] shrink-0';
 
   /* 描边比例：xs 12px/144px = 8.3%，md 保持 10/120 = 8.3% */
   const strokeRatio = 0.083;
   const strokeW = +(120 * strokeRatio).toFixed(2);
 
-  /* 环内数字：xs 用 text-4xl（52px）—— 144px 的环配 30px 数字会显得空 */
-  const ringNum = size === 'xs' ? 'text-4xl' : size === 'sm' ? 'text-3xl' : 'text-4xl';
+  /* 环内数字：xs 用 text-4xl（52px）—— 144px 的环配 30px 数字会显得空
+     sm 环从 120px 降到 96px，数字同步从 text-3xl 降到 text-2xl */
+  const ringNum =
+    size === 'xs' ? 'text-4xl' : size === 'sm' ? 'text-2xl' : 'text-4xl';
 
   if (value === null) {
     // ⚠️ 不给总分时**不能把理由塞进圆环**。

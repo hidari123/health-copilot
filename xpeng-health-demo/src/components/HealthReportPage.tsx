@@ -670,9 +670,10 @@ export function HealthReportPage({
             它评估的是**浏览器窗口宽度**（演示时 1680px），不是设备框宽度（449px），
             于是 3 列挤进手机框，每列 ~140px，里面的 min-w-0 + truncate 被压成 **0px**
             （实测「车端行程」「可穿戴」「体检报告」+ 各自说明，宽度全是 0，完全不可见）。
-            改用容器查询：容器 <320px 走 1 列，≥320px 走 2 列，≥640px 走 3 列。 */}
+            改用容器查询：容器 <520px 走 1 列（内部文字较长，2 列只剩 55px 会压成竖排），
+            ≥520px 走 2 列，≥760px 走 3 列。 */}
         <div className="hc-grid-wrap mt-3">
-          <div className="hc-grid-auto hc-cols-3 gap-2">
+          <div className="hc-grid-auto hc-cols-1 gap-2">
             {sources.map((s) => (
               <div
                 key={s.label}

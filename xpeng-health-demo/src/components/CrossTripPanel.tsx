@@ -529,34 +529,38 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
           <p className="text-xs text-ink-muted">本周期暂无行程数据。</p>
         ) : (
           <>
-            <div
-              className={`grid gap-2 ${isMobile ? 'grid-cols-2' : 'grid-cols-3 lg:grid-cols-6'}`}
-            >
-              {[
-                { v: String(summary.count), l: '行程段数' },
-                { v: String(summary.totalMin), l: '累计分钟' },
-                { v: fmt(summary.hrAvg), l: '心率跨行程均值' },
-                {
-                  v: summary.rmssdAvg == null ? '—' : fmt(summary.rmssdAvg, 0),
-                  l: 'PRV 跨行程均值',
-                },
-                { v: String(summary.careTrips), l: '需就医行程' },
-                { v: String(summary.outOfBase), l: '心率越出基线区间' },
-              ].map((it) => (
-                <div
-                  key={it.l}
-                  className={`rounded-xl border px-3 py-2 ${
-                    isDark
-                      ? 'border-slate-700/80 bg-slate-900/40'
-                      : 'border-slate-200/80 bg-slate-50/70'
-                  }`}
-                >
-                  <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
-                    {it.v}
+            {/* ⚠️ 第五阶段：原来 `lg:grid-cols-6` 是**媒体查询** ——
+               它评估浏览器窗口宽度（演示 1680px）而不是设备框宽度，
+               6 列挤进手机框（每列 ~65px）。改用容器查询：
+               <320px → 1 列 | ≥320px → 2 列 | ≥640px → 3 列 | ≥900px → 4 列 | ≥1100px → 6 列 */}
+            <div className="hc-grid-wrap">
+              <div className="hc-grid-auto hc-cols-6 gap-2">
+                {[
+                  { v: String(summary.count), l: '行程段数' },
+                  { v: String(summary.totalMin), l: '累计分钟' },
+                  { v: fmt(summary.hrAvg), l: '心率跨行程均值' },
+                  {
+                    v: summary.rmssdAvg == null ? '—' : fmt(summary.rmssdAvg, 0),
+                    l: 'PRV 跨行程均值',
+                  },
+                  { v: String(summary.careTrips), l: '需就医行程' },
+                  { v: String(summary.outOfBase), l: '心率越出基线区间' },
+                ].map((it) => (
+                  <div
+                    key={it.l}
+                    className={`rounded-xl border px-3 py-2 ${
+                      isDark
+                        ? 'border-slate-700/80 bg-slate-900/40'
+                        : 'border-slate-200/80 bg-slate-50/70'
+                    }`}
+                  >
+                    <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
+                      {it.v}
+                    </div>
+                    <div className="text-xs text-ink-muted">{it.l}</div>
                   </div>
-                  <div className="text-xs text-ink-muted">{it.l}</div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
             <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
@@ -573,61 +577,67 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
               )}
             </div>
 
-            <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-              <div
-                className={`rounded-xl border p-3 text-xs ${
-                  isDark
-                    ? 'border-slate-700/80 bg-slate-900/40'
-                    : 'border-slate-200/80 bg-slate-50/70'
-                }`}
-              >
-                <div className="mb-1 font-semibold text-hc-brand dark:text-sky-300">
-                  命中方向频次
+            {/* ⚠️ 第五阶段：原来 `sm:grid-cols-2`（媒体查询）——
+               演示时窗口 1680px 会误命中，2 列挤进手机框（每列 ~200px），
+               文字逐字换行（用户截图「驾驶负荷与紧张：出现于 2 段行程」被拆成竖排）。
+               改用容器查询：容器 <320px → 1 列，≥320px → 2 列。 */}
+            <div className="hc-grid-wrap mt-2.5">
+              <div className="hc-grid-auto hc-cols-2 gap-2">
+                <div
+                  className={`rounded-xl border p-3 text-xs ${
+                    isDark
+                      ? 'border-slate-700/80 bg-slate-900/40'
+                      : 'border-slate-200/80 bg-slate-50/70'
+                  }`}
+                >
+                  <div className="mb-1 font-semibold text-hc-brand dark:text-sky-300">
+                    命中方向频次
+                  </div>
+                  {Object.keys(summary.dirCount).length ? (
+                    <ul className="space-y-0.5 text-ink-soft dark:text-ink-muted">
+                      {Object.entries(summary.dirCount).map(([k, v]) => (
+                        <li key={k}>
+                          {k}：出现于 {v} 段行程
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-ink-muted">本周期各行程均未命中方向。</p>
+                  )}
                 </div>
-                {Object.keys(summary.dirCount).length ? (
-                  <ul className="space-y-0.5 text-ink-soft dark:text-ink-muted">
-                    {Object.entries(summary.dirCount).map(([k, v]) => (
-                      <li key={k}>
-                        {k}：出现于 {v} 段行程
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-ink-muted">本周期各行程均未命中方向。</p>
-                )}
-              </div>
 
-              <div
-                className={`rounded-xl border p-3 text-xs ${
-                  isDark
-                    ? 'border-slate-700/80 bg-slate-900/40'
-                    : 'border-slate-200/80 bg-slate-50/70'
-                }`}
-              >
-                <div className="mb-1 font-semibold text-hc-brand dark:text-sky-300">
-                  需就医条件命中频次
+                <div
+                  className={`rounded-xl border p-3 text-xs ${
+                    isDark
+                      ? 'border-slate-700/80 bg-slate-900/40'
+                      : 'border-slate-200/80 bg-slate-50/70'
+                  }`}
+                >
+                  <div className="mb-1 font-semibold text-hc-brand dark:text-sky-300">
+                    需就医条件命中频次
+                  </div>
+                  {Object.keys(summary.condCount).length ? (
+                    <ul className="space-y-0.5 text-ink-soft dark:text-ink-muted">
+                      {Object.entries(summary.condCount).map(([k, v]) => (
+                        <li key={k}>
+                          {k}：{v} 次
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-ink-muted">
+                      本周期未命中需就医条件；「未命中」不等于「正常」，数据时长或通道不足的条件仍为无法判定。
+                    </p>
+                  )}
+                  {Object.keys(summary.naCount).length > 0 && (
+                    <p className="mt-1 text-ink-muted">
+                      无法判定：
+                      {Object.entries(summary.naCount)
+                        .map(([k, v]) => `${k}（${v} 段）`)
+                        .join('；')}
+                    </p>
+                  )}
                 </div>
-                {Object.keys(summary.condCount).length ? (
-                  <ul className="space-y-0.5 text-ink-soft dark:text-ink-muted">
-                    {Object.entries(summary.condCount).map(([k, v]) => (
-                      <li key={k}>
-                        {k}：{v} 次
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-ink-muted">
-                    本周期未命中需就医条件；「未命中」不等于「正常」，数据时长或通道不足的条件仍为无法判定。
-                  </p>
-                )}
-                {Object.keys(summary.naCount).length > 0 && (
-                  <p className="mt-1 text-ink-muted">
-                    无法判定：
-                    {Object.entries(summary.naCount)
-                      .map(([k, v]) => `${k}（${v} 段）`)
-                      .join('；')}
-                  </p>
-                )}
               </div>
             </div>
           </>

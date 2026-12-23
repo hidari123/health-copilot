@@ -115,30 +115,34 @@ export function ScoreChainCard({ score, theme, defaultOpen = false }: ScoreChain
             </div>
 
             <div className="min-w-0 flex-1 space-y-2">
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <div className="rounded-btn border border-hc-line px-3 py-2 dark:border-hc-d-line">
-                  <div className="text-tag text-ink-muted">核心骨架分 S_base</div>
-                  <div className="font-mono text-value font-bold text-hc-brand dark:text-white">
-                    {score.baseSkeletonScore ?? '--'}
+              {/* ⚠️ 第五阶段：`sm:grid-cols-3` 是**媒体查询** —— 演示时窗口 1680px
+                 会误命中，3 列挤进设备框。改用容器查询。 */}
+              <div className="hc-grid-wrap">
+                <div className="hc-grid-auto hc-cols-3 gap-2">
+                  <div className="rounded-btn border border-hc-line px-3 py-2 dark:border-hc-d-line">
+                    <div className="text-tag text-ink-muted">核心骨架分 S_base</div>
+                    <div className="font-mono text-value font-bold text-hc-brand dark:text-white">
+                      {score.baseSkeletonScore ?? '--'}
+                    </div>
+                    <div className="text-tag text-ink-muted">车端恒定锚点</div>
                   </div>
-                  <div className="text-tag text-ink-muted">车端恒定锚点</div>
-                </div>
-                <div className="rounded-btn border border-hc-line px-3 py-2 dark:border-hc-d-line">
-                  <div className="text-tag text-ink-muted">进阶修正 α·Clip(R_adv)</div>
-                  <div className="font-mono text-value font-bold text-hc-brand-ink">
-                    {score.effectiveWatchDelta >= 0 ? '+' : ''}
-                    {score.effectiveWatchDelta.toFixed(1)}
+                  <div className="rounded-btn border border-hc-line px-3 py-2 dark:border-hc-d-line">
+                    <div className="text-tag text-ink-muted">进阶修正 α·Clip(R_adv)</div>
+                    <div className="font-mono text-value font-bold text-hc-brand-ink">
+                      {score.effectiveWatchDelta >= 0 ? '+' : ''}
+                      {score.effectiveWatchDelta.toFixed(1)}
+                    </div>
+                    <div className="text-tag text-ink-muted">
+                      α={score.alphaConfidence.toFixed(2)}
+                    </div>
                   </div>
-                  <div className="text-tag text-ink-muted">
-                    α={score.alphaConfidence.toFixed(2)}
+                  <div className="rounded-btn border border-hc-line px-3 py-2 dark:border-hc-d-line">
+                    <div className="text-tag text-ink-muted">终分 S_total</div>
+                    <div className="font-mono text-value font-bold text-hc-brand dark:text-white">
+                      {score.finalScore ?? '--'}
+                    </div>
+                    <div className="text-tag text-ink-muted">Clamp(0, 100)</div>
                   </div>
-                </div>
-                <div className="rounded-btn border border-hc-line px-3 py-2 dark:border-hc-d-line">
-                  <div className="text-tag text-ink-muted">终分 S_total</div>
-                  <div className="font-mono text-value font-bold text-hc-brand dark:text-white">
-                    {score.finalScore ?? '--'}
-                  </div>
-                  <div className="text-tag text-ink-muted">Clamp(0, 100)</div>
                 </div>
               </div>
 

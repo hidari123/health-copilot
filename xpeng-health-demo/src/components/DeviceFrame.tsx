@@ -169,7 +169,14 @@ export function DeviceFrame({
   const { review } = useReviewMode();
   const navItems = review ? NAV_ITEMS : NAV_ITEMS.filter((n) => !n.reviewOnly);
   // 真机（装到手机上）不画设备框装饰，直接铺满视口。
-  const { isRealDevice, isLandscape } = useRealDevice();
+  const { isRealDevice, isLandscape: realIsLandscape } = useRealDevice();
+  /* 第五阶段修复：isLandscape 原来按**浏览器窗口**宽高比算 ——
+     演示时窗口 1680×1050（横屏）但设备框 386×816（竖屏），
+     竖屏演示框被当成横屏（底部 tab 变左侧竖排、字号用横屏系数 0.9）。
+     真机按实际视口算，演示按 viewport state 算。
+     ⚠️ ViewportMode 只有 'car_landscape' | 'mobile_portrait' ——
+        演示时手机视口一定是竖屏。 */
+  const isLandscape = isRealDevice ? realIsLandscape : false;
   // 下拉刷新只在触摸设备上有意义（鼠标拖拽不是刷新语义）
   const [isTouchDevice, setIsTouchDevice] = useState(false);
   useEffect(() => {

@@ -186,15 +186,20 @@ export function ReportExportModal({
 
               <p className="text-sm font-semibold leading-relaxed">{data.headline}</p>
 
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {data.keyStats.map((s) => (
-                  <div key={s.label} className={`rounded-xl px-3 py-2 ${subSurface}`}>
-                    <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
-                      {s.value}
+              {/* ⚠️ 第五阶段：`sm:grid-cols-3` 是**媒体查询** ——
+                 它评估浏览器窗口宽度（演示 1680px）而不是设备框宽度，
+                 弹窗渲染在屏幕框内。改用容器查询。 */}
+              <div className="hc-grid-wrap mt-3">
+                <div className="hc-grid-auto hc-cols-3 gap-2">
+                  {data.keyStats.map((s) => (
+                    <div key={s.label} className={`rounded-xl px-3 py-2 ${subSurface}`}>
+                      <div className="font-mono text-sm font-bold text-hc-brand dark:text-white">
+                        {s.value}
+                      </div>
+                      <div className="text-xs text-ink-muted">{s.label}</div>
                     </div>
-                    <div className="text-xs text-ink-muted">{s.label}</div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
 
               {data.directions.length > 0 && (

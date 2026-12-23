@@ -112,10 +112,12 @@ export function RfiModulesMatrix({
             })}
           </div>
 
-          {/* 11 模块卡片网格 */}
-          <div
-            className={`grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-3'}`}
-          >
+          {/* 11 模块卡片网格
+              ⚠️ 第五阶段：原来 `lg:grid-cols-3` 是**媒体查询** ——
+              它评估浏览器窗口宽度（演示 1680px）而不是设备框宽度，
+              于是 3 列挤进手机框。改用容器查询。 */}
+          <div className="hc-grid-wrap">
+            <div className="hc-grid-auto hc-cols-3 gap-2.5">
             {visibleModules.map((mod) => {
               const activeNow = isModuleActiveNow(mod.tier);
               const badgeColor =
@@ -190,6 +192,7 @@ export function RfiModulesMatrix({
                 </div>
               );
             })}
+            </div>
           </div>
         </div>
       )}
