@@ -115,9 +115,22 @@ export function SwipeBack({
         </div>
       )}
 
-      {/* 内容：跟手左移 */}
+      {/* 内容：跟手左移
+          ⚠️ 第五阶段修复：这里原来只有 `transition-transform`，
+          **没有高度约束**，而且**不是 flex 容器** —— 于是内层
+          PullToRefresh 的 `flex-1` 完全失效（flex-1 只在 flex 容器里有效），
+          内容撑到 10187px，被外层 `overflow-hidden`（433px）裁掉，
+          而外层自己 `overflowY=hidden` 又不能滚。
+
+          实测（iPhone 14 竖屏 / 横屏，触摸设备）：
+            竖屏 285 个文本只有 32 个可见（11%），滚不动
+            横屏 285 个只有 22 个可见（8%），滚不动
+            桌面（无触摸，走别的分支）正常
+
+          修法：包一层 `flex h-full flex-col`，让内层的 flex-1 生效，
+          高度被外层约束住，内层 overflow-y-auto 就能正常滚。 */}
       <div
-        className="transition-transform"
+        className="flex h-full min-h-0 flex-col transition-transform"
         style={{
           transform: shift ? `translateX(${shift}px)` : undefined,
           transitionDuration: shift ? '0ms' : '220ms',
