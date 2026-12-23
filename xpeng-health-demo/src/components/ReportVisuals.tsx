@@ -205,10 +205,12 @@ export function DimStatusStrip({
                   style={{ backgroundColor: color }}
                 />
               )}
-              <div className="truncate text-xs font-semibold">{d.title}</div>
+              {/* ⚠️ 第五阶段：维度名从 text-xs（22px）提到 text-emph（26px）——
+                  它是这条状态卡的主标题。状态标签保持 text-meta（20px）。 */}
+              <div className="truncate text-emph font-semibold leading-tight">{d.title}</div>
               <div className="mt-0.5 flex items-baseline justify-between gap-1">
                 <span
-                  className={`font-mono text-lg font-bold ${hasScore ? '' : 'text-ink-muted'}`}
+                  className={`font-mono text-lg font-bold tabular-nums ${hasScore ? '' : 'text-ink-muted'}`}
                   style={hasScore ? { color } : undefined}
                 >
                   {d.score != null ? d.score : '—'}

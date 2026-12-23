@@ -412,7 +412,11 @@ export function OverviewPage({
       {/* 问候 + 一句话结论 + 语音播报 + 动作 */}
       <section className={`rounded-card border p-4 ${cardSurface}`}>
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-2xl font-bold leading-tight">
+          {/* ⚠️ 第五阶段：text-2xl（36px）→ text-title（32px）——
+              问候语和下面的结论（text-verdict 30px）拉不开档次，
+              标题比结论只大 6px，层级不清。32 : 30 仍然分不出，
+              所以结论提到 text-title 档的下一级 —— 见下方。 */}
+          <h2 className="text-title font-bold leading-tight">
             {greetingOf()}，{scenario.user.name}
           </h2>
           <span className={`rounded-pill border px-2 py-0.5 text-tag font-semibold ${level.chip}`}>
@@ -425,7 +429,10 @@ export function OverviewPage({
         </div>
 
         <div className="mt-1.5 flex items-start gap-2">
-          <p className="text-verdict font-semibold leading-snug">{verdict.headline}</p>
+          {/* ⚠️ 第五阶段：结论提到 text-emph（26px）——
+              问候语 32px / 结论 26px / 正文 20px，三档差 25%+，
+              一眼能看出「今天该注意什么」。原来 32px vs 30px 几乎分不出。 */}
+          <p className="text-emph font-semibold leading-snug">{verdict.headline}</p>
           <button
             type="button"
             onClick={speaking ? onStopSpeak : onSpeak}
@@ -643,8 +650,9 @@ export function OverviewPage({
                       {mod.unlocked ? <Icon className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
                     </div>
                     <div>
-                      {/* 模块名 = 标题档 28px（三列栅格里 34px 太挤） */}
-                      <h4 className="text-verdict font-bold leading-tight">{mod.title}</h4>
+                      {/* 模块名 = 标题档 32px（第五阶段从 30px 提上来）
+                          原来 30px 和下面结论 30px 完全同档，看不出主次。 */}
+                      <h4 className="text-title font-bold leading-tight">{mod.title}</h4>
                       {/* 来源 = 元数据档 20px / L3 —— 它是口径说明，不该跟正文抢眼 */}
                       <span className={`text-meta ${subText}`}>{mod.tierSource}</span>
                     </div>
@@ -688,8 +696,9 @@ export function OverviewPage({
                       )}
                     </div>
                   ) : (
+                    /* 无拆分数值时用强调档 26px（原来 30px，和模块名同档） */
                     <div
-                      className={`text-verdict font-semibold ${
+                      className={`text-emph font-semibold ${
                         mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
                       }`}
                     >

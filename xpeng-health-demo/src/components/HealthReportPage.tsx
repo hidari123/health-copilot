@@ -498,7 +498,8 @@ export function HealthReportPage({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-emerald-600" />
-            <h2 className="text-sm font-semibold">健康报告 · 多源汇总</h2>
+            {/* ⚠️ 第五阶段：页标题 text-title（32px）—— 整页最高层级 */}
+            <h2 className="text-title font-semibold">健康报告 · 多源汇总</h2>
           </div>
           <div className="hc-print-hide flex items-center gap-2">
             <button
@@ -641,14 +642,18 @@ export function HealthReportPage({
             8 个维度在 1200px 逻辑宽里一字排开，标题会被截断（「心血管...」），
             而 8 条同时出现也违背「每屏一个焦点」。 */}
         <div className="mt-3">
+          {/* ⚠️ 第五阶段：分区标题从 text-xs（22px）提到 text-verdict（30px）——
+             它是这一段的标题，不该和「条长表示…」的说明同档。 */}
           <div className="mb-1.5 flex items-center gap-2">
-            <span className={`text-xs ${subText}`}>维度状态</span>
+            <span className={`text-verdict font-semibold text-hc-ink-soft dark:text-hc-d-ink-soft`}>
+              维度状态
+            </span>
             {stripDims.length > 4 && (
               <button
                 type="button"
                 onClick={() => setShowAllDims((v) => !v)}
                 aria-expanded={showAllDims}
-                className="hc-focus inline-flex items-center gap-0.5 text-xs font-semibold text-hc-brand hover:underline"
+                className="hc-focus inline-flex items-center gap-0.5 text-meta font-semibold text-hc-brand hover:underline"
               >
                 {showAllDims ? '收起' : `全部 ${stripDims.length} 项`}
                 {showAllDims ? (
@@ -658,7 +663,7 @@ export function HealthReportPage({
                 )}
               </button>
             )}
-            <span className={`ml-auto text-xs ${subText}`}>
+            <span className={`ml-auto text-meta ${subText}`}>
               条长表示维度得分，未参与计算的显示「—」
             </span>
           </div>
@@ -728,14 +733,16 @@ export function HealthReportPage({
       <section ref={anomalyRef} className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-amber-600" />
-          <h3 className="text-sm font-semibold">异常摘要</h3>
-          <span className={`text-xs ${subText}`}>
+          {/* ⚠️ 第五阶段：屏级标题从 text-sm（24px）提到 text-verdict（30px）——
+              它是整屏的标题，不该和旁边的说明文字同档。 */}
+          <h3 className="text-verdict font-semibold">异常摘要</h3>
+          <span className={`text-meta ${subText}`}>
             {needCount > 0 ? `本周期发现 ${needCount} 项需关注` : '本周期未见需关注项'}
           </span>
         </div>
         <ul className="mt-3 space-y-2">
           {person.copy.summary.map((s) => (
-            <li key={s} className="flex gap-2 text-xs leading-relaxed">
+            <li key={s} className="flex gap-2 text-body leading-relaxed">
               <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
               <span>{s}</span>
             </li>
@@ -772,8 +779,9 @@ export function HealthReportPage({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex flex-wrap items-center gap-2">
           <Activity className="h-4 w-4 text-emerald-600" />
-          <h3 className="text-sm font-semibold">分维与因子</h3>
-          <span className={`text-xs ${subText}`}>
+          {/* ⚠️ 第五阶段：屏级标题 text-verdict（30px） */}
+          <h3 className="text-verdict font-semibold">分维与因子</h3>
+          <span className={`text-meta ${subText}`}>
             得分环 + 扣分因子清单 + 数据来源标识；未参与计算的维度既不加分也不扣分
           </span>
         </div>
@@ -823,13 +831,13 @@ export function HealthReportPage({
                   }`}
                 >
                   {/* 扣分因子行三段式：
-                     ① 因子名（正文 24px 粗）+ 右对齐扣分徽标
-                     ② 依据（正文 24px）
+                     ① 因子名（强调 26px 粗）+ 右对齐扣分徽标
+                     ② 依据（正文 20px）
                      ③ 归属维度 / 权重（元数据 20px，L3）
                      ⚠️ 原来整块 text-xs（22px），因子名和依据同档，
                      读不出「哪个是名字」。 */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-body font-semibold">{f.label}</span>
+                    <span className="text-emph font-semibold">{f.label}</span>
                     {f.kind === 'watch' ? (
                       <span className="shrink-0 whitespace-nowrap rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-tag font-semibold text-hc-ink-soft dark:text-hc-d-ink-soft">
                         观察 · 不扣分
@@ -914,12 +922,14 @@ export function HealthReportPage({
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-tag font-semibold">{d.title}</span>
+                    {/* 第五阶段：维度名从 text-tag（22px）提到 text-title（32px）——
+                        它是这张卡的标题，不该和权重、药丸同档。 */}
+                    <span className="text-title font-semibold">{d.title}</span>
                     <span className={`rounded-full border px-2 py-0.5 text-tag ${meta.chip}`}>
                       {meta.label}
                     </span>
                   </div>
-                  <span className={`text-xs ${subText}`}>
+                  <span className={`text-meta ${subText}`}>
                     权重 {Math.round((DIM_WEIGHTS[d.key] ?? 0) * 100)}%
                   </span>
                 </div>
@@ -970,19 +980,21 @@ export function HealthReportPage({
                       {rows.map((r) => {
                         return (
                           /* 维度明细行三段式：
-                             ① 指标名（正文档 24px）+ 右对齐数值（正文档 24px，等宽数字）
+                             ① 指标名（强调 26px）+ 右对齐数值（强调 26px，等宽数字）
                              ② 天数（元数据档 20px）
-                             ③ 说明（正文档 24px，L2）
+                             ③ 说明（正文 20px，L2）
                              ⚠️ 原来整个行是 text-xs（22px），指标名和数值挤在同一档，
                              读起来分不清哪个是名称哪个是值。
+                             ⚠️ 第五阶段：指标名与数值提到 text-emph（26px）——
+                             正文降到 20px 后，两者差 30%，一眼能分出主次。
                              ⚠️ 第五阶段：来源行从每条指标下方一行（报告页共 15 处，
                              sleep.csv 重复 4 次）改为**整卡只在底部汇总一次**。 */
                           <div key={r.field}>
                             <div className="flex items-baseline justify-between gap-2">
-                              <span className="text-body text-hc-ink-soft dark:text-hc-d-ink-soft">
+                              <span className="text-emph text-hc-ink-soft dark:text-hc-d-ink-soft">
                                 {r.label}
                               </span>
-                              <span className="text-body font-semibold tabular-nums text-hc-ink dark:text-hc-d-ink">
+                              <span className="text-emph font-semibold tabular-nums text-hc-ink dark:text-hc-d-ink">
                                 {fmt(r.value, Number.isInteger(r.value as number) ? 0 : 1)}
                                 {r.days != null && (
                                   <span className={`ml-1 text-meta tabular-nums ${metaText}`}>
@@ -1137,8 +1149,9 @@ export function HealthReportPage({
       <section className={`rounded-card border p-4 ${card}`}>
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-emerald-600" />
-          <h3 className="text-sm font-semibold">建议与行动</h3>
-          <span className={`text-xs ${subText}`}>最多 3 条</span>
+          {/* ⚠️ 第五阶段：屏级标题 text-verdict（30px） */}
+          <h3 className="text-verdict font-semibold">建议与行动</h3>
+          <span className={`text-meta ${subText}`}>最多 3 条</span>
         </div>
         <div className="mt-3 space-y-2">
           {person.copy.advice.map((a) => (

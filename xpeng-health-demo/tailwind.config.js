@@ -183,36 +183,51 @@ export default {
            ⚠️ 调参记录：先把 xs 提到 24px，实测导致受试者卡的日期换行、
            「本周期发现 N 项需关注」被裁掉、左侧文案断行 —— **提太狠了**。
            现在 xs = 22px，20px 留给 text-meta 元数据档。 */
-        /* 行高：正文档一律 1.7（中文可读性），标题档 1.5（避免大字号发散）。
-           ⚠️ 第五阶段实测：改之前 1.41–1.5 占 38%（报告页）/ 75%（总览页），
-           中文行距太紧 → 「看着挤 / 老人机」。1.7 是中文正文的标准值。 */
-        xs: ['1.375rem', { lineHeight: '1.7' }], // 22px（原 20px）
-        sm: ['1.5rem', { lineHeight: '1.7' }], // 24px（原 22px）
-        base: ['1.625rem', { lineHeight: '1.7' }], // 26px（原 24px）
-        lg: ['1.875rem', { lineHeight: '1.5' }], // 30px（原 28px）
-        xl: ['2.125rem', { lineHeight: '1.5' }], // 34px（原 30px）
+        /* ⚠️ 第五阶段：默认档也按新比率对齐语义档：
+           xs 20px = body（正文最常用，256 处调用）
+           sm 22px = tag
+           base 26px = emph（强调）
+           lg 30px = verdict
+           xl 32px = title
+           这样「用 text-xs 写的正文」和「用 text-body 写的正文」视觉一致，
+           不会出现同一页两种正文字号。 */
+        xs: ['1.25rem', { lineHeight: '1.7' }], // 20px（原 22px）
+        sm: ['1.375rem', { lineHeight: '1.7' }], // 22px（原 24px）
+        base: ['1.625rem', { lineHeight: '1.5' }], // 26px
+        lg: ['1.875rem', { lineHeight: '1.55' }], // 30px（原 30px）
+        xl: ['2rem', { lineHeight: '1.45' }], // 32px（原 34px）
         '2xl': ['2.25rem', { lineHeight: '1.4' }], // 36px
         '3xl': ['2.75rem', { lineHeight: '1.25' }], // 44px
-        '4xl': ['3.25rem', { lineHeight: '1.1' }], // 52px
+        '4xl': ['3rem', { lineHeight: '1.1' }], // 48px（原 52px）
         '5xl': ['3.75rem', { lineHeight: '1.05' }], // 60px
 
         /* ── 项目语义档 ──
            这才是真正表达层级的档位。Tailwind 默认档只是过渡。
 
+           ⚠️ 第五阶段重排（关键）：之前的阶梯是
+              20 / 22 / 24 / 28 / 34 / 52 / 68 —— 相邻档只差 2px（10%），
+              人眼分不出来。实测报告页 276 个文本里 94% 挤在 20–24px 三档内，
+              就是「字体都一个大小」的根因。
+
+           现在按**比率**重排，每档差 25–30%：
+              20 : 26 : 32 : 48  =  1 : 1.3 : 1.6 : 2.4
+
            meta   20px 元数据：来源 / 时间戳 / 文件名 / 表格单元 / 口径注释
            tag    22px 标签 / 药丸 / 状态徽标
-           body   24px 正文：描述 / 归因 / 建议
-           verdict 28px 结论：需要被注意的那句话（整段）
-           title  34px 卡片标题 / 模块名 / 维度名
-           value  52px 卡片主数值
+           body   20px 正文：描述 / 归因 / 建议（第五阶段从 24px 降下来）
+           emph   26px 强调：指标名 / 数值 / 因子名（新增档，层级关键）
+           verdict 30px 结论：需要被注意的那句话（整段）
+           title  32px 卡片标题 / 模块名 / 维度名
+           value  48px 卡片主数值
            hero   68px Hero 数值 */
-        meta: ['1.25rem', { lineHeight: '1.7' }], // 20px 元数据（硬下限）
+        meta: ['1.25rem', { lineHeight: '1.7' }], // 20px 元数据（车机硬下限）
         tag: ['1.375rem', { lineHeight: '1.7' }], // 22px 标签 / 药丸
         note: ['1.375rem', { lineHeight: '1.7' }], // 22px 次要说明 / 口径注释
-        body: ['1.5rem', { lineHeight: '1.7' }], // 24px 正文
-        verdict: ['1.75rem', { lineHeight: '1.65' }], // 28px 结论
-        title: ['2.125rem', { lineHeight: '1.5' }], // 34px 卡片标题
-        value: ['3.25rem', { lineHeight: '1.1' }], // 52px 卡片主数值
+        body: ['1.25rem', { lineHeight: '1.7' }], // 20px 正文（第五阶段 24 → 20）
+        emph: ['1.625rem', { lineHeight: '1.5' }], // 26px 强调（新增）
+        verdict: ['1.875rem', { lineHeight: '1.55' }], // 30px 结论
+        title: ['2rem', { lineHeight: '1.45' }], // 32px 卡片标题
+        value: ['3rem', { lineHeight: '1.1' }], // 48px 卡片主数值
         hero: ['4.25rem', { lineHeight: '1.05' }], // 68px Hero 数值
       },
       borderRadius: {
