@@ -71,7 +71,11 @@ export function MetricOverviewCard({
         )}
       </div>
 
-      <div className="mt-1 truncate text-tag text-ink-muted">{footer}</div>
+      {/* 第五阶段：原来 truncate 让「SDNN 日值表 · 27 天」被截掉（实测少 57px）。
+         改成 line-clamp-2 + 固定两行高度 —— 换行显示，不丢字，卡片高度也不跳。 */}
+      <div className="mt-1 line-clamp-2 min-h-[2.6rem] text-tag leading-snug text-ink-muted">
+        {footer}
+      </div>
     </>
   );
 

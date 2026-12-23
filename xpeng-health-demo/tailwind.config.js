@@ -183,13 +183,16 @@ export default {
            ⚠️ 调参记录：先把 xs 提到 24px，实测导致受试者卡的日期换行、
            「本周期发现 N 项需关注」被裁掉、左侧文案断行 —— **提太狠了**。
            现在 xs = 22px，20px 留给 text-meta 元数据档。 */
-        xs: ['1.375rem', { lineHeight: '1.5' }], // 22px（原 20px）
-        sm: ['1.5rem', { lineHeight: '1.5' }], // 24px（原 22px）
-        base: ['1.625rem', { lineHeight: '1.5' }], // 26px（原 24px）
-        lg: ['1.875rem', { lineHeight: '1.35' }], // 30px（原 28px）
-        xl: ['2.125rem', { lineHeight: '1.3' }], // 34px（原 30px）
-        '2xl': ['2.25rem', { lineHeight: '1.25' }], // 36px
-        '3xl': ['2.75rem', { lineHeight: '1.15' }], // 44px
+        /* 行高：正文档一律 1.7（中文可读性），标题档 1.5（避免大字号发散）。
+           ⚠️ 第五阶段实测：改之前 1.41–1.5 占 38%（报告页）/ 75%（总览页），
+           中文行距太紧 → 「看着挤 / 老人机」。1.7 是中文正文的标准值。 */
+        xs: ['1.375rem', { lineHeight: '1.7' }], // 22px（原 20px）
+        sm: ['1.5rem', { lineHeight: '1.7' }], // 24px（原 22px）
+        base: ['1.625rem', { lineHeight: '1.7' }], // 26px（原 24px）
+        lg: ['1.875rem', { lineHeight: '1.5' }], // 30px（原 28px）
+        xl: ['2.125rem', { lineHeight: '1.5' }], // 34px（原 30px）
+        '2xl': ['2.25rem', { lineHeight: '1.4' }], // 36px
+        '3xl': ['2.75rem', { lineHeight: '1.25' }], // 44px
         '4xl': ['3.25rem', { lineHeight: '1.1' }], // 52px
         '5xl': ['3.75rem', { lineHeight: '1.05' }], // 60px
 
@@ -203,12 +206,12 @@ export default {
            title  34px 卡片标题 / 模块名 / 维度名
            value  52px 卡片主数值
            hero   68px Hero 数值 */
-        meta: ['1.25rem', { lineHeight: '1.45' }], // 20px 元数据（硬下限）
-        tag: ['1.375rem', { lineHeight: '1.4' }], // 22px 标签 / 药丸
-        note: ['1.375rem', { lineHeight: '1.5' }], // 22px 次要说明 / 口径注释
-        body: ['1.5rem', { lineHeight: '1.55' }], // 24px 正文
-        verdict: ['1.75rem', { lineHeight: '1.4' }], // 28px 结论
-        title: ['2.125rem', { lineHeight: '1.3' }], // 34px 卡片标题
+        meta: ['1.25rem', { lineHeight: '1.7' }], // 20px 元数据（硬下限）
+        tag: ['1.375rem', { lineHeight: '1.7' }], // 22px 标签 / 药丸
+        note: ['1.375rem', { lineHeight: '1.7' }], // 22px 次要说明 / 口径注释
+        body: ['1.5rem', { lineHeight: '1.7' }], // 24px 正文
+        verdict: ['1.75rem', { lineHeight: '1.65' }], // 28px 结论
+        title: ['2.125rem', { lineHeight: '1.5' }], // 34px 卡片标题
         value: ['3.25rem', { lineHeight: '1.1' }], // 52px 卡片主数值
         hero: ['4.25rem', { lineHeight: '1.05' }], // 68px Hero 数值
       },

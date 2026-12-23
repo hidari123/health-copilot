@@ -97,11 +97,14 @@
   /* 面板渐变 —— 青 55% → 蓝 30% → 紫 15% */
   --hc-panel-gradient: linear-gradient(120deg, #d6eef8 0%, #cfe4f8 30%, #e6e1f8 70%, #f0e5f7 100%);
 
-  /* 表面 */
-  --hc-canvas: #f2f7fb; /* 带青的冷灰蓝 */
+  /* 表面
+     ⚠️ 第五阶段实测：画布 #F2F7FB vs 卡片 #FFFFFF 的对比度只有 1.08
+     （人眼分辨阈值约 1.10）→ 卡片「不明显」。画布加深到 #E9EFF6 后
+     对比度升到约 1.15，卡片才浮得起来。 */
+  --hc-canvas: #e9eff6; /* 带青的冷灰蓝（第五阶段加深） */
   --hc-card: #ffffff;
-  --hc-sunken: #eaf2f8;
-  --hc-line: #dce9f2;
+  --hc-sunken: #e3ebf3;
+  --hc-line: #d3e0eb;
 
   /* 文字 3 档 —— 再淡一档就跌破 4.5:1（#98A2B3 仅 2.40:1），
      所以第 4 级「元数据」靠位置 + 图标区分，不靠更淡的颜色。 */
@@ -122,8 +125,10 @@
   --hc-data-3: #6c5ce7; /* 紫 4.9:1 */
 
   /* 两级阴影 —— 卡片靠阴影定义边界，描边只留给次级分区。
-     （实测：改造前 border 630 处 vs shadow-sm 70 处，90% 靠描边 → 平面无层次） */
-  --hc-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 3px 12px rgba(16, 24, 40, 0.06);
+     （实测：改造前 border 630 处 vs shadow-sm 70 处，90% 靠描边 → 平面无层次）
+     ⚠️ 第五阶段实测：原来 α=0.05/0.06 太淡，卡片看着还是「平」。
+     提到 0.08/0.10 后卡片才有浮起感。 */
+  --hc-shadow-card: 0 1px 3px rgba(16, 24, 40, 0.08), 0 4px 16px rgba(16, 24, 40, 0.1);
   --hc-shadow-pop: 0 16px 48px rgba(16, 24, 40, 0.16);
 }
 
@@ -146,10 +151,11 @@
 
   --hc-panel-gradient: linear-gradient(120deg, #0d2c3d 0%, #122846 30%, #1d1f4a 70%, #2a1f3d 100%);
 
-  --hc-canvas: #0e1219;
+  /* 深色画布同步加深（第五阶段：与浅色保持同样的层次差） */
+  --hc-canvas: #0a0e14;
   --hc-card: #161b24;
   --hc-sunken: #0b0f16;
-  --hc-line: #243040;
+  --hc-line: #2b3949;
 
   --hc-ink: #f2f5f9;
   --hc-ink-soft: #c3cbd8;
@@ -165,7 +171,8 @@
   --hc-data-2: #5b8def;
   --hc-data-3: #a78bfa;
 
-  --hc-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 3px 12px rgba(0, 0, 0, 0.3);
+  /* 深色阴影同步加重（第五阶段） */
+  --hc-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.45);
   --hc-shadow-pop: 0 16px 48px rgba(0, 0, 0, 0.55);
 
   /* ── 深色专用变量 ──────────────────────────────────────────

@@ -17,12 +17,15 @@
  * 数值与 index.css 里的 `--hc-*` token 一一对应，改色板时两边同步。
  */
 
-/** 浅色主题（画布 / 卡片 / 描边 / 文字 / 语义 / 数据） */
+/** 浅色主题（画布 / 卡片 / 描边 / 文字 / 语义 / 数据）
+ *  ⚠️ 这些是**硬编码 hex** —— canvas 2D 不解析 CSS 变量，
+ *     写 var(--hc-brand) 会被静默忽略并保留上一次的颜色（→ 图表全黑）。
+ *     改 index.css 里的 --hc-* 时必须同步改这里。 */
 export const CANVAS_LIGHT = {
-  canvas: '#F2F7FB',
+  canvas: '#E9EFF6',
   card: '#FFFFFF',
-  sunken: '#EAF2F8',
-  line: '#DCE9F2',
+  sunken: '#E3EBF3',
+  line: '#D3E0EB',
 
   ink: '#101828',
   inkSoft: '#344054',
@@ -46,10 +49,10 @@ export const CANVAS_LIGHT = {
 
 /** 深色主题 */
 export const CANVAS_DARK = {
-  canvas: '#0E1219',
+  canvas: '#0A0E14',
   card: '#161B24',
   sunken: '#0B0F16',
-  line: '#243040',
+  line: '#2B3949',
 
   ink: '#F2F5F9',
   inkSoft: '#C3CBD8',

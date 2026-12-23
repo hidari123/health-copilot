@@ -91,16 +91,20 @@ export function DriverHealthReport({
           </button>
         </div>
 
-        <div className="mt-3 grid gap-2 sm:grid-cols-3">
-          {sources.map((s) => (
-            <div
-              key={s.label}
-              className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs ${inner}`}
-            >
-              <div className="min-w-0">
-                <div className="font-semibold">{s.label}</div>
-                <div className={`truncate ${subText}`}>{s.note}</div>
-              </div>
+        {/* ⚠️ 第五阶段：原来用 `sm:grid-cols-3`（**媒体查询**）——
+           它评估浏览器窗口宽度（演示 1680px）而不是设备框宽度（449px），
+           手机框里 3 列被压到 0px 宽。改用容器查询。 */}
+        <div className="hc-grid-wrap mt-3">
+          <div className="hc-grid-auto hc-cols-3 gap-2">
+            {sources.map((s) => (
+              <div
+                key={s.label}
+                className={`flex items-start justify-between gap-2 rounded-xl border px-3 py-2 text-xs ${inner}`}
+              >
+                <div className="min-w-0">
+                  <div className="font-semibold">{s.label}</div>
+                  <div className={`line-clamp-2 leading-snug ${subText}`}>{s.note}</div>
+                </div>
               <span
                 className={`shrink-0 rounded-full border px-2 py-0.5 text-tag ${
                   s.state === '已接入'
@@ -110,8 +114,9 @@ export function DriverHealthReport({
               >
                 {s.state}
               </span>
-            </div>
-          ))}
+              </div>
+            ))}
+          </div>
         </div>
 
         <div
