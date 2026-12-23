@@ -326,7 +326,11 @@ export function HealthReportPage({
       xAxis: {
         type: 'category',
         data: pts.map((d) => d.date.slice(5)),
-        axisLabel: { color: axisColor, fontSize: 16, interval: 4 },
+        /* ⚠️ 第七阶段 G-7 修正：`interval: 4`（固定跳过 4 个）→ `'auto'` + hideOverlap。
+           固定 interval 只按**个数**跳，不按**像素宽**算 ——
+           窄容器里标签照样叠。实测手机竖屏绘图区 ~300px、
+           标签「11-25」需要 39px，槽位不够时固定 interval 会漏。 */
+        axisLabel: { color: axisColor, fontSize: 16, interval: 'auto', hideOverlap: true },
         axisLine: { lineStyle: { color: gridColor } },
       },
       yAxis: {

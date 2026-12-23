@@ -317,11 +317,14 @@ export function TrendsSourcesPage({
                       : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
                   }`}
                 >
-                  {/* ⚠️ 第六阶段：原来 3 个选项全是 text-xs（20px），
-                      选中项只靠背景色区分 —— 字号完全一样，
-                      段控件本身没有任何层级。
-                      改：**选中项 text-emph（26px）**，未选中 text-meta（20px）。 */}
-                  <span className={active ? 'text-emph' : 'text-meta'}>{label}</span>
+                  {/* ⚠️ 第七阶段：选中项**不放大字号**，只加字重。
+                      原来选中项 text-emph（26px）比未选中 text-meta（20px）大 31%，
+                      选中长选项时切换器总宽超出容器 → flex-wrap 换行，
+                      选中项独占第二行（用户截图）。
+                      段控件的层级本来就由**背景色**表达（选中 = 品牌色实心块），
+                      再加字重就够，不需要动字号 ——
+                      而且切换器宽度恒定，永远一行。 */}
+                  <span className={active ? 'font-semibold' : ''}>{label}</span>
                 </button>
               );
             })}

@@ -142,6 +142,16 @@ export function EChartsBox({ option, className = 'h-64 w-full' }: EChartsBoxProp
     const chart = echarts.init(el, undefined, { renderer: 'canvas' });
     chartRef.current = chart;
 
+    /* ⚠️ 第七阶段：把实例挂到 window 上（**只读调试用**，生产无害）。
+       用途：自动化脚本要能读到「实际渲染了哪些 x 轴标签、在什么 x 坐标」，
+       才能判断标签有没有重叠 ——
+       靠截图看不出重叠，靠 option 也看不出
+       （ECharts 会按 interval / hideOverlap 过滤掉标签）。
+       ⚠️ 不改任何渲染行为，只是挂一个引用。 */
+    const w = window as unknown as { __HC_ECHARTS__?: echarts.ECharts[] };
+    w.__HC_ECHARTS__ = w.__HC_ECHARTS__ ?? [];
+    w.__HC_ECHARTS__.push(chart);
+
     const observer = new ResizeObserver(() => {
       if (chartRef.current && !chartRef.current.isDisposed()) {
         chartRef.current.resize();
@@ -153,6 +163,11 @@ export function EChartsBox({ option, className = 'h-64 w-full' }: EChartsBoxProp
       observer.disconnect();
       chart.dispose();
       chartRef.current = null;
+      const arr = w.__HC_ECHARTS__;
+      if (arr) {
+        const i = arr.indexOf(chart);
+        if (i >= 0) arr.splice(i, 1);
+      }
     };
   }, []);
 

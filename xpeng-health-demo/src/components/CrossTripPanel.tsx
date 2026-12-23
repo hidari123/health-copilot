@@ -107,7 +107,18 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
           name: `${trip.name} ${trip.date.slice(5)}`,
           xAxis: start,
           itemStyle: { color: ti % 2 ? 'rgba(148,163,184,0.16)' : 'rgba(148,163,184,0.05)' },
-          label: { color: textColor, fontSize: 16, position: 'insideTop' },
+          /* ⚠️ 第七阶段：markArea 标签「市区通勤 11-26」也会互相叠 ——
+             每段行程一个 insideTop 标签，窄容器里 3 段行程的标签
+             在顶部糊成一片（实测手机竖屏）。
+             修法：窄容器（≤520px）时**不画 markArea 标签** ——
+             行程分段已经有 x 轴刻度（0分/10分/20分）说明，
+             顶部的标签在窄屏是纯噪音。宽容器保留。 */
+          label: {
+            color: textColor,
+            fontSize: 16,
+            position: 'insideTop',
+            show: !isMobile,
+          },
         },
         { xAxis: end },
       ]);
@@ -134,7 +145,16 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
         type: 'category',
         data: cats,
         axisLine: { lineStyle: { color: gridLine } },
-        axisLabel: { color: textColor, fontSize: 16, interval: 3 },
+        /* ⚠️ 第七阶段 G-7 修正：原来 `interval: 3`（固定跳过 3 个）。
+           实测手机竖屏（386px）里这张图有 **33 个采样点**，
+           绘图区 358px → 每点槽位只有 11px，
+           而「10分」这样的标签要 23px —— **每个标签都超宽 2 倍**。
+           固定 interval 救不了（它不按像素宽算，只按个数跳），
+           必须用 `interval: 'auto'` + `hideOverlap: true` ——
+           ECharts 会按**实际文字宽度**决定跳过哪些。
+           ⚠️ 上次我用正则只改了「axisLabel: { color, fontSize }」这种写法，
+           漏掉了带 interval 的 —— 所以这张图没修到。 */
+        axisLabel: { color: textColor, fontSize: 16, interval: 'auto', hideOverlap: true },
         axisTick: { show: false },
       },
       yAxis: {
@@ -281,9 +301,15 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                     : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
                 }`}
               >
-                {/* ⚠️ 第六阶段：原来 4 个指标全是 text-xs（20px），
-                    选中项只靠背景色区分。改：选中项 text-emph（26px）。 */}
-                <span className={active ? 'text-emph' : 'text-meta'}>{m.label}</span>
+                {/* ⚠️ 第七阶段：选中项**不放大字号**，改用字重区分。
+                    原来选中项 text-emph（26px）比未选中 text-meta（20px）大 31%，
+                    选中「PRV (RMSSD)」时切换器总宽从 326.6px 涨到 **348px**，
+                    超出容器 → flex-wrap 换行，选中项独占第二行（用户截图）。
+                    字号放大是「段控件没有层级」的错解 ——
+                    段控件的层级本来就由**背景色**表达（选中 = 品牌色实心块），
+                    再加字重就够了，不需要动字号。
+                    好处：切换器宽度恒定，永远一行。 */}
+                <span className={active ? 'font-semibold' : ''}>{m.label}</span>
               </button>
             );
           })}
@@ -535,9 +561,9 @@ export function CrossTripPanel({ scenario, theme, viewport }: CrossTripPanelProp
                       : 'text-ink-soft hover:text-slate-800 dark:text-ink-muted dark:hover:text-white'
                   }`}
                 >
-                  {/* ⚠️ 第六阶段：3 个周期全是 text-xs（20px），选中项只靠背景色区分。
-                      改：选中项 text-emph（26px）。 */}
-                  <span className={active ? 'text-emph' : 'text-meta'}>{p.label}</span>
+                  {/* ⚠️ 第七阶段：同上面 —— 选中项不放大字号，只加字重。
+                      否则选中长选项时切换器变宽 → 换行。 */}
+                  <span className={active ? 'font-semibold' : ''}>{p.label}</span>
                 </button>
               );
             })}

@@ -318,20 +318,18 @@ export function TripReportPage({
         data: timestamps,
         boundaryGap: false,
         axisLine: { lineStyle: { color: gridLine } },
-        /* ⚠️ 第七阶段 G-7：加 hideOverlap。
+        /* ⚠️ 第七阶段 G-7：加 hideOverlap + interval:'auto'。
            实测手机竖屏（386px 框）里 7 个时间标签
            （01:36:01 / 01:36:21 / 01:36:41 …）**全部叠在一起**，
            曲线图上方糊成一片黑。
-           原因：这里没设 interval / hideOverlap —— 标签全都要画。
-           对比：CrossTripPanel.tsx:137 有 interval:3，
-                HealthReportPage.tsx:324 有 interval:4，
-                只有这张图漏了。
-           hideOverlap 是 ECharts 5 原生的：自动跳过与相邻标签重叠的那个。 */
+           ⚠️ 桌面端的 `interval: 2`（固定跳过 2 个）也要换成 'auto' ——
+              固定 interval 只按**个数**跳，不按**像素宽**算，
+              窄容器里照样叠。ECharts 的 hideOverlap 按**实际文字宽度**判断。 */
         axisLabel: {
           color: textColor,
           fontSize: 16,
           hideOverlap: true,
-          interval: isMobile ? 'auto' : 2,
+          interval: 'auto',
         },
       },
       yAxis: [
