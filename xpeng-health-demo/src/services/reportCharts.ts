@@ -125,7 +125,7 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
       data: timestamps,
       boundaryGap: false,
       axisLine: { lineStyle: { color: '#EAF2F8' } },
-      axisLabel: { color: '#667085', fontSize: 10 },
+      axisLabel: { color: '#667085', fontSize: 10, hideOverlap: true },
     },
     yAxis: [
       {
@@ -179,7 +179,7 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
       type: 'category',
       data: dataset.map((d) => d.label),
       axisLine: { lineStyle: { color: '#EAF2F8' } },
-      axisLabel: { color: '#667085', fontSize: 10 },
+      axisLabel: { color: '#667085', fontSize: 10, hideOverlap: true },
     },
     yAxis: [
       {

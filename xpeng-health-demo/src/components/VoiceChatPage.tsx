@@ -291,10 +291,13 @@ export function VoiceChatPage({
           isMobile ? 'order-2' : 'col-span-4'
         }`}
       >
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           {/* ⚠️ 第六阶段：面板标题 text-sm（24px）→ text-verdict（30px），
-              与下面的「记忆槽位」（26px）拉开层级。 */}
-          <h2 className="text-verdict font-bold text-hc-brand dark:text-white">
+              与下面的「记忆槽位」（26px）拉开层级。
+              ⚠️ 第七阶段：加 flex-wrap + 标题 whitespace-nowrap ——
+                 打印 PDF 里这个 h2 被「重置」按钮挤到 128px 宽，
+                 「Agent 记忆板」折成两行（「Agent 记忆」/「板」）。 */}
+          <h2 className="whitespace-nowrap text-verdict font-bold text-hc-brand dark:text-white">
             Agent 记忆板
             <DemoNote as="span">与演示案例</DemoNote>
           </h2>
@@ -362,11 +365,15 @@ export function VoiceChatPage({
         >
           {/* 标题行：窄面板里不能硬挤一行 —— 「多轮问诊记忆槽位」和
               「0/5 已采集」各占一半会把标题折成两行（实测「已槽位」被拆开）。
-              做法：标题缩短 + 计数 shrink-0 不折行。 */}
-          <div className="mb-1.5 flex items-center justify-between gap-2">
+              做法：标题缩短 + 计数 shrink-0 不折行。
+              ⚠️ 第七阶段：打印 PDF 里「记忆槽位」被 truncate 到 26px（只剩 1 个字宽）
+                 —— 计数是 shrink-0 的，把标题挤没了。
+                 修法：这一行允许 flex-wrap，放不下时计数换到第二行，
+                 标题本身加 whitespace-nowrap（宁可换行，不要断字）。 */}
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
             <span className="flex min-w-0 items-center gap-1 text-emph font-bold text-hc-brand dark:text-sky-300">
               <BrainCircuit className="h-3.5 w-3.5 shrink-0 text-hc-brand-ink" />
-              <span className="truncate">记忆槽位</span>
+              <span className="whitespace-nowrap">记忆槽位</span>
             </span>
             <span className="shrink-0 whitespace-nowrap font-mono text-meta font-bold text-hc-brand-ink">
               {filledSlotCount}/5 已采集

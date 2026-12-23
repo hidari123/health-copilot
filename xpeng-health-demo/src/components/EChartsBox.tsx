@@ -159,8 +159,44 @@ export function EChartsBox({ option, className = 'h-64 w-full' }: EChartsBoxProp
     });
     observer.observe(el);
 
+    /* ⚠️ 第七阶段：打印前强制 resize 一次。
+       实测 PDF：打印时栅格从 3 列降成 2 列，卡片变宽，
+       但 ECharts 画布还是**旧的像素宽度** —— 画布比卡片宽，
+       右边溢出到卡片外（实测「日步数」那张图的曲线戳出卡片边界）。
+       原因：ResizeObserver 在 print media 生效**之前**就完成了观察，
+       打印布局变化不再触发 resize。
+
+       修法：监听 beforeprint / afterprint，强制 resize。
+       ⚠️ 必须 resize 之后 requestAnimationFrame 再 resize 一次 ——
+          第一次 resize 时容器的最终宽度还没算出来。 */
+    const onBeforePrint = () => {
+      if (!chartRef.current || chartRef.current.isDisposed()) return;
+      chartRef.current.resize();
+      requestAnimationFrame(() => {
+        if (chartRef.current && !chartRef.current.isDisposed()) {
+          chartRef.current.resize();
+        }
+      });
+    };
+    window.addEventListener('beforeprint', onBeforePrint);
+    window.addEventListener('afterprint', onBeforePrint);
+
+    /* ⚠️ 第七阶段：也要监听 matchMedia('print')。
+       Playwright 的 emulateMedia({ media: 'print' }) 和
+       某些浏览器的「打印预览」**不触发 beforeprint 事件** ——
+       实测 PDF 里画布就是旧的宽度，曲线戳出卡片边界。
+       matchMedia 的 change 事件在两种情况下都会触发。 */
+    const mq = window.matchMedia('print');
+    const onMq = () => {
+      if (mq.matches) onBeforePrint();
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+
     return () => {
       observer.disconnect();
+      window.removeEventListener('beforeprint', onBeforePrint);
+      window.removeEventListener('afterprint', onBeforePrint);
+      if (mq.removeEventListener) mq.removeEventListener('change', onMq);
       chart.dispose();
       chartRef.current = null;
       const arr = w.__HC_ECHARTS__;

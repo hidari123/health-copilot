@@ -321,7 +321,12 @@ export function HealthReportPage({
     const values = pts.map((d) => d[field] as number);
     const band = personalBand(values);
     return {
-      grid: { left: 44, right: 12, top: 26, bottom: 26 },
+      /* ⚠️ 第七阶段：grid.left 44 → containLabel: true。
+         固定 44px 只够放 3 位数（16000 要 ~52px），
+         实测打印 PDF 里日步数图的 y 轴标签被截成「,000」——
+         首位的「17」被切掉了，读数是错的。
+         containLabel 让 ECharts 自己按标签实际宽算左边距。 */
+      grid: { left: 8, right: 12, top: 26, bottom: 26, containLabel: true },
       tooltip: { trigger: 'axis' },
       xAxis: {
         type: 'category',
@@ -567,10 +572,17 @@ export function HealthReportPage({
                     「2025-03-31 ~ 2025-04-30」单行需要 ~175px ——
                     nowrap 会溢出到卡片外面（实测），
                     不 nowrap 会断成「2025-03-31 ~ 2025-04-」/「30」这种更糟的断法。
-                    拆成「起始」/「结束」两行，字号用 text-meta（20px）。 */}
+                    拆成「起始」/「结束」两行，字号用 text-meta（20px）。
+
+                    ⚠️ 第七阶段：第二行「~ 2025-04-30」在**打印**（A4，4 张卡并排）
+                    里还会被断成「~ 2025-04-」/「30」——
+                    因为「2025-04-30」10 个字符在 ~28px 宽的格子里放不下。
+                    修法：加 whitespace-nowrap（宁可溢出也不要断在日期中间 ——
+                    断成「30」更让人误读），并把打印时的字号降到 text-fine。 */}
                 <div className={`mt-1 text-meta leading-tight ${metaText}`}>
-                  {p.period.start}
-                  <br />~ {p.period.end}
+                  <span className="whitespace-nowrap">{p.period.start}</span>
+                  <br />
+                  <span className="whitespace-nowrap">~ {p.period.end}</span>
                 </div>
                 <div className={`text-meta ${metaText}`}>{p.formatLabel}</div>
               </button>
@@ -652,7 +664,13 @@ export function HealthReportPage({
           {/* ⚠️ 第五阶段：分区标题从 text-xs（22px）提到 text-verdict（30px）——
              它是这一段的标题，不该和「条长表示…」的说明同档。 */}
           <div className="mb-1.5 flex items-center gap-2">
-            <span className={`text-verdict font-semibold text-hc-ink-soft dark:text-hc-d-ink-soft`}>
+            {/* ⚠️ 第七阶段：加 shrink-0 + whitespace-nowrap。
+                打印 PDF 里这一行被挤成「维度状」/「态」两行 ——
+                后面那个 ml-auto 的说明文字把标题压扁了。
+                标题是结构标识，不能被压。 */}
+            <span
+              className={`shrink-0 whitespace-nowrap text-verdict font-semibold text-hc-ink-soft dark:text-hc-d-ink-soft`}
+            >
               维度状态
             </span>
             {stripDims.length > 4 && (
@@ -932,15 +950,24 @@ export function HealthReportPage({
                 key={d.key}
                 className={`rounded-xl border p-3 ${isDark ? 'border-hc-d-line' : 'border-hc-line'}`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2">
+                {/* ⚠️ 第七阶段：标题 + 徽标 + 权重 的排布。
+                    原来一个 flex 行塞三样东西：
+                      标题(26px, 6 字 = 156px) + 徽标(药丸, ~100px) + 权重
+                    窄容器（打印时卡片只有 326px）里标题只剩 84px
+                    → 26px 字号只能放 3 个字 → **标题折成 3 行**（实测 PDF）。
+
+                    修法：给标题加 whitespace-nowrap（宁可换行到下一行，
+                    也不要断成「心血管 / 与心率」），
+                    并允许这一行 flex-wrap —— 放不下时徽标整体换到第二行。 */}
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
                     {/* ⚠️ 第七阶段：维度名 text-title（32px）→ text-emph（26px）。
                         报告页有 **8 张**维度卡，8 个 32px 的名字并排，
                         全是大字，反而看不出哪个维度重要 ——
                         而且和「维度状态」条里的同名（26px → 20px）不一致。
                         现在两层都对齐：状态条 20px / 维度卡 26px。
                         报告页真正的标题是「健康报告 · 多源汇总」（32px）。 */}
-                    <span className="text-emph font-semibold">{d.title}</span>
+                    <span className="whitespace-nowrap text-emph font-semibold">{d.title}</span>
                     <span
                       className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-meta ${meta.chip}`}
                     >

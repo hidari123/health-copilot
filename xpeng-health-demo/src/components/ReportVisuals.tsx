@@ -356,14 +356,31 @@ export function StatTrio({ values, unit }: { values: number[]; unit: string }) {
     { k: '均值', v: mean.toFixed(1) },
     { k: '最低', v: Math.min(...values).toFixed(1) },
     { k: '最高', v: Math.max(...values).toFixed(1) },
-    { k: '有效天数', v: String(values.length) },
+    // 「有效天数」4 个字在打印的窄格里放不下（实测被 truncate 成「有..」），
+    // 缩短成「天数」，完整含义靠 title 提示。
+    { k: '天数', v: String(values.length) },
   ];
   return (
-    <div className="grid grid-cols-4 gap-1 text-center">
+    /* ⚠️ 第七阶段：grid-cols-4 + gap-1 + truncate 在**打印**里挤成一团 ——
+       A4 页面上 3 张趋势卡并排，每格只有 ~28px，
+       实测「96.4」和「93.7」**贴在一起没缝**（「96.493.798.0 27」），
+       标签「有效天数」被 truncate 成「有..」。
+
+       修法：
+       1. gap-1 → gap-1.5（给数值之间留缝）
+       2. 每格加 min-w-0 + 值不 truncate（数值不能截，截了就是错数据）
+       3. 标签用 truncate 但**加 title**（原来就有 title），
+          且把「有效天数」缩短成「天数」—— 3 个字能放下，
+          完整含义靠 title 提示
+       4. 值用 text-fine（17px）而不是 text-meta（20px）—— 打印时更省地方 */
+    <div className="grid grid-cols-4 gap-1.5 text-center">
       {items.map((i) => (
-        <div key={i.k} className="rounded-btn bg-slate-100/70 px-1 py-1 dark:bg-slate-800/60">
-          <div className="font-mono text-meta font-semibold">{i.v}</div>
-          <div className="truncate text-meta text-ink-muted" title={`${i.k}（${unit}）`}>
+        <div
+          key={i.k}
+          className="min-w-0 rounded-btn bg-slate-100/70 px-0.5 py-1 dark:bg-slate-800/60"
+        >
+          <div className="font-mono text-fine font-semibold tabular-nums">{i.v}</div>
+          <div className="truncate text-fine text-ink-muted" title={`${i.k}（${unit}）`}>
             {i.k}
           </div>
         </div>

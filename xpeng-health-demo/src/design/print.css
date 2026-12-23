@@ -104,6 +104,24 @@
     background: #fff !important;
   }
 
+  /* ⚠️ 第七阶段：内容宽度按 **A4 实际宽度**算，不按浏览器视口。
+     根因：Chromium 生成 PDF 时把 1648px 的布局**缩放**到 A4 的 ~794px，
+     但 <canvas> 是固定像素位图 —— backing store 还是 773px，
+     在缩放后画布比容器宽 → 曲线戳出卡片边界（实测「日步数」那张图）。
+
+     修法：打印时把内容宽度**钉死**在 A4 可用宽（A4 210mm − 左右各 12mm = 186mm
+     ≈ 703px @96dpi），让布局在真实尺寸下算一次，
+     canvas 的 backing store 就是对的尺寸，不用靠缩放。
+     ⚠️ 用 mm 单位 —— 和 @page 的 margin 保持一致，不会算出偏差。 */
+  .hc-page,
+  .hc-content,
+  .hc-frame-body {
+    width: 186mm !important;
+    max-width: 186mm !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
   /* 打印时把链接降级为普通文本 */
   a {
     color: #0f172a !important;
@@ -143,6 +161,42 @@
   .dark {
     background-color: #fff !important;
     color: #0f172a !important;
+  }
+
+  /* ── 打印时的栅格降列 ───────────────────────────────────────────
+     ⚠️ 第七阶段：A4 页宽比车机屏窄（可用宽 ~186mm），
+     但页面里的栅格是按**车机逻辑宽 1200px** 设计的 ——
+     4 张受试者卡并排、3 张趋势卡并排，每张卡实际只有 ~28–46mm 宽。
+
+     后果（实测 PDF）：
+       · StatTrio 的 4 个格子挤成一团：「96.493.798.0 27」数值贴在一起没缝
+       · 日期断成「~ 2025-04-」/「30」
+       · 「逐条记录型导出」断成「逐条记录型导」/「出」
+
+     修法：打印时把**卡片级栅格**（3 列 / 4 列）降成 2 列，卡片宽度翻倍。
+
+     ⚠️ 精准匹配，不能无脑覆盖所有 .grid：
+        · grid-cols-[auto_1fr] 是「导航栏 + 内容区」两栏布局 —— 不能动
+        · grid-cols-4 是 StatTrio 的内部 4 格 —— 降成 2 列反而变成 2×2，
+          卡片变宽后它本来就放得下 4 列，应该保留
+        所以只降**明确写了 3 / 4 / 5 / 6 / 8 列**的容器级栅格。 */
+  .hc-page .grid-cols-3,
+  .hc-page .grid-cols-4:not([class*='gap-1.5']),
+  .hc-page .grid-cols-5,
+  .hc-page .grid-cols-6,
+  .hc-page .grid-cols-8,
+  .hc-page .hc-grid-auto.hc-cols-3,
+  .hc-page .hc-grid-auto.hc-cols-4,
+  .hc-page .hc-grid-auto.hc-cols-5,
+  .hc-page .hc-grid-auto.hc-cols-6,
+  .hc-page .hc-grid-auto.hc-cols-8 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* 单列栅格（本来就是 1 列的）保持不变 */
+  .hc-page .hc-grid-auto.hc-cols-1,
+  .hc-page .hc-grid-auto.hc-cols-wide {
+    grid-template-columns: 1fr !important;
   }
 }
 
