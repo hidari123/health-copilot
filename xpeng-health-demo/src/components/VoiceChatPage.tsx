@@ -322,7 +322,10 @@ export function VoiceChatPage({
             isDark ? 'bg-hc-d-canvas/80' : 'bg-hc-canvas'
           }`}
         >
-          <span className="min-w-0 font-semibold text-hc-brand dark:text-sky-300">
+          {/* ⚠️ 第五阶段：加 whitespace-nowrap —— 「65.9 bpm · 91分」被断成
+             「65.9 bpm · 91」/「分」两行，右边的「纯车端」徽标把行挤窄了。
+             数值本身不该断行；真放不下时让徽标先让位。 */}
+          <span className="min-w-0 whitespace-nowrap font-semibold text-hc-brand dark:text-sky-300">
             {/* 「演示乘员」是演示占位名，真实模式不显示 */}
             <DemoNote as="span">{scenario.user.name} · </DemoNote>
             {signalReport.meanHrValid ?? '--'} bpm ·{' '}

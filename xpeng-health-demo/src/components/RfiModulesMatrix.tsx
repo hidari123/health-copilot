@@ -23,14 +23,14 @@ const FILTER_TABS: { key: FilterKey; label: string }[] = [
 export function RfiModulesMatrix({
   watchConnected,
   hasMedicalHistory,
-  viewport,
   theme,
 }: RfiModulesMatrixProps) {
   // 默认折叠，保持首页极简高级感；汇报 RFI 11 大模块边界时一键展开
   const [expanded, setExpanded] = useState(false);
   const [filter, setFilter] = useState<FilterKey>('all');
   const isDark = theme === 'dark';
-  const isMobile = viewport === 'mobile_portrait';
+  // ⚠️ 第五阶段：原来 `isMobile ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-3'`
+  // 里的 isMobile 分支已被容器查询取代，这里不再需要 —— 删掉避免未使用变量。
 
   const visibleModules =
     filter === 'all'
@@ -118,80 +118,80 @@ export function RfiModulesMatrix({
               于是 3 列挤进手机框。改用容器查询。 */}
           <div className="hc-grid-wrap">
             <div className="hc-grid-auto hc-cols-3 gap-2.5">
-            {visibleModules.map((mod) => {
-              const activeNow = isModuleActiveNow(mod.tier);
-              const badgeColor =
-                mod.tier === 'car_oms'
-                  ? 'bg-hc-brand/10 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
-                  : mod.tier === 'watch_unlock'
-                    ? 'bg-hc-brand/15 text-hc-brand-ink'
-                    : mod.tier === 'medical_qa_unlock'
-                      ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
-                      : 'bg-slate-200/70 text-hc-ink-soft dark:bg-slate-800 dark:text-slate-300';
+              {visibleModules.map((mod) => {
+                const activeNow = isModuleActiveNow(mod.tier);
+                const badgeColor =
+                  mod.tier === 'car_oms'
+                    ? 'bg-hc-brand/10 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
+                    : mod.tier === 'watch_unlock'
+                      ? 'bg-hc-brand/15 text-hc-brand-ink'
+                      : mod.tier === 'medical_qa_unlock'
+                        ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                        : 'bg-slate-200/70 text-hc-ink-soft dark:bg-slate-800 dark:text-slate-300';
 
-              return (
-                <div
-                  key={mod.id}
-                  className={`flex flex-col justify-between rounded-xl border p-3 text-xs transition ${
-                    activeNow
-                      ? isDark
-                        ? 'border-hc-brand-ink/40 bg-hc-d-canvas/80'
-                        : 'border-hc-brand-ink/30 bg-[#F9FCFB]'
-                      : isDark
-                        ? 'border-hc-d-line bg-hc-d-canvas/40 opacity-85'
-                        : 'border-hc-line bg-hc-sunken'
-                  }`}
-                >
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-1.5">
-                      <div className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-white">
-                        <span className="font-mono text-meta text-ink-muted">
-                          {String(mod.index).padStart(2, '0')}
+                return (
+                  <div
+                    key={mod.id}
+                    className={`flex flex-col justify-between rounded-xl border p-3 text-xs transition ${
+                      activeNow
+                        ? isDark
+                          ? 'border-hc-brand-ink/40 bg-hc-d-canvas/80'
+                          : 'border-hc-brand-ink/30 bg-[#F9FCFB]'
+                        : isDark
+                          ? 'border-hc-d-line bg-hc-d-canvas/40 opacity-85'
+                          : 'border-hc-line bg-hc-sunken'
+                    }`}
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <div className="flex items-center gap-1.5 font-bold text-hc-brand dark:text-white">
+                          <span className="font-mono text-meta text-ink-muted">
+                            {String(mod.index).padStart(2, '0')}
+                          </span>
+                          <span>{mod.name}</span>
+                        </div>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-tag font-semibold ${badgeColor}`}
+                        >
+                          {mod.tierLabel}
                         </span>
-                        <span>{mod.name}</span>
                       </div>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-tag font-semibold ${badgeColor}`}
-                      >
-                        {mod.tierLabel}
-                      </span>
+
+                      <p className="text-xs leading-relaxed text-hc-ink-soft dark:text-slate-300">
+                        <strong className="text-hc-brand dark:text-sky-300">
+                          {watchConnected || hasMedicalHistory ? '多源能力：' : '车端视觉：'}
+                        </strong>
+                        {watchConnected || hasMedicalHistory
+                          ? mod.watchFusionCapability
+                          : mod.carVisionCapability}
+                      </p>
                     </div>
 
-                    <p className="text-xs leading-relaxed text-hc-ink-soft dark:text-slate-300">
-                      <strong className="text-hc-brand dark:text-sky-300">
-                        {watchConnected || hasMedicalHistory ? '多源能力：' : '车端视觉：'}
-                      </strong>
-                      {watchConnected || hasMedicalHistory
-                        ? mod.watchFusionCapability
-                        : mod.carVisionCapability}
-                    </p>
-                  </div>
-
-                  <div className="mt-2.5 space-y-1 border-t border-slate-200/60 pt-2 dark:border-hc-d-line">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-ink-muted">
-                        依赖：{mod.requiredSources.join(' / ')}
-                      </span>
-                      {activeNow ? (
-                        <span className="inline-flex items-center gap-0.5 font-semibold text-emerald-600 dark:text-emerald-400">
-                          <CheckCircle2 className="h-3 w-3" />
-                          当前激活
+                    <div className="mt-2.5 space-y-1 border-t border-slate-200/60 pt-2 dark:border-hc-d-line">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="text-ink-muted">
+                          依赖：{mod.requiredSources.join(' / ')}
                         </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-0.5 font-medium text-amber-600 dark:text-amber-400">
-                          <Sparkles className="h-3 w-3" />
-                          待补充数据源
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-start gap-1 text-xs text-ink-muted">
-                      <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0 text-amber-500" />
-                      <span>{mod.honestBoundary}</span>
+                        {activeNow ? (
+                          <span className="inline-flex items-center gap-0.5 font-semibold text-emerald-600 dark:text-emerald-400">
+                            <CheckCircle2 className="h-3 w-3" />
+                            当前激活
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-0.5 font-medium text-amber-600 dark:text-amber-400">
+                            <Sparkles className="h-3 w-3" />
+                            待补充数据源
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-start gap-1 text-xs text-ink-muted">
+                        <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0 text-amber-500" />
+                        <span>{mod.honestBoundary}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
             </div>
           </div>
         </div>

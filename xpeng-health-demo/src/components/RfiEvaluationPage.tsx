@@ -426,40 +426,40 @@ export function RfiEvaluationPage({
            于是 3 列挤进手机框。改用容器查询。 */}
         <div className="hc-grid-wrap">
           <div className="hc-grid-auto hc-cols-3 gap-2.5">
-          {RFI_11_HEALTH_MODULES.map((m) => (
-            <div
-              key={m.id}
-              className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
-                isDark ? 'border-hc-d-line bg-hc-d-canvas/60' : 'border-hc-line bg-hc-sunken'
-              }`}
-            >
-              <div className="space-y-1">
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="font-bold text-hc-brand dark:text-white">
-                    {String(m.index).padStart(2, '0')} {m.name}
-                  </span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-tag font-semibold ${
-                      m.tier === 'car_oms'
-                        ? 'bg-hc-brand/10 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
-                        : m.tier === 'watch_unlock'
-                          ? 'bg-hc-brand/15 text-hc-brand-ink'
-                          : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
-                    }`}
-                  >
-                    {m.tierLabel}
-                  </span>
+            {RFI_11_HEALTH_MODULES.map((m) => (
+              <div
+                key={m.id}
+                className={`flex flex-col justify-between rounded-xl border p-3 text-xs ${
+                  isDark ? 'border-hc-d-line bg-hc-d-canvas/60' : 'border-hc-line bg-hc-sunken'
+                }`}
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="font-bold text-hc-brand dark:text-white">
+                      {String(m.index).padStart(2, '0')} {m.name}
+                    </span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-tag font-semibold ${
+                        m.tier === 'car_oms'
+                          ? 'bg-hc-brand/10 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
+                          : m.tier === 'watch_unlock'
+                            ? 'bg-hc-brand/15 text-hc-brand-ink'
+                            : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                      }`}
+                    >
+                      {m.tierLabel}
+                    </span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-hc-ink-soft dark:text-slate-300">
+                    {moduleView === 'vision_only' ? m.carVisionCapability : m.watchFusionCapability}
+                  </p>
                 </div>
-                <p className="text-xs leading-relaxed text-hc-ink-soft dark:text-slate-300">
-                  {moduleView === 'vision_only' ? m.carVisionCapability : m.watchFusionCapability}
-                </p>
+                <div className="mt-2 flex items-start gap-1 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-hc-d-line">
+                  <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0 text-amber-500" />
+                  <span>{m.honestBoundary}</span>
+                </div>
               </div>
-              <div className="mt-2 flex items-start gap-1 border-t border-slate-200/60 pt-1.5 text-xs text-ink-muted dark:border-hc-d-line">
-                <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0 text-amber-500" />
-                <span>{m.honestBoundary}</span>
-              </div>
-            </div>
-          ))}
+            ))}
           </div>
         </div>
       </section>

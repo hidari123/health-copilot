@@ -119,7 +119,8 @@ export function ModuleGrid({ modules }: ModuleGridProps) {
     <div className="hc-grid-wrap">
       <div className="hc-grid-auto hc-cols-3 gap-3">
         {modules.map((m) => {
-          const isEmpty = m.status === 'empty' || m.status === 'not-judged' || m.status === 'missing';
+          const isEmpty =
+            m.status === 'empty' || m.status === 'not-judged' || m.status === 'missing';
           return (
             <article
               key={m.key}

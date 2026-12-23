@@ -57,8 +57,7 @@ export function ScoreRing({
 
   /* 环内数字：xs 用 text-4xl（52px）—— 144px 的环配 30px 数字会显得空
      sm 环从 120px 降到 96px，数字同步从 text-3xl 降到 text-2xl */
-  const ringNum =
-    size === 'xs' ? 'text-4xl' : size === 'sm' ? 'text-2xl' : 'text-4xl';
+  const ringNum = size === 'xs' ? 'text-4xl' : size === 'sm' ? 'text-2xl' : 'text-4xl';
 
   if (value === null) {
     // ⚠️ 不给总分时**不能把理由塞进圆环**。
@@ -92,7 +91,10 @@ export function ScoreRing({
   const offset = C * (1 - ratio);
 
   return (
-    <div className="flex flex-col items-center gap-2">
+    /* ⚠️ 第五阶段：加 min-w-0 —— 作为 flex 子项时，
+       min-width 默认是 auto，内容（304px 的 caption）会把这一列撑开，
+       挤掉左边的文字列。min-w-0 允许它收缩。 */
+    <div className="flex min-w-0 flex-col items-center gap-2">
       <div className={`relative ${ringBox}`} role="img" aria-label={ariaLabel}>
         <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
           <circle
@@ -128,8 +130,13 @@ export function ScoreRing({
       </div>
       {/* 口径声明：不许省略，但也要能排在一行。
           144px 的环下面留 19rem —— 实测「个人纵向相对分 · 非健康评级」
-          在 16rem 下会断成两行，把整张卡往下撑。 */}
-      <div className="max-w-[19rem] text-center text-meta leading-[1.5] text-ink-muted">
+          在 16rem 下会断成两行，把整张卡往下撑。
+
+          ⚠️ 第五阶段：原来只有 max-w-[19rem]（304px）没有 w-full，
+          在手机窄列（~120px）里 max-width 不起作用（内容按自己的宽度排），
+          结果整块溢出卡片被裁掉（实测「个人纵向相对分 · 非健…级」右侧被切）。
+          改成 `w-full max-w-[19rem]` —— 宽度跟随容器，超出 19rem 才封顶。 */}
+      <div className="w-full max-w-[19rem] text-center text-meta leading-[1.5] text-ink-muted">
         {caption}
       </div>
     </div>

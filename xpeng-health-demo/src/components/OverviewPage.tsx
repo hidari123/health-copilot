@@ -620,130 +620,130 @@ export function OverviewPage({
            于是 3 列挤进手机框。改用容器查询。 */}
         <div className="hc-grid-wrap">
           <div className="hc-grid-auto hc-cols-3 gap-2.5">
-          {modules.map((mod) => {
-            const Icon = MODULE_ICONS[mod.id];
-            const meta = STATUS_META[mod.status];
-            const StatusIcon = meta.icon;
-            const metric = splitMetric(mod.primaryMetric);
+            {modules.map((mod) => {
+              const Icon = MODULE_ICONS[mod.id];
+              const meta = STATUS_META[mod.status];
+              const StatusIcon = meta.icon;
+              const metric = splitMetric(mod.primaryMetric);
 
-            return (
-              <div
-                key={mod.id}
-                className={`flex flex-col justify-between rounded-card border p-3 transition-all duration-300 ${
-                  mod.unlocked
-                    ? cardSurface
-                    : isDark
-                      ? 'border-dashed border-hc-d-line bg-hc-d-canvas/60'
-                      : 'border-dashed border-[#D8D4CA] bg-hc-sunken/70'
-                }`}
-              >
-                {/* ① 标题区：模块名（标题档）+ 状态药丸 */}
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <div
-                      className={`rounded-btn p-1.5 ${
-                        mod.unlocked
-                          ? 'bg-hc-brand/8 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
-                          : 'bg-slate-200/70 text-ink-muted dark:bg-slate-800'
-                      }`}
-                    >
-                      {mod.unlocked ? <Icon className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
-                    </div>
-                    <div>
-                      {/* 模块名 = 标题档 32px（第五阶段从 30px 提上来）
-                          原来 30px 和下面结论 30px 完全同档，看不出主次。 */}
-                      <h4 className="text-title font-bold leading-tight">{mod.title}</h4>
-                      {/* 来源 = 元数据档 20px / L3 —— 它是口径说明，不该跟正文抢眼 */}
-                      <span className={`text-meta ${subText}`}>{mod.tierSource}</span>
-                    </div>
-                  </div>
-
-                  {/* 状态标签：颜色 + 图标 + 文字三重编码 */}
-                  {mod.unlocked ? (
-                    <span
-                      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-pill px-2 py-0.5 text-tag font-semibold ${meta.cls}`}
-                    >
-                      <StatusIcon className="h-3.5 w-3.5" />
-                      {meta.label}
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-pill border border-dashed border-[#D8D4CA] px-2 py-0.5 text-tag font-semibold text-ink-soft dark:border-hc-d-line">
-                      <Lock className="h-3.5 w-3.5" />
-                      未接入
-                    </span>
-                  )}
-                </div>
-
-                {/* ② 主数值区：52px 数值 + 24px 单位/变化 */}
-                <div>
-                  {metric ? (
-                    <div className="flex flex-wrap items-baseline gap-x-2">
-                      <span
-                        className={`font-mono text-value font-bold ${
-                          mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
+              return (
+                <div
+                  key={mod.id}
+                  className={`flex flex-col justify-between rounded-card border p-3 transition-all duration-300 ${
+                    mod.unlocked
+                      ? cardSurface
+                      : isDark
+                        ? 'border-dashed border-hc-d-line bg-hc-d-canvas/60'
+                        : 'border-dashed border-[#D8D4CA] bg-hc-sunken/70'
+                  }`}
+                >
+                  {/* ① 标题区：模块名（标题档）+ 状态药丸 */}
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <div
+                        className={`rounded-btn p-1.5 ${
+                          mod.unlocked
+                            ? 'bg-hc-brand/8 text-hc-brand dark:bg-sky-500/15 dark:text-sky-300'
+                            : 'bg-slate-200/70 text-ink-muted dark:bg-slate-800'
                         }`}
                       >
-                        {metric.head}
+                        {mod.unlocked ? <Icon className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
+                      </div>
+                      <div>
+                        {/* 模块名 = 标题档 32px（第五阶段从 30px 提上来）
+                          原来 30px 和下面结论 30px 完全同档，看不出主次。 */}
+                        <h4 className="text-title font-bold leading-tight">{mod.title}</h4>
+                        {/* 来源 = 元数据档 20px / L3 —— 它是口径说明，不该跟正文抢眼 */}
+                        <span className={`text-meta ${subText}`}>{mod.tierSource}</span>
+                      </div>
+                    </div>
+
+                    {/* 状态标签：颜色 + 图标 + 文字三重编码 */}
+                    {mod.unlocked ? (
+                      <span
+                        className={`inline-flex items-center gap-1 whitespace-nowrap rounded-pill px-2 py-0.5 text-tag font-semibold ${meta.cls}`}
+                      >
+                        <StatusIcon className="h-3.5 w-3.5" />
+                        {meta.label}
                       </span>
-                      {metric.tail && (
+                    ) : (
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-pill border border-dashed border-[#D8D4CA] px-2 py-0.5 text-tag font-semibold text-ink-soft dark:border-hc-d-line">
+                        <Lock className="h-3.5 w-3.5" />
+                        未接入
+                      </span>
+                    )}
+                  </div>
+
+                  {/* ② 主数值区：52px 数值 + 24px 单位/变化 */}
+                  <div>
+                    {metric ? (
+                      <div className="flex flex-wrap items-baseline gap-x-2">
                         <span
-                          className={`text-body font-semibold ${
+                          className={`font-mono text-value font-bold ${
                             mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
                           }`}
                         >
-                          {metric.tail}
+                          {metric.head}
                         </span>
+                        {metric.tail && (
+                          <span
+                            className={`text-body font-semibold ${
+                              mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
+                            }`}
+                          >
+                            {metric.tail}
+                          </span>
+                        )}
+                      </div>
+                    ) : (
+                      /* 无拆分数值时用强调档 26px（原来 30px，和模块名同档） */
+                      <div
+                        className={`text-emph font-semibold ${
+                          mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
+                        }`}
+                      >
+                        {mod.primaryMetric}
+                      </div>
+                    )}
+                    {/* 基线口径 = 元数据档 */}
+                    {mod.secondaryMetric && (
+                      <div className="mt-0.5 text-meta text-ink-soft">{mod.secondaryMetric}</div>
+                    )}
+                  </div>
+
+                  {/* ③ 描述区：正文档 24px */}
+                  <p className="line-clamp-2 text-body leading-relaxed text-ink-soft">
+                    {mod.summary}
+                  </p>
+
+                  {/* 未接入：虚线框 + 锁图标 + 可读文字 + 明确的接入动作按钮 */}
+                  {!mod.unlocked ? (
+                    <div className="mt-2.5 border-t border-dashed border-[#D8D4CA] pt-2.5 dark:border-hc-d-line">
+                      {mod.unlockHint && (
+                        <p className="line-clamp-2 text-tag text-ink-soft">{mod.unlockHint}</p>
                       )}
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('trends_sources')}
+                        className={`mt-2 inline-flex h-10 w-full items-center justify-center rounded-btn border px-3 text-body font-semibold transition ${
+                          isDark
+                            ? 'border-hc-d-line bg-hc-d-card text-slate-100 hover:border-hc-brand-ink'
+                            : 'border-hc-line bg-white text-hc-brand hover:border-hc-brand/50 hover:bg-hc-canvas'
+                        }`}
+                      >
+                        前往配置接入
+                      </button>
                     </div>
                   ) : (
-                    /* 无拆分数值时用强调档 26px（原来 30px，和模块名同档） */
-                    <div
-                      className={`text-emph font-semibold ${
-                        mod.unlocked ? 'text-hc-brand dark:text-white' : 'text-ink-muted'
-                      }`}
-                    >
-                      {mod.primaryMetric}
-                    </div>
-                  )}
-                  {/* 基线口径 = 元数据档 */}
-                  {mod.secondaryMetric && (
-                    <div className="mt-0.5 text-meta text-ink-soft">{mod.secondaryMetric}</div>
+                    mod.disclaimer && (
+                      <div className="mt-2.5 border-t border-hc-line pt-2 dark:border-hc-d-line">
+                        <span className={`text-tag ${subText}`}>{mod.disclaimer}</span>
+                      </div>
+                    )
                   )}
                 </div>
-
-                {/* ③ 描述区：正文档 24px */}
-                <p className="line-clamp-2 text-body leading-relaxed text-ink-soft">
-                  {mod.summary}
-                </p>
-
-                {/* 未接入：虚线框 + 锁图标 + 可读文字 + 明确的接入动作按钮 */}
-                {!mod.unlocked ? (
-                  <div className="mt-2.5 border-t border-dashed border-[#D8D4CA] pt-2.5 dark:border-hc-d-line">
-                    {mod.unlockHint && (
-                      <p className="line-clamp-2 text-tag text-ink-soft">{mod.unlockHint}</p>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('trends_sources')}
-                      className={`mt-2 inline-flex h-10 w-full items-center justify-center rounded-btn border px-3 text-body font-semibold transition ${
-                        isDark
-                          ? 'border-hc-d-line bg-hc-d-card text-slate-100 hover:border-hc-brand-ink'
-                          : 'border-hc-line bg-white text-hc-brand hover:border-hc-brand/50 hover:bg-hc-canvas'
-                      }`}
-                    >
-                      前往配置接入
-                    </button>
-                  </div>
-                ) : (
-                  mod.disclaimer && (
-                    <div className="mt-2.5 border-t border-hc-line pt-2 dark:border-hc-d-line">
-                      <span className={`text-tag ${subText}`}>{mod.disclaimer}</span>
-                    </div>
-                  )
-                )}
-              </div>
-            );
-          })}
+              );
+            })}
           </div>
         </div>
 

@@ -106,15 +106,15 @@ export function DriverHealthReport({
                   <div className="font-semibold">{s.label}</div>
                   <div className={`line-clamp-2 leading-snug ${subText}`}>{s.note}</div>
                 </div>
-              <span
-                className={`shrink-0 rounded-full border px-2 py-0.5 text-tag ${
-                  s.state === '已接入'
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                    : 'border-slate-200 bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute'
-                }`}
-              >
-                {s.state}
-              </span>
+                <span
+                  className={`shrink-0 rounded-full border px-2 py-0.5 text-tag ${
+                    s.state === '已接入'
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                      : 'border-slate-200 bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute'
+                  }`}
+                >
+                  {s.state}
+                </span>
               </div>
             ))}
           </div>

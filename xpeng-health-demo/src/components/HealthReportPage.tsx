@@ -67,9 +67,7 @@ import type { ThemeMode, ViewportMode } from '../types/health';
  */
 function splitBasis(basis: string): { main: string; range: string | null } {
   // 形如：前半段 X（区间A）→ 后半段 Y（区间B）
-  const m = basis.match(
-    /^(前半段[^（]*?)\s*（([^）]*)）\s*→\s*(后半段[^（]*?)\s*（([^）]*)）\s*$/,
-  );
+  const m = basis.match(/^(前半段[^（]*?)\s*（([^）]*)）\s*→\s*(后半段[^（]*?)\s*（([^）]*)）\s*$/);
   if (!m) return { main: basis, range: null };
   const [, headA, rangeA, headB, rangeB] = m;
   // 区间里的日期省略年份（2026-09-01 → 09-01），省空间
@@ -698,8 +696,8 @@ export function HealthReportPage({
                       : 'border-slate-200 bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute'
                   }`}
                 >
-                {s.state}
-              </span>
+                  {s.state}
+                </span>
               </div>
             ))}
           </div>
@@ -898,10 +896,7 @@ export function HealthReportPage({
                 rows
                   .map((r) => fieldSource(person.code, r.field))
                   .filter(Boolean)
-                  .map(
-                    (s) =>
-                      `${s!.label}（${s!.file}）${s!.note ? ` · ${s!.note}` : ''}`,
-                  ),
+                  .map((s) => `${s!.label}（${s!.file}）${s!.note ? ` · ${s!.note}` : ''}`),
               ),
             );
             const sleepVal = (f: string) => d.rows.find((r) => r.field === f)?.value ?? null;
@@ -1366,9 +1361,7 @@ export function HealthReportPage({
             >
               <div className="flex items-center gap-1.5">
                 <div className="font-semibold">相比同龄人</div>
-                <InfoTip
-                  text="需要按年龄、性别分层的参考人群常模。当前没有参考人群数据，本版不给任何数值，也不做「优于 / 低于同龄人」的判断。"
-                />
+                <InfoTip text="需要按年龄、性别分层的参考人群常模。当前没有参考人群数据，本版不给任何数值，也不做「优于 / 低于同龄人」的判断。" />
               </div>
               <p className={`mt-1 leading-relaxed ${subText}`}>本版不估算 · 缺参考人群常模</p>
             </div>

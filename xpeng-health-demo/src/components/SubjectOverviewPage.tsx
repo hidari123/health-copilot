@@ -313,11 +313,17 @@ export function SubjectOverviewPage({
       <section className={`rounded-card border p-4 ${card}`}>
         {/* 评分环独立成列（不再和文字抢宽度）。
             144px 的环在 1200×600 的屏上才抓得住视线 ——
-            104px 时实测 92 分的环在首屏几乎看不见。 */}
-        <div className="flex items-start gap-4">
-          <div className="min-w-[240px] flex-1">
+            104px 时实测 92 分的环在首屏几乎看不见。
+
+            ⚠️ 第五阶段：手机上改成**上下堆叠**（环在文字下方）——
+            原来左右两列（文字 min-w-[240px] + 环 96px + 间距 16px = 352px）
+            在 386px 宽的手机框里只剩 ~120px 给正文，
+            结论被挤成「低于常…」直接截断。
+            上下堆叠后正文有整行宽度。 */}
+        <div className={`flex items-start gap-4 ${isMobile ? 'flex-col' : ''}`}>
+          <div className={`min-w-0 flex-1 ${isMobile ? '' : 'min-w-[240px]'}`}>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-2xl font-bold leading-tight">
+              <h2 className="text-title font-bold leading-tight">
                 {greetingOf()}，{person.label}
               </h2>
               <span
@@ -375,19 +381,22 @@ export function SubjectOverviewPage({
             </div>
           </div>
 
-          {/* 总分环：设计系统 ScoreRing。value=null 时不画环，改画「不给总分」说明。 */}
-          <ScoreRing
-            value={score.total}
-            level={score.total == null ? 'neutral' : 'ok'}
-            caption="个人纵向相对分 · 非健康评级"
-            reason={score.totalReason}
-            size={isMobile ? 'sm' : 'xs'}
-            ariaLabel={
-              score.total != null
-                ? `本周总分 ${score.total}，个人纵向相对分，非健康评级`
-                : `本期不给总分，${score.totalReason}`
-            }
-          />
+          {/* 总分环：设计系统 ScoreRing。value=null 时不画环，改画「不给总分」说明。
+              ⚠️ 第五阶段：手机上（上下堆叠）环居中。 */}
+          <div className={isMobile ? 'w-full shrink-0' : 'shrink-0'}>
+            <ScoreRing
+              value={score.total}
+              level={score.total == null ? 'neutral' : 'ok'}
+              caption="个人纵向相对分 · 非健康评级"
+              reason={score.totalReason}
+              size={isMobile ? 'sm' : 'xs'}
+              ariaLabel={
+                score.total != null
+                  ? `本周总分 ${score.total}，个人纵向相对分，非健康评级`
+                  : `本期不给总分，${score.totalReason}`
+              }
+            />
+          </div>
         </div>
       </section>
 
