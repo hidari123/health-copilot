@@ -105,20 +105,37 @@ export function TrendsSourcesPage({
       legend: {
         // 图例移到图表**下方**。原来放在 top:0 时，3 个系列名（含较长的
         // 「PRV (RMSSD · 个人纵向)」）横向排不下，会与曲线和右侧轴名叠在一起。
+        //
+        // ⚠️ 第五阶段：手机上（~350px 宽）3 个图例项排成**两行**，
+        // 而 grid.bottom 固定 58px 只够「x 轴标签 20px + 图例 1 行 24px」，
+        // 于是图例第二行压住 x 轴标签（实测「静息心率均值」「个人心率基线」
+        // 叠在「11-25」「11-26」上）。
+        // 修法：手机上 legend 用**竖排**（每行 1 项），grid.bottom 加大。
         bottom: 0,
         left: 0,
         right: 0,
         itemGap: 20,
         itemWidth: 18,
         textStyle: { color: textColor, fontSize: 18 },
+        ...(isMobile
+          ? {
+              // 竖排：每行 1 个图例项，宽度够放「PRV (RMSSD · 个人纵向)」
+              type: 'scroll' as const,
+              orient: 'vertical' as const,
+              itemGap: 6,
+              itemWidth: 14,
+              textStyle: { color: textColor, fontSize: 14 },
+            }
+          : {}),
       },
       grid: {
         left: 56,
-        right: 60,
+        right: isMobile ? 46 : 60,
         // 顶部留 30px 给左右轴名（bpm / PRV (ms)），字号变大后需要更多空间
         top: 30,
         // 底部留 58px 给 x 轴标签 + 图例（字号 16–18px 后两行都要放得下）
-        bottom: 58,
+        // ⚠️ 第五阶段：手机上图例是竖排 3 行（~72px），底部要留更多
+        bottom: isMobile ? 104 : 58,
       },
       xAxis: {
         type: 'category',
@@ -301,10 +318,11 @@ export function TrendsSourcesPage({
           </div>
         </div>
 
-        {/* 图例移到了图表下方，容器高度相应加 24px，否则图例会被裁掉。 */}
+        {/* 图例移到了图表下方，容器高度相应加 24px，否则图例会被裁掉。
+            ⚠️ 第五阶段：手机上图例是竖排 3 行（~72px），容器再加 56px。 */}
         <EChartsBox
           option={trendOption}
-          className={isMobile ? 'h-[17rem] w-full' : 'h-[19.5rem] w-full'}
+          className={isMobile ? 'h-[23rem] w-full' : 'h-[19.5rem] w-full'}
         />
       </div>
 
