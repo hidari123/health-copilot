@@ -13,6 +13,7 @@ import {
 import { CoverageBar, DemoOnly, InfoTip } from '../design';
 import { DemoNote } from '../design/ReviewMode';
 import { HcAgeEstimateCard } from '../design/components/HcAgeEstimateCard';
+import { HcGoalCard } from '../design/components/HcGoalCard';
 import type { ThemeMode, ViewportMode } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
 import { buildDisplayScore } from '../engine/watchScore';
@@ -194,6 +195,17 @@ export function MePage({
             唯一校验点是 D（zlc，真实 26 岁）→ 引擎层有测试锁住。 */}
         <div className="mt-3">
           <HcAgeEstimateCard person={person} isDark={isDark} />
+        </div>
+
+        {/* ══ 个人目标达成 ══
+            ⚠️ 第八阶段末新增。目标值是**用户自己设的**，不是医学推荐值 ——
+               所以只作个人纵向参考，**不参与维度计分**。
+               界面上明确写了「目标由你自己设置，不作健康标准」。
+
+            ⚠️ 没有目标字段的人（E/F/G/C）不显示这张卡 ——
+               他们的导出包里没有目标记录，不能编。 */}
+        <div className="mt-3">
+          <HcGoalCard person={person} code={person.code} isDark={isDark} />
         </div>
       </section>
 

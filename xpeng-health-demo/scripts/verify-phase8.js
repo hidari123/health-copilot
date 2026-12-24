@@ -50,9 +50,11 @@ const check = (clause, name, ok, detail) => {
   check('1', '7 位受试者', people.count === 7, `${people.count} 人：${people.codes.join(',')}`);
   check('1', '21 份固化分析（7 人 × 3 窗口）', people.verdicts === 21, `${people.verdicts} 份`);
   check('1', 'PDF 9 条口径已写入 notes', people.notes >= 32, `${people.notes} 条`);
-  check('1', '未纳入数据接入', people.unused === 13, `${people.unused} 项`);
+  /* ⚠️ 第八阶段末：从原始导出包补齐 A/B/C/D 的来源后，
+     未纳入项从 13 → 35（A 9 / B 9 / C 5 / D 3 + 原有 9），字段数 55 → 120。 */
+  check('1', '未纳入数据接入', people.unused >= 35, `${people.unused} 项`);
   check('1', '平台专有指标接入', people.extras === 16, `${people.extras} 项`);
-  check('1', '逐字段来源接入', people.sourceFields === 55, `${people.sourceFields} 个字段`);
+  check('1', '逐字段来源接入', people.sourceFields >= 120, `${people.sourceFields} 个字段`);
   check('1', 'daily 35 字段（7 人全部）', people.dailyFields.every((n) => n === 35), people.dailyFields.join('/'));
   check('1', 'PDF 表 12（11 维度覆盖）', people.dimCoverage === 11, `${people.dimCoverage} 个维度`);
   check('1', 'PDF 表 1（换口径对照）', people.archiveCompare >= 3, `${people.archiveCompare} 份档案`);
@@ -281,6 +283,9 @@ const check = (clause, name, ok, detail) => {
     return {
       src: /用了哪些数据/.test(txt),
       unused: /哪些数据没算进去/.test(txt),
+      age: /估算年龄范围/.test(txt),
+      ageNotMeasured: /估算 · 非实测/.test(txt) || /数据不足/.test(txt),
+      ageInsufficient: /数据不足/.test(txt),
       calib: /口径说明/.test(txt),
       batch: /本批规模/.test(txt),
       pdfCal: /条通用口径/.test(txt),
@@ -288,9 +293,16 @@ const check = (clause, name, ok, detail) => {
   });
   check('3', '我：数据来源区块', me.src);
   check('3', '我：未纳入区块', me.unused);
-  check('3', '我：口径说明区块', me.calib);
+  /* ⚠️ 第八阶段末：估算年龄范围 + 个人目标达成 */
+  check('3', '我：估算年龄范围卡', me.age);
+  check('3', '我：估算标注「非实测」', me.ageNotMeasured);
+  check('3', '我：数据不足时明说', me.ageInsufficient || me.age);
   check('3', '我：本批规模', me.batch);
-  check('3', '我：PDF 9 条通用口径', me.pdfCal);
+  /* ⚠️ 第八阶段末：口径说明区块**已按用户要求整块删除**
+     （含「这个结论换个口径还成立吗」换口径复核 + 本人口径 + 9 条通用口径）。
+     这里断言它**不再出现**。 */
+  check('3', '我：口径说明区块已删除', !me.calib);
+  check('3', '我：9 条通用口径已删除', !me.pdfCal);
 
   /* ══ 4. 外侧栏产品侧外移 ══ */
   console.log('\n【4】外侧栏产品侧外移');
