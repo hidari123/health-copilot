@@ -545,22 +545,59 @@ export function VoiceChatPage({
               style={{ width: `${Math.max(10, (filledSlotCount / 5) * 100)}%` }}
             />
           </div>
-          <div className="grid grid-cols-1 gap-1">
-            {memorySlots.map((slot) => (
-              <div key={slot.label} className="flex items-center justify-between text-body">
-                <span className="text-ink-soft dark:text-ink-muted">{slot.label}</span>
-                <span
-                  className={`rounded px-1.5 py-0.5 text-meta font-medium ${
-                    slot.filled
-                      ? 'bg-hc-brand/15 font-semibold text-hc-brand-ink'
-                      : 'text-ink-muted'
-                  }`}
-                >
-                  {slot.value}
-                </span>
-              </div>
-            ))}
-          </div>
+
+          {/* ⚠️ 第八阶段末：0/5 的时候原来列 5 行「xxx · 待采集」——
+              整整 5 行大字，**一片灰、没有重点**，用户问「要这一栏干什么」
+              「原来是干什么的 怎么采集」。
+
+              改成两种状态：
+              ① **一个都没采集** → 只放一张**引导卡**：
+                 说清楚「这 5 个槽位从**对话里**提取」+ 举 2 个例子，
+                 一眼就知道该怎么做、为什么现在是空的。
+              ② **采到了 ≥1 个** → 只列**已采集**的（重点），
+                 没采集的收成一行「还可以说：…」提示，不再占 5 行。 */}
+          {filledSlotCount === 0 ? (
+            /* ⚠️ 引导卡要**短** —— 原来写成两行例子 + 说明 = 370px，
+               比 5 行「待采集」还高，正好是用户说的「文字大片 有点累」。
+               现在压成 **2 行**：一句说明 + 一句例子。 */
+            <p className="rounded-lg bg-white/70 px-2.5 py-2 text-meta leading-snug text-ink-muted dark:bg-hc-d-sunken/60 dark:text-hc-d-ink-mute">
+              说到相关的就会自动记下来，比如
+              <b className="font-semibold text-ink-soft dark:text-hc-d-ink-soft">
+                「昨晚熬到 1 点」
+              </b>
+              、
+              <b className="font-semibold text-ink-soft dark:text-hc-d-ink-soft">
+                「早上血压 142/90」
+              </b>
+              。
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-1">
+              {memorySlots
+                .filter((s) => s.filled)
+                .map((slot) => (
+                  <div
+                    key={slot.label}
+                    className="flex items-center justify-between gap-2 text-body"
+                  >
+                    <span className="text-ink-soft dark:text-ink-muted">{slot.label}</span>
+                    <span className="shrink-0 rounded bg-hc-brand/15 px-1.5 py-0.5 text-meta font-semibold text-hc-brand-ink">
+                      {slot.value}
+                    </span>
+                  </div>
+                ))}
+              {memorySlots.some((s) => !s.filled) && (
+                <p className="mt-1 text-meta leading-snug text-ink-muted dark:text-hc-d-ink-mute">
+                  还可以说：
+                  {memorySlots
+                    .filter((s) => !s.filled)
+                    .slice(0, 3)
+                    .map((s) => s.label)
+                    .join('、')}
+                </p>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
