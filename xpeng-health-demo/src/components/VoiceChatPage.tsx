@@ -13,6 +13,7 @@ import {
   Database,
   HelpCircle,
   Loader2,
+  Lock,
   Mic,
   MicOff,
   RotateCcw,
@@ -26,6 +27,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { extractSessionMemory } from '../services/llmService';
+import { DemoOnly } from '../design/ReviewMode';
 import { DemoNote } from '../design/ReviewMode';
 import type {
   ChatMessage,
@@ -130,21 +132,62 @@ export function VoiceChatPage({
     if (!person) return [];
 
     const out: string[] = [];
+    const push = (q: string) => {
+      if (q && !out.includes(q)) out.push(q);
+    };
 
-    /* ① 第一条建议怎么落地 */
-    const first = person.copy?.advice?.[0];
-    if (first?.title) out.push(`「${first.title}」具体怎么做？`);
+    /* ══ 「猜你想问」按**这个人**的情况生成 ══
+       ⚠️ 第八阶段末（用户：「整体根据不同的人设计不同的猜你想问」）：
+       之前三条是「建议 / 口径 / 无数据维度」的固定模板，
+       7 个人里有 4 个人的第 2 条完全一样（「报告说明里有哪些口径？」）——
+       那不叫个性化。
 
-    /* ② 口径 —— 只要这个人的 notes 存在就问得起来 */
-    if ((person.notes?.length ?? 0) > 0) out.push('报告说明里有哪些口径？');
+       现在按优先级取**这个人的真实内容**：
+         ① 最需要关注的那条建议 —— 问他怎么落地
+         ② 他自己的口径说明里最具体的那条 —— 问他为什么这么算
+         ③ 他没有数据的维度 —— 问他为什么没分
+         ④ 模型分析里点名最严重的维度 —— 问他那一项具体怎么样
+       取不到就换下一类，凑满 3 条。 */
 
-    /* ③ 无数据的维度 */
+    /* ① 最需要关注的那条建议（按维度严重度排序，不一定是 advice[0]） */
+    const dimStatusOf = (dimTitle: string): number => {
+      const key = person.dims.find((d) => d.title === dimTitle)?.key;
+      const st = key ? person.dims.find((d) => d.key === key)?.status : undefined;
+      return st === 'attention' ? 3 : st === 'notice' ? 2 : st === 'insufficient' ? 1 : 0;
+    };
+    const adviceRanked = [...(person.copy?.advice ?? [])].sort(
+      (a, b) => dimStatusOf(b.title) - dimStatusOf(a.title),
+    );
+    if (adviceRanked[0]?.title) push(`「${adviceRanked[0].title}」具体怎么做？`);
+
+    /* ② 这个人的口径 —— 拿他**自己的**口径原文提问，不是通用套话 */
+    const note = person.notes?.[0];
+    if (note) {
+      /* ⚠️ 口径原文很长（「31 夜按手机在床段计入…」），
+         直接截前 14 字会切出半截词（「压力表的 max_hr/mi」）
+         或嵌套引号（「日粒度按平台日聚合的「醒来日」）。
+         改成：切到第一个标点 → 去掉内部的引号 → 截到**词边界**（不切半个英文词）。 */
+      let topic = note.split(/[，,。；;：:]/)[0].trim();
+      topic = topic.replace(/[「」『』"']/g, '').trim();
+      if (topic.length > 16) {
+        topic = topic.slice(0, 16);
+        /* 别切在半个英文词中间 —— 退到最近的空格 */
+        const cut = topic.lastIndexOf(' ');
+        if (cut > 8) topic = topic.slice(0, cut);
+        topic += '…';
+      }
+      push(`「${topic}」是怎么算的？`);
+    } else if ((person.notes?.length ?? 0) > 0) {
+      push('报告说明里有哪些口径？');
+    }
+
+    /* ③ 他没有数据的维度 */
     const noData = (person.dims ?? [])
       .filter((d) => d.status === 'missing' || d.status === 'insufficient')
       .map((d) => d.title);
-    if (noData.length) out.push(`${noData[0]}为什么没有分？`);
+    if (noData.length) push(`${noData[0]}为什么没有分？`);
 
-    /* 兜底：模型分析里的具体结论（每条都含数值，比通用套话有用） */
+    /* ④ 模型分析里点名最严重的维度（带具体数值，比通用套话有用） */
     if (out.length < 3) {
       const verdict = person.verdicts?.[person.code];
       const concerns = verdict?.analysis?.concerns ?? [];
@@ -152,8 +195,14 @@ export function VoiceChatPage({
         if (out.length >= 3) break;
         const head = c.split(/[，,。；;]/)[0];
         const subject = head.match(/^[^0-9]+?(?=[0-9（(])/)?.[0]?.trim() ?? head.trim();
-        out.push(`${subject}这一项具体怎么样？`);
+        push(`${subject}这一项具体怎么样？`);
       }
+    }
+
+    /* ⑤ 还是不够 → 用他的总分问一句 */
+    if (out.length < 3) {
+      const total = buildDisplayScore(person, watchWindow).total;
+      if (total != null) push(`我的 ${total} 分是怎么算出来的？`);
     }
 
     return out.slice(0, 3);
@@ -528,33 +577,30 @@ export function VoiceChatPage({
           isMobile ? 'order-1 h-[520px]' : 'col-span-8'
         }`}
       >
-        {/* 对话顶栏 */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 px-4 py-3 dark:border-hc-d-line">
-          <div className="flex items-center gap-2">
-            <div className="rounded-btn bg-hc-brand p-1.5 text-white">
+        {/* ⚠️ 第八阶段末：对话顶栏从 **3 行**压成 **1 行**。
+            用户：「上面这部分占的位置太多 HealthCopilot 端侧医疗问诊智能体
+            只展示这一行就行」
+
+            删掉的：
+              「基础 7B 本地流式 · 六类安全门控在线」—— 技术参数，用户不关心
+              「多轮问答 · 第 1/3+ 轮」—— 内部状态，暴露给用户没意义
+              「F2 守护」—— 内部门控代号
+            留下的：**这一行标题 + 一个「本机运行」的状态点**（车端最关心的隐私点）。 */}
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 px-4 py-2.5 dark:border-hc-d-line">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="shrink-0 rounded-btn bg-hc-brand p-1.5 text-white">
               <Bot className="h-4 w-4" />
             </div>
-            <div>
-              <div className="text-sm font-bold text-hc-brand dark:text-white">
+            <div className="min-w-0">
+              <div className="truncate text-body font-bold text-hc-brand dark:text-white">
                 HealthCopilot 端侧医疗问诊智能体
-              </div>
-              <div className="text-xs text-ink-muted">
-                {llmConfig.mode === 'api'
-                  ? `国产 API (${llmConfig.modelName || 'OpenAI 兼容'})`
-                  : `${modelTier === '10B_STANDARD' ? '基础 7B' : '选装 30B'} 本地流式`}
-                {' · '}六类安全门控在线
               </div>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full bg-hc-brand/10 px-2.5 py-0.5 font-mono text-tag font-semibold text-hc-brand dark:bg-sky-500/15 dark:text-sky-300">
-              多轮问答 · 第 {Math.max(1, messages.filter((m) => m.role === 'user').length)}/3+ 轮
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-tag font-semibold text-emerald-700 dark:text-emerald-300">
-              <ShieldCheck className="h-3 w-3" />
-              F2 守护
-            </span>
-          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-hc-brand/10 px-2.5 py-0.5 text-meta font-semibold text-hc-brand-ink">
+            <Lock className="h-3 w-3" aria-hidden="true" />
+            本机运行
+          </span>
         </div>
 
         {/* 消息流 */}
@@ -735,29 +781,38 @@ export function VoiceChatPage({
                   {!isUser && !msg.isStreaming && (
                     <div className="mt-2.5 border-t border-slate-200/60 pt-2 dark:border-hc-d-line">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        {hasAuditDetails ? (
-                          <button
-                            type="button"
-                            onClick={() => toggleAuditExpanded(msg.id)}
-                            className="inline-flex items-center gap-1 rounded-full bg-slate-200/60 px-2.5 py-0.5 font-medium text-hc-ink-soft dark:text-hc-d-ink-soft transition hover:bg-slate-200 hover:text-hc-brand dark:bg-slate-800 dark:text-slate-300"
-                          >
-                            <Cpu className="h-3 w-3 text-hc-brand-ink" />
-                            <span>
-                              {msg.agentSteps ? `${msg.agentSteps.length} 步推理` : '安全溯源'}
-                              {msg.traceability?.rate != null
-                                ? ` · 数字可追溯 ${Math.round(msg.traceability.rate * 100)}%`
-                                : ''}
-                              {' · 来源与边界'}
-                            </span>
-                            {auditExpanded ? (
-                              <ChevronUp className="h-3 w-3" />
-                            ) : (
-                              <ChevronDown className="h-3 w-3" />
-                            )}
-                          </button>
-                        ) : (
-                          <span className="text-ink-muted">{msg.modelLabel}</span>
-                        )}
+                        {/* ⚠️ 第八阶段末：「2 步推理 · 数字可追溯 87% · 来源与边界」
+                            这个按钮**从屏内去掉了**（用户：「这种说明不要 注意我们展示的是
+                            真实的车机/手机页面 不要这种说明相关的语言 这一看就是报告/大模型输出」）。
+
+                            它暴露的是**大模型内部过程**（几步推理、哪些数字能追溯）——
+                            真实产品不会把这种内部状态摆在每条回复下面。
+                            内容没删，挪到**评审模式**（DemoOnly）里，评审时还能看。 */}
+                        <DemoOnly>
+                          {hasAuditDetails ? (
+                            <button
+                              type="button"
+                              onClick={() => toggleAuditExpanded(msg.id)}
+                              className="inline-flex items-center gap-1 rounded-full bg-slate-200/60 px-2.5 py-0.5 font-medium text-hc-ink-soft dark:text-hc-d-ink-soft transition hover:bg-slate-200 hover:text-hc-brand dark:bg-slate-800 dark:text-slate-300"
+                            >
+                              <Cpu className="h-3 w-3 text-hc-brand-ink" />
+                              <span>
+                                {msg.agentSteps ? `${msg.agentSteps.length} 步推理` : '安全溯源'}
+                                {msg.traceability?.rate != null
+                                  ? ` · 数字可追溯 ${Math.round(msg.traceability.rate * 100)}%`
+                                  : ''}
+                                {' · 来源与边界'}
+                              </span>
+                              {auditExpanded ? (
+                                <ChevronUp className="h-3 w-3" />
+                              ) : (
+                                <ChevronDown className="h-3 w-3" />
+                              )}
+                            </button>
+                          ) : (
+                            <span className="text-ink-muted">{msg.modelLabel}</span>
+                          )}
+                        </DemoOnly>
 
                         <button
                           type="button"
@@ -879,27 +934,35 @@ export function VoiceChatPage({
               </div>
             );
           })}
+          {/* 猜你想问 —— **在对话流里面**，不是固定在底部。
+              ⚠️ 第八阶段末：原来固定在输入框上方，把对话区挤没了
+              （用户：「显示：猜你想问：而不是固定在最下方 给对话流留出位置」）。
+              现在它跟着消息流滚动，问完一轮就自然上去了。 */}
+          {suggestionChips.length > 0 && (
+            <div className="mt-3 rounded-[14px] border border-hc-brand/20 bg-hc-brand/6 px-3 py-2.5">
+              <div className="mb-1.5 flex items-center gap-1.5 text-meta font-semibold text-hc-brand-ink">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                猜你想问
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {suggestionChips.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => {
+                      setInput(q);
+                      handleSend(q);
+                    }}
+                    className="rounded-full border border-hc-brand/25 bg-white px-3 py-1.5 text-meta font-medium text-hc-ink-soft transition hover:border-hc-brand hover:text-hc-brand-ink dark:border-hc-d-line dark:bg-hc-d-card dark:text-slate-300"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           <div ref={bottomRef} />
         </div>
-
-        {/* 建议问题 —— 按设计稿 §3.4 模板生成 */}
-        {suggestionChips.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 border-t border-slate-200/80 px-3 pt-2.5 dark:border-hc-d-line">
-            {suggestionChips.map((q) => (
-              <button
-                key={q}
-                type="button"
-                onClick={() => {
-                  setInput(q);
-                  handleSend(q);
-                }}
-                className="rounded-full border border-hc-line bg-white px-3 py-1.5 text-meta font-medium text-hc-ink-soft transition hover:border-hc-brand hover:text-hc-brand-ink dark:border-hc-d-line dark:bg-hc-d-card dark:text-slate-300"
-              >
-                {q}
-              </button>
-            ))}
-          </div>
-        )}
 
         {/* 底部输入栏 */}
         <div className="border-t border-slate-200/80 p-3 dark:border-hc-d-line">
