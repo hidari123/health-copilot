@@ -81,7 +81,7 @@ interface HealthReportPageProps {
   viewport: ViewportMode;
   theme: ThemeMode;
   /** 统计窗口（整周期 / 近 14 天 / 近 7 天）—— 外侧产品栏切换 */
-  window?: WatchWindow;
+  watchWindow?: WatchWindow;
   /** 全局视角（与顶栏切换同步） */
   subjectCode: string;
   onChangeSubject: (code: string) => void;
@@ -268,7 +268,7 @@ export function HealthReportPage({
   onChangeSubject,
   onExport,
   onPrint,
-  window = 'whole',
+  watchWindow = 'whole',
 }: HealthReportPageProps) {
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
@@ -284,9 +284,10 @@ export function HealthReportPage({
   /* ⚠️ 屏内展示用分数 —— 模型分优先，规则分兜底。
      导出 PDF 走的是同一个函数（healthReportExport.ts），
      所以屏内和导出必然同分。 */
-  const score = useMemo(() => buildDisplayScore(person, window), [person, window]);
+  const score = useMemo(() => buildDisplayScore(person, watchWindow), [person, watchWindow]);
   const allScores = useMemo(
-    () => WATCH_PERSON_REPORTS.map((p) => ({ person: p, score: buildDisplayScore(p, 'whole') })),
+    () =>
+      WATCH_PERSON_REPORTS.map((p) => ({ person: p, score: buildDisplayScore(p, watchWindow) })),
     [],
   );
 

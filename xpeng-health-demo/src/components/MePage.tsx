@@ -35,7 +35,7 @@ import { PDF_DIM_COVERAGE, WATCH_BATCH_INFO } from '../data/watchReportsV2';
  */
 interface MePageProps {
   /** 统计窗口（整周期 / 近 14 天 / 近 7 天）—— 外侧产品栏切换 */
-  window?: WatchWindow;
+  watchWindow?: WatchWindow;
   person: WatchPersonReport;
   theme: ThemeMode;
   viewport: ViewportMode;
@@ -69,7 +69,7 @@ const PDF_CALIBERS = [
 
 export function MePage({
   person,
-  window = 'whole',
+  watchWindow = 'whole',
   theme,
   viewport,
   lastSyncAt,
@@ -79,7 +79,7 @@ export function MePage({
 }: MePageProps) {
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
-  const score = useMemo(() => buildDisplayScore(person, window), [person, window]);
+  const score = useMemo(() => buildDisplayScore(person, watchWindow), [person, watchWindow]);
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'

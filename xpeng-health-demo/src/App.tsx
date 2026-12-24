@@ -165,6 +165,10 @@ export default function App() {
   const exportPerson =
     WATCH_PERSON_REPORTS.find((p) => p.code === subjectCode) ?? WATCH_PERSON_REPORTS[0];
   const [healthExportOpen, setHealthExportOpen] = useState(false);
+  /* 行程报告导出（车端 → 用户手机）。
+     ⚠️ 入口在外侧产品栏的「报告输出」下拉 —— 屏内不放产品按钮（第八阶段 P13）。
+     弹窗本身仍然由行程报告页渲染（它要拿到该页的实时数据）。 */
+  const [tripExportOpen, setTripExportOpen] = useState(false);
 
   // 教练范式：行程阶段、全局字号、一键执行动作与语音播报状态
   const [stage, setStage] = useState<TripStage>('post_trip');
@@ -1001,6 +1005,7 @@ export default function App() {
           onChangeCabinTemp={(c) => setCabinTempOverride(c)}
           onPrintReport={handlePrintReport}
           onExportReport={() => setHealthExportOpen(true)}
+          onExportTripReport={() => setTripExportOpen(true)}
           watchWindow={watchWindow}
           onChangeWatchWindow={setWatchWindow}
         />
@@ -1104,11 +1109,10 @@ export default function App() {
                   /* 受试者视角的总览页：本页数据全部来自该对象的可穿戴导出，不再是主驾车端演示 */
                   <SubjectOverviewPage
                     person={exportPerson}
-                    window={watchWindow}
+                    watchWindow={watchWindow}
                     viewport={effectiveViewport}
                     theme={theme}
                     onOpenReport={() => setActiveTab('health_report')}
-                    onOpenExport={() => setHealthExportOpen(true)}
                     speechSupported={speechSupported}
                     speaking={speaking}
                     onSpeak={handleSpeakSubject}
@@ -1119,7 +1123,7 @@ export default function App() {
               {activeTab === 'me' && (
                 <MePage
                   person={exportPerson}
-                  window={watchWindow}
+                  watchWindow={watchWindow}
                   theme={theme}
                   viewport={effectiveViewport}
                   lastSyncAt={lastSyncAt}
@@ -1163,6 +1167,8 @@ export default function App() {
                   onRegenerateReport={handleRegenerateReport}
                   viewport={effectiveViewport}
                   theme={theme}
+                  exportOpen={tripExportOpen}
+                  onCloseExport={() => setTripExportOpen(false)}
                 />
               )}
 
@@ -1185,7 +1191,7 @@ export default function App() {
                   <HealthReportPage
                     viewport={effectiveViewport}
                     theme={theme}
-                    window={watchWindow}
+                    watchWindow={watchWindow}
                     subjectCode={subjectCode}
                     onChangeSubject={handleChangeSubject}
                     onExport={() => setHealthExportOpen(true)}
@@ -1267,7 +1273,7 @@ export default function App() {
                   viewport={effectiveViewport}
                   theme={theme}
                   person={exportPerson}
-                  window={watchWindow}
+                  watchWindow={watchWindow}
                 />
               )}
             </>

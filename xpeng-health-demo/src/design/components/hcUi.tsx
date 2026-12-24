@@ -241,6 +241,7 @@ export function HcTrendPill({
   pct,
   suffix,
   compact = false,
+  tone,
   className = '',
 }: {
   dir: 'up' | 'down' | 'flat';
@@ -248,17 +249,35 @@ export function HcTrendPill({
   suffix?: string;
   /** 紧凑档：胶囊内边距减半（指标卡里放不下） */
   compact?: boolean;
+  /**
+   * 颜色覆盖。
+   *
+   * ⚠️ 默认按**方向**着色（涨=teal、跌=红），这是事实陈述。
+   *    但当这个方向**本身没有问题**时（行程心率在个人基线 ±10% 带内
+   *    跌了 4.9%），红色会读成「异常」—— 和旁边的「平稳」自相矛盾
+   *    （实测：心率变异 51 ms ↘ -4.9% 平稳，红色胶囊像报警）。
+   *
+   *    所以：调用方判定「这个方向没问题」时传 tone='neutral'，
+   *    胶囊变灰，只陈述事实不暗示好坏。
+   */
+  tone?: 'neutral' | 'up' | 'down';
   className?: string;
 }) {
   const arrow = dir === 'up' ? '↗' : dir === 'down' ? '↘' : '→';
   /* 颜色按方向，不按好坏 —— 静息心率上升要结合场景判断，
      统一标红会误导。 */
-  const tone =
-    dir === 'up'
-      ? { bg: 'rgba(13,148,136,.13)', fg: '#0B7A6E' }
-      : dir === 'down'
-        ? { bg: 'rgba(225,29,72,.11)', fg: '#C4314E' }
-        : { bg: 'rgba(110,110,110,.10)', fg: '#5A5A5A' };
+  const toneColor =
+    tone === 'neutral'
+      ? { bg: 'rgba(110,110,110,.10)', fg: '#5A5A5A' }
+      : tone === 'up'
+        ? { bg: 'rgba(13,148,136,.13)', fg: '#0B7A6E' }
+        : tone === 'down'
+          ? { bg: 'rgba(225,29,72,.11)', fg: '#C4314E' }
+          : dir === 'up'
+            ? { bg: 'rgba(13,148,136,.13)', fg: '#0B7A6E' }
+            : dir === 'down'
+              ? { bg: 'rgba(225,29,72,.11)', fg: '#C4314E' }
+              : { bg: 'rgba(110,110,110,.10)', fg: '#5A5A5A' };
   /* ⚠️ flat 方向**不显示百分比** —— 「→ -3.4%」自相矛盾
      （箭头说没方向，数字说有方向）。这种情况只给「持平」两个字。 */
   /* ⚠️ **suffix（后半段）不能放进胶囊里** ——
@@ -275,7 +294,7 @@ export function HcTrendPill({
         className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full font-semibold leading-tight ${
           compact ? 'px-2 py-1 text-meta' : 'px-2.5 py-1 text-meta'
         }`}
-        style={{ background: tone.bg, color: tone.fg }}
+        style={{ background: toneColor.bg, color: toneColor.fg }}
       >
         <span aria-hidden>{arrow}</span>
         <span className="leading-tight">{text}</span>
@@ -350,6 +369,7 @@ export function HcMetricCard({
   days,
   trend,
   note,
+  onClick,
   className = '',
 }: {
   field: string;
@@ -359,6 +379,17 @@ export function HcMetricCard({
   days?: number;
   trend?: { dir: 'up' | 'down' | 'flat'; pct?: number; suffix?: string };
   note?: string;
+  /**
+   * 点击跳转（跳到该指标的详情页）。
+   *
+   * ⚠️ 第八阶段回归修复：旧的 `MetricOverviewCard` 有 `onClick`，
+   *    重做成 `HcMetricCard` 时**漏了这个 prop**，
+   *    导致总览的 4 张指标卡点不动（用户反馈：「这几个卡片之前可以点击跳转的 现在怎么不行」）。
+   *
+   *    有 onClick 时渲染成 `<button>`（可聚焦、可回车触发），
+   *    没有时保持 `<div>` —— 不给纯展示卡片加无意义的按钮语义。
+   */
+  onClick?: () => void;
   className?: string;
 }) {
   const { name, unit: parsedUnit } = splitLabel(label);
@@ -370,7 +401,24 @@ export function HcMetricCard({
        固定高度的好处：字号变化不会让卡片高度浮动，首屏布局稳定。
        车机内容区 483px，卡片超过 153px 会把「上次行程」挤出首屏。 */
     <div
-      className={`flex h-[140px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-hc-brand/20 bg-white p-3 shadow-card dark:border-hc-d-line dark:bg-hc-d-card ${className}`}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onClick={onClick}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
+      className={`flex h-[140px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-hc-brand/20 bg-white p-3 text-left shadow-card transition dark:border-hc-d-line dark:bg-hc-d-card ${
+        onClick
+          ? 'cursor-pointer hover:border-hc-brand/45 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-brand/60'
+          : ''
+      } ${className}`}
     >
       <div className="flex items-center gap-2">
         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white ring-1 ring-hc-brand/15 dark:bg-hc-d-sunken dark:ring-hc-d-line">

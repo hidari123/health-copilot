@@ -38,7 +38,7 @@ import type {
   ViewportMode,
 } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
-import { buildDisplayScore } from '../engine/watchScore';
+import { buildDisplayScore, WATCH_WINDOW_LABEL, type WatchWindow } from '../engine/watchScore';
 
 export type AgentToolActionId =
   | 'cabin_ac_vent'
@@ -69,6 +69,12 @@ interface VoiceChatPageProps {
   theme: ThemeMode;
   /** 受试者（可穿戴周期数据）—— 有值时建议问题从他的 advice[] 生成 */
   person?: WatchPersonReport | null;
+  /** 统计窗口（整周期 / 近 14 天 / 近 7 天）—— 外侧产品栏切换。
+   *  ⚠️ 必须叫 watchWindow —— 叫 `window` 会**遮蔽全局 window**，
+   *     导致 `'speechSynthesis' in window` 抛
+   *     「Cannot use 'in' operator to search for 'speechSynthesis' in whole」
+   *     （实测：问小P 页一进去就报错，语音播报整个失效）。 */
+  watchWindow?: WatchWindow;
 }
 
 interface SpeechRecognitionLike {
@@ -99,6 +105,7 @@ export function VoiceChatPage({
   viewport,
   theme,
   person,
+  watchWindow = 'whole',
 }: VoiceChatPageProps) {
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
@@ -158,7 +165,7 @@ export function VoiceChatPage({
      */
   const subjectContext = useMemo(() => {
     if (!person) return null;
-    const score = buildDisplayScore(person, 'whole');
+    const score = buildDisplayScore(person, watchWindow);
     return {
       name: person.label,
       period: `${person.period.start} ~ ${person.period.end}`,
@@ -166,8 +173,11 @@ export function VoiceChatPage({
       total: score.total,
       source: person.formatLabel,
       from: person.period.start,
+      /* ⚠️ 这个字段之前漏了，渲染处却在读它 → 页面显示成「总分 79 分（）」
+         （实测截图）。写代码时字段和渲染必须一起改。 */
+      windowLabel: WATCH_WINDOW_LABEL[watchWindow],
     };
-  }, [person]);
+  }, [person, watchWindow]);
 
   // 外侧产品栏选了案例 → 回填输入框
   useEffect(() => {

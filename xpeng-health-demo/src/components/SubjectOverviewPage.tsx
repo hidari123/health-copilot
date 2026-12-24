@@ -31,12 +31,11 @@ import type { ThemeMode, ViewportMode } from '../types/health';
 
 interface SubjectOverviewPageProps {
   /** 统计窗口（整周期 / 近 14 天 / 近 7 天）—— 外侧产品栏切换 */
-  window?: WatchWindow;
+  watchWindow?: WatchWindow;
   person: WatchPersonReport;
   viewport: ViewportMode;
   theme: ThemeMode;
   onOpenReport: () => void;
-  onOpenExport: () => void;
   speechSupported?: boolean;
   speaking?: boolean;
   onSpeak?: () => void;
@@ -84,9 +83,10 @@ const greetingOf = (): string => {
 
 export function SubjectOverviewPage({
   person,
-  window = 'whole',
+  watchWindow = 'whole',
   viewport,
   theme,
+  onOpenReport,
   speechSupported = false,
   speaking = false,
   onSpeak,
@@ -96,7 +96,7 @@ export function SubjectOverviewPage({
   const isMobile = viewport === 'mobile_portrait';
 
   /* 屏内展示用分数 —— 模型分优先，规则分兜底 */
-  const score = useMemo(() => buildDisplayScore(person, window), [person, window]);
+  const score = useMemo(() => buildDisplayScore(person, watchWindow), [person, watchWindow]);
 
   /* 主角：状态最差的维度 */
   const hero = useMemo(() => {
@@ -279,6 +279,10 @@ export function SubjectOverviewPage({
                 days={m.days}
                 trend={m.trend}
                 note={m.note}
+                /* 点指标卡 → 跳报告页看这个维度的明细。
+                   ⚠️ 第八阶段回归修复：旧版 MetricOverviewCard 带 onClick={onOpenReport}，
+                   重做成 HcMetricCard 时漏了，用户反馈「卡片点不动」。 */
+                onClick={onOpenReport}
               />
             ))}
           </div>

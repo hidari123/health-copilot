@@ -22,6 +22,7 @@ import {
   Watch,
   Printer,
   FileDown,
+  Send,
 } from 'lucide-react';
 import { DemoNote, DemoOnly, useReviewMode } from '../design/ReviewMode';
 import { RfiDeviceMatrix } from './RfiDeviceMatrix';
@@ -79,6 +80,14 @@ interface PresenterBarProps {
    */
   onPrintReport?: () => void;
   onExportReport?: () => void;
+  /**
+   * 生成并发送行程报告（车端 → 用户手机）。
+   *
+   * ⚠️ 第八阶段 P13：这个按钮原来在**行程报告页屏内**，
+   *    用户要求「产品侧都移动到外面」—— 屏内一个产品按钮都不留。
+   *    功能没删，挪到这里。
+   */
+  onExportTripReport?: () => void;
   /**
    * 统计窗口 —— 整周期 / 近 14 天 / 近 7 天。
    *
@@ -163,6 +172,7 @@ export function PresenterBar({
   onChangeCabinTemp,
   onPrintReport,
   onExportReport,
+  onExportTripReport,
   watchWindow,
   onChangeWatchWindow,
 }: PresenterBarProps) {
@@ -561,7 +571,7 @@ export function PresenterBar({
               ⚠️ 第八阶段：这三个按钮原来在**报告页屏内**。
               用户要求「产品侧都移动到外面」—— 屏内一个产品按钮都不留。
               功能没删，挪到这里。 */}
-          {(onPrintReport || onExportReport) && (
+          {(onPrintReport || onExportReport || onExportTripReport) && (
             <div className="relative shrink-0">
               <button
                 type="button"
@@ -622,6 +632,23 @@ export function PresenterBar({
                     >
                       <FileDown className="h-3.5 w-3.5 shrink-0" />
                       生成健康报告文件
+                    </button>
+                  )}
+                  {onExportTripReport && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onExportTripReport();
+                        setOutputOpen(false);
+                      }}
+                      className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-tag font-medium transition ${
+                        isDark
+                          ? 'text-slate-200 hover:bg-slate-700/70'
+                          : 'text-hc-ink-soft hover:bg-hc-sunken'
+                      }`}
+                    >
+                      <Send className="h-3.5 w-3.5 shrink-0" />
+                      生成并发送行程报告
                     </button>
                   )}
                 </div>

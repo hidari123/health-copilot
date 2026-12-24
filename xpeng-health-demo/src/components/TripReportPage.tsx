@@ -3,14 +3,10 @@ import { useMemo, useState } from 'react';
 import type { EChartsOption } from 'echarts';
 import {
   BookOpen,
-  CalendarClock,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
   Info,
   RefreshCw,
-  Route,
-  Send,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -19,6 +15,13 @@ import { MEDICAL_GUIDELINES } from '../data/guidelines';
 import { buildTripReport } from '../engine/tripReportBuilder';
 import { ReportModulesSection } from './ReportModulesSection';
 import { ReportExportModal } from './ReportExportModal';
+import {
+  TripHero,
+  TripKpiCard,
+  TripVerdict,
+  type TripKpi,
+  type TripStatus,
+} from './TripReportHero';
 import type {
   DemoScenario,
   ModelTier,
@@ -43,6 +46,16 @@ interface TripReportPageProps {
   onRegenerateReport: () => void;
   viewport: ViewportMode;
   theme: ThemeMode;
+  /**
+   * 导出弹窗的 open 状态（**由外层持有**）。
+   *
+   * ⚠️ 必须由外层持有 —— 触发器在外侧产品栏的「报告输出」下拉，
+   * 弹窗却渲染在**这一页里**（它要拿这一页的实时数据）。
+   * 两边不在同一个组件里，状态必须从上层传下来。
+   */
+  exportOpen?: boolean;
+  /** 关闭弹窗 */
+  onCloseExport?: () => void;
 }
 
 export function TripReportPage({
@@ -58,6 +71,8 @@ export function TripReportPage({
   onRegenerateReport,
   viewport,
   theme,
+  exportOpen = false,
+  onCloseExport,
 }: TripReportPageProps) {
   const isDark = theme === 'dark';
   // ⚠️ ECharts 走 canvas 2D —— 不认 CSS 变量（非法值被静默忽略 → 渲染成黑色）
@@ -70,7 +85,11 @@ export function TripReportPage({
   const [showFrozenHighlight, setShowFrozenHighlight] = useState(true);
   const [showPhaseLagCurve, setShowPhaseLagCurve] = useState(true);
   const [expandedCitationId, setExpandedCitationId] = useState<string | null>(null);
-  const [exportOpen, setExportOpen] = useState(false);
+  /* 导出弹窗的 open 由**外层**（App）持有，触发器在外侧产品栏的「报告输出」下拉，
+     弹窗却渲染在这一页里（它要拿这一页的实时数据）——
+     两边不在同一个组件里，状态必须从上层传下来。
+     ⚠️ 之前这里有个状态分裂：外层有 open、内层自己也有 open，
+     结果外侧栏点按钮弹窗永远不出现（实测）。现在只有一个来源。 */
 
   const reportData = useMemo(
     () =>
@@ -88,6 +107,134 @@ export function TripReportPage({
   const cardSurface = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
     : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
+
+  /* ══ 行程首屏的 4 个 KPI（设计稿 §3.6）════════════════════════════
+     设计稿：
+       平均心率 86 bpm ↑偏高
+       心率变异 28 ms ↓偏低
+       呼吸率 17.2 常见区间
+       负荷 偏高 32分钟
+
+     ⚠️ 心率 / HRV / 呼吸 的方向是**相对个人基线**的
+     （基线来自 scenario.user.baselineHR / baselineRMSSD / baselineRR），
+     不是跟人群常模比 —— 每个人的基线不一样。
+     ⚠️ 「负荷」没有直接字段，是从心率相对基线的幅度推出来的。 */
+  const tripKpis = useMemo<TripKpi[]>(() => {
+    const u = scenario.user;
+    const hr = signalReport.meanHrValid;
+    const rmssd = signalReport.meanRmssdValid;
+    const rr = signalReport.meanRrValid;
+
+    const hrDelta = hr != null && u.baselineHR ? ((hr - u.baselineHR) / u.baselineHR) * 100 : null;
+    const rmssdDelta =
+      rmssd != null && u.baselineRMSSD ? ((rmssd - u.baselineRMSSD) / u.baselineRMSSD) * 100 : null;
+
+    /* ⚠️ 阈值必须和报告本身一致 ——
+       报告用的是**个人基线 ±10% 平稳参考带**
+       （tripReportBuilder 里 `lo = baselineHR * 0.9` / `hi = baselineHR * 1.1`），
+       超出这个带才叫偏离。
+       之前用「>0% 就是偏高」，结果 +3.0% 标成「偏高」，
+       跟同一份报告的结论「未见异常偏离」自相矛盾（实测）。 */
+    const OUT_OF_BAND = 10;
+    const hrState =
+      hrDelta == null
+        ? undefined
+        : Math.abs(hrDelta) <= OUT_OF_BAND
+          ? '平稳'
+          : hrDelta > 0
+            ? '偏高'
+            : '偏低';
+    const rmssdState =
+      rmssdDelta == null
+        ? undefined
+        : Math.abs(rmssdDelta) <= OUT_OF_BAND
+          ? '平稳'
+          : rmssdDelta > 0
+            ? '偏高'
+            : '偏低';
+
+    /* 负荷：心率相对基线的幅度（带外算偏高/偏低，带内算正常） */
+    const loadTone: TripKpi['tone'] =
+      hrDelta == null
+        ? undefined
+        : Math.abs(hrDelta) <= OUT_OF_BAND
+          ? 'ok'
+          : hrDelta > 0
+            ? 'attention'
+            : 'notice';
+    const loadState = hrDelta == null ? '数据不足' : hrDelta === 0 ? '正常' : (hrState ?? '正常');
+
+    return [
+      {
+        key: 'hr',
+        label: '平均心率',
+        value: hr == null ? '—' : hr.toFixed(0),
+        unit: 'bpm',
+        trend:
+          hrDelta == null
+            ? undefined
+            : { dir: hrDelta > 0 ? 'up' : hrDelta < 0 ? 'down' : 'flat', pct: hrDelta },
+        /* 带内的方向用 neutral —— 红色胶囊 +「平稳」字样会自相矛盾 */
+        trendTone:
+          hrDelta == null
+            ? undefined
+            : Math.abs(hrDelta) <= OUT_OF_BAND
+              ? 'neutral'
+              : hrDelta > 0
+                ? 'up'
+                : 'down',
+        state: hrState,
+      },
+      {
+        key: 'hrv',
+        label: '心率变异',
+        value: rmssd == null ? '—' : rmssd.toFixed(0),
+        unit: 'ms',
+        trend:
+          rmssdDelta == null
+            ? undefined
+            : { dir: rmssdDelta > 0 ? 'up' : rmssdDelta < 0 ? 'down' : 'flat', pct: rmssdDelta },
+        trendTone:
+          rmssdDelta == null
+            ? undefined
+            : Math.abs(rmssdDelta) <= OUT_OF_BAND
+              ? 'neutral'
+              : rmssdDelta > 0
+                ? 'up'
+                : 'down',
+        state: rmssdState,
+      },
+      {
+        key: 'resp',
+        label: '呼吸率',
+        value: rr == null ? '—' : rr.toFixed(1),
+        unit: '次/分',
+        state: rr == null ? '无呼吸通道' : '常见区间',
+      },
+      {
+        key: 'load',
+        label: '负荷',
+        value: String(scenario.tripDurationMin),
+        unit: '分钟',
+        state: loadState,
+        tone: loadTone,
+      },
+    ];
+  }, [scenario, signalReport]);
+
+  /* 行程状态：跟 reportData.grade 一致 */
+  const tripStatus: TripStatus =
+    reportData.grade === 'high' || reportData.grade === 'attention'
+      ? 'attention'
+      : reportData.grade === 'mid' || reportData.grade === 'notice'
+        ? 'notice'
+        : 'ok';
+
+  /* 场景标签 —— 从路线里取「（晚高峰拥堵）」这类括注 */
+  const tripScene = (() => {
+    const m = scenario.tripRoute.match(/[（(]([^）)]+)[）)]/);
+    return m ? m[1] : '行程';
+  })();
 
   const chartOption = useMemo<EChartsOption>(() => {
     const timestamps = processedPoints.map((p) => p.timestamp);
@@ -381,67 +528,35 @@ export function TripReportPage({
   return (
     <>
       <div className="space-y-4">
-        {/* 行程元信息头 */}
-        <div className={`rounded-card border p-4 ${cardSurface}`}>
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-bold text-hc-brand dark:text-white">
-                  单次行程健康报告
-                </h2>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-tag font-semibold text-emerald-700 dark:text-emerald-300">
-                  <CheckCircle2 className="h-3 w-3" />
-                  行车全程静默采集，未弹出干扰提示
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft dark:text-ink-muted">
-                <span className="flex items-center gap-1">
-                  <CalendarClock className="h-3.5 w-3.5 text-hc-brand-ink" />
-                  {scenario.tripDate} {scenario.tripTimeRange}（{scenario.tripDurationMin} 分钟）
-                </span>
-                <span className="flex items-center gap-1">
-                  <Route className="h-3.5 w-3.5 text-hc-brand dark:text-sky-400" />
-                  {scenario.tripRoute}
-                </span>
-              </div>
-            </div>
+        {/* ══ 行程首屏（设计稿 §3.6）════════════════════════════════
+            行程头卡 + 4 个 KPI + 判定结论。
+            ⚠️ 「生成并发送健康报告」按钮**移出屏内**了 ——
+            它是产品侧操作，按用户要求「产品侧都移动到外面」。
+            功能没删，挪到了外侧产品栏的「报告输出」下拉。 */}
 
-            <div className="flex flex-wrap gap-2">
-              <div
-                className={`rounded-xl border px-3 py-1.5 ${
-                  isDark ? 'border-slate-700 bg-slate-900/60' : 'border-slate-200 bg-slate-50'
-                }`}
-              >
-                <div className="text-meta text-ink-muted">心率有效覆盖率</div>
-                {/* ⚠️ 第六阶段：数值 text-sm（24px）比标签 text-meta（20px）只大 20%，
-                    分不出主次。改：数值 text-emph（26px）+ 等宽数字。 */}
-                <div className="font-mono text-emph font-bold tabular-nums text-hc-brand dark:text-sky-300">
-                  {signalReport.hrCoveragePct}%（{signalReport.validHrCount}/
-                  {signalReport.totalPoints}）
-                </div>
-              </div>
-              <div
-                className={`rounded-xl border px-3 py-1.5 ${
-                  isDark ? 'border-slate-700 bg-slate-900/60' : 'border-slate-200 bg-slate-50'
-                }`}
-              >
-                <div className="text-meta text-ink-muted">有效心率均值</div>
-                <div className="font-mono text-emph font-bold tabular-nums text-hc-brand-ink">
-                  {signalReport.meanHrValid ?? '--'} bpm
-                </div>
-              </div>
+        <TripHero
+          route={scenario.tripRoute.replace(/[（(][^）)]+[）)]/, '').trim()}
+          scene={tripScene}
+          date={scenario.tripDate}
+          timeRange={scenario.tripTimeRange}
+          status={tripStatus}
+        />
 
-              <button
-                type="button"
-                onClick={() => setExportOpen(true)}
-                className="inline-flex items-center gap-1.5 self-center rounded-btn bg-hc-brand px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-hc-brand-hover"
-              >
-                <Send className="h-3.5 w-3.5" />
-                <span>生成并发送健康报告</span>
-              </button>
-            </div>
+        {/* 4 个 KPI */}
+        <div className={`hc-grid-wrap`}>
+          <div className={`hc-grid-auto ${isMobile ? 'hc-cols-2' : 'hc-cols-4'} gap-2.5`}>
+            {tripKpis.map((kpi) => (
+              <TripKpiCard key={kpi.key} kpi={kpi} />
+            ))}
           </div>
         </div>
+
+        {/* 判定结论 */}
+        <TripVerdict
+          title="这次行程对身体的影响"
+          paragraphs={reportData.directions.length ? reportData.directions : [reportData.headline]}
+          disclaimer={reportData.disclaimer}
+        />
 
         {/* ECharts 多通道趋势图卡片 */}
         <div className={`rounded-card border p-4 ${cardSurface}`}>
@@ -717,7 +832,7 @@ export function TripReportPage({
         points={processedPoints}
         theme={theme}
         viewport={viewport}
-        onClose={() => setExportOpen(false)}
+        onClose={() => onCloseExport?.()}
       />
     </>
   );
