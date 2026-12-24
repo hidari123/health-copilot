@@ -22,29 +22,48 @@
  *     写 var(--hc-brand) 会被静默忽略并保留上一次的颜色（→ 图表全黑）。
  *     改 index.css 里的 --hc-* 时必须同步改这里。 */
 export const CANVAS_LIGHT = {
-  canvas: '#E9EFF6',
+  canvas: '#EAF4F7',
   card: '#FFFFFF',
-  sunken: '#E3EBF3',
-  line: '#D3E0EB',
+  sunken: '#DFEAEF',
+  line: '#D6E5EA',
 
-  ink: '#101828',
-  inkSoft: '#344054',
-  inkMute: '#667085',
+  ink: '#1A1A1A',
+  inkSoft: '#5A5A5A',
+  inkMid: '#555F66',
+  inkMute: '#6E6E6E',
 
-  brand: '#1D6EA5',
-  brandBlue: '#2568C1',
-  brandInk: '#1A6089',
-  brandTint: '#E7F2F9',
+  brand: '#0B7A6E',
+  brandBlue: '#0D9488',
+  brandInk: '#0B7A6E',
+  brandTint: '#E3F2F0',
 
-  vital: '#0E7490',
-  notice: '#B54708',
-  risk: '#B42318',
+  vital: '#0B7A6E',
+  notice: '#A85B05',
+  risk: '#C4314E',
 
-  data1: '#208EB6',
+  data1: '#0D9488',
   data2: '#2568C1',
-  data3: '#6C5CE7',
+  data3: '#7B6FE8',
 
   violetDecor: '#7B6FE8',
+
+  /* 指标色 —— 趋势图按指标分色，状态色只用在徽标和分数上，两者不混 */
+  metric: {
+    rhr: '#E11D48',
+    hrAvg: '#F43F5E',
+    sleepMin: '#6366F1',
+    steps: '#0D9488',
+    spo2Avg: '#0EA5E9',
+    spo2Min: '#0284C7',
+    respRate: '#14B8A6',
+    sdnn: '#8B5CF6',
+    hrvMs: '#8B5CF6',
+    exerciseMin: '#F59E0B',
+    recovery: '#0EA5E9',
+    strain: '#F59E0B',
+    vitality: '#14B8A6',
+    daylightMin: '#F59E0B',
+  },
 } as const;
 
 /** 深色主题 */
@@ -56,22 +75,40 @@ export const CANVAS_DARK = {
 
   ink: '#F2F5F9',
   inkSoft: '#C3CBD8',
+  inkMid: '#A6B0C0',
   inkMute: '#8B97A8',
 
-  brand: '#38BDF8',
-  brandBlue: '#5B8DEF',
-  brandInk: '#67E8F9',
-  brandTint: '#123044',
+  brand: '#2DD4BF',
+  brandBlue: '#14B8A6',
+  brandInk: '#5EEAD4',
+  brandTint: '#123430',
 
-  vital: '#38BDF8',
+  vital: '#2DD4BF',
   notice: '#FBBF24',
   risk: '#F87171',
 
-  data1: '#22D3EE',
+  data1: '#14B8A6',
   data2: '#5B8DEF',
   data3: '#A78BFA',
 
   violetDecor: '#A78BFA',
+
+  metric: {
+    rhr: '#FB7185',
+    hrAvg: '#FDA4AF',
+    sleepMin: '#818CF8',
+    steps: '#2DD4BF',
+    spo2Avg: '#38BDF8',
+    spo2Min: '#0EA5E9',
+    respRate: '#5EEAD4',
+    sdnn: '#A78BFA',
+    hrvMs: '#A78BFA',
+    exerciseMin: '#FBBF24',
+    recovery: '#38BDF8',
+    strain: '#FBBF24',
+    vitality: '#5EEAD4',
+    daylightMin: '#FBBF24',
+  },
 } as const;
 
 export type CanvasPalette = {
@@ -81,6 +118,7 @@ export type CanvasPalette = {
   line: string;
   ink: string;
   inkSoft: string;
+  inkMid: string;
   inkMute: string;
   brand: string;
   brandBlue: string;
@@ -93,11 +131,24 @@ export type CanvasPalette = {
   data2: string;
   data3: string;
   violetDecor: string;
+  metric: Record<string, string>;
 };
 
 /** 按主题取色板 */
 export function canvasPalette(isDark: boolean): CanvasPalette {
   return isDark ? CANVAS_DARK : CANVAS_LIGHT;
+}
+
+/**
+ * 指标色 —— 趋势图按指标本身的颜色，不按维度状态色。
+ *
+ * ⚠️ 状态色（好/注意/差）只用在徽标和分数上，**两者不混**。
+ * 混了就会出现「100 分的维度也是橙的」这种看着别扭的结果。
+ */
+export function metricColor(field: string | undefined | null, fallback: string): string {
+  if (!field) return fallback;
+  const p = canvasPalette(false);
+  return p.metric[field] ?? fallback;
 }
 
 /**

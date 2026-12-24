@@ -1677,6 +1677,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
       "verdicts": {
         "A": {
           "fingerprint": "6d0cdf79",
+          "dataFingerprint": "c1ffe12c",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:28:10.499Z",
           "warnings": [],
@@ -1793,6 +1794,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "A@d14": {
           "fingerprint": "de674210",
+          "dataFingerprint": "c1ffe12c",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:31:45.919Z",
           "warnings": [],
@@ -1905,6 +1907,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "A@d7": {
           "fingerprint": "8ee6b084",
+          "dataFingerprint": "c1ffe12c",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:46:23.444Z",
           "warnings": [],
@@ -3647,6 +3650,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
       "verdicts": {
         "B": {
           "fingerprint": "c23fe567",
+          "dataFingerprint": "85de2e0b",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:36:13.885Z",
           "warnings": [],
@@ -3764,6 +3768,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "B@d14": {
           "fingerprint": "c6e25f6b",
+          "dataFingerprint": "85de2e0b",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:32:24.803Z",
           "warnings": [],
@@ -3875,6 +3880,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "B@d7": {
           "fingerprint": "fb08d8d4",
+          "dataFingerprint": "85de2e0b",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:45:41.218Z",
           "warnings": [],
@@ -5677,6 +5683,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
       "verdicts": {
         "C": {
           "fingerprint": "cccf66ed",
+          "dataFingerprint": "44e1f436",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:29:13.275Z",
           "warnings": [],
@@ -5791,6 +5798,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "C@d14": {
           "fingerprint": "2a2ba714",
+          "dataFingerprint": "44e1f436",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:32:55.964Z",
           "warnings": [],
@@ -5893,6 +5901,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "C@d7": {
           "fingerprint": "f6e997f7",
+          "dataFingerprint": "44e1f436",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:44:52.646Z",
           "warnings": [],
@@ -7605,6 +7614,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
       "verdicts": {
         "D": {
           "fingerprint": "b66d75bd",
+          "dataFingerprint": "c7859203",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:29:43.805Z",
           "warnings": [],
@@ -7721,6 +7731,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "D@d14": {
           "fingerprint": "26b8f231",
+          "dataFingerprint": "c7859203",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:39:30.809Z",
           "warnings": [],
@@ -7837,6 +7848,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "D@d7": {
           "fingerprint": "40b30e7e",
+          "dataFingerprint": "c7859203",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:44:14.576Z",
           "warnings": [],
@@ -9693,6 +9705,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
       "verdicts": {
         "E": {
           "fingerprint": "3901d13c",
+          "dataFingerprint": "c915622c",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:30:18.578Z",
           "warnings": [],
@@ -9793,6 +9806,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "E@d14": {
           "fingerprint": "6d9ff0c1",
+          "dataFingerprint": "c915622c",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:40:06.347Z",
           "warnings": [],
@@ -9908,6 +9922,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "E@d7": {
           "fingerprint": "318709c2",
+          "dataFingerprint": "c915622c",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:43:35.056Z",
           "warnings": [],
@@ -16959,6 +16974,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
       "verdicts": {
         "F": {
           "fingerprint": "deb0edd9",
+          "dataFingerprint": "5a13e415",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:30:44.936Z",
           "warnings": [],
@@ -17076,6 +17092,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "F@d14": {
           "fingerprint": "2188a6c2",
+          "dataFingerprint": "5a13e415",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:40:47.390Z",
           "warnings": [],
@@ -17191,6 +17208,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "F@d7": {
           "fingerprint": "25d99c9",
+          "dataFingerprint": "5a13e415",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:42:52.401Z",
           "warnings": [],
@@ -19050,6 +19068,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
       "verdicts": {
         "G": {
           "fingerprint": "721eb3ed",
+          "dataFingerprint": "58409d15",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:31:09.320Z",
           "warnings": [],
@@ -19167,6 +19186,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "G@d14": {
           "fingerprint": "fed92216",
+          "dataFingerprint": "58409d15",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:41:21.838Z",
           "warnings": [],
@@ -19284,6 +19304,7 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         },
         "G@d7": {
           "fingerprint": "b33b8f2c",
+          "dataFingerprint": "58409d15",
           "model": "qwen4-35b-a3b",
           "createdAt": "2026-12-23T12:42:02.397Z",
           "warnings": [],

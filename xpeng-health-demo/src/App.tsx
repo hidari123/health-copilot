@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReviewMode } from './design/ReviewMode';
 import { useRealDevice } from './design/useRealDevice';
 import { printReport } from './design/print';
@@ -37,7 +37,7 @@ import { HealthReportExportModal } from './components/HealthReportExportModal';
 import { DriverReportPreview, SubjectReportPreview } from './components/HealthReportPreview';
 import { CarDemoBanner } from './components/CarDemoBanner';
 import { DRIVER_CODE, getSubject, SUBJECTS } from './data/subjects';
-import { WATCH_PERSON_REPORTS } from './data/watchReports';
+import { WATCH_PERSON_REPORTS } from './data/watchReportsV2';
 import { TrendsSourcesPage } from './components/TrendsSourcesPage';
 import { VoiceChatPage, type AgentToolActionId } from './components/VoiceChatPage';
 import { TechInspector } from './components/TechInspector';
@@ -154,7 +154,7 @@ export default function App() {
   // 车机主导航仍然只有 4 项（总览/报告/趋势/问小P），评审工具不进主导航。
 
   // 全局视角：四个真实受试者 + 主驾（车端演示）。切视角不跳页，所有页面跟随当前对象
-  const [subjectCode, setSubjectCode] = useState<string>('B');
+  const [subjectCode, setSubjectCode] = useState<string>('A');
   const subject = getSubject(subjectCode);
   const isDriverView = subjectCode === DRIVER_CODE;
   const exportPerson =

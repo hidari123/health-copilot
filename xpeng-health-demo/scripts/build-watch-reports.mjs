@@ -125,6 +125,37 @@ function normDaily(raw) {
   return p;
 }
 
+/* ── 数据指纹：判断固化分析是否过期 ──────────────────────────────────
+ *
+ * ⚠️ 源码包的 `fingerprint` 是 `hash(提示词版本 | 模型名 | 完整提示词文本)` ——
+ *    哈希的是**提示词**，不是数据。那串哈希我们复现不出来。
+ *
+ * 所以本项目用**自己的口径**：
+ *   - 构建时（这里）算一遍数据指纹，存进 `dataFingerprint`
+ *   - 运行时算同样的指纹，和 `dataFingerprint` 比
+ *   - 不一致 → 数据变了但分析没重新生成 → 标「已过期」
+ *
+ * 源码包的 `fingerprint` 原样保留（`srcFingerprint`），用于追溯这份分析
+ * 是哪次提示词跑出来的。 */
+function fnv1a(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+}
+
+function dataFingerprint(s) {
+  const parts = [s.code, s.period.start, s.period.end, String((s.daily || []).length)];
+  for (const d of s.dims) {
+    for (const r of d.rows || []) {
+      parts.push(`${r.field}:${r.value ?? 'null'}:${r.days ?? '-'}`);
+    }
+  }
+  return fnv1a(parts.join('|'));
+}
+
 /* ── 每个受试者 ──────────────────────────────────────────────────────── */
 function buildPerson(s) {
   const dims = s.dims.map((d) => ({
@@ -177,12 +208,14 @@ function buildPerson(s) {
   const scoped = PDF_METHOD_SCOPE[s.code] || [];
   const notes = [...(s.notes || []), ...scoped];
 
+  const fp = dataFingerprint(s);
   const personVerdicts = {};
   for (const key of [s.code, `${s.code}@d14`, `${s.code}@d7`]) {
     const v = verdicts[key];
     if (!v) continue;
     personVerdicts[key] = {
       fingerprint: v.fingerprint,
+      dataFingerprint: fp,
       model: v.model,
       createdAt: v.createdAt,
       warnings: v.warnings || [],

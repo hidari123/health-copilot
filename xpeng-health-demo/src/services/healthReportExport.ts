@@ -7,7 +7,7 @@
  *
  * 口径与页面完全一致：分数只作个人周期内的趋势参考，不构成临床诊断。
  */
-import { DIM_WEIGHTS, buildPersonScore, personalBand } from '../engine/watchScore';
+import { DIM_WEIGHTS, buildDisplayScore, buildPersonScore, personalBand } from '../engine/watchScore';
 import { CROSS_SOURCE_ROWS, UNUSED_EXPORTS, fieldSource } from '../data/watchSources';
 import type { WatchDimStatus, WatchGrade, WatchPersonReport } from '../types/watchReport';
 import type { CoachVerdict } from '../engine/coachVerdict';
@@ -195,31 +195,44 @@ ${body}
 
 /** 受试者（可穿戴周期数据）健康报告 → 自包含 HTML */
 export function buildWatchReportHtml(person: WatchPersonReport): string {
-  const score = buildPersonScore(person);
+  /* ⚠️ **必须和屏内走同一个函数**。
+     源码包自己踩过这个坑：实时页走模型分（79），下载版走规则分（88），
+     用户导出后看到分数变了。这里统一用 buildDisplayScore —— 模型分优先，
+     规则分兜底，屏内导出必然一致。 */
+  const score = buildDisplayScore(person, 'whole');
+  const rule = score.rule;
   const gradeColor = GRADE_COLOR[person.grade];
   const reportNo = `HR-${person.code}-${person.period.end.replace(/-/g, '')}`;
 
   const dimRows = score.dims
     .map((d) => {
       const color = STATUS_COLOR[d.status];
-      const pct = d.counted && d.score != null ? d.score : 0;
+      const pct = d.score != null ? d.score : 0;
+      /* 依据用模型理由（origin=model）或维度自带的判定说明 */
+      const basis =
+        d.reason ??
+        (rule.dims.find((x) => x.key === d.key)?.skipReason ?? '未参与计算');
+      const evidence =
+        d.evidence && d.evidence.length
+          ? `<br/><span class="muted">${d.evidence.map((e) => esc(e)).join('；')}</span>`
+          : '';
       return `<tr>
   <td>${esc(d.title)}<span class="muted"> · 权重 ${Math.round((DIM_WEIGHTS[d.key] ?? 0) * 100)}%</span></td>
   <td style="width:34%"><div class="bar"><i style="width:${pct}%;background:${color}"></i></div></td>
-  <td style="white-space:nowrap">${d.counted && d.score != null ? `${d.score} 分` : '—'}</td>
+  <td style="white-space:nowrap">${d.score != null ? `${d.score} 分` : '—'}</td>
   <td><span class="tag" style="border-color:${color};color:${color}">${esc(STATUS_LABEL[d.status])}</span></td>
-  <td class="muted">${esc(d.counted ? `扣分因子 ${d.factors.length} 条` : (d.skipReason ?? '未参与计算'))}</td>
+  <td class="muted">${esc(basis)}${evidence}</td>
 </tr>`;
     })
     .join('\n');
 
   const factorRows =
-    score.factors.length === 0
+    rule.factors.length === 0
       ? '<p class="muted">本周期没有达到扣分阈值的因子。</p>'
       : `<table>
 <thead><tr><th>因子</th><th>影响</th><th>依据</th></tr></thead>
 <tbody>
-${score.factors
+${rule.factors
   .map(
     (f) => `<tr>
   <td>${esc(f.label)}<span class="muted"> · ${esc(f.dimTitle)}</span></td>
@@ -285,7 +298,7 @@ ${score.factors
     <div class="txt">
       <div class="headline">${esc(person.copy.headline)}</div>
       <p class="muted">${esc(score.totalReason)}。分数只反映偏离幅度，不反映严重程度，仅作个人周期内的趋势参考。</p>
-      <p class="muted">可判定维度 ${score.countedDims}/${score.dimCount} · 覆盖 ${score.coveragePct}% · 需关注 ${score.factors.length} 项</p>
+      <p class="muted">可判定维度 ${rule.countedDims}/${rule.dimCount} · 覆盖 ${rule.coveragePct}% · 需关注 ${rule.factors.length} 项</p>
     </div>
   </div>
   <ul>

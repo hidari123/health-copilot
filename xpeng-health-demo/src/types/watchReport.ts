@@ -135,7 +135,10 @@ export interface WatchModelDim {
 }
 
 export interface WatchModelVerdict {
+  /** 源码包的提示词指纹（原样保留，用于追溯分析来源） */
   fingerprint: string;
+  /** 数据指纹 —— 构建时算的，运行时重算比对，用来判断分析是否过期 */
+  dataFingerprint: string;
   model: string;
   createdAt: string;
   warnings: string[];

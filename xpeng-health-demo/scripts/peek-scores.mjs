@@ -1,0 +1,10 @@
+﻿import fs from 'node:fs';
+const t = fs.readFileSync('src/data/watchReportsV2.ts','utf8');
+const i = t.indexOf('export const WATCH_PERSON_REPORTS: WatchPersonReport[] = ');
+const arr = JSON.parse(t.slice(i + 'export const WATCH_PERSON_REPORTS: WatchPersonReport[] = '.length).replace(/;\s*$/, ''));
+const a = arr[0];
+console.log('A verdict dims:');
+for (const d of a.verdicts.A.dims) console.log(`  ${d.key.padEnd(12)} status=${d.status.padEnd(12)} score=${d.score}`);
+console.log('\nA dims (people.json status):');
+for (const d of a.dims) console.log(`  ${d.key.padEnd(12)} status=${d.status}`);
+console.log('\nfingerprint in data:', a.verdicts.A.fingerprint);

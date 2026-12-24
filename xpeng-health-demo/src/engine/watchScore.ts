@@ -330,6 +330,103 @@ export function personalBand(values: number[]): PersonalBand | null {
 }
 
 /* ══════════════════════════════════════════════════════════════════════
+ * 个性化权重：没有数据的维度不参与，它原本的权重重新分给这个人
+ * **实际有数据**的维度。
+ *
+ * ⚠️ 分配规则是**组内优先**（不是简单归一化）——
+ *    简单归一化会把「基础健康分析 / 进阶健康分析」两组之间的原始比重
+ *    打得面目全非：某个人缺了进阶组的睡眠，总分权重就会全部压到基础组。
+ *
+ *    规则（与源码包 `weights.ts` 一致）：
+ *    1. 同组内还有有数据的维度时，缺失维度的权重按原始权重等比分给同组剩下的；
+ *    2. 整组都没数据时，这一组的份额按原始权重等比分给另一组有数据的维度；
+ *    3. 基础三类（心血管/心率变异性/呼吸）只要有一项有数据就一定给总分；
+ *       只有这三类全都没数据、且有数据的维度原始权重合计不足 40% 时才不给总分。
+ *
+ *    实测（A / mg，模型维度分 89/55/88/90/96）：
+ *      组内优先   → 79 分（与源码包一致）
+ *      简单归一化 → 81 分（口径不一致，导出后用户会发现分数变了）
+ * ══════════════════════════════════════════════════════════════════════ */
+
+/** 基础健康分析三类（车端可直接采集） */
+export const DIM_GROUP_BASIC = ['cardio', 'hrv', 'respiration'];
+/** 进阶健康分析（需多源数据接入） */
+export const DIM_GROUP_ADVANCED = ['sleep', 'spo2', 'activity', 'temp', 'stress'];
+
+/** 基础三类全都没数据、且有数据的维度原始权重合计低于该比例时，才不给总分 */
+export const MIN_BASE_COVERAGE = 0.4;
+
+export interface WeightDim {
+  key: string;
+  weight: number;
+  counted: boolean;
+  score: number | null;
+}
+
+export interface WeightLine {
+  key: string;
+  /** 原始权重（0–1） */
+  basePct: number;
+  /** 本次实际计入的权重（0–1） */
+  effective: number | null;
+  /** 本次实际计入的权重（百分比，保留一位小数） */
+  effectivePct: number | null;
+  counted: boolean;
+}
+
+/** 组内优先的权重分配 */
+export function allocateWeights(dims: WeightDim[]): WeightLine[] {
+  const byKey = new Map(dims.map((d) => [d.key, d]));
+  const grouped = new Set([...DIM_GROUP_BASIC, ...DIM_GROUP_ADVANCED]);
+  const groups: WeightDim[][] = [
+    DIM_GROUP_BASIC.map((k) => byKey.get(k)).filter((d): d is WeightDim => !!d),
+    DIM_GROUP_ADVANCED.map((k) => byKey.get(k)).filter((d): d is WeightDim => !!d),
+  ];
+  const rest = dims.filter((d) => !grouped.has(d.key));
+  if (rest.length > 0) groups.push(rest);
+
+  const share = new Map<string, number>();
+  let orphan = 0;
+  for (const g of groups) {
+    const groupShare = g.reduce((s, d) => s + d.weight, 0);
+    const avail = g.filter((d) => d.counted);
+    if (avail.length === 0) {
+      orphan += groupShare;
+      continue;
+    }
+    const availBase = avail.reduce((s, d) => s + d.weight, 0);
+    for (const d of avail) share.set(d.key, (groupShare * d.weight) / availBase);
+  }
+
+  /* 整组都没有数据：这一组的份额按原始权重等比分给还有数据的维度 */
+  if (orphan > 0) {
+    const avail = dims.filter((d) => d.counted);
+    const availBase = avail.reduce((s, d) => s + d.weight, 0);
+    if (availBase > 0) {
+      for (const d of avail) {
+        share.set(d.key, (share.get(d.key) ?? 0) + (orphan * d.weight) / availBase);
+      }
+    }
+  }
+
+  return dims.map((d) => {
+    const eff = d.counted ? (share.get(d.key) ?? null) : null;
+    return {
+      key: d.key,
+      basePct: Math.round(d.weight * 100),
+      effective: eff,
+      effectivePct: eff == null ? null : Math.round(eff * 1000) / 10,
+      counted: d.counted,
+    };
+  });
+}
+
+/** 基础三类里有没有任何一项有数据 */
+function hasBaseData(dims: WeightDim[]): boolean {
+  return dims.some((d) => DIM_GROUP_BASIC.includes(d.key) && d.counted);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
  * 模型分层：屏内展示用的分数
  * ══════════════════════════════════════════════════════════════════════ */
 
@@ -398,6 +495,21 @@ export function dataFingerprint(person: WatchPersonReport): string {
   return h.toString(16).padStart(8, '0');
 }
 
+/**
+ * 数据指纹是否与固化分析里记录的一致。
+ *
+ * ⚠️ 必须在**构建脚本与运行时用同一套算法** —— 构建脚本在
+ * `scripts/build-watch-reports.mjs` 的 `dataFingerprint()`。
+ * 改一边不改另一边会导致所有分析都被判成「过期」。
+ */
+export function isVerdictStale(
+  person: WatchPersonReport,
+  verdict: WatchModelVerdict | undefined,
+): boolean {
+  if (!verdict) return false;
+  return verdict.dataFingerprint !== dataFingerprint(person);
+}
+
 function windowKey(code: string, w: WatchWindow): string {
   return w === 'whole' ? code : `${code}@${w}`;
 }
@@ -421,6 +533,12 @@ export interface DisplayScore {
   total: number | null;
   totalReason: string;
   dims: DisplayDim[];
+  /** 可判定维度数 */
+  judged: number;
+  /** 维度总数 */
+  dimCount: number;
+  /** 可判定维度的权重覆盖（0–100） */
+  coveragePct: number;
   /** 用了哪个窗口 */
   window: WatchWindow;
   /** 固化分析是否过期（数据指纹对不上） */
@@ -431,6 +549,8 @@ export interface DisplayScore {
   warnings: string[];
   /** 模型分与规则分的差（评审模式报警用；正数 = 模型更严） */
   modelVsRule: Record<string, number>;
+  /** 本次实际计入总分的权重（组内优先分配后） */
+  weights: WeightLine[];
   /** 底层规则分结果（口径与数据质量、扣分因子从这里取） */
   rule: PersonScore;
 }
@@ -449,8 +569,11 @@ export function buildDisplayScore(
 ): DisplayScore {
   const rule = buildPersonScore(person);
   const verdict: WatchModelVerdict | undefined = person.verdicts?.[windowKey(person.code, window)];
+  /* 过期判定：比对**数据指纹**（构建时算的）。
+     源码包的 fingerprint 哈希的是提示词文本，复现不出来，
+     所以构建脚本另外算了一个数据指纹存进来。 */
   const fp = dataFingerprint(person);
-  const stale = !!verdict && verdict.fingerprint !== fp;
+  const stale = !!verdict && verdict.dataFingerprint !== fp;
   const useVerdict = !!verdict && !stale;
 
   const dims: DisplayDim[] = person.dims.map((d) => {
@@ -472,31 +595,39 @@ export function buildDisplayScore(
   });
 
   /* 总分按维度分加权（模型只给维度分，总分这里算，避免模型自己算错）。
-     权重口径与规则分一致：没有数据的维度不参与。 */
+     ⚠️ 权重用**组内优先**分配 —— 不是简单归一化。
+        简单归一化在 A 上会算出 81 分，源码包是 79 分，
+        导出后用户会发现分数变了。 */
+  const weightDims: WeightDim[] = dims.map((d) => ({
+    key: d.key,
+    weight: DIM_WEIGHTS[d.key] ?? 0,
+    counted: d.score != null,
+    score: d.score,
+  }));
+  const weightLines = allocateWeights(weightDims);
+  const effMap = new Map(weightLines.map((l) => [l.key, l.effective ?? 0]));
+  const counted = weightDims.filter((d) => d.counted && d.score != null);
+  const baseSum = counted.reduce((s, d) => s + d.weight, 0);
+
   let total: number | null = null;
   let totalReason: string;
-  const counted = dims.filter((d) => d.score != null);
-  if (person.grade === 'insufficient') {
-    totalReason = '本周期可判定维度有限，不给总分，只给维度覆盖度';
-  } else if (counted.length === 0) {
-    totalReason = '本周期没有可判定的维度，不给总分';
+  if (!hasBaseData(counted) && baseSum < MIN_BASE_COVERAGE) {
+    totalReason = `基础健康分析的三类指标都没有数据，且有数据的维度原始权重合计 ${Math.round(
+      baseSum * 100,
+    )}%，不足 ${Math.round(MIN_BASE_COVERAGE * 100)}%，不给总分`;
   } else {
-    const weightSum = counted.reduce((s, d) => s + (DIM_WEIGHTS[d.key] ?? 0), 0);
-    if (weightSum < MIN_WEIGHT_FOR_TOTAL) {
-      totalReason = `可判定维度权重仅 ${Math.round(weightSum * 100)}%，不足 ${Math.round(
-        MIN_WEIGHT_FOR_TOTAL * 100,
-      )}%，不给总分`;
-    } else {
-      const weighted = counted.reduce(
-        (s, d) => s + (d.score as number) * (DIM_WEIGHTS[d.key] ?? 0),
-        0,
-      );
-      total = Math.round(weighted / weightSum);
-      const origin = counted.some((d) => d.origin === 'model') ? '模型维度分按权重加权' : '规则维度分按权重加权';
-      totalReason = `由 ${counted.length} 个可判定维度按权重加权得到（${origin}），覆盖 ${Math.round(
-        weightSum * 100,
-      )}%`;
-    }
+    const sum = counted.reduce(
+      (s, d) => s + (d.score as number) * (effMap.get(d.key) ?? 0),
+      0,
+    );
+    total = Math.round(sum);
+    const origin = counted.some((d) => d.origin === 'model')
+      ? '模型维度分按权重加权'
+      : '规则维度分按权重加权';
+    const weightText = counted
+      .map((d) => `${d.title} ${weightLines.find((l) => l.key === d.key)?.effectivePct ?? 0}%`)
+      .join('、');
+    totalReason = `由 ${counted.length} 个有数据的维度按本次权重加权（${origin}）：${weightText}`;
   }
 
   /* 模型分 vs 规则分差（评审模式报警） */
@@ -509,16 +640,22 @@ export function buildDisplayScore(
     }
   }
 
+  const judgedDims = dims.filter((d) => d.score != null).length;
+
   return {
     total,
     totalReason,
     dims,
+    judged: judgedDims,
+    dimCount: dims.length,
+    coveragePct: rule.coveragePct,
     window,
     stale,
     model: verdict?.model,
     createdAt: verdict?.createdAt,
     warnings: verdict?.warnings ?? [],
     modelVsRule,
+    weights: weightLines,
     rule,
   };
 }

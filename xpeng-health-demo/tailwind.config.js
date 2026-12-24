@@ -78,6 +78,18 @@ export default {
           'data-1': 'var(--hc-data-1)',
           'data-2': 'var(--hc-data-2)',
           'data-3': 'var(--hc-data-3)',
+          /* ── 指标色（第八阶段）──
+             趋势图按**指标本身的颜色**，状态色只用在徽标和分数上，两者不混。
+             混了就会出现「100 分的维度也是橙的」这种别扭结果。 */
+          'm-rhr': 'var(--hc-data-rhr)',
+          'm-hravg': 'var(--hc-data-hravg)',
+          'm-sleep': 'var(--hc-data-sleep)',
+          'm-steps': 'var(--hc-data-steps)',
+          'm-spo2': 'var(--hc-data-spo2)',
+          'm-spo2min': 'var(--hc-data-spo2min)',
+          'm-resp': 'var(--hc-data-resp)',
+          'm-sdnn': 'var(--hc-data-sdnn)',
+          'm-exercise': 'var(--hc-data-exercise)',
           /* ── 深色版（仅 .dark 下有定义） ── */
           'd-brand': 'var(--hc-d-brand)',
           'd-brand-blue': 'var(--hc-d-brand-blue)',
