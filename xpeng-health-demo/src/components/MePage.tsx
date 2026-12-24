@@ -15,7 +15,7 @@ import { DemoNote } from '../design/ReviewMode';
 import type { ThemeMode, ViewportMode } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
 import { buildDisplayScore } from '../engine/watchScore';
-import { PDF_DIM_COVERAGE } from '../data/watchReportsV2';
+import { PDF_DIM_COVERAGE, WATCH_BATCH_INFO } from '../data/watchReportsV2';
 
 /**
  * 「我」页（第八阶段重做）。
@@ -42,6 +42,27 @@ interface MePageProps {
   onOpenExport: () => void;
   onOpenPrint: () => void;
 }
+
+/**
+ * 《个人健康分析总报告》里的 9 条通用口径。
+ *
+ * ⚠️ 这 9 条是**整批 7 份档案共用**的（睡眠怎么归集、单位怎么换算、
+ * 缺测怎么处理…），和 person.notes（这个人特有的处理）是两回事。
+ * 设计稿 §3.5 要求两者都展示，但分开标注。
+ *
+ * 数据来源：《个人健康分析总报告》PDF 的「口径说明」章节。
+ */
+const PDF_CALIBERS = [
+  '步数按来源分别求和后取最大值，避免手表与手机重复计数',
+  '时间戳统一至 UTC+8，日汇总保留原日期',
+  '睡眠按夜归集：18:00 后归当日、12:00 前归前一夜，12–18 点单列为小睡',
+  '缺失日不按零计入，不参与均值与趋势计算',
+  '该导出只提供 SDNN，没有 RMSSD；报告统一使用 SDNN 口径',
+  '锻炼时长与运动时长按导出字段原值统计，不做归一化',
+  '静息心率零值按缺测处理',
+  '文件名标注的年份与时间戳年份不一致时，以时间戳为准',
+  '平台日聚合表与明细表并存时，优先用平台聚合值，明细表只作校验',
+];
 
 export function MePage({
   person,
@@ -198,8 +219,11 @@ export function MePage({
         </div>
 
         {sources.length === 0 ? (
-          <p className="mt-2 text-meta leading-relaxed text-ink-muted">
-            该档案没有逐字段来源清单 —— 导出文件本身即单一来源。
+          /* ⚠️ A/B/D 的 sources 是空的（people.json 没给逐字段来源）——
+             设计稿 §3.5 规定回退到 copy.sourceNote，
+             不能显示成「没有来源」—— 那会让用户以为数据没有出处。 */
+          <p className="mt-2 text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft">
+            {person.copy?.sourceNote ?? '该档案没有逐字段来源清单 —— 导出文件本身即单一来源。'}
           </p>
         ) : (
           <ul className="mt-2 space-y-1.5">
@@ -219,6 +243,12 @@ export function MePage({
             ))}
           </ul>
         )}
+
+        {/* 本批规模 —— 这批数据一共多大 */}
+        <div className="mt-2.5 border-t border-hc-brand/15 pt-2 text-meta text-ink-muted dark:text-hc-d-ink-mute">
+          本批规模　{WATCH_BATCH_INFO.files} 个文件（{WATCH_BATCH_INFO.filesWithData} 含数据）·
+          {WATCH_BATCH_INFO.rows.toLocaleString('en-US')} 行
+        </div>
 
         {/* 平台专有字段（E/F 才有）*/}
         {(person.extras?.length ?? 0) > 0 && (
@@ -279,23 +309,56 @@ export function MePage({
         </section>
       )}
 
-      {/* ══ ③ 口径 ══ */}
-      {notes.length > 0 && (
+      {/* ══ ③ 口径 ══
+          设计稿 §3.5：口径说明 = `notes[]` + PDF 的 9 条口径。
+          9 条是**整批通用**的（睡眠怎么归集、单位怎么换算…），
+          notes 是**这个人特有**的（文件名年份与时间戳不符…）。
+          两者分开标注，不能混成一坨。 */}
+      {(notes.length > 0 || PDF_CALIBERS.length > 0) && (
         <section className={`rounded-[20px] border p-4 ${card}`}>
-          <h3 className="text-body font-bold text-ink dark:text-hc-d-ink">
-            这个人的数据有哪些特殊处理
-          </h3>
-          <ul className="mt-2 space-y-1.5">
-            {notes.map((n) => (
+          <div className="flex items-baseline justify-between gap-2">
+            <h3 className="text-body font-bold text-ink dark:text-hc-d-ink">口径说明</h3>
+            <span className="shrink-0 text-meta text-ink-muted">
+              {notes.length} 条本人口径 + {PDF_CALIBERS.length} 条通用口径
+            </span>
+          </div>
+
+          {notes.length > 0 && (
+            <>
+              <div className="mt-1.5 text-meta font-semibold text-ink-soft dark:text-hc-d-ink-soft">
+                这个人的特殊处理
+              </div>
+              <ul className="mt-1 space-y-1.5">
+                {notes.map((n) => (
+                  <li
+                    key={n}
+                    className="flex gap-2 text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft"
+                  >
+                    <span
+                      aria-hidden
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-hc-brand"
+                    />
+                    <span>{n}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          <div className="mt-1.5 text-meta font-semibold text-ink-soft dark:text-hc-d-ink-soft">
+            这批数据统一的口径
+          </div>
+          <ul className="mt-1 space-y-1.5">
+            {PDF_CALIBERS.map((c) => (
               <li
-                key={n}
-                className="flex gap-2 text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft"
+                key={c}
+                className="flex gap-2 text-meta leading-relaxed text-ink-muted dark:text-hc-d-ink-mute"
               >
                 <span
                   aria-hidden
-                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-hc-brand"
+                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/50"
                 />
-                <span>{n}</span>
+                <span>{c}</span>
               </li>
             ))}
           </ul>

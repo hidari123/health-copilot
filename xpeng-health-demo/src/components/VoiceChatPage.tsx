@@ -38,6 +38,7 @@ import type {
   ViewportMode,
 } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
+import { buildDisplayScore } from '../engine/watchScore';
 
 export type AgentToolActionId =
   | 'cabin_ac_vent'
@@ -104,52 +105,68 @@ export function VoiceChatPage({
   const [input, setInput] = useState('');
 
   /* ══ 建议问题（第八阶段 P9）═════════════════════════════════════
-     受试者视角下，建议问题必须来自**这个人自己的**分析结论，
-     而不是写死的三条通用问题 —— 通用问题跟这个人的数据无关，
-     用户点一下得不到任何新信息。
+     按设计稿 §3.4 的三个模板，**不是硬编码**：
 
-     数据源：固化分析（verdict）的 analysis.concerns / analysis.highlights
-     —— 每条都是这个人的具体结论（含数值）。
-     ⚠️ `copy.advice[]` 里的 actionLabel 是产品引导（「查看步数趋势」），
-        不是这个人关心的问题，所以不用它。
+       ① 「{advice[0].title}」具体怎么做？
+       ② 报告说明里有哪些口径？
+       ③ {无数据的维度}为什么没有分？
 
-     转成问句：把陈述句前面的名词短语提到句首。
-     「睡眠时长 355.7 分钟低于常见建议区间」→「睡眠时长为什么偏低？」
+     ① 来自这个人的 advice[0].title（每人的第一建议不同：
+        A 是「核对在床时长与实际睡眠的差距」，G 是「补全睡眠记录」）
+     ③ 来自**这个人的**无数据维度（不是所有人的同一句）
+
+     ⚠️ 兜底：没有 advice / 没有无数据维度时，
+        补上模型分析里的具体结论（每条都含数值），
+        保证 chip 永远是「这个人关心的事」，不是通用套话。
      */
   const suggestionChips = useMemo(() => {
-    const verdict = person?.verdicts?.[person.code];
-    const concerns = verdict?.analysis?.concerns ?? [];
-    const highlights = verdict?.analysis?.highlights ?? [];
-
-    /** 从结论里提出一个可以追问的点 */
-    const toQuestion = (text: string): string => {
-      /* ⚠️ 取名词短语要**去掉时间词** ——
-         「锻炼时长前半段 35.1 → 后半段 25.6 分钟」直接切会得到
-         「锻炼时长前半段」，问出来是「锻炼时长前半段这一项怎么样？」，不通。
-         先剥掉「前半段 / 后半段 / 整周期 / 本周期」这类时间限定词。 */
-      const head = text.split(/[，,。；;]/)[0];
-      const stripped = head.replace(/(前半段|后半段|整周期|本周期|周期内|期内)/g, '').trim();
-      const subject =
-        stripped.match(/^[^0-9]+?(?=[0-9（(])/)?.[0]?.trim() || stripped || head.trim();
-      if (/下降|回落|降低|减少|走低/.test(text)) return `${subject}为什么下降？`;
-      if (/上升|走高|增加|回升/.test(text)) return `${subject}为什么上升？`;
-      if (/低于|不足|偏低/.test(text)) return `${subject}为什么偏低？`;
-      if (/高于|偏高|超出/.test(text)) return `${subject}为什么偏高？`;
-      return `${subject}这一项怎么样？`;
-    };
+    if (!person) return [];
 
     const out: string[] = [];
-    for (const c of concerns) {
-      if (out.length >= 2) break;
-      out.push(toQuestion(c));
-    }
-    if (out.length < 3 && highlights.length) {
-      out.push(toQuestion(highlights[0]));
-    }
+
+    /* ① 第一条建议怎么落地 */
+    const first = person.copy?.advice?.[0];
+    if (first?.title) out.push(`「${first.title}」具体怎么做？`);
+
+    /* ② 口径 —— 只要这个人的 notes 存在就问得起来 */
+    if ((person.notes?.length ?? 0) > 0) out.push('报告说明里有哪些口径？');
+
+    /* ③ 无数据的维度 */
+    const noData = (person.dims ?? [])
+      .filter((d) => d.status === 'missing' || d.status === 'insufficient')
+      .map((d) => d.title);
+    if (noData.length) out.push(`${noData[0]}为什么没有分？`);
+
+    /* 兜底：模型分析里的具体结论（每条都含数值，比通用套话有用） */
     if (out.length < 3) {
-      out.push('这周期我最需要注意的是什么？', '这个分数是怎么算出来的？');
+      const verdict = person.verdicts?.[person.code];
+      const concerns = verdict?.analysis?.concerns ?? [];
+      for (const c of concerns) {
+        if (out.length >= 3) break;
+        const head = c.split(/[，,。；;]/)[0];
+        const subject = head.match(/^[^0-9]+?(?=[0-9（(])/)?.[0]?.trim() ?? head.trim();
+        out.push(`${subject}这一项具体怎么样？`);
+      }
     }
+
     return out.slice(0, 3);
+  }, [person]);
+
+  /* ══ 上下文卡（设计稿 §3.4）════════════════════════════════════
+     受试者视角下，AI 开口之前要先说清楚「我读了谁的哪份报告」。
+     没有这张卡，用户会问「79 分是怎么来的」，AI 没有上下文。
+     */
+  const subjectContext = useMemo(() => {
+    if (!person) return null;
+    const score = buildDisplayScore(person, 'whole');
+    return {
+      name: person.label,
+      period: `${person.period.start} ~ ${person.period.end}`,
+      valid: `${person.period.validDays}/${person.period.days}`,
+      total: score.total,
+      source: person.formatLabel,
+      from: person.period.start,
+    };
   }, [person]);
 
   // 外侧产品栏选了案例 → 回填输入框
@@ -830,7 +847,32 @@ export function VoiceChatPage({
           <div ref={bottomRef} />
         </div>
 
-        {/* 建议问题 —— 来自这个人自己的 advice[] */}
+        {/* 上下文卡 —— 受试者视角下先说清楚读了谁的哪份报告 */}
+        {subjectContext && (
+          <div className="border-t border-slate-200/80 px-3 pt-2.5 dark:border-hc-d-line">
+            <div className="rounded-[16px] border border-hc-brand/20 bg-hc-brand/8 px-3 py-2.5">
+              <div className="text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft">
+                已读取{' '}
+                <b className="font-bold text-ink dark:text-hc-d-ink">{subjectContext.name}</b>{' '}
+                的周期报告：{subjectContext.period}，有效 {subjectContext.valid} 天
+                {subjectContext.total != null && (
+                  <>
+                    ，总分{' '}
+                    <b className="font-bold tabular-nums text-ink dark:text-hc-d-ink">
+                      {subjectContext.total}
+                    </b>{' '}
+                    分
+                  </>
+                )}
+              </div>
+              <div className="mt-0.5 text-meta text-ink-muted dark:text-hc-d-ink-mute">
+                依据：{subjectContext.source} · {subjectContext.from}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 建议问题 —— 按设计稿 §3.4 模板生成 */}
         {suggestionChips.length > 0 && (
           <div className="flex flex-wrap gap-1.5 border-t border-slate-200/80 px-3 pt-2.5 dark:border-hc-d-line">
             {suggestionChips.map((q) => (
