@@ -14,6 +14,7 @@ import { CoverageBar, DemoOnly, InfoTip } from '../design';
 import { DemoNote } from '../design/ReviewMode';
 import { HcAgeEstimateCard } from '../design/components/HcAgeEstimateCard';
 import { HcGoalCard } from '../design/components/HcGoalCard';
+import { HcHealthPortraitCard } from '../design/components/HcHealthPortraitCard';
 import type { ThemeMode, ViewportMode } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
 import { buildDisplayScore } from '../engine/watchScore';
@@ -206,6 +207,15 @@ export function MePage({
                他们的导出包里没有目标记录，不能编。 */}
         <div className="mt-3">
           <HcGoalCard person={person} code={person.code} isDark={isDark} />
+        </div>
+
+        {/* ══ 健康形象 ══
+            ⚠️ 第八阶段末新增。7 个人的导出包里**都没有头像数据**
+            （Icon 字段全空），所以「形象」不做照片 ——
+            做**数据驱动的身体画像**：人体轮廓 + 各系统分区着色，
+            颜色 = 该维度的真实判定状态。 */}
+        <div className="mt-3">
+          <HcHealthPortraitCard person={person} score={score} isDark={isDark} />
         </div>
       </section>
 
