@@ -233,18 +233,22 @@ export function VoiceChatPage({
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   /* ══ 「猜你想问」插在哪 ══
-     ⚠️ 第八阶段末修：原来它在**消息流最末尾**，用户问完话后
-     AI 的回复被它压在下面看不见（用户：「ai的回复在猜你想问上面 都看不到了」）。
+     ⚠️ 第八阶段末修（用户两次反馈）：
+       第一次：「猜你想问不要一直固定在对话流最下方啊 跟着一起滚动
+                现在用户问了话 ai的回复在猜你想问上面 都看不到了」
+       第二次：「只出现一次 在这个健康管家卡片下方 跟随滚动」
 
-     现在插在**最后一条用户消息之后** —— 也就是用户刚问的那句话下面，
-     AI 的回复在它下面，回复永远可见。
-     还没有用户消息时（空对话），插在最上面（欢迎语之后）。 */
-  const lastUserMsgIdx = useMemo(() => {
-    for (let i = messages.length - 1; i >= 0; i -= 1) {
-      if (messages[i].role === 'user') return i;
-    }
-    return -1;
-  }, [messages]);
+     结论：它应该出现在**欢迎卡（第一条消息）下方**，
+     作为对话流的**第一条内容** —— 跟历史记录一样往上滚，
+     用户之后问的问题和 AI 的回复都排在它**下面**。
+
+     所以：
+       · 位置 = messages[0]（欢迎卡）之后，**只出现一次**
+       · 不再跟最新消息走
+       · 在流里滚动时它自然往上走，不会挡住新内容
+     ⚠️ 用 messages[0] 的 id 做锚点，而不是下标 0 ——
+        因为「重置」会把消息数组换掉，下标 0 仍然是欢迎卡，但 id 更稳。 */
+  const welcomeMsgId = messages[0]?.id;
   const showGuess = suggestionChips.length > 0 && !messages.some((m) => m.isStreaming);
   /** 消息流容器 —— 只滚它，不滚外层页面。 */
   const messageListRef = useRef<HTMLDivElement | null>(null);
@@ -977,10 +981,10 @@ export function VoiceChatPage({
                   </div>
                 )}
 
-                {/* 猜你想问 —— 紧跟在**最后一条用户消息**下面。
+                {/* 猜你想问 —— 紧跟在**欢迎卡（第一条消息）**下面。
                     放在消息根 div 内部（w-full 撑满一行），所以它跟消息一起
-                    在同一条流里滚动，不会把 AI 的回复顶到屏幕外。 */}
-                {showGuess && msgIdx === lastUserMsgIdx && (
+                    在同一条流里滚动：往上滚是历史，往下滚是新的提问与回复。 */}
+                {showGuess && msg.id === welcomeMsgId && (
                   <div className="w-full basis-full rounded-[14px] border border-hc-brand/20 bg-hc-brand/6 px-3 py-2.5">
                     <div className="mb-1.5 flex items-center gap-1.5 text-meta font-semibold text-hc-brand-ink">
                       <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />

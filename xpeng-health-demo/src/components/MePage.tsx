@@ -18,7 +18,7 @@ import type { ThemeMode, ViewportMode } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
 import { buildDisplayScore } from '../engine/watchScore';
 import type { WatchWindow } from '../engine/watchScore';
-import { WATCH_BATCH_INFO } from '../data/watchReportsV2';
+import {} from '../data/watchReportsV2';
 
 /**
  * 「我」页（第八阶段重做）。
