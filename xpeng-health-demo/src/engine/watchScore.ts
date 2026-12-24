@@ -357,6 +357,10 @@ export interface WeightDim {
   weight: number;
   counted: boolean;
   score: number | null;
+  /** 维度标题（用于口径说明里列权重） */
+  title?: string;
+  /** 这一分来自模型还是规则（用于口径说明） */
+  origin?: 'model' | 'rule';
 }
 
 export interface WeightLine {
@@ -611,6 +615,11 @@ export function buildDisplayScore(
     weight: DIM_WEIGHTS[d.key] ?? 0,
     counted: d.score != null,
     score: d.score,
+    /* ⚠️ title 和 origin 必须一起带过来 ——
+       少了 title，totalReason 里会印出「undefined 24%」；
+       少了 origin，口径说明会误写成「规则维度分」而实际用的是模型分。 */
+    title: d.title,
+    origin: d.origin,
   }));
   const weightLines = allocateWeights(weightDims);
   const effMap = new Map(weightLines.map((l) => [l.key, l.effective ?? 0]));
@@ -629,8 +638,14 @@ export function buildDisplayScore(
     const origin = counted.some((d) => d.origin === 'model')
       ? '模型维度分按权重加权'
       : '规则维度分按权重加权';
+    /* ⚠️ 口径说明必须和实际算分口径一致 ——
+       有模型分析时**所有**可判定维度都用模型分，
+       不能因为某一个维度模型没给分就退化成「规则维度分」。 */
     const weightText = counted
-      .map((d) => `${d.title} ${weightLines.find((l) => l.key === d.key)?.effectivePct ?? 0}%`)
+      .map((d) => {
+        const t = d.title ?? dims.find((x) => x.key === d.key)?.title ?? d.key;
+        return `${t} ${weightLines.find((l) => l.key === d.key)?.effectivePct ?? 0}%`;
+      })
       .join('、');
     totalReason = `由 ${counted.length} 个有数据的维度按本次权重加权（${origin}）：${weightText}`;
   }
