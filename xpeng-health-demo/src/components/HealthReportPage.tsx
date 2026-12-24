@@ -34,6 +34,8 @@ import {
   type CompletenessRow,
 } from './ReportVisuals';
 import { WATCH_PERSON_REPORTS } from '../data/watchReportsV2';
+import { PDF_ARCHIVE_COMPARE, PDF_DIM_COVERAGE } from '../data/watchReportsV2';
+import { HcDimensionBar } from '../design/components/hcUi';
 import {
   CROSS_SOURCE_ROWS,
   SOURCE_SCOPE_TIERS,
@@ -43,8 +45,10 @@ import {
 import {
   DIM_WEIGHTS,
   TREND_THRESHOLD_PCT,
+  buildDisplayScore,
   buildPersonScore,
   personalBand,
+  sortDims,
 } from '../engine/watchScore';
 import type {
   WatchDimStatus,
@@ -278,11 +282,28 @@ export function HealthReportPage({
   const person =
     WATCH_PERSON_REPORTS.find((p) => p.code === subjectCode) ?? WATCH_PERSON_REPORTS[0];
 
-  const score = useMemo(() => buildPersonScore(person), [person]);
+  /* ⚠️ 屏内展示用分数 —— 模型分优先，规则分兜底。
+     导出 PDF 走的是同一个函数（healthReportExport.ts），
+     所以屏内和导出必然同分。 */
+  const score = useMemo(() => buildDisplayScore(person, 'whole'), [person]);
   const allScores = useMemo(
-    () => WATCH_PERSON_REPORTS.map((p) => ({ person: p, score: buildPersonScore(p) })),
+    () => WATCH_PERSON_REPORTS.map((p) => ({ person: p, score: buildDisplayScore(p, 'whole') })),
     [],
   );
+
+  /** 维度按设计顺序排（心血管 → 睡眠 → 血氧 → 活动 → HRV → 呼吸 → 体温 → 压力） */
+  const displayDims = useMemo(() => sortDims(score.dims), [score.dims]);
+
+  /** PDF 表 12：11 个健康维度的覆盖情况 */
+  const covEntries = useMemo(() => Object.entries(PDF_DIM_COVERAGE), []);
+  const covOk = covEntries.filter(([, v]) => v.tier === 'ok').length;
+  const covWarn = covEntries.filter(([, v]) => v.tier === 'warn').length;
+  const covNone = covEntries.filter(([, v]) => v.tier === 'none').length;
+  const covNoneNames = covEntries.filter(([, v]) => v.tier === 'none').map(([k]) => k);
+  const covWarnNames = covEntries.filter(([, v]) => v.tier === 'warn').map(([k]) => k);
+
+  /** PDF 表 1：该档案的「观察结果 / 换口径后」 */
+  const archiveCompare = PDF_ARCHIVE_COMPARE[person.code];
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
@@ -505,259 +526,177 @@ export function HealthReportPage({
 
   return (
     <div className="space-y-4">
-      {/* 屏 1 · 首屏结论：总分环 + 状态色 + 一句话总评 + 需关注入口 */}
-      <section className={`rounded-card border p-4 ${card}`}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-emerald-600" />
-            {/* ⚠️ 第五阶段：页标题 text-title（32px）—— 整页最高层级 */}
-            <h2 className="text-title font-semibold">健康报告 · 多源汇总</h2>
-          </div>
-          <div className="hc-print-hide flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onPrint}
-              className="inline-flex items-center gap-1.5 rounded-btn border border-slate-300 px-3 py-1.5 text-xs font-semibold transition hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>打印 / 存为 PDF</span>
-            </button>
-            <button
-              type="button"
-              onClick={onExport}
-              className="inline-flex items-center gap-1.5 rounded-btn bg-hc-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-hc-brand-hover"
-            >
-              <FileDown className="h-3.5 w-3.5" />
-              <span>生成健康报告文件</span>
-            </button>
-          </div>
+      {/* ══ 屏 1 · 首屏（第八阶段重做）═════════════════════════════
+          设计：《第八阶段设计方案-全页面.md》§3.2
+          首屏只放 3 件事：① 一句话结论 ② 8 个维度横条 ③ 总分
+
+          ⚠️ 移除了产品侧元素（用户要求「产品侧都移动到外面」）：
+            - 「健康报告 · 多源汇总」→ 改「健康报告」（多源汇总归外侧栏）
+            - 「打印 / 存为 PDF」「生成健康报告文件」→ 移到外侧栏
+            - 7 张受试者切换卡 → 移到外侧栏（受试者选择器）
+            功能都没删，只是不在屏内了。 */}
+      <section className={`rounded-[20px] border p-4 ${card}`}>
+        {/* 标题行 */}
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-title font-bold text-ink dark:text-hc-d-ink">健康报告</h2>
+          <span className={`text-tag ${metaText}`}>
+            {person.period.start} ~ {person.period.end} · {person.period.days} 天
+          </span>
         </div>
 
-        {/* 受试者切换卡：功能入口，永远可见。
-            （真实数据接入后自然只剩 1 个用户，这里按数据源实际情况渲染。） */}
-        <div className={`mt-3 grid gap-2 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
-          {WATCH_PERSON_REPORTS.map((p) => {
-            const active = p.code === person.code;
-            const g = GRADE_META[p.grade];
-            return (
-              <button
-                key={p.code}
-                type="button"
-                onClick={() => {
-                  onChangeSubject(p.code);
-                  setToast(null);
-                }}
-                className={`rounded-xl border px-3 py-2 text-left transition ${
-                  active
-                    ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
-                    : isDark
-                      ? 'border-hc-d-line hover:border-slate-600'
-                      : 'border-hc-line hover:border-slate-300'
-                }`}
-              >
-                {/* 标题 + 评级药丸。
-                    药丸不能被折成两行（「数 据 不 足」），但也不能把标题挤没。
-                    做法：标题 truncate + 药丸 shrink-0，
-                    宽度不够时让药丸整体换到下一行（flex-wrap）。 */}
-                <div className="flex flex-wrap items-center justify-between gap-1">
-                  <span className="truncate text-sm font-semibold">{p.label}</span>
-                  <span
-                    className={`shrink-0 whitespace-nowrap rounded-full border px-1.5 py-0.5 text-tag ${g.chip}`}
-                  >
-                    {g.label}
-                  </span>
-                </div>
-                {/* ⚠️ 日期必须**分两行**显示。
-                    四张卡并排时单卡内可用宽只有 ~150px，
-                    「2025-03-31 ~ 2025-04-30」单行需要 ~175px ——
-                    nowrap 会溢出到卡片外面（实测），
-                    不 nowrap 会断成「2025-03-31 ~ 2025-04-」/「30」这种更糟的断法。
-                    拆成「起始」/「结束」两行，字号用 text-meta（20px）。
+        {/* ① 一句话结论 —— 这是本周期最需要知道的一件事
+            ⚠️ 20px（text-body）不是 30px —— 一句话结论有 50 多字，
+            30px 在车机 976px 宽里要占 2 行还截断，
+            20px 只要 2 行，8 个维度横条才排得进首屏（实测正好卡在 483px 折线上）。 */}
+        <p className="mt-2.5 text-body font-semibold leading-snug text-ink dark:text-hc-d-ink">
+          <span className={`font-medium ${metaText}`}>这周期最需要知道的一件事 · </span>
+          {person.copy.headline}
+        </p>
 
-                    ⚠️ 第七阶段：第二行「~ 2025-04-30」在**打印**（A4，4 张卡并排）
-                    里还会被断成「~ 2025-04-」/「30」——
-                    因为「2025-04-30」10 个字符在 ~28px 宽的格子里放不下。
-                    修法：加 whitespace-nowrap（宁可溢出也不要断在日期中间 ——
-                    断成「30」更让人误读），并把打印时的字号降到 text-fine。 */}
-                <div className={`mt-1 text-meta leading-tight ${metaText}`}>
-                  <span className="whitespace-nowrap">{p.period.start}</span>
-                  <br />
-                  <span className="whitespace-nowrap">~ {p.period.end}</span>
-                </div>
-                <div className={`text-meta ${metaText}`}>{p.formatLabel}</div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 首屏结论区：形象 + 总分环 + 一句话总评 */}
-        <div
-          className={`mt-3 flex flex-wrap items-center gap-4 rounded-xl border p-3 ${
-            isDark ? 'border-hc-d-line' : 'border-hc-line'
-          }`}
-        >
-          {/* 教练形象用评级色（小面积，语义明确）；
-              总分环用**主色** —— 环表达的是「分数」，评级由旁边的药丸承担。
-              之前环和形象都是评级色，一屏里出现两个大橙色块，
-              既抢注意力又违反「橙色只做短标签」。 */}
-          <CoachAvatar accent={grade.ring} isDark={isDark} size={isMobile ? 60 : 72} />
-          {score.total != null ? (
-            <ScoreRing
-              value={score.total}
-              size={isMobile ? 84 : 96}
-              color={cp.brand}
-              trackColor={trackColor}
-              centerLabel={String(score.total)}
-              centerSub="总分"
-              textColor={isDark ? 'var(--hc-ink)' : 'var(--hc-ink)'}
-              subColor={isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)'}
+        {/* ② 8 个维度横条 —— 一屏比完，不用滚 */}
+        <div className="mt-2 space-y-1">
+          {displayDims.map((d) => (
+            <HcDimensionBar
+              key={d.key}
+              name={d.title}
+              score={d.score}
+              status={d.status}
+              showPill={!isMobile}
             />
-          ) : (
-            <ScoreRing
-              value={score.coveragePct}
-              size={isMobile ? 84 : 96}
-              color={cp.brand}
-              trackColor={trackColor}
-              centerLabel={`${score.coveragePct}%`}
-              centerSub="维度覆盖"
-              textColor={isDark ? 'var(--hc-ink)' : 'var(--hc-ink)'}
-              subColor={isDark ? 'var(--hc-ink-mute)' : 'var(--hc-ink-mute)'}
-            />
-          )}
-          <div className="min-w-[220px] flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`rounded-full border px-2 py-0.5 text-tag font-semibold ${grade.chip}`}
-              >
-                {grade.label}
-              </span>
-              <span className={`text-xs ${subText}`}>{grade.desc}</span>
-              <span className={`text-xs ${subText}`}>
-                周期 {person.period.days} 天 · 有效 {person.period.validDays} 天
-              </span>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed">{person.copy.headline}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  anomalyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                }
-                className="rounded-btn border border-amber-400 px-2.5 py-1 text-xs font-semibold text-amber-700 transition hover:bg-amber-50 dark:text-amber-300"
-              >
-                {needCount > 0 ? `本周期发现 ${needCount} 项需关注` : '本周期未见需关注项'}
-              </button>
-              {qualityCount > 0 && (
-                <span className={`text-xs ${subText}`}>另有 {qualityCount} 项口径问题待处理</span>
-              )}
-            </div>
-            <p className={`mt-2 text-xs leading-relaxed ${subText}`}>
-              {score.totalReason}。分数只反映偏离幅度，不反映严重程度，仅作个人周期内的趋势参考。
-            </p>
-          </div>
+          ))}
         </div>
 
-        {/* 维度状态条：默认只显示前 4 个维度，「全部 N 项」展开。
-            8 个维度在 1200px 逻辑宽里一字排开，标题会被截断（「心血管...」），
-            而 8 条同时出现也违背「每屏一个焦点」。 */}
-        <div className="mt-3">
-          {/* ⚠️ 第五阶段：分区标题从 text-xs（22px）提到 text-verdict（30px）——
-             它是这一段的标题，不该和「条长表示…」的说明同档。 */}
-          <div className="mb-1.5 flex items-center gap-2">
-            {/* ⚠️ 第七阶段：加 shrink-0 + whitespace-nowrap。
-                打印 PDF 里这一行被挤成「维度状」/「态」两行 ——
-                后面那个 ml-auto 的说明文字把标题压扁了。
-                标题是结构标识，不能被压。 */}
-            <span
-              className={`shrink-0 whitespace-nowrap text-verdict font-semibold text-hc-ink-soft dark:text-hc-d-ink-soft`}
-            >
-              维度状态
-            </span>
-            {stripDims.length > 4 && (
-              <button
-                type="button"
-                onClick={() => setShowAllDims((v) => !v)}
-                aria-expanded={showAllDims}
-                className="hc-focus inline-flex items-center gap-0.5 text-meta font-semibold text-hc-brand hover:underline"
-              >
-                {showAllDims ? '收起' : `全部 ${stripDims.length} 项`}
-                {showAllDims ? (
-                  <ChevronUp className="h-3 w-3" />
-                ) : (
-                  <ChevronDown className="h-3 w-3" />
-                )}
-              </button>
-            )}
-            <span className={`ml-auto text-meta ${subText}`}>
-              条长表示维度得分，未参与计算的显示「—」
-            </span>
-          </div>
-          <DimStatusStrip dims={showAllDims ? stripDims : stripDims.slice(0, 4)} isDark={isDark} />
-        </div>
-
-        {/* 数据源覆盖：缺哪一路就标未接入，报告照常生成
-            ⚠️ 第五阶段：原来用 `sm:grid-cols-3`（**媒体查询**）——
-            它评估的是**浏览器窗口宽度**（演示时 1680px），不是设备框宽度（449px），
-            于是 3 列挤进手机框，每列 ~140px，里面的 min-w-0 + truncate 被压成 **0px**
-            （实测「车端行程」「可穿戴」「体检报告」+ 各自说明，宽度全是 0，完全不可见）。
-            改用容器查询：容器 <520px 走 1 列（内部文字较长，2 列只剩 55px 会压成竖排），
-            ≥520px 走 2 列，≥760px 走 3 列。 */}
-        <div className="hc-grid-wrap mt-3">
-          <div className="hc-grid-auto hc-cols-1 gap-2">
-            {sources.map((s) => (
-              <div
-                key={s.label}
-                className={`flex items-start justify-between gap-2 rounded-xl border px-3 py-2 ${
-                  isDark ? 'border-hc-d-line' : 'border-hc-line'
-                }`}
-              >
-                <div className="min-w-0">
-                  {/* ⚠️ 第六阶段：数据源名原来继承父级 text-xs（20px），
-                      状态药丸显式 text-tag（22px）—— 药丸比名字大。
-                      改：名字 text-emph（26px），药丸 text-meta（20px）。 */}
-                  <div className="text-emph font-semibold">{s.label}</div>
-                  {/* 第五阶段：truncate → line-clamp-2（实测「未接入车端行程数据」少 27px） */}
-                  <div className={`line-clamp-2 leading-snug ${subText}`}>{s.note}</div>
-                </div>
-                <span
-                  className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-meta ${
-                    s.state === '已接入'
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                      : 'border-slate-200 bg-slate-100 text-hc-ink-mute dark:text-hc-d-ink-mute'
-                  }`}
-                >
-                  {s.state}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 生成链路：时序模型（工具）→ 健康大模型（总结）
-            ⚠️ 第六阶段：原来 5 个文本全是 text-xs（20px）——
-            「时序模型（工具）」和说明文字完全一样大，看不出链路结构。
-            改：两个节点名 text-emph（26px），说明 text-meta（20px）。 */}
-        <div
-          className={`mt-3 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2 ${
-            isDark ? 'border-hc-d-line' : 'border-hc-line'
-          }`}
-        >
-          <span className="inline-flex items-center gap-1 text-emph font-semibold text-hc-brand dark:text-sky-300">
-            <Cpu className="h-3.5 w-3.5" />
-            时序模型（工具）
+        {/* ③ 总分 */}
+        <div className="mt-3 flex items-center gap-3 rounded-[20px] bg-hc-brand/10 px-4 py-3 dark:bg-hc-d-sunken">
+          <span className={`shrink-0 text-meta font-medium ${metaText}`}>总分</span>
+          <span className="text-verdict font-bold tabular-nums text-ink dark:text-hc-d-ink">
+            {score.total != null ? `${score.total} / 100` : '不给总分'}
           </span>
           <span className={`text-meta ${metaText}`}>
-            按序列类型分别建模：心率 / 血氧 / 睡眠 / 活动各自出趋势与异常
+            {displayDims.filter((d) => d.score != null).length}/{displayDims.length} 维度可判定
           </span>
-          <span className={`text-meta ${metaText}`}>→</span>
-          <span className="inline-flex items-center gap-1 text-emph font-semibold text-emerald-700 dark:text-emerald-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            健康大模型
+          {/* ⚠️ 不放 totalReason —— 它把每个维度的权重都列出来了
+              （「由 5 个有数据的维度按本次权重加权（模型维度分按权重加权）：
+              心血管与心率 24%、睡眠 30%…」），在条里放不下会压住别的字。
+              权重明细在下面的「分维与因子」区块里有。 */}
+          <span className={`ml-auto hidden text-meta ${metaText} sm:block`}>
+            {score.model ? '模型维度分 · 按本次权重加权' : '规则维度分 · 按本次权重加权'}
           </span>
-          <span className={`text-meta ${metaText}`}>汇总多源结果，生成结论、建议与报告文件</span>
         </div>
 
-        <p className={`mt-2 text-meta ${metaText}`}>{person.copy.sourceNote}</p>
+        {/* 需关注 / 口径问题入口 —— 保留为可点的入口，不是按钮堆 */}
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              anomalyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
+            className="inline-flex items-center gap-1.5 rounded-full bg-hc-notice-tint px-3 py-1 text-meta font-semibold text-hc-notice transition hover:brightness-95 dark:bg-hc-d-notice/20 dark:text-hc-d-notice"
+          >
+            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+            {needCount > 0 ? `本周期发现 ${needCount} 项需关注` : '本周期未见需关注项'}
+          </button>
+          {qualityCount > 0 && (
+            <span className={`text-meta ${metaText}`}>另有 {qualityCount} 项口径问题待处理</span>
+          )}
+        </div>
+      </section>
+
+      {/* ══ 洞察层（第八阶段新增）═══════════════════════════════════
+          两个区块的来源是《个人健康分析总报告》PDF：
+            ① 表 12 —— 11 个健康维度里哪些有可量化数据
+            ② 表 1  —— 每个结论都配一次「换口径复核」
+          这两份内容当前项目完全没有，是这份 PDF 最有价值的部分。 */}
+      <section className="hc-grid-wrap">
+        <div className={`hc-grid-auto ${isMobile ? 'hc-cols-1' : 'hc-cols-2'} gap-3`}>
+          {/* ① 维度覆盖 */}
+          <div className="rounded-[20px] border border-hc-brand/20 bg-white p-4 shadow-card dark:border-hc-d-line dark:bg-hc-d-card">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="text-body font-bold text-ink dark:text-hc-d-ink">
+                11 个健康维度里，我们能算几个
+              </h3>
+              <span className={`shrink-0 text-meta ${metaText}`}>
+                完整 {covOk} · 有限 {covWarn} · 无 {covNone}
+              </span>
+            </div>
+            <div className={`mt-0.5 text-meta ${metaText}`}>
+              来源：《个人健康分析总报告》表 12
+            </div>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {covEntries.map(([name, v]) => (
+                <span
+                  key={name}
+                  className={`whitespace-nowrap rounded-full px-2.5 py-1 text-meta font-semibold ${
+                    v.tier === 'ok'
+                      ? 'bg-hc-vital/12 text-hc-vital'
+                      : v.tier === 'warn'
+                        ? 'bg-hc-notice-tint text-hc-notice'
+                        : 'bg-hc-brand/8 text-ink-muted'
+                  }`}
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+            <div className={`mt-2.5 border-t border-hc-brand/15 pt-2 text-meta leading-relaxed ${subText}`}>
+              <b className="font-bold text-ink dark:text-hc-d-ink">
+                {covNone} 个维度没有专项评估数据
+              </b>
+              ：{covNoneNames.join('、')}。现有导出缺少与这些维度相匹配的评估或检查资料，
+              未计算相应评分 —— 不是「没问题」，是「没数据」。
+              {covWarn > 0 && (
+                <>
+                  <br />
+                  <b className="font-bold text-ink dark:text-hc-d-ink">
+                    {covWarnNames.join('、')}
+                  </b>{' '}
+                  仅有间接指标，缺少量表定义或独立测评，不做独立评分。
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* ② 换口径复核 */}
+          <div className="rounded-[20px] border border-hc-brand/20 bg-white p-4 shadow-card dark:border-hc-d-line dark:bg-hc-d-card">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="text-body font-bold text-ink dark:text-hc-d-ink">
+                这个结论换个口径还成立吗
+              </h3>
+              <span className={`shrink-0 text-meta ${metaText}`}>{person.code} 档案</span>
+            </div>
+            <div className={`mt-0.5 text-meta ${metaText}`}>
+              来源：《个人健康分析总报告》表 1
+            </div>
+            {archiveCompare ? (
+              <>
+                <div className={`mt-2.5 grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                  <div className="rounded-[14px] border border-hc-brand/20 bg-hc-brand/5 p-3">
+                    <div className="text-meta font-bold text-hc-brand-ink">● 观察结果</div>
+                    <p className={`mt-1 text-meta leading-relaxed ${subText}`}>
+                      {archiveCompare.a}
+                    </p>
+                  </div>
+                  <div className="rounded-[14px] border border-hc-notice/25 bg-hc-notice-tint/60 p-3">
+                    <div className="text-meta font-bold text-hc-notice">◆ 换口径后</div>
+                    <p className={`mt-1 text-meta leading-relaxed ${subText}`}>
+                      {archiveCompare.b}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-2.5 rounded-[12px] border border-hc-brand/20 bg-hc-brand/6 p-2.5 text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft">
+                  本报告的每个结论都附一次<b className="font-bold text-ink dark:text-hc-d-ink">敏感性复核</b>
+                  ：换一种统计口径后，结论变不变。若两栏结论相反，说明该结论
+                  <b className="font-bold text-ink dark:text-hc-d-ink">依赖口径</b>
+                  ，不应当作稳定判定。
+                </div>
+              </>
+            ) : (
+              <p className={`mt-2.5 text-meta leading-relaxed ${subText}`}>
+                该档案在《个人健康分析总报告》表 1 中没有对应的对照分析。
+              </p>
+            )}
+          </div>
+        </div>
       </section>
 
       {/* 屏 2 · 异常摘要（置顶，可从首屏跳转） */}
@@ -780,7 +719,7 @@ export function HealthReportPage({
           ))}
         </ul>
         {person.anomalies.length > 0 && (
-          <div className="mt-3 space-y-1.5">
+          <div className="mt-2 space-y-1">
             {person.anomalies.map((a) => (
               <div
                 key={a.field}
@@ -1473,7 +1412,7 @@ export function HealthReportPage({
             <h3 className="text-verdict font-semibold">把这份报告补全</h3>
             <span className={`text-meta ${metaText}`}>缺什么 → 怎么补 → 补完能解锁什么</span>
           </div>
-          <div className="mt-3 space-y-1.5">
+          <div className="mt-2 space-y-1">
             {fixList.map((f) => (
               <div
                 key={`${f.what}-${f.unlock}`}
@@ -1525,7 +1464,7 @@ export function HealthReportPage({
             ))}
           </ul>
           {person.excluded.length > 0 && (
-            <div className="mt-3 space-y-1.5">
+            <div className="mt-2 space-y-1">
               {person.excluded.map((e) => (
                 <div
                   key={e.field}

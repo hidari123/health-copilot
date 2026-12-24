@@ -524,8 +524,12 @@ export interface DisplayDim {
   origin: 'model' | 'rule';
   reason?: string;
   evidence?: string[];
-  /** 规则分的扣分因子（origin=rule 时有值；评审模式展示） */
+  /** 是否参与计算（维度有分就参与） */
+  counted: boolean;
+  /** 规则分的扣分因子（评审模式展示；模型分时也保留，作为依据） */
   factors: ScoreFactor[];
+  /** 未参与计算的原因 */
+  skipReason?: string;
 }
 
 /** 展示用总分 */
@@ -553,6 +557,12 @@ export interface DisplayScore {
   weights: WeightLine[];
   /** 底层规则分结果（口径与数据质量、扣分因子从这里取） */
   rule: PersonScore;
+  /** 扣分因子（规则口径；评审模式展示用） */
+  factors: ScoreFactor[];
+  /** 口径与数据质量 */
+  quality: QualityFactor[];
+  /** 可判定维度数（别名，等于 judged） */
+  countedDims: number;
 }
 
 /**
@@ -590,7 +600,9 @@ export function buildDisplayScore(
       origin: useModel ? 'model' : 'rule',
       reason: useModel ? mv?.reason : d.reason,
       evidence: useModel ? mv?.evidence : undefined,
+      counted: ruleDim?.counted ?? false,
       factors: ruleDim?.factors ?? [],
+      skipReason: ruleDim?.skipReason,
     };
   });
 
@@ -656,6 +668,9 @@ export function buildDisplayScore(
     warnings: verdict?.warnings ?? [],
     modelVsRule,
     weights: weightLines,
+    factors: rule.factors,
+    quality: rule.quality,
+    countedDims: rule.countedDims,
     rule,
   };
 }

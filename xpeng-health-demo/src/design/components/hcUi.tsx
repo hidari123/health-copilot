@@ -23,7 +23,9 @@ import type { ReactNode } from 'react';
 export type HcStatus = 'ok' | 'notice' | 'attention' | 'not_judged' | 'insufficient' | 'missing';
 
 const STATUS_COLOR: Record<HcStatus, { fg: string; bg: string; label: string }> = {
-  ok: { fg: '#0B7A6E', bg: '#E3F2F0', label: '在常见区间' },
+  /* ⚠️ 「在常见区间」5 字在 20px 下需要 116px，胶囊放不下会折行
+     （实测「在常见区 / 间」断成两行）。这里用「常见区间」4 字。 */
+  ok: { fg: '#0B7A6E', bg: '#E3F2F0', label: '常见区间' },
   notice: { fg: '#175A8A', bg: '#E7F0F8', label: '提示' },
   attention: { fg: '#A85B05', bg: '#FBF1E3', label: '关注' },
   not_judged: { fg: '#6E6E6E', bg: '#F0F2F4', label: '不判定' },
@@ -38,9 +40,12 @@ export function statusColor(s: HcStatus) {
 /** 分数 → 配色（按分数区间，不按受试者评级） */
 export function scoreColor(score: number | null) {
   if (score == null) return { fg: '#6E6E6E', bg: '#F0F2F4', label: '—' };
-  if (score >= 90) return { fg: '#0B7A6E', bg: '#E3F2F0', label: '在常见区间' };
-  if (score >= 70) return { fg: '#A85B05', bg: '#FBF1E3', label: '提示' };
-  return { fg: '#C4314E', bg: '#FBECEF', label: '关注' };
+  /* ⚠️ 70–89 档用**亮琥珀**而不是深棕 —— 深棕 #A85B05 画 12px 高的条
+     看着像「坏了」，而且一条屏上同时出现 3 条深棕条太重。
+     条形用亮色、文字用深色（WCAG 要求文字 ≥4.5:1，图形 ≥3:1 即可）。 */
+  if (score >= 90) return { fg: '#0B7A6E', bg: '#E3F2F0', label: '常见区间' };
+  if (score >= 70) return { fg: '#E8963A', bg: '#FBF1E3', label: '提示' };
+  return { fg: '#E11D48', bg: '#FBECEF', label: '关注' };
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -277,25 +282,29 @@ export function HcDimensionBar({
 }) {
   const c = scoreColor(score);
   return (
-    <div className="flex items-center gap-3">
-      <span className="w-24 shrink-0 truncate text-body font-medium text-ink-soft dark:text-hc-d-ink-soft">
+    /* ⚠️ 行高压到 28px —— 8 个维度要在一屏里比完，
+       行高 20px 的槽 + 8px 间距 = 224px，8 行就是 448px，
+       车机首屏（483px）根本放不下。
+       名称列 128px（「心血管与心率」6 字 × 20px = 120px，实测 96px 会截成「心血管…」）。 */
+    <div className="flex items-center gap-2.5">
+      <span className="w-32 shrink-0 truncate text-body leading-tight font-medium text-ink-soft dark:text-hc-d-ink-soft">
         {name}
       </span>
-      <span className="relative h-5 flex-1 overflow-hidden rounded-[5px] bg-hc-brand/15 dark:bg-hc-d-sunken">
+      <span className="relative h-3 flex-1 overflow-hidden rounded-[3px] bg-hc-brand/15 dark:bg-hc-d-sunken">
         <span
-          className="absolute inset-y-0 left-0 rounded-[5px]"
+          className="absolute inset-y-0 left-0 rounded-[3px]"
           style={{ width: `${score ?? 0}%`, background: c.fg }}
         />
       </span>
       <span
-        className="w-8 shrink-0 text-right text-verdict font-bold tabular-nums"
-        style={{ color: score == null ? '#B0B6BF' : c.fg }}
+        className="w-9 shrink-0 text-right text-body leading-tight font-bold tabular-nums"
+        style={{ color: score == null ? '#B0B6BF' : statusColor(status).fg }}
       >
         {score ?? '—'}
       </span>
       {showPill && (
         <span
-          className="w-[5.5rem] shrink-0 rounded-full px-2 py-1 text-center text-meta font-semibold"
+          className="w-[6.5rem] shrink-0 rounded-full px-2 py-0.5 text-center text-meta leading-tight font-semibold"
           style={{ background: statusColor(status).bg, color: statusColor(status).fg }}
         >
           {statusColor(status).label}
