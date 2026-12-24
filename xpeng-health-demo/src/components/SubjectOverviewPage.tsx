@@ -241,12 +241,20 @@ export function SubjectOverviewPage({
 
           {/* 数据来源行 —— 放在卡内最底部，和主体之间用一条细线隔开。
               单独占一行会占 34px，把「上次行程」挤出首屏（实测超出 34px）。 */}
-          <div className="mt-1.5 flex items-center gap-2 border-t border-hc-brand/15 pt-1.5 text-meta leading-tight whitespace-nowrap text-ink-muted dark:border-hc-d-line dark:text-hc-d-ink-mute">
+          {/* ⚠️ 手机竖屏（386px）放不下整行 ——
+              「逐条记录型导出 · 2025-03-31 ~ 2025-04-30 · 有效 31/31 天」在 20px 下要 ~430px，
+              truncate 后变成「2025-04-3…」，日期看不全。
+              手机上只显示「格式 · 起止」，有效天数移到别处（首屏本来也看不到）。 */}
+          <div className="mt-1.5 flex items-center gap-2 border-t border-hc-brand/15 pt-1.5 text-meta leading-tight text-ink-muted dark:border-hc-d-line dark:text-hc-d-ink-mute">
             <span className="min-w-0 truncate">
-              {person.formatLabel} · {person.period.start} ~ {person.period.end} · 有效{' '}
-              {person.period.validDays}/{person.period.days} 天
+              {person.formatLabel} · {person.period.start} ~ {person.period.end}
             </span>
-            <DemoNote as="span" className="shrink-0">
+            {!isMobile && (
+              <span className="shrink-0 whitespace-nowrap">
+                · 有效 {person.period.validDays}/{person.period.days} 天
+              </span>
+            )}
+            <DemoNote as="span" className="shrink-0 whitespace-nowrap">
               · 非车端实测
             </DemoNote>
           </div>

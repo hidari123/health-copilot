@@ -161,8 +161,11 @@ export function MePage({
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-title font-bold">{person.label}</div>
-            <div className="mt-0.5 truncate text-meta text-ink-muted">
-              {person.period.start} ~ {person.period.end} · {person.formatLabel}
+            <div className="mt-0.5 text-meta text-ink-muted">
+              <span className="block truncate">
+                {person.period.start} ~ {person.period.end}
+              </span>
+              <span className="block truncate">{person.formatLabel}</span>
             </div>
           </div>
           {score.total != null && (
@@ -252,14 +255,24 @@ export function MePage({
             </h3>
             <span className="shrink-0 text-meta text-ink-muted">{person.unused!.length} 项</span>
           </div>
-          <ul className="mt-2 space-y-1.5">
+          {/* ⚠️ 手机竖屏（386px）三列（名称 | 原因 | 文件）放不下 ——
+              原因文字被挤成 4 行竖排（实测「最大摄氧量 VO2max 仅 4 条记 / 录，不足以 / 形成个人对 / 照与本周期」）。
+              手机上改成两层：名称 + 文件一行，原因独占一行。 */}
+          <ul className="mt-2 space-y-2">
             {person.unused!.map((u) => (
-              <li key={u.label} className="flex items-baseline gap-2 text-meta leading-relaxed">
-                <span className="shrink-0 font-medium text-ink-soft dark:text-hc-d-ink-soft">
-                  {u.label}
-                </span>
-                <span className="min-w-0 flex-1 text-ink-muted">{u.why}</span>
-                <code className="shrink-0 font-mono text-meta text-ink-muted">{u.file}</code>
+              <li key={u.label} className="text-meta leading-relaxed">
+                <div className="flex items-baseline gap-2">
+                  <span className="min-w-0 flex-1 font-medium text-ink-soft dark:text-hc-d-ink-soft">
+                    {u.label}
+                  </span>
+                  <code
+                    className="shrink-0 truncate font-mono text-meta text-ink-muted"
+                    title={u.file}
+                  >
+                    {u.file}
+                  </code>
+                </div>
+                <div className="mt-0.5 text-ink-muted">{u.why}</div>
               </li>
             ))}
           </ul>
