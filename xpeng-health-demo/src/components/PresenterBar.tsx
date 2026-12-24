@@ -27,6 +27,7 @@ import { DemoNote, DemoOnly, useReviewMode } from '../design/ReviewMode';
 import { RfiDeviceMatrix } from './RfiDeviceMatrix';
 import { SCENARIO_LIST } from '../data/scenarios';
 import { PERSPECTIVES, perspectiveLabel } from '../data/subjects';
+import { WATCH_WINDOW_LABEL, type WatchWindow } from '../engine/watchScore';
 import type {
   DrivingMode,
   FontScaleLevel,
@@ -78,6 +79,16 @@ interface PresenterBarProps {
    */
   onPrintReport?: () => void;
   onExportReport?: () => void;
+  /**
+   * 统计窗口 —— 整周期 / 近 14 天 / 近 7 天。
+   *
+   * ⚠️ 第八阶段 P10：模型分析固化了 **3 个窗口**
+   * （`A` / `A@d14` / `A@d7`），近 14 天和近 7 天是**不同的分析**
+   * （维度分不同、总分不同），不是同一个分析的裁剪显示。
+   * 所以窗口切换必须在外侧产品栏 —— 屏内不放这个控件。
+   */
+  watchWindow: WatchWindow;
+  onChangeWatchWindow: (w: WatchWindow) => void;
 }
 
 const DRIVING_MODE_OPTIONS: {
@@ -152,6 +163,8 @@ export function PresenterBar({
   onChangeCabinTemp,
   onPrintReport,
   onExportReport,
+  watchWindow,
+  onChangeWatchWindow,
 }: PresenterBarProps) {
   const isDark = theme === 'dark';
   // 评审模式：控制产品/演示文字的显隐。真实模式（默认）隐藏。
@@ -296,6 +309,27 @@ export function PresenterBar({
                 {PERSPECTIVES.map((s) => (
                   <option key={s.code} value={s.code} title={subjectTip(s)}>
                     {perspectiveLabel(s, review)}
+                  </option>
+                ))}
+              </select>
+              {/* 统计窗口 —— 整周期 / 近 14 天 / 近 7 天。
+                  ⚠️ 这三个是**不同的模型分析**（维度分、总分都不同），
+                  不是同一个分析的裁剪显示，所以必须能让用户切。
+                  放外侧产品栏 —— 屏内不放这个控件。 */}
+              <select
+                value={watchWindow}
+                onChange={(e) => onChangeWatchWindow(e.target.value as WatchWindow)}
+                aria-label="切换统计窗口"
+                title={`统计窗口：${WATCH_WINDOW_LABEL[watchWindow]}`}
+                className={`hc-bar-window-select min-w-0 shrink-0 rounded-lg border px-2 py-1.5 text-sm font-medium ${
+                  isDark
+                    ? 'border-hc-d-line bg-hc-d-card text-slate-200'
+                    : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft'
+                }`}
+              >
+                {(Object.keys(WATCH_WINDOW_LABEL) as WatchWindow[]).map((w) => (
+                  <option key={w} value={w}>
+                    {WATCH_WINDOW_LABEL[w]}
                   </option>
                 ))}
               </select>

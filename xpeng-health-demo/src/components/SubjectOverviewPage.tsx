@@ -4,6 +4,7 @@ import { HcHeroCard, HcMetricCard, HcStatusPill, HcTrendPill } from '../design/c
 import { DemoNote } from '../design/ReviewMode';
 import type { HcStatus } from '../design';
 import { buildDisplayScore, scoreTone } from '../engine/watchScore';
+import type { WatchWindow } from '../engine/watchScore';
 import type { WatchPersonReport } from '../types/watchReport';
 import type { ThemeMode, ViewportMode } from '../types/health';
 
@@ -29,6 +30,8 @@ import type { ThemeMode, ViewportMode } from '../types/health';
  */
 
 interface SubjectOverviewPageProps {
+  /** 统计窗口（整周期 / 近 14 天 / 近 7 天）—— 外侧产品栏切换 */
+  window?: WatchWindow;
   person: WatchPersonReport;
   viewport: ViewportMode;
   theme: ThemeMode;
@@ -81,6 +84,7 @@ const greetingOf = (): string => {
 
 export function SubjectOverviewPage({
   person,
+  window = 'whole',
   viewport,
   theme,
   speechSupported = false,
@@ -92,7 +96,7 @@ export function SubjectOverviewPage({
   const isMobile = viewport === 'mobile_portrait';
 
   /* 屏内展示用分数 —— 模型分优先，规则分兜底 */
-  const score = useMemo(() => buildDisplayScore(person, 'whole'), [person]);
+  const score = useMemo(() => buildDisplayScore(person, window), [person, window]);
 
   /* 主角：状态最差的维度 */
   const hero = useMemo(() => {

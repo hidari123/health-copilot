@@ -864,6 +864,7 @@ export function VoiceChatPage({
                     分
                   </>
                 )}
+                （{subjectContext.windowLabel}）
               </div>
               <div className="mt-0.5 text-meta text-ink-muted dark:text-hc-d-ink-mute">
                 依据：{subjectContext.source} · {subjectContext.from}

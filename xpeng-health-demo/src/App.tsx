@@ -20,6 +20,7 @@ import {
 } from './services/healthReportExport';
 import { buildVerdictSpeech, isSpeechSupported, speak, stopSpeaking } from './services/speech';
 import { PresenterBar } from './components/PresenterBar';
+import type { WatchWindow } from './engine/watchScore';
 import { DeviceFrame, type SocActionRecord } from './components/DeviceFrame';
 import { OverviewPage } from './components/OverviewPage';
 import { MePage } from './components/MePage';
@@ -155,6 +156,10 @@ export default function App() {
 
   // 全局视角：四个真实受试者 + 主驾（车端演示）。切视角不跳页，所有页面跟随当前对象
   const [subjectCode, setSubjectCode] = useState<string>('A');
+  /* 统计窗口 —— 整周期 / 近 14 天 / 近 7 天。
+     ⚠️ 第八阶段 P10：模型分析固化了 3 个窗口，它们是**不同的分析**
+     （维度分和总分都不同），不是同一个分析的裁剪显示。 */
+  const [watchWindow, setWatchWindow] = useState<WatchWindow>('whole');
   const subject = getSubject(subjectCode);
   const isDriverView = subjectCode === DRIVER_CODE;
   const exportPerson =
@@ -996,6 +1001,8 @@ export default function App() {
           onChangeCabinTemp={(c) => setCabinTempOverride(c)}
           onPrintReport={handlePrintReport}
           onExportReport={() => setHealthExportOpen(true)}
+          watchWindow={watchWindow}
+          onChangeWatchWindow={setWatchWindow}
         />
       )}
 
@@ -1097,6 +1104,7 @@ export default function App() {
                   /* 受试者视角的总览页：本页数据全部来自该对象的可穿戴导出，不再是主驾车端演示 */
                   <SubjectOverviewPage
                     person={exportPerson}
+                    window={watchWindow}
                     viewport={effectiveViewport}
                     theme={theme}
                     onOpenReport={() => setActiveTab('health_report')}
@@ -1111,6 +1119,7 @@ export default function App() {
               {activeTab === 'me' && (
                 <MePage
                   person={exportPerson}
+                  window={watchWindow}
                   theme={theme}
                   viewport={effectiveViewport}
                   lastSyncAt={lastSyncAt}
@@ -1176,6 +1185,7 @@ export default function App() {
                   <HealthReportPage
                     viewport={effectiveViewport}
                     theme={theme}
+                    window={watchWindow}
                     subjectCode={subjectCode}
                     onChangeSubject={handleChangeSubject}
                     onExport={() => setHealthExportOpen(true)}
@@ -1257,6 +1267,7 @@ export default function App() {
                   viewport={effectiveViewport}
                   theme={theme}
                   person={exportPerson}
+                  window={watchWindow}
                 />
               )}
             </>

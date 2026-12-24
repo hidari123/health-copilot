@@ -15,6 +15,7 @@ import { DemoNote } from '../design/ReviewMode';
 import type { ThemeMode, ViewportMode } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
 import { buildDisplayScore } from '../engine/watchScore';
+import type { WatchWindow } from '../engine/watchScore';
 import { PDF_DIM_COVERAGE, WATCH_BATCH_INFO } from '../data/watchReportsV2';
 
 /**
@@ -33,6 +34,8 @@ import { PDF_DIM_COVERAGE, WATCH_BATCH_INFO } from '../data/watchReportsV2';
  * 这三块是「可追溯」的落点 —— 没有它们，报告只是一堆数字。
  */
 interface MePageProps {
+  /** 统计窗口（整周期 / 近 14 天 / 近 7 天）—— 外侧产品栏切换 */
+  window?: WatchWindow;
   person: WatchPersonReport;
   theme: ThemeMode;
   viewport: ViewportMode;
@@ -66,6 +69,7 @@ const PDF_CALIBERS = [
 
 export function MePage({
   person,
+  window = 'whole',
   theme,
   viewport,
   lastSyncAt,
@@ -75,7 +79,7 @@ export function MePage({
 }: MePageProps) {
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
-  const score = useMemo(() => buildDisplayScore(person, 'whole'), [person]);
+  const score = useMemo(() => buildDisplayScore(person, window), [person, window]);
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'

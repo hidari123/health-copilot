@@ -1,14 +1,21 @@
 ﻿import { describe, it } from 'vitest';
-import { WATCH_PERSON_REPORTS, WATCH_BATCH_INFO } from '../data/watchReportsV2';
+import { WATCH_PERSON_REPORTS } from '../data/watchReportsV2';
+import { buildDisplayScore, WATCH_WINDOW_LABEL } from '../engine/watchScore';
 
-describe('peek', () => {
+describe('windows', () => {
   it('dump', () => {
-    console.log('BATCH_INFO:', JSON.stringify(WATCH_BATCH_INFO, null, 1));
-    for (const p of WATCH_PERSON_REPORTS) {
+    const a = WATCH_PERSON_REPORTS.find((p) => p.code === 'A')!;
+    for (const k of Object.keys(a.verdicts)) {
+      const v = a.verdicts[k];
+      const dims = v.dims.map((d) => `${d.key}=${d.score ?? 'null'}`).join(' ');
+      console.log(`  ${k.padEnd(8)} stale? ${v.dataFingerprint !== 'x'}  dims: ${dims}`);
+    }
+    console.log('\n窗口分：');
+    for (const w of ['whole', 'd14', 'd7'] as const) {
+      const s = buildDisplayScore(a, w);
       console.log(
-        `\n${p.code}: sources=${Object.keys(p.sources ?? {}).length} notes=${p.notes?.length ?? 0}`,
+        `  ${WATCH_WINDOW_LABEL[w].padEnd(6)} total=${s.total} judged=${s.judged}/${s.dimCount} stale=${s.stale}`,
       );
-      console.log('  sourceNote:', p.copy?.sourceNote);
     }
   });
 });
