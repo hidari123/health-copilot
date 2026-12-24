@@ -1617,12 +1617,141 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
       ],
       sourceNote: '数据来源：穿戴设备导出（逐条记录型），周期 2025-03-31 至 2025-04-30，共 31 天。',
     },
-    sources: {},
+    /* ⚠️ 第八阶段末补齐：从原始导出包（健康数据分析(1).zip / mg-2025-04.zip）
+       逐文件核对后补上 —— 之前这里是空的 `{}`，走通用兜底文案。
+       Apple Health 导出**一个指标一个文件**，所以字段 → 文件是 1:1 的。 */
+    sources: {
+      rhr: {
+        label: '静息心率表',
+        file: 'resting_heart_rate.csv',
+        note: 'Apple Watch 逐条静息心率；日聚合取当日均值',
+      },
+      hrAvg: {
+        label: '全天心率序列',
+        file: 'heart_rate.csv',
+        note: 'Apple Watch 全天逐点心率；日均/最高/最低由该序列聚合',
+      },
+      hrMin: {
+        label: '全天心率序列',
+        file: 'heart_rate.csv',
+        note: '同上，夜间时段包含在内',
+      },
+      hrMax: {
+        label: '全天心率序列',
+        file: 'heart_rate.csv',
+        note: '同上',
+      },
+      wearSamples: {
+        label: '全天心率序列',
+        file: 'heart_rate.csv',
+        note: '采样点数量，用于数据完整度',
+      },
+      sdnn: {
+        label: '心率变异性 SDNN 表',
+        file: 'hrv_sdnn.csv',
+        note: '该导出只提供 SDNN，没有 RMSSD；报告统一使用 SDNN 口径',
+      },
+      sleepMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: '按夜归集：18:00 后归当日、12:00 前归前一夜；该导出睡眠分期不足，睡眠时长改用在床时长替代',
+      },
+      inBedMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: '在床时长（InBed）；该导出分期记录仅 2 夜，故时长按在床计',
+      },
+      deepMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: '深睡分期；该导出仅 2 夜有分期记录',
+      },
+      remMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: 'REM 分期；同上',
+      },
+      lightMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: '浅睡分期；同上',
+      },
+      awakeMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: '清醒分期；同上',
+      },
+      steps: {
+        label: '步数明细表',
+        file: 'steps.csv',
+        note: '按来源分别求和后取最大值，避免手表与手机重复计数',
+      },
+      exerciseMin: {
+        label: '锻炼分钟表',
+        file: 'exercise_minutes.csv',
+        note: '锻炼时长按导出字段原值统计',
+      },
+      workoutMin: {
+        label: '运动记录表',
+        file: 'workouts.csv',
+        note: '运动记录按导出字段原值统计',
+      },
+      workoutCount: {
+        label: '运动记录表',
+        file: 'workouts.csv',
+        note: '同上',
+      },
+      activeKcal: {
+        label: '活动能量表',
+        file: 'active_energy.csv',
+        note: '活动能量按导出字段原值统计',
+      },
+      standHours: {
+        label: '站立分钟表',
+        file: 'stand_minutes.csv',
+        note: '站立时长按导出字段原值统计',
+      },
+      respRate: {
+        label: '呼吸率表',
+        file: 'respiratory_rate.csv',
+        note: '该导出仅 4 天有记录；报告的呼吸结论只代表这 4 天',
+      },
+    },
     unused: [
       {
         label: '最大摄氧量 VO₂max',
         file: 'vo2max.csv',
         why: '仅 4 条记录，不足以形成个人对照与复查周期，本版只作数据说明，不出结论',
+      },
+      {
+        label: '六分钟步行距离',
+        file: 'six_min_walk.csv',
+        why: '仅 5 条记录，不足以形成个人对照与复查周期，本版只作数据说明，不出结论',
+      },
+      {
+        label: '上下楼速度',
+        file: 'stairascentspeed.csv / stairdescentspeed.csv',
+        why: '记录零散且未纳入本报告口径',
+      },
+      {
+        label: '步态细分参数',
+        file: 'walking_speed.csv / walking_step_length.csv / walking_double_support.csv',
+        why: '本报告只用步数与锻炼时长，步态细分参数不参与维度判定',
+      },
+      {
+        label: '步行稳定性与不对称性',
+        file: 'applewalkingsteadiness.csv / walking_asymmetry.csv / walking_heart_rate_avg.csv',
+        why: '本报告未采用这些步行质量参数',
+      },
+      {
+        label: '音频暴露',
+        file: 'audio_exposure.csv / headphone_audio.csv',
+        why: '与健康指标判定无关',
+      },
+      {
+        label: '行为类记录',
+        file: 'applestandhour.csv / handwashing.csv / flights_climbed.csv',
+        why: '行为类记录，不进入健康维度判定',
       },
     ],
     extras: [],
@@ -3478,12 +3607,165 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
       ],
       sourceNote: '数据来源：穿戴设备导出（逐条记录型），周期 2026-09-01 至 2026-09-30，共 30 天。',
     },
-    sources: {},
+    /* ⚠️ 第八阶段末补齐：从原始导出包（健康数据分析(1).zip / zzh-2026-09.zip）
+       逐文件核对后补上 —— 之前这里是空的 `{}`，走通用兜底文案。 */
+    sources: {
+      rhr: {
+        label: '静息心率表',
+        file: 'resting_heart_rate.csv',
+        note: 'Apple Watch 逐条静息心率；日聚合取当日均值',
+      },
+      hrAvg: {
+        label: '全天心率序列',
+        file: 'heart_rate.csv',
+        note: 'Apple Watch 全天逐点心率；日均/最高/最低由该序列聚合',
+      },
+      hrMin: {
+        label: '全天心率序列',
+        file: 'heart_rate.csv',
+        note: '同上，夜间时段包含在内',
+      },
+      hrMax: {
+        label: '全天心率序列',
+        file: 'heart_rate.csv',
+        note: '同上',
+      },
+      wearSamples: {
+        label: '全天心率序列',
+        file: 'heart_rate.csv',
+        note: '采样点数量，用于数据完整度',
+      },
+      sdnn: {
+        label: '心率变异性 SDNN 表',
+        file: 'hrv_sdnn.csv',
+        note: '该导出只提供 SDNN，没有 RMSSD；报告统一使用 SDNN 口径',
+      },
+      sleepMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: '按夜归集：18:00 后归当日、12:00 前归前一夜；该导出无「在床」段，睡眠时长按分期合计，可能低估',
+      },
+      inBedMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: '在床时长（InBed）',
+      },
+      deepMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: '深睡分期',
+      },
+      remMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: 'REM 分期',
+      },
+      lightMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: '浅睡分期',
+      },
+      awakeMin: {
+        label: '睡眠分析表',
+        file: 'sleep.csv',
+        note: '清醒分期',
+      },
+      steps: {
+        label: '步数明细表',
+        file: 'steps.csv',
+        note: '按来源分别求和后取最大值，避免手表与手机重复计数',
+      },
+      exerciseMin: {
+        label: '锻炼分钟表',
+        file: 'exercise_minutes.csv',
+        note: '锻炼时长按导出字段原值统计',
+      },
+      workoutMin: {
+        label: '运动记录表',
+        file: 'workouts.csv',
+        note: '运动记录按导出字段原值统计',
+      },
+      workoutCount: {
+        label: '运动记录表',
+        file: 'workouts.csv',
+        note: '同上',
+      },
+      activeKcal: {
+        label: '活动能量表',
+        file: 'active_energy.csv',
+        note: '活动能量按导出字段原值统计',
+      },
+      standHours: {
+        label: '站立分钟表',
+        file: 'stand_minutes.csv',
+        note: '站立时长按导出字段原值统计',
+      },
+      respRate: {
+        label: '呼吸率表',
+        file: 'respiratory_rate.csv',
+        note: '该导出呼吸率记录有限；报告的呼吸结论只代表这些天',
+      },
+      spo2Avg: {
+        label: '血氧表',
+        file: 'spo2.csv',
+        note: '血氧按导出字段原值统计',
+      },
+      spo2Min: {
+        label: '血氧表',
+        file: 'spo2.csv',
+        note: '同上',
+      },
+      daylightMin: {
+        label: '日照时长表',
+        file: 'time_in_daylight.csv',
+        note: '日照时长按导出字段原值统计',
+      },
+    },
     unused: [
       {
         label: '最大摄氧量 VO₂max',
         file: 'vo2max.csv',
         why: '仅 3 条记录，不足以形成个人对照与复查周期，本版只作数据说明，不出结论',
+      },
+      {
+        label: '六分钟步行距离',
+        file: 'six_min_walk.csv',
+        why: '仅 3 条记录，不足以形成个人对照与复查周期，本版只作数据说明，不出结论',
+      },
+      {
+        label: '上下楼速度',
+        file: 'stairascentspeed.csv / stairdescentspeed.csv',
+        why: '记录零散且未纳入本报告口径',
+      },
+      {
+        label: '步态细分参数',
+        file: 'walking_speed.csv / walking_step_length.csv / walking_double_support.csv',
+        why: '本报告只用步数与锻炼时长，步态细分参数不参与维度判定',
+      },
+      {
+        label: '步行稳定性与不对称性',
+        file: 'applewalkingsteadiness.csv / walking_asymmetry.csv / walking_heart_rate_avg.csv',
+        why: '本报告未采用这些步行质量参数',
+      },
+      {
+        label: '音频暴露',
+        file: 'audio_exposure.csv / headphone_audio.csv / audioexposureevent.csv',
+        why: '与健康指标判定无关',
+      },
+      {
+        label: '行为类记录',
+        file: 'applestandhour.csv / handwashing.csv / flights_climbed.csv',
+        why: '行为类记录，不进入健康维度判定',
+      },
+      {
+        label: '基础代谢与步行距离',
+        file: 'basal_energy.csv / distance_walk_run.csv',
+        why: '本报告用活动能量与步数，基础代谢与距离明细不参与判定',
+      },
+      {
+        label: '运动强度与物理负荷',
+        file: 'physicaleffort.csv',
+        why: '平台/手表自有的强度口径，无通用参考区间',
       },
     ],
     extras: [],
@@ -5415,8 +5697,76 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
         file: 'DBWristTemperatureStat',
         note: '同上',
       },
+      /* ⚠️ 第八阶段末补齐：从原始导出包（健康数据分析(1).zip / tm-2026-09.zip）
+         逐表核对后补上 —— 之前只有腕温两项。 */
+      rhr: {
+        label: '心率日统计表',
+        file: 'DBHeartRateDataStatTable.csv',
+        note: 'average_hr 字段；该导出静息心率单独成表',
+      },
+      hrAvg: {
+        label: '心率日统计表',
+        file: 'DBHeartRateDataStatTable.csv',
+        note: 'average_hr 字段',
+      },
+      hrMin: {
+        label: '心率日统计表',
+        file: 'DBHeartRateDataStatTable.csv',
+        note: 'min_hr 字段',
+      },
+      hrMax: {
+        label: '心率日统计表',
+        file: 'DBHeartRateDataStatTable.csv',
+        note: 'max_hr 字段',
+      },
+      stressAvg: {
+        label: '压力日统计表',
+        file: 'DBStressDataStatTable.csv',
+        note: '平台压力值，无通用参考区间',
+      },
+      sleepMin: {
+        label: '睡眠日统计表',
+        file: 'DBSleepDayStat.csv',
+        note: 'total_sleep_time 等字段；该导出的睡眠记录均为片段而非整夜',
+      },
+      spo2Avg: {
+        label: '血氧统计表',
+        file: 'DBBloodOxygenSaturationDataStat.csv',
+        note: '平台血氧日统计',
+      },
+      respRate: {
+        label: '呼吸率统计表',
+        file: 'DBBreathRateStat.csv',
+        note: '原始值为 130–145，本报告按 /10 换算；该导出仅 10 天有记录',
+      },
     },
-    unused: [],
+    unused: [
+      {
+        label: '静息心率明细',
+        file: 'DBHeartRate.csv',
+        why: '该导出该表只有表头，无数据行',
+      },
+      {
+        label: '体成分',
+        file: 'DBWeightBodyFatTable.csv',
+        why: '该导出该表只有表头，无数据行',
+      },
+      {
+        label: '久坐记录',
+        file: 'DBSedentary.csv',
+        why: '无有效数据行',
+      },
+      {
+        label: '心电记录',
+        file: 'DBECGRecord.csv',
+        why: '仅 1 条记录，不足以形成判定',
+      },
+      {
+        label: '运动原始记录',
+        file: 'DBOneTimeSport.csv',
+        why: '仅 28 条且口径与日统计表重复，以日统计表为准',
+      },
+    ],
     extras: [
       {
         label: '睡眠片段记录',
@@ -7256,8 +7606,109 @@ export const WATCH_PERSON_REPORTS: WatchPersonReport[] = [
       sourceNote:
         '数据来源：穿戴设备导出（Key-Value 型），周期 2025-09-01 至 2025-09-30，共 30 天。',
     },
-    sources: {},
-    unused: [],
+    sources: {
+      /* ⚠️ 第八阶段末补齐：从原始导出包（健康数据分析(1).zip / zlc-2026-09.zip）
+         逐 Key 核对后补上 —— 之前这里是空的 `{}`，走通用兜底文案。
+         ⚠️ D 是小米 MiFitness 导出：**所有指标都在同一个文件**里，
+            用 `Key` 列区分（不是 Apple 那种一个指标一个文件）。 */
+      rhr: {
+        label: '静息心率',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=resting_heart_rate，平台日聚合值',
+      },
+      hrAvg: {
+        label: '全天心率',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=heart_rate，平台心率明细按日聚合',
+      },
+      hrMin: {
+        label: '全天心率',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=heart_rate，平台心率明细按日聚合',
+      },
+      hrMax: {
+        label: '全天心率',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=heart_rate，平台心率明细按日聚合',
+      },
+      steps: {
+        label: '步数',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=steps，平台日聚合；已按设备去重',
+      },
+      spo2Avg: {
+        label: '血氧',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=spo2，平台日聚合',
+      },
+      spo2Min: {
+        label: '血氧',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=spo2，平台日聚合',
+      },
+      respRate: {
+        label: '平台心率日聚合表',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=heart_rate，呼吸率取自睡眠段，不是全天',
+      },
+      standHours: {
+        label: '站立记录',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=valid_stand，平台日聚合',
+      },
+      activeKcal: {
+        label: '热量记录',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=calories，平台日聚合',
+      },
+      deepMin: {
+        label: '睡眠记录',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=sleep，平台睡眠日聚合，分期以平台口径为准',
+      },
+      remMin: {
+        label: '睡眠记录',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=sleep，平台睡眠日聚合',
+      },
+      lightMin: {
+        label: '睡眠记录',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=sleep，平台睡眠日聚合',
+      },
+      awakeMin: {
+        label: '睡眠记录',
+        file: '20261217_1480162102_MiFitness_hlth_center_fitness_data.csv',
+        note: 'Key=sleep，平台睡眠日聚合',
+      },
+      exerciseMin: {
+        label: '运动记录表',
+        file: '20261217_1480162102_MiFitness_hlth_center_sport_record.csv',
+        note: '运动时长按导出字段原值统计，不做归一化',
+      },
+      workoutCount: {
+        label: '运动记录表',
+        file: '20261217_1480162102_MiFitness_hlth_center_sport_record.csv',
+        note: '同上',
+      },
+    },
+    unused: [
+      {
+        label: '设备与账号信息',
+        file: '20261217_1480162102_MiFitness_hlth_center_data_source.csv / 20261217_1480162102_MiFitness_user_member_profile.csv',
+        why: '含设备型号、账号标识与个人档案，不进入报告判定',
+      },
+      {
+        label: '平台训练计划与课程',
+        file: '20261217_1480162102_MiFitness_hlth_user_plan.csv / MiWear_hlth_user_course_train_record.csv',
+        why: '计划与课程记录，不是健康实测数据',
+      },
+      {
+        label: '饮食与路线记录',
+        file: '20261217_1480162102_MiFitness_hlth_center_diet_record.csv / 20261217_1480162102_MiFitness_hlth_center_running_route_record.csv',
+        why: '该导出中这些表为空，无可用记录',
+      },
+    ],
     extras: [],
     longDaily: [],
     spanDays: 0,
