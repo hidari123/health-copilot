@@ -16,7 +16,7 @@ import type { ThemeMode, ViewportMode } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
 import { buildDisplayScore } from '../engine/watchScore';
 import type { WatchWindow } from '../engine/watchScore';
-import { PDF_ARCHIVE_COMPARE, WATCH_BATCH_INFO } from '../data/watchReportsV2';
+import { WATCH_BATCH_INFO } from '../data/watchReportsV2';
 
 /**
  * 「我」页（第八阶段重做）。
@@ -45,27 +45,6 @@ interface MePageProps {
   onOpenExport: () => void;
   onOpenPrint: () => void;
 }
-
-/**
- * 《个人健康分析总报告》里的 9 条通用口径。
- *
- * ⚠️ 这 9 条是**整批 7 份档案共用**的（睡眠怎么归集、单位怎么换算、
- * 缺测怎么处理…），和 person.notes（这个人特有的处理）是两回事。
- * 设计稿 §3.5 要求两者都展示，但分开标注。
- *
- * 数据来源：《个人健康分析总报告》PDF 的「口径说明」章节。
- */
-const PDF_CALIBERS = [
-  '步数按来源分别求和后取最大值，避免手表与手机重复计数',
-  '时间戳统一至 UTC+8，日汇总保留原日期',
-  '睡眠按夜归集：18:00 后归当日、12:00 前归前一夜，12–18 点单列为小睡',
-  '缺失日不按零计入，不参与均值与趋势计算',
-  '该导出只提供 SDNN，没有 RMSSD；报告统一使用 SDNN 口径',
-  '锻炼时长与运动时长按导出字段原值统计，不做归一化',
-  '静息心率零值按缺测处理',
-  '文件名标注的年份与时间戳年份不一致时，以时间戳为准',
-  '平台日聚合表与明细表并存时，优先用平台聚合值，明细表只作校验',
-];
 
 export function MePage({
   person,
@@ -107,15 +86,6 @@ export function MePage({
     }
     return [...byFile.values()].sort((a, b) => a.file.localeCompare(b.file));
   }, [sourceEntries]);
-
-  /* ── 口径说明 ── */
-  const notes = person.notes ?? [];
-
-  /* ── 换口径复核（PDF 表 1）──
-     ⚠️ 第八阶段末：这两个洞察区块已从**报告页**移除（用户要求），
-     数据挪到这里 —— 「我」页本来就是数据溯源页，
-     口径复核属于口径，不属于报告结论。 */
-  const archiveCompare = PDF_ARCHIVE_COMPARE[person.code];
 
   const rows: {
     key: string;
@@ -307,90 +277,6 @@ export function MePage({
                   </code>
                 </div>
                 <div className="mt-0.5 text-ink-muted">{u.why}</div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* ══ ③ 口径 ══
-          设计稿 §3.5：口径说明 = `notes[]` + PDF 的 9 条口径。
-          9 条是**整批通用**的（睡眠怎么归集、单位怎么换算…），
-          notes 是**这个人特有**的（文件名年份与时间戳不符…）。
-          两者分开标注，不能混成一坨。 */}
-      {(notes.length > 0 || PDF_CALIBERS.length > 0) && (
-        <section className={`rounded-[20px] border p-4 ${card}`}>
-          <div className="flex items-baseline justify-between gap-2">
-            <h3 className="text-body font-bold text-ink dark:text-hc-d-ink">口径说明</h3>
-            <span className="shrink-0 text-meta text-ink-muted">
-              {notes.length} 条本人口径 + {PDF_CALIBERS.length} 条通用口径
-            </span>
-          </div>
-
-          {/* 换口径复核 —— 来源：《个人健康分析总报告》表 1。
-              每个结论都附一次敏感性复核：换一种统计口径后，结论变不变。 */}
-          {archiveCompare && (
-            <div className="mt-2.5 rounded-[14px] border border-hc-brand/20 bg-hc-brand/5 p-3">
-              <div className="text-meta font-bold text-hc-brand-ink">
-                这个结论换个口径还成立吗
-                <span className="ml-1 font-normal text-ink-muted">来源：表 1</span>
-              </div>
-              <div className="mt-2 grid gap-2">
-                <div>
-                  <div className="text-meta font-semibold text-ink-soft">观察结果</div>
-                  <p className="mt-0.5 text-meta leading-relaxed text-ink-muted">
-                    {archiveCompare.a}
-                  </p>
-                </div>
-                <div>
-                  <div className="text-meta font-semibold text-hc-notice">换口径后</div>
-                  <p className="mt-0.5 text-meta leading-relaxed text-ink-muted">
-                    {archiveCompare.b}
-                  </p>
-                </div>
-              </div>
-              <p className="mt-2 text-meta leading-relaxed text-ink-muted">
-                两栏结论相反，说明该结论依赖口径，不应当作稳定判定。
-              </p>
-            </div>
-          )}
-
-          {notes.length > 0 && (
-            <>
-              <div className="mt-1.5 text-meta font-semibold text-ink-soft dark:text-hc-d-ink-soft">
-                这个人的特殊处理
-              </div>
-              <ul className="mt-1 space-y-1.5">
-                {notes.map((n) => (
-                  <li
-                    key={n}
-                    className="flex gap-2 text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft"
-                  >
-                    <span
-                      aria-hidden
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-hc-brand"
-                    />
-                    <span>{n}</span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-
-          <div className="mt-1.5 text-meta font-semibold text-ink-soft dark:text-hc-d-ink-soft">
-            这批数据统一的口径
-          </div>
-          <ul className="mt-1 space-y-1.5">
-            {PDF_CALIBERS.map((c) => (
-              <li
-                key={c}
-                className="flex gap-2 text-meta leading-relaxed text-ink-muted dark:text-hc-d-ink-mute"
-              >
-                <span
-                  aria-hidden
-                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/50"
-                />
-                <span>{c}</span>
               </li>
             ))}
           </ul>
