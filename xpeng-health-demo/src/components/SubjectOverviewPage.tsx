@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Lightbulb, Volume2, VolumeX } from 'lucide-react';
 import { HcHeroCard, HcMetricCard, HcStatusPill, HcTrendPill } from '../design/components/hcUi';
 import { DemoNote } from '../design/ReviewMode';
 import type { HcStatus } from '../design';
@@ -94,6 +94,8 @@ export function SubjectOverviewPage({
 }: SubjectOverviewPageProps) {
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
+  /* 建议卡的「加入待办」反馈 —— 演示态 */
+  const [adviceToast, setAdviceToast] = useState<string | null>(null);
 
   /* 屏内展示用分数 —— 模型分优先，规则分兜底 */
   const score = useMemo(() => buildDisplayScore(person, watchWindow), [person, watchWindow]);
@@ -127,6 +129,12 @@ export function SubjectOverviewPage({
   }, [hero, person.dims]);
 
   /* 4 个关键指标 */
+  /* 首屏的 1 条今日建议 —— 取 advice[0]。
+     ⚠️ 只有一条，不是三条 —— 首屏的规矩是「3 件事」：
+     主角卡（结论）+ 4 个关键数字 + 1 条建议。
+     三条建议会把「上次行程」挤出 483px 折线。 */
+  const heroAdvice = person.copy?.advice?.[0] ?? null;
+
   const keyMetrics = useMemo(() => {
     const out: {
       field: string;
@@ -162,7 +170,7 @@ export function SubjectOverviewPage({
   const status = (hero?.status ?? 'ok') as HcStatus;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       {/* 问候行 —— 日期在右 */}
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-title font-bold leading-tight text-ink dark:text-hc-d-ink">
@@ -265,7 +273,57 @@ export function SubjectOverviewPage({
         </HcHeroCard>
       )}
 
-      {/* ② 4 个关键数字 */}
+      {/* ══ ② 今日建议（1 条）═══════════════════════════════════════════
+          《健康服务方案需求与设计》PDF 第 5 节「对 XP 健康报告的启发」：
+          屏序第 6 屏是「建议与行动：3 条以内个性化建议，每条挂动作按钮」，
+          路线 A 核心体验链第 3 步是「**给一条今日可执行的建议（不是科普）**」。
+
+          首屏只放 **1 条** —— 首屏的规矩是「3 件事」：
+          主角卡（结论） + 4 个关键数字 + 1 条建议。多放就挤掉「上次行程」。
+
+          ⚠️ 4 张指标卡因此**下移**（用户要求）——
+          建议卡 ~76px，指标卡整体往下挪这么多。 */}
+      {heroAdvice && (
+        /* ⚠️ 首屏空间很紧 —— 这张卡必须**矮**。
+           原来把 advice.text 整段放进来，在 800px 宽的内容区里折成 2 行，
+           整张卡 223px，把 4 张指标卡和「上次行程」全挤出 483px 折线（实测）。
+           现在只留「标题 + 依据（1 行截断）+ 动作按钮」，
+           advice.text 的完整版在报告页「建议与行动」里。 */
+        <section className="rounded-[20px] border border-hc-brand/25 bg-hc-brand/8 px-4 py-2.5 shadow-card dark:border-hc-d-line dark:bg-hc-d-card">
+          <div className="flex items-center gap-2.5">
+            <Lightbulb className="h-4 w-4 shrink-0 text-hc-brand-ink" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-baseline gap-2 leading-tight">
+                <span className="shrink-0 text-meta font-semibold leading-tight text-ink-muted dark:text-hc-d-ink-mute">
+                  今日建议
+                </span>
+                <span className="truncate text-body font-bold leading-tight text-ink dark:text-hc-d-ink">
+                  {heroAdvice.title}
+                </span>
+              </div>
+              {/* ⚠️ text-meta 的 lineHeight 是 1.7（20×1.7=34px/行）——
+                  首屏空间紧张，这里收紧到 1.35（27px），两行省 14px。 */}
+              <div className="truncate text-meta leading-[1.35] text-ink-muted dark:text-hc-d-ink-mute">
+                依据：{heroAdvice.basis}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setAdviceToast(`已加入待办：${heroAdvice.title}（演示）`)}
+              className="shrink-0 rounded-btn border border-hc-brand px-2.5 py-1 text-meta font-medium text-hc-brand-ink transition hover:bg-hc-brand/10"
+            >
+              {heroAdvice.actionLabel}
+            </button>
+          </div>
+          {adviceToast && (
+            <p className="mt-1.5 truncate rounded-btn bg-hc-brand/10 px-2.5 py-1 text-meta text-hc-brand-ink">
+              {adviceToast}
+            </p>
+          )}
+        </section>
+      )}
+
+      {/* ③ 4 个关键数字 */}
       {keyMetrics.length > 0 && (
         <div className={`hc-grid-wrap`}>
           <div className={`hc-grid-auto ${isMobile ? 'hc-cols-2' : 'hc-cols-4'} gap-2.5`}>
@@ -289,7 +347,7 @@ export function SubjectOverviewPage({
         </div>
       )}
 
-      {/* ③ 上次行程摘要 */}
+      {/* ④ 上次行程摘要 */}
       <div className="flex items-center gap-3 rounded-[20px] bg-hc-brand/10 px-4 py-3 dark:bg-hc-d-sunken">
         <span className="shrink-0 text-meta font-medium text-ink-muted dark:text-hc-d-ink-mute">
           上次行程

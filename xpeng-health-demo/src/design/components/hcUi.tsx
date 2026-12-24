@@ -395,11 +395,14 @@ export function HcMetricCard({
   const { name, unit: parsedUnit } = splitLabel(label);
   const u = unit ?? parsedUnit;
   return (
-    /* ⚠️ 固定高度 140px —— 内容是 3 行（图标 / 数值 / 底部），
-       实测内容高 129–134px（呼吸率那张因为胶囊文案长一点），
-       留 6px 余量。
+    /* ⚠️ 固定高度 136px —— 内容是 3 行（图标 / 数值 / 底部），
+       实测内容高 129–134px（呼吸率那张因为胶囊文案长一点）。
        固定高度的好处：字号变化不会让卡片高度浮动，首屏布局稳定。
-       车机内容区 483px，卡片超过 153px 会把「上次行程」挤出首屏。 */
+
+       ⚠️ 第八阶段末：140 → 136px。
+       总览首屏加了「今日建议」卡，4 张指标卡整体下移。
+       ⚠️ **不能用 132px** —— 实测呼吸率那张内容 134px，会被裁掉 4px
+       （audit-clip.js 抓到）。136px = 内容上限 134 + 2px 余量。 */
     <div
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
@@ -414,7 +417,7 @@ export function HcMetricCard({
             }
           : undefined
       }
-      className={`flex h-[140px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-hc-brand/20 bg-white p-3 text-left shadow-card transition dark:border-hc-d-line dark:bg-hc-d-card ${
+      className={`flex h-[136px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-hc-brand/20 bg-white p-3 text-left shadow-card transition dark:border-hc-d-line dark:bg-hc-d-card ${
         onClick
           ? 'cursor-pointer hover:border-hc-brand/45 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hc-brand/60'
           : ''
