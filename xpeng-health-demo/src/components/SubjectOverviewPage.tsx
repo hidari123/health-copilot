@@ -171,11 +171,18 @@ export function SubjectOverviewPage({
 
       {/* ① 主角卡：今天最需要知道的 1 件事 */}
       {hero && heroRow && (
-        <HcHeroCard className="px-5 py-4">
+        <HcHeroCard className="px-5 py-3">
           <div className={`flex items-start gap-4 ${isMobile ? 'flex-col' : ''}`}>
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
+              {/* ⚠️ 四行压成两行：
+                  [状态药丸] + [标题]      → 同一行
+                  [指标值]   + [趋势胶囊]  → 同一行
+                  原来竖排 4 行，主角卡 247px，把「上次行程」挤出首屏 58px。 */}
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <HcStatusPill status={status} />
+                <h3 className="text-emph font-bold leading-tight text-ink dark:text-hc-d-ink">
+                  {(PROBLEM[hero.key] ?? {})[status] ?? hero.title}
+                </h3>
                 {onSpeak && (
                   <button
                     type="button"
@@ -189,31 +196,34 @@ export function SubjectOverviewPage({
                   </button>
                 )}
               </div>
-              <h3 className="mt-2 text-emph font-bold leading-tight text-ink dark:text-hc-d-ink">
-                {(PROBLEM[hero.key] ?? {})[status] ?? hero.title}
-              </h3>
-              <p className="mt-1 text-body text-ink-soft dark:text-hc-d-ink-soft">
-                {heroRow.label.replace(/\s*\(.*?\)/, '')}{' '}
-                <b className="font-bold tabular-nums text-ink dark:text-hc-d-ink">
+              {/* ⚠️ 四行压成两行：
+                  [状态药丸] + [标题]      → 同一行
+                  [指标值]   + [趋势胶囊]  → 同一行
+                  原来竖排 4 行，主角卡 247px，把「上次行程」挤出首屏 58px。 */}
+              <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="text-body text-ink-soft dark:text-hc-d-ink-soft">
+                  {heroRow.label.replace(/\s*\(.*?\)/, '')}
+                </span>
+                <span className="text-emph font-bold tabular-nums tracking-[-0.02em] text-ink dark:text-hc-d-ink">
                   {heroRow.value?.toFixed(
                     ['rhr', 'hrAvg', 'sdnn', 'respRate', 'spo2Avg', 'spo2Min'].includes(heroRow.field)
                       ? 1
                       : 0,
                   )}
-                </b>{' '}
-                {(heroRow.label.match(/\((.*?)\)/) ?? ['', ''])[1]}
-                {heroRow.days != null && ` · ${heroRow.days} 天`}
-              </p>
-              {heroTrend && (
-                <div className="mt-2">
+                </span>
+                <span className="text-meta text-ink-muted dark:text-hc-d-ink-mute">
+                  {(heroRow.label.match(/\((.*?)\)/) ?? ['', ''])[1]}
+                  {heroRow.days != null && ` · ${heroRow.days} 天`}
+                </span>
+                {heroTrend && (
                   <HcTrendPill dir={heroTrend.dir} pct={heroTrend.pct} suffix={heroTrend.suffix} />
-                </div>
-              )}
+                )}
+              </div>
             </div>
 
             {/* 分数环 */}
             <div className={`flex shrink-0 items-center gap-3 ${isMobile ? 'w-full' : ''}`}>
-              <ScoreRingMini total={score.total} tone={tone} />
+              <ScoreRingMini total={score.total} tone={tone} size={112} />
               <div className="min-w-0">
                 <div className="text-tag text-ink-muted dark:text-hc-d-ink-mute">
                   {score.total == null ? '本期不给总分' : '总分'}
@@ -225,6 +235,18 @@ export function SubjectOverviewPage({
                 )}
               </div>
             </div>
+          </div>
+
+          {/* 数据来源行 —— 放在卡内最底部，和主体之间用一条细线隔开。
+              单独占一行会占 34px，把「上次行程」挤出首屏（实测超出 34px）。 */}
+          <div className="mt-1.5 flex items-center gap-2 border-t border-hc-brand/15 pt-1.5 text-meta leading-tight whitespace-nowrap text-ink-muted dark:border-hc-d-line dark:text-hc-d-ink-mute">
+            <span className="min-w-0 truncate">
+              {person.formatLabel} · {person.period.start} ~ {person.period.end} · 有效{' '}
+              {person.period.validDays}/{person.period.days} 天
+            </span>
+            <DemoNote as="span" className="shrink-0">
+              · 非车端实测
+            </DemoNote>
           </div>
         </HcHeroCard>
       )}
@@ -264,15 +286,6 @@ export function SubjectOverviewPage({
         </span>
       </div>
 
-      {/* 数据来源标注（L1 产品文字，评审模式才显示「非车端实测」）*/}
-      <div className="flex flex-wrap items-center gap-2 text-meta text-ink-muted dark:text-hc-d-ink-mute">
-        <span>
-          {person.formatLabel} · {person.period.start} ~ {person.period.end} · 有效{' '}
-          {person.period.validDays}/{person.period.days} 天
-        </span>
-        <DemoNote as="span">· 非车端实测</DemoNote>
-      </div>
-
       {isDark && <div className="h-1" />}
     </div>
   );
@@ -282,9 +295,11 @@ export function SubjectOverviewPage({
 function ScoreRingMini({
   total,
   tone,
+  size = 124,
 }: {
   total: number | null;
   tone: { color: string };
+  size?: number;
 }) {
   const R = 52;
   const C = 2 * Math.PI * R;
@@ -293,7 +308,10 @@ function ScoreRingMini({
 
   if (total == null) {
     return (
-      <div className="grid h-[124px] w-[124px] shrink-0 place-items-center rounded-full border border-hc-d-line text-center">
+      <div
+        className="grid shrink-0 place-items-center rounded-full border border-hc-d-line text-center"
+        style={{ height: size, width: size }}
+      >
         <div className="px-2 text-meta font-semibold leading-tight text-ink-muted">
           不给总分
         </div>
@@ -302,7 +320,12 @@ function ScoreRingMini({
   }
 
   return (
-    <div className="relative h-[124px] w-[124px] shrink-0" role="img" aria-label={`总分 ${total}`}>
+    <div
+      className="relative shrink-0"
+      style={{ height: size, width: size }}
+      role="img"
+      aria-label={`总分 ${total}`}
+    >
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
         <circle cx="60" cy="60" r={R} fill="none" stroke="rgba(120,180,190,.24)" strokeWidth={9} />
         <circle

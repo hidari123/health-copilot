@@ -197,7 +197,7 @@ export function HcStatusPill({
   const c = statusColor(status);
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-meta font-semibold ${className}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-meta font-semibold leading-tight ${className}`}
       style={{ background: c.bg, color: c.fg }}
     >
       <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: c.fg }} />
@@ -211,11 +211,14 @@ export function HcTrendPill({
   dir,
   pct,
   suffix,
+  compact = false,
   className = '',
 }: {
   dir: 'up' | 'down' | 'flat';
   pct?: number;
   suffix?: string;
+  /** 紧凑档：胶囊内边距减半（指标卡里放不下） */
+  compact?: boolean;
   className?: string;
 }) {
   const arrow = dir === 'up' ? '↗' : dir === 'down' ? '↘' : '→';
@@ -229,19 +232,30 @@ export function HcTrendPill({
         : { bg: 'rgba(110,110,110,.10)', fg: '#5A5A5A' };
   /* ⚠️ flat 方向**不显示百分比** —— 「→ -3.4%」自相矛盾
      （箭头说没方向，数字说有方向）。这种情况只给「持平」两个字。 */
+  /* ⚠️ **suffix（后半段）不能放进胶囊里** ——
+     胶囊是 nowrap 的，「↘ -10.4%　后半段」在 230px 宽的卡片里放不下，
+     会溢出压到隔壁卡片上（实测车机 4 张指标卡全部互相重叠）。
+     胶囊只放「箭头 + 百分比」，suffix 拆成独立的灰字。 */
   const text =
-    dir === 'flat'
-      ? `持平${suffix ? `　${suffix}` : ''}`
-      : pct == null
-        ? ''
-        : `${pct > 0 ? '+' : ''}${pct.toFixed(1)}%${suffix ? `　${suffix}` : ''}`;
+    dir === 'flat' ? '持平' : pct == null ? '' : `${pct > 0 ? '+' : ''}${pct.toFixed(1)}%`;
   return (
-    <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-meta font-semibold ${className}`}
-      style={{ background: tone.bg, color: tone.fg }}
-    >
-      <span aria-hidden>{arrow}</span>
-      {text}
+    <span className={`inline-flex items-center gap-1.5 ${className}`}>
+      {/* ⚠️ 显式收紧行高 —— `text-meta` 的 line-height 是 1.7（20px→34px），
+          在胶囊里会让胶囊高 38px，固定高度的指标卡放不下（实测超 20px）。 */}
+      <span
+        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full font-semibold leading-tight ${
+          compact ? 'px-2 py-1 text-meta' : 'px-2.5 py-1 text-meta'
+        }`}
+        style={{ background: tone.bg, color: tone.fg }}
+      >
+        <span aria-hidden>{arrow}</span>
+        <span className="leading-tight">{text}</span>
+      </span>
+      {suffix && (
+        <span className="shrink-0 whitespace-nowrap text-meta text-ink-muted dark:text-hc-d-ink-mute">
+          {suffix}
+        </span>
+      )}
     </span>
   );
 }
@@ -317,32 +331,48 @@ export function HcMetricCard({
   const { name, unit: parsedUnit } = splitLabel(label);
   const u = unit ?? parsedUnit;
   return (
-    <div className={`flex flex-col rounded-[20px] border border-hc-brand/20 bg-white p-4 shadow-card dark:border-hc-d-line dark:bg-hc-d-card ${className}`}>
+    /* ⚠️ 固定高度 140px —— 内容是 3 行（图标 / 数值 / 底部），
+       实测内容高 129–134px（呼吸率那张因为胶囊文案长一点），
+       留 6px 余量。
+       固定高度的好处：字号变化不会让卡片高度浮动，首屏布局稳定。
+       车机内容区 483px，卡片超过 153px 会把「上次行程」挤出首屏。 */
+    <div
+      className={`flex h-[140px] min-w-0 flex-col overflow-hidden rounded-[20px] border border-hc-brand/20 bg-white p-3 shadow-card dark:border-hc-d-line dark:bg-hc-d-card ${className}`}
+    >
       <div className="flex items-center gap-2">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white ring-1 ring-hc-brand/15 dark:bg-hc-d-sunken dark:ring-hc-d-line">
-          <MetricGlyph field={field} />
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white ring-1 ring-hc-brand/15 dark:bg-hc-d-sunken dark:ring-hc-d-line">
+          <MetricGlyph field={field} size={17} />
         </span>
-        <span className="truncate text-body font-medium text-ink-soft dark:text-hc-d-ink-soft">
+        <span className="truncate text-meta font-medium leading-tight text-ink-soft dark:text-hc-d-ink-soft">
           {name}
         </span>
       </div>
-      <div className="mt-auto flex items-baseline gap-1">
-        <span className="text-number font-bold tabular-nums tracking-[-0.02em] text-ink dark:text-hc-d-ink">
+      {/* ⚠️ 不要用 `mt-auto` —— 它把数值行推到最底部，和底部行叠在一起，
+          固定高度下就被裁掉（实测 122px 卡里内容 138px，超 18px）。
+          改成固定 margin-top，卡片高度和内容高度就解耦了。 */}
+      <div className="mt-2 flex items-baseline gap-1">
+        <span className="text-number font-bold leading-none tabular-nums tracking-[-0.02em] text-ink dark:text-hc-d-ink">
           {fmtMetric(field, value)}
         </span>
         {u && <span className="text-meta font-medium text-ink-muted dark:text-hc-d-ink-mute">{u}</span>}
       </div>
-      <div className="mt-2 flex items-center gap-2">
-        {trend && (
-          <HcTrendPill dir={trend.dir} pct={trend.pct} suffix={trend.suffix} />
-        )}
-        {!trend && note && (
-          <span className="inline-flex items-center rounded-full bg-ink-muted/10 px-2.5 py-1 text-meta font-medium text-ink-soft dark:text-hc-d-ink-soft">
+      {/* ⚠️ 底部一行只放**胶囊 + 天数**。
+          「胶囊 + 后半段 + 天数」三样放一行在 230px 宽的卡里放不下，
+          会折成两行把卡片撑高、首屏露出不全（实测车机 4 张卡全部超高）。
+          「后半段」这种限定词只在**主角卡**上出现（那里空间够），
+          指标卡上省掉 —— 趋势的方向和数值已经够表意。 */}
+      <div className="mt-1.5 flex min-w-0 items-center gap-1.5">
+        {trend ? (
+          <HcTrendPill dir={trend.dir} pct={trend.pct} compact />
+        ) : note ? (
+          <span className="inline-flex shrink-0 items-center rounded-full bg-ink-muted/10 px-2 py-0.5 text-meta font-medium text-ink-soft dark:text-hc-d-ink-soft">
             {shortNote(note, 'ok')}
           </span>
-        )}
+        ) : null}
         {days != null && (
-          <span className="text-meta text-ink-muted dark:text-hc-d-ink-mute">{days} 天</span>
+          <span className="shrink-0 whitespace-nowrap text-meta leading-tight text-ink-muted dark:text-hc-d-ink-mute">
+            {days} 天
+          </span>
         )}
       </div>
     </div>
