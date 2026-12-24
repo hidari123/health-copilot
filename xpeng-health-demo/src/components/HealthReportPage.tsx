@@ -29,7 +29,7 @@ import {
   type CompletenessRow,
 } from './ReportVisuals';
 import { WATCH_PERSON_REPORTS } from '../data/watchReportsV2';
-import { HcDimensionBar } from '../design/components/hcUi';
+import { HcDimensionBar, fmtSleepDuration } from '../design/components/hcUi';
 import {
   CROSS_SOURCE_ROWS,
   SOURCE_SCOPE_TIERS,
@@ -908,10 +908,24 @@ export function HealthReportPage({
                           <div key={r.field}>
                             <div className="flex items-baseline justify-between gap-2">
                               <span className="text-body font-medium text-hc-ink-soft dark:text-hc-d-ink-soft">
-                                {r.label}
+                                {/* ⚠️ 值换成小时后，标签里的「(分钟)」也要换 ——
+                                    否则「睡眠时长 (分钟) 4.7 小时」量纲不自洽。 */}
+                                {r.field === 'sleepMin'
+                                  ? r.label.replace(/\s*\((分钟)\)\s*$/, '').trim()
+                                  : r.label}
                               </span>
                               <span className="text-number font-bold tabular-nums text-hc-ink dark:text-hc-d-ink">
-                                {fmt(r.value, Number.isInteger(r.value as number) ? 0 : 1)}
+                                {/* ⚠️ 睡眠时长显示成**小时**（用户要求）。
+                                    只换显示值和单位 —— 下面的说明文字、
+                                    参考区间（420–540 分钟）仍是分钟口径。 */}
+                                {r.field === 'sleepMin'
+                                  ? fmtSleepDuration(r.value as number).value
+                                  : fmt(r.value, Number.isInteger(r.value as number) ? 0 : 1)}
+                                {r.field === 'sleepMin' && (
+                                  <span className="ml-1.5 text-fine font-normal text-hc-ink-soft dark:text-hc-d-ink-soft">
+                                    {fmtSleepDuration(r.value as number).unit}
+                                  </span>
+                                )}
                                 {r.days != null && (
                                   <span
                                     className={`ml-1.5 text-fine font-normal tabular-nums ${metaText}`}

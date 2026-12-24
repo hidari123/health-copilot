@@ -137,6 +137,29 @@ export function fmtMetric(field: string, value: number | null | undefined): stri
 }
 
 /**
+ * 睡眠时长的**显示**单位换算：分钟 → 小时。
+ *
+ * ⚠️ 为什么只在显示层换：
+ *   数据里、模型依据里、参考区间（420–540 分钟）都是**分钟**口径 ——
+ *   改了那些，「4.7 小时低于 420–540 分钟」这种句子就读不通了。
+ *   所以只换**屏幕上那个数字和单位**，依据文字原样保留分钟。
+ *
+ * 规则：≥ 60 分钟才换算成小时（不足 1 小时还是显示分钟更好读）。
+ *
+ * @returns 显示值 + 显示单位
+ */
+export function fmtSleepDuration(value: number | null | undefined): {
+  value: string;
+  unit: string;
+} {
+  if (value == null || !Number.isFinite(value)) return { value: '—', unit: '小时' };
+  if (Math.abs(value) < 60) return { value: value.toFixed(0), unit: '分钟' };
+  /* 保留 1 位小数：284 分钟 → 4.7 小时。 */
+  const hours = value / 60;
+  return { value: hours.toFixed(1), unit: '小时' };
+}
+
+/**
  * 把「静息心率 (bpm)」拆成名称与单位。
  * 指标标签里单位用括号，UI 上单位要小一号、浅一档。
  */

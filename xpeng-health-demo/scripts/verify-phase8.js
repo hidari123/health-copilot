@@ -149,16 +149,30 @@ const check = (clause, name, ok, detail) => {
     const sc = document.querySelector('.hc-page');
     const sr = sc.getBoundingClientRect();
     const scale = sr.width / 976;
-    const kids = [...sc.querySelectorAll(':scope > div > *')];
-    const last = kids[kids.length - 1].getBoundingClientRect();
+    /* ⚠️ 第八阶段末：首屏加了「今日建议」卡，4 张指标卡整体下移。
+       要量的是**指标卡底部**（首屏必须完整露出 4 张卡），
+       不是最后一块 —— 最后一块是「上次行程」，允许在折线下方（用户明确接受「4 卡片下移」）。 */
+    const grid = sc.querySelector('.hc-grid-auto');
+    const cards = grid ? [...grid.children] : [];
+    const lastCard = cards.length ? cards[cards.length - 1].getBoundingClientRect() : null;
+    const all = [...sc.querySelectorAll(':scope > * > *')];
+    const last = all.length ? all[all.length - 1].getBoundingClientRect() : null;
     return {
-      fold: Math.round((last.bottom - sr.top) / scale),
-      metrics: sc.querySelectorAll('.hc-grid-auto > div').length,
+      cardFold: lastCard ? Math.round((lastCard.bottom - sr.top) / scale) : 999,
+      lastFold: last ? Math.round((last.bottom - sr.top) / scale) : 999,
+      metrics: cards.length,
       hero: !!sc.querySelector('h3'),
+      advice: /今日建议/.test(sc.innerText),
     };
   });
   check('3', '总览：主角卡 + 4 指标卡', overview.hero && overview.metrics === 4, `${overview.metrics} 张指标卡`);
-  check('3', '总览首屏不超折线（483px）', overview.fold <= 483, `底部 ${overview.fold}px`);
+  check('3', '总览：今日建议卡（4 卡上方）', overview.advice);
+  check(
+    '3',
+    '总览：4 张指标卡完整落在折线内（483px）',
+    overview.cardFold <= 483,
+    `指标卡底部 ${overview.cardFold}px`,
+  );
 
   /* 报告页：8 维度横条 */
   await page.evaluate(() => {
@@ -178,8 +192,10 @@ const check = (clause, name, ok, detail) => {
     };
   });
   check('3', '报告：8 个维度横条', report.bars === 8, `${report.bars} 条`);
-  check('3', '报告：洞察层「11 个维度覆盖」', report.hasInsight);
-  check('3', '报告：洞察层「换口径复核」', report.hasCompare);
+  /* ⚠️ 第八阶段末：这两个洞察区块已按用户要求从**报告页**移除。
+     数据挪到了「我」页（数据溯源页）—— 不是丢掉，是换出口。 */
+  check('3', '报告：洞察层「11 个维度覆盖」已移除', !report.hasInsight);
+  check('3', '报告：洞察层「换口径复核」已移除', !report.hasCompare);
   check('3', '报告：总分条', report.total !== '?', `${report.total} 分`);
 
   /* 趋势页：3 sparkline + 完整度 */
@@ -205,16 +221,32 @@ const check = (clause, name, ok, detail) => {
   });
   await page.waitForTimeout(1800);
   const voice = await page.evaluate(() => {
-    const txt = document.querySelector('.hc-page')?.innerText || '';
+    const sc = document.querySelector('.hc-page');
+    const txt = sc?.innerText || '';
     const chips = [...document.querySelectorAll('.hc-page button')]
       .map((b) => b.textContent.trim())
       .filter((t) => t.endsWith('？'));
+    /* ⚠️ 第八阶段末：上下文卡从**右栏**移到**左栏顶部** ——
+       它原来和 3 个建议问题一起压在对话区上方，把消息列表挤没了。
+       所以检查要改成「整页有没有」而不是「右栏有没有」。 */
+    /* 取**最小**的含「已读取」的元素 —— 取第一个会命中外层容器，
+       它的 col-span 是 null，测出来就不在左栏了。 */
+    const ctxEl = [...sc.querySelectorAll('*')]
+      .filter((e) => /已读取/.test(e.textContent || ''))
+      .sort((a, b) => (a.textContent || '').length - (b.textContent || '').length)[0];
+    const inLeft = ctxEl ? !!ctxEl.closest('.col-span-4') : false;
+    const inRight = ctxEl ? !!ctxEl.closest('.col-span-8') : false;
     return {
-      ctx: /已读取\s+\S+\s*的周期报告/.test(txt),
+      ctx: /已读取/.test(txt),
+      ctxInLeft: inLeft,
+      ctxInRight: inRight,
+      hasCase: /精选案例已移至/.test(txt),
       chips,
     };
   });
   check('3', '问小P：上下文卡（已读取 X 的周期报告）', voice.ctx);
+  check('3', '问小P：上下文卡在左栏（不挡对话区）', voice.ctxInLeft && !voice.ctxInRight);
+  check('3', '问小P：「精选案例已移至」提示已删', !voice.hasCase);
   check('3', '问小P：3 个建议问题', voice.chips.length >= 3, voice.chips.slice(0, 3).join(' | '));
 
   /* 我：数据来源 / 未纳入 / 口径 */

@@ -1,6 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Lightbulb, Volume2, VolumeX } from 'lucide-react';
-import { HcHeroCard, HcMetricCard, HcStatusPill, HcTrendPill } from '../design/components/hcUi';
+import {
+  HcHeroCard,
+  HcMetricCard,
+  HcStatusPill,
+  HcTrendPill,
+  fmtSleepDuration,
+} from '../design/components/hcUi';
 import { DemoNote } from '../design/ReviewMode';
 import type { HcStatus } from '../design';
 import { buildDisplayScore, scoreTone } from '../engine/watchScore';
@@ -216,19 +222,37 @@ export function SubjectOverviewPage({
                 <span className="text-body text-ink-soft dark:text-hc-d-ink-soft">
                   {heroRow.label.replace(/\s*\(.*?\)/, '')}
                 </span>
-                <span className="text-emph font-bold tabular-nums tracking-[-0.02em] text-ink dark:text-hc-d-ink">
-                  {heroRow.value?.toFixed(
-                    ['rhr', 'hrAvg', 'sdnn', 'respRate', 'spo2Avg', 'spo2Min'].includes(
-                      heroRow.field,
-                    )
-                      ? 1
-                      : 0,
-                  )}
-                </span>
-                <span className="text-meta text-ink-muted dark:text-hc-d-ink-mute">
-                  {(heroRow.label.match(/\((.*?)\)/) ?? ['', ''])[1]}
-                  {heroRow.days != null && ` · ${heroRow.days} 天`}
-                </span>
+                {/* ⚠️ 睡眠时长按**小时**显示（用户要求「把多长分钟换算成小时」）。
+                    只换**屏幕上这个数字和单位** ——
+                    依据文字、参考区间（420–540 分钟）仍是分钟口径，
+                    换了那些句子会读不通（「4.7 小时低于 420–540 分钟」）。 */}
+                {heroRow.field === 'sleepMin' ? (
+                  <>
+                    <span className="text-emph font-bold tabular-nums tracking-[-0.02em] text-ink dark:text-hc-d-ink">
+                      {fmtSleepDuration(heroRow.value).value}
+                    </span>
+                    <span className="text-meta text-ink-muted dark:text-hc-d-ink-mute">
+                      {fmtSleepDuration(heroRow.value).unit}
+                      {heroRow.days != null && ` · ${heroRow.days} 天`}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-emph font-bold tabular-nums tracking-[-0.02em] text-ink dark:text-hc-d-ink">
+                      {heroRow.value?.toFixed(
+                        ['rhr', 'hrAvg', 'sdnn', 'respRate', 'spo2Avg', 'spo2Min'].includes(
+                          heroRow.field,
+                        )
+                          ? 1
+                          : 0,
+                      )}
+                    </span>
+                    <span className="text-meta text-ink-muted dark:text-hc-d-ink-mute">
+                      {(heroRow.label.match(/\((.*?)\)/) ?? ['', ''])[1]}
+                      {heroRow.days != null && ` · ${heroRow.days} 天`}
+                    </span>
+                  </>
+                )}
                 {heroTrend && (
                   <HcTrendPill dir={heroTrend.dir} pct={heroTrend.pct} suffix={heroTrend.suffix} />
                 )}
