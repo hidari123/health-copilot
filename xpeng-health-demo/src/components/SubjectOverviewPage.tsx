@@ -7,6 +7,7 @@ import {
   HcTrendPill,
   fmtSleepDuration,
 } from '../design/components/hcUi';
+import { HcWindowSwitch } from '../design/components/HcWindowSwitch';
 import { DemoNote } from '../design/ReviewMode';
 import type { HcStatus } from '../design';
 import { buildDisplayScore, scoreTone } from '../engine/watchScore';
@@ -36,8 +37,10 @@ import type { ThemeMode, ViewportMode } from '../types/health';
  */
 
 interface SubjectOverviewPageProps {
-  /** 统计窗口（整周期 / 近 14 天 / 近 7 天）—— 外侧产品栏切换 */
+  /** 统计窗口（整周期 / 近 14 天 / 近 7 天）—— **屏内**总分旁切换 */
   watchWindow?: WatchWindow;
+  /** 切换统计窗口 */
+  onChangeWatchWindow?: (w: WatchWindow) => void;
   person: WatchPersonReport;
   viewport: ViewportMode;
   theme: ThemeMode;
@@ -54,6 +57,21 @@ interface SubjectOverviewPageProps {
  * ⚠️ 不是维度名，是「问题」——
  * 「睡眠」只说了部位，「睡眠不足」才说了结论。
  */
+/**
+ * 把文字里的「N 分钟」换算成「N 小时」（只换**显示**，不改数据）。
+ *
+ * ⚠️ 只换**睡眠时长**那类分钟数 —— 别的「分钟」（如「32 分钟」行程时长）
+ *    不是小时量纲，换了会错。
+ *    判据：数字 > 60 才换算；≤60 不到 1 小时，保持分钟更好读。
+ */
+function minutesToHoursInText(text: string): string {
+  return text.replace(/(\d+(?:\.\d+)?)\s*分钟/g, (full, numStr: string) => {
+    const n = parseFloat(numStr);
+    if (!Number.isFinite(n) || n < 60) return full;
+    return `${(n / 60).toFixed(1)} 小时`;
+  });
+}
+
 const PROBLEM: Record<string, Record<string, string>> = {
   cardio: { attention: '心率偏高', notice: '心率需留意', ok: '心率平稳' },
   sleep: { attention: '睡眠不足', notice: '睡眠需留意', ok: '睡眠平稳' },
@@ -90,6 +108,7 @@ const greetingOf = (): string => {
 export function SubjectOverviewPage({
   person,
   watchWindow = 'whole',
+  onChangeWatchWindow,
   viewport,
   theme,
   onOpenReport,
@@ -271,6 +290,19 @@ export function SubjectOverviewPage({
                     {score.judged}/{score.dimCount} 维度可判定
                   </div>
                 )}
+                {/* ⚠️ 第八阶段末：统计窗口切换器**放进屏内**（总分下面）——
+                    用户明确说「整周期 14天 7天的这种放在首页总分那里
+                    放车机/手机里面 这个是属于用户自己切换的」。
+                    之前按「产品侧外移」放外侧栏 —— 那条规则针对的是
+                    导出/打印这类**产品功能入口**，统计窗口是**内容筛选**。 */}
+                {onChangeWatchWindow && (
+                  <HcWindowSwitch
+                    value={watchWindow}
+                    onChange={onChangeWatchWindow}
+                    size="sm"
+                    className="mt-1"
+                  />
+                )}
               </div>
             </div>
           </div>
@@ -313,34 +345,39 @@ export function SubjectOverviewPage({
            整张卡 223px，把 4 张指标卡和「上次行程」全挤出 483px 折线（实测）。
            现在只留「标题 + 依据（1 行截断）+ 动作按钮」，
            advice.text 的完整版在报告页「建议与行动」里。 */
-        <section className="rounded-[20px] border border-hc-brand/25 bg-hc-brand/8 px-4 py-2.5 shadow-card dark:border-hc-d-line dark:bg-hc-d-card">
+        /* ⚠️ 第八阶段末：底色从 `bg-hc-brand/8`（8% 蓝，几乎是白）改成**实底蓝**。
+           用户反馈「这张卡片不明显 建议的这个模块需要突出 吸引眼球」——
+           8% 的底色跟白卡几乎分不出来，等于没有强调。
+           建议是首屏唯一「要你做点什么」的东西，用品牌实底 + 白字最抓眼。 */
+        <section className="rounded-[20px] bg-hc-brand px-4 py-2.5 shadow-card dark:bg-hc-d-brand-ink">
           <div className="flex items-center gap-2.5">
-            <Lightbulb className="h-4 w-4 shrink-0 text-hc-brand-ink" aria-hidden="true" />
+            <Lightbulb className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-2 leading-tight">
-                <span className="shrink-0 text-meta font-semibold leading-tight text-ink-muted dark:text-hc-d-ink-mute">
+                <span className="shrink-0 rounded-full bg-white/20 px-2 py-0.5 text-meta font-semibold leading-tight text-white">
                   今日建议
                 </span>
-                <span className="truncate text-body font-bold leading-tight text-ink dark:text-hc-d-ink">
+                <span className="truncate text-body font-bold leading-tight text-white">
                   {heroAdvice.title}
                 </span>
               </div>
               {/* ⚠️ text-meta 的 lineHeight 是 1.7（20×1.7=34px/行）——
-                  首屏空间紧张，这里收紧到 1.35（27px），两行省 14px。 */}
-              <div className="truncate text-meta leading-[1.35] text-ink-muted dark:text-hc-d-ink-mute">
-                依据：{heroAdvice.basis}
+                  首屏空间紧张，这里收紧到 1.35（27px），两行省 14px。
+                  ⚠️ 依据里的「284.3 分钟」也换成小时（用户要求「这里分钟也改成小时」）。 */}
+              <div className="truncate text-meta leading-[1.35] text-white/80">
+                依据：{minutesToHoursInText(heroAdvice.basis)}
               </div>
             </div>
             <button
               type="button"
               onClick={() => setAdviceToast(`已加入待办：${heroAdvice.title}（演示）`)}
-              className="shrink-0 rounded-btn border border-hc-brand px-2.5 py-1 text-meta font-medium text-hc-brand-ink transition hover:bg-hc-brand/10"
+              className="shrink-0 rounded-btn border border-white/70 bg-white/15 px-2.5 py-1 text-meta font-medium text-white transition hover:bg-white/25"
             >
               {heroAdvice.actionLabel}
             </button>
           </div>
           {adviceToast && (
-            <p className="mt-1.5 truncate rounded-btn bg-hc-brand/10 px-2.5 py-1 text-meta text-hc-brand-ink">
+            <p className="mt-1.5 truncate rounded-btn bg-white/20 px-2.5 py-1 text-meta text-white">
               {adviceToast}
             </p>
           )}

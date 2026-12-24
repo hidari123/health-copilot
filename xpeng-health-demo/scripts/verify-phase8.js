@@ -163,10 +163,31 @@ const check = (clause, name, ok, detail) => {
       metrics: cards.length,
       hero: !!sc.querySelector('h3'),
       advice: /今日建议/.test(sc.innerText),
+      /* 建议卡是不是实底蓝（醒目）—— 取它的背景色，跟白卡比 */
+      windowTabs: [...sc.querySelectorAll('[role="tab"]')].map((t) => t.textContent.trim()),
+      adviceSolidBlue: (() => {
+        const el = [...sc.querySelectorAll('section')].find((s) => /今日建议/.test(s.innerText || ''));
+        if (!el) return false;
+        const bg = getComputedStyle(el).backgroundColor;
+        const m = bg.match(/\d+/g);
+        if (!m) return false;
+        const [r, g, b] = m.map(Number);
+        /* 蓝底：B 明显大于 R，且 R 明显小于 200 */
+        return b > 120 && b > r + 40 && r < 120;
+      })(),
     };
   });
   check('3', '总览：主角卡 + 4 指标卡', overview.hero && overview.metrics === 4, `${overview.metrics} 张指标卡`);
   check('3', '总览：今日建议卡（4 卡上方）', overview.advice);
+  check('3', '总览：建议卡用实底蓝（醒目）', overview.adviceSolidBlue);
+  /* ⚠️ 窗口切换器在**总览页屏内**（总分下面）——
+     这段代码在切到报告页之前跑，所以这里量得到。 */
+  check(
+    '3',
+    '总览：屏内统计窗口切换器（3 个窗口）',
+    overview.windowTabs.length === 3,
+    overview.windowTabs.join('/'),
+  );
   check(
     '3',
     '总览：4 张指标卡完整落在折线内（483px）',
@@ -279,13 +300,16 @@ const check = (clause, name, ok, detail) => {
     const txt = el.innerText || '';
     return {
       hasReportOut: /报告输出/.test(txt),
-      hasWindow: /统计窗口/.test(txt) || !!document.querySelector('select[aria-label="切换统计窗口"]'),
-      windowOpts: [...document.querySelectorAll('select[aria-label="切换统计窗口"] option')].map((o) => o.textContent.trim()),
+      /* ⚠️ 第八阶段末：窗口切换**从外侧栏挪进屏内**（总览页总分下面）——
+         用户说「这个是属于用户自己切换的」。所以这里断言外侧栏**没有**它。 */
+      outerHasWindow:
+        /统计窗口/.test(txt) || !!document.querySelector('select[aria-label="切换统计窗口"]'),
+      inPageTabs: [...document.querySelectorAll('.hc-page [role="tab"]')].map((t) => t.textContent.trim()),
       hasSubject: [...document.querySelectorAll('button')].some((b) => /fangqi/.test(b.textContent || '')),
     };
   });
   check('4', '外侧栏有「报告输出」入口（打印/导出）', bar.hasReportOut);
-  check('4', '外侧栏有「统计窗口」切换', bar.hasWindow, bar.windowOpts.join('/'));
+  check('4', '外侧栏**没有**窗口切换（已挪进屏内）', !bar.outerHasWindow);
   check('4', '外侧栏有 7 人受试者选择', bar.hasSubject);
 
   /* 屏内不该再有产品按钮 */

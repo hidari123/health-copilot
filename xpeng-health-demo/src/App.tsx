@@ -1006,8 +1006,6 @@ export default function App() {
           onPrintReport={handlePrintReport}
           onExportReport={() => setHealthExportOpen(true)}
           onExportTripReport={() => setTripExportOpen(true)}
-          watchWindow={watchWindow}
-          onChangeWatchWindow={setWatchWindow}
         />
       )}
 
@@ -1110,6 +1108,7 @@ export default function App() {
                   <SubjectOverviewPage
                     person={exportPerson}
                     watchWindow={watchWindow}
+                    onChangeWatchWindow={setWatchWindow}
                     viewport={effectiveViewport}
                     theme={theme}
                     onOpenReport={() => setActiveTab('health_report')}

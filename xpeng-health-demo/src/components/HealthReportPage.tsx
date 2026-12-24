@@ -42,7 +42,6 @@ import {
   buildDisplayScore,
   personalBand,
   sortDims,
-  DIM_TITLE,
   type WatchWindow,
 } from '../engine/watchScore';
 import type {
@@ -90,12 +89,6 @@ interface HealthReportPageProps {
   /** 打印 / 存为 PDF */
   onPrint: () => void;
 }
-
-/** 维度中文名 → dim key（异常摘要分组用）。
- *  「心率变异性 SDNN」这种带后缀的也要能匹配上 —— 前缀命中即可。 */
-const DIM_BY_LABEL: Record<string, string> = Object.fromEntries(
-  Object.entries(DIM_TITLE).map(([k, v]) => [v, k]),
-);
 
 /** summary 前缀 → 所属维度 key（可多个 = 合并行）。
  *  ⚠️ 这些前缀是**指标名**，不是维度中文名。 */

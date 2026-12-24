@@ -16,7 +16,7 @@ import type { ThemeMode, ViewportMode } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
 import { buildDisplayScore } from '../engine/watchScore';
 import type { WatchWindow } from '../engine/watchScore';
-import { PDF_ARCHIVE_COMPARE, PDF_DIM_COVERAGE, WATCH_BATCH_INFO } from '../data/watchReportsV2';
+import { PDF_ARCHIVE_COMPARE, WATCH_BATCH_INFO } from '../data/watchReportsV2';
 
 /**
  * 「我」页（第八阶段重做）。
@@ -117,17 +117,6 @@ export function MePage({
      口径复核属于口径，不属于报告结论。 */
   const archiveCompare = PDF_ARCHIVE_COMPARE[person.code];
 
-  /* ── 11 个健康维度里能算几个（PDF 表 12）── */
-  const cov = useMemo(() => {
-    const e = Object.entries(PDF_DIM_COVERAGE);
-    return {
-      ok: e.filter(([, v]) => v.tier === 'ok').length,
-      warn: e.filter(([, v]) => v.tier === 'warn').length,
-      none: e.filter(([, v]) => v.tier === 'none').length,
-      total: e.length,
-    };
-  }, []);
-
   const rows: {
     key: string;
     icon: typeof Database;
@@ -184,11 +173,16 @@ export function MePage({
       <section className={`rounded-[20px] border p-4 ${card}`}>
         <div className="flex items-center gap-3">
           <div
-            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg font-semibold ${
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-bold lowercase ${
               isDark ? 'bg-hc-d-line text-slate-200' : 'bg-hc-brand/12 text-hc-brand-ink'
             }`}
           >
-            {person.label.slice(-1)}
+            {/* ⚠️ 第八阶段末：原来取 `slice(-1)`（**最后**一个字母）——
+                mg→g、zzh→h、tm→m、fangqi→i… 字母本身没辨识度，
+                加粗后还容易被看成大写（用户：「这个字母在圆圈里都展示大写」）。
+                改成取**首字母**并显式 lowercase —— 昵称本来就是小写的，
+                圆圈里就该是小写，不该被 `font-semibold` 看着像大写。 */}
+            {person.label.slice(0, 1)}
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-title font-bold">{person.label}</div>
@@ -428,21 +422,6 @@ export function MePage({
             </button>
           );
         })}
-      </section>
-
-      {/* ══ 维度覆盖（PDF 表 12）══ */}
-      <section className={`rounded-[20px] border p-4 ${card}`}>
-        <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-body font-bold text-ink dark:text-hc-d-ink">
-            11 个健康维度里，我们能算几个
-          </h3>
-          <span className="shrink-0 text-meta text-ink-muted">
-            完整 {cov.ok} · 有限 {cov.warn} · 无 {cov.none}
-          </span>
-        </div>
-        <p className="mt-1.5 text-meta leading-relaxed text-ink-muted">
-          {cov.none} 个维度没有专项评估数据（不是「没问题」，是「没数据」）。
-        </p>
       </section>
 
       {/* ══ 口径与版本 ══ */}
