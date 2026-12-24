@@ -34,7 +34,7 @@ import { HcDimensionBar } from '../design/components/hcUi';
 import {
   CROSS_SOURCE_ROWS,
   SOURCE_SCOPE_TIERS,
-  UNUSED_EXPORTS,
+  unusedExports,
   fieldSource,
 } from '../data/watchSources';
 import {
@@ -895,7 +895,7 @@ export function HealthReportPage({
             const cardSources = Array.from(
               new Set(
                 rows
-                  .map((r) => fieldSource(person.code, r.field))
+                  .map((r) => fieldSource(person.code, r.field, person.sources))
                   .filter(Boolean)
                   .map((s) => `${s!.label}（${s!.file}）${s!.note ? ` · ${s!.note}` : ''}`),
               ),
@@ -1305,13 +1305,13 @@ export function HealthReportPage({
             </div>
           ))}
         </div>
-        {UNUSED_EXPORTS[person.code]?.length ? (
+        {unusedExports(person.code, person.unused).length ? (
           <div className="mt-3">
             {/* ⚠️ 第六阶段：分区标题 20px / 未纳入卡 3 个文本全 20px。
                 改：分区标题 text-emph（26px），文件名 20px 灰，说明 20px。 */}
             <div className="text-emph font-semibold">导出中存在但本版未纳入结论的数据</div>
             <div className="mt-2 space-y-1.5">
-              {UNUSED_EXPORTS[person.code].map((u) => (
+              {unusedExports(person.code, person.unused).map((u) => (
                 <div
                   key={u.file}
                   className={`rounded-lg border px-3 py-2 ${

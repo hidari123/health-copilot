@@ -106,7 +106,28 @@ const SOURCES_BY_CODE: Record<string, Record<string, FieldSource>> = {
   D: KV_TYPE,
 };
 
-export function fieldSource(code: string, field: string): FieldSource | null {
+/**
+ * 取某个指标的来源。
+ *
+ * ⚠️ 第八阶段：**优先读 `person.sources{}`**（7 份真实档案逐字段的来源，
+ *    来自 people.json），读不到才回退到下面按导出格式硬编码的表。
+ *
+ *    为什么不直接删掉硬编码表 ——
+ *    A/B/D 的 `sources` 是空的（people.json 没给逐字段来源），
+ *    只有按格式（逐条记录型 / 数据库表型 / Key-Value 型）推断的兜底。
+ *
+ *    数据源优先级：
+ *      1. person.sources[field]   ← 真实档案的逐字段来源（E/F/G/C 有）
+ *      2. SOURCES_BY_CODE[code]   ← 按导出格式推断的兜底（A/B/D 用）
+ *      3. null                    ← 这个指标确实没有来源说明
+ */
+export function fieldSource(
+  code: string,
+  field: string,
+  personSources?: Record<string, FieldSource>,
+): FieldSource | null {
+  const fromPerson = personSources?.[field];
+  if (fromPerson) return fromPerson;
   return SOURCES_BY_CODE[code]?.[field] ?? null;
 }
 
@@ -156,6 +177,23 @@ export const UNUSED_EXPORTS: Record<string, { label: string; file: string; why: 
     },
   ],
 };
+
+/**
+ * 取某个受试者「未纳入结论的数据」清单。
+ *
+ * ⚠️ 第八阶段：**优先读 `person.unused[]`**（7 份真实档案的实际未纳入项，
+ *    来自 people.json），读不到才回退到下面按 code 硬编码的表。
+ *
+ *    7 人里 E/G 各有 5 项未纳入，A/B/F 各 1 项，C/D 0 项 ——
+ *    硬编码表只有 A/B/C，E/F/G 是空的，必须走真实数据。
+ */
+export function unusedExports(
+  code: string,
+  personUnused?: { label: string; file: string; why: string }[],
+): { label: string; file: string; why: string }[] {
+  if (personUnused && personUnused.length > 0) return personUnused;
+  return UNUSED_EXPORTS[code] ?? [];
+}
 
 /** 数据源决定能反馈什么（会议口径）。 */
 export interface ScopeTier {

@@ -8,7 +8,7 @@
  * 口径与页面完全一致：分数只作个人周期内的趋势参考，不构成临床诊断。
  */
 import { DIM_WEIGHTS, buildDisplayScore, personalBand } from '../engine/watchScore';
-import { CROSS_SOURCE_ROWS, UNUSED_EXPORTS, fieldSource } from '../data/watchSources';
+import { CROSS_SOURCE_ROWS, fieldSource, unusedExports } from '../data/watchSources';
 import type { WatchDimStatus, WatchGrade, WatchPersonReport } from '../types/watchReport';
 import type { CoachVerdict } from '../engine/coachVerdict';
 import type {
@@ -289,7 +289,7 @@ ${rule.factors
     if (pts.length < 2) return '';
     const values = pts.map((d) => d[m.field] as number);
     const labels = pts.map((d) => d.date.slice(5));
-    const src = fieldSource(person.code, m.field as string);
+    const src = fieldSource(person.code, m.field as string, person.sources);
     return `<div class="chart">
   <div class="cap">${esc(m.label)}（${esc(m.unit)}）</div>
   ${lineSvg(values, labels, { unit: m.unit, color: scoreColor })}
@@ -307,7 +307,7 @@ ${rule.factors
     )
     .join('\n');
 
-  const unused = UNUSED_EXPORTS[person.code] ?? [];
+  const unused = unusedExports(person.code, person.unused);
   const crossRows = CROSS_SOURCE_ROWS.map((row) => {
     const avail = row.available(person.code);
     return `<tr>
