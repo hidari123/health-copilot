@@ -52,8 +52,15 @@ export interface WatchAdvice {
   actionLabel: string;
 }
 
+/**
+ * 逐日数据点。
+ *
+ * 前 10 个字段是所有档案共有的通用指标；后面是平台专有指标
+ * （Whoop / 小米 / Apple 各自的算法），**不参与评分，只作说明与纵向比较**。
+ */
 export interface WatchDailyPoint {
   date: string;
+  /* ── 通用指标 ── */
   rhr: number | null;
   hrAvg: number | null;
   steps: number | null;
@@ -63,6 +70,78 @@ export interface WatchDailyPoint {
   respRate: number | null;
   sdnn: number | null;
   exerciseMin: number | null;
+  /* ── 睡眠构成 ── */
+  hrMin?: number | null;
+  hrMax?: number | null;
+  deepMin?: number | null;
+  remMin?: number | null;
+  lightMin?: number | null;
+  awakeMin?: number | null;
+  inBedMin?: number | null;
+  napMin?: number | null;
+  /* ── 活动与行为 ── */
+  activeKcal?: number | null;
+  standHours?: number | null;
+  workoutCount?: number | null;
+  workoutMin?: number | null;
+  stressAvg?: number | null;
+  wearSamples?: number | null;
+  /* ── 平台专有（E/F/G 有）── */
+  hrvMs?: number | null;
+  skinTemp?: number | null;
+  wristTemp?: number | null;
+  recovery?: number | null;
+  strain?: number | null;
+  sleepDebtMin?: number | null;
+  sleepPerf?: number | null;
+  sleepEff?: number | null;
+  sleepConsist?: number | null;
+  daylightMin?: number | null;
+  vitality?: number | null;
+}
+
+/** 某个字段来自哪个导出文件、有什么口径限制 */
+export interface WatchFieldSource {
+  label: string;
+  file: string;
+  note?: string;
+}
+
+/** 平台专有指标（不参与评分，只作说明与纵向比较） */
+export interface WatchExtra {
+  label: string;
+  value: number;
+  unit: string;
+  note?: string;
+  source?: string;
+  days?: number;
+}
+
+/** 未纳入本报告的导出数据及原因 */
+export interface WatchUnused {
+  label: string;
+  file: string;
+  why: string;
+}
+
+/** 模型分析（来自固化分析文件），带数据指纹用于判断是否过期 */
+export interface WatchModelDim {
+  key: string;
+  title: string;
+  status: WatchDimStatus;
+  score: number | null;
+  reason?: string;
+  evidence?: string[];
+}
+
+export interface WatchModelVerdict {
+  fingerprint: string;
+  model: string;
+  createdAt: string;
+  warnings: string[];
+  overall: { status: WatchDimStatus; summary: string };
+  analysis: { highlights: string[]; concerns: string[]; trend: string };
+  dims: WatchModelDim[];
 }
 
 export interface WatchPersonReport {
@@ -83,4 +162,16 @@ export interface WatchPersonReport {
     boundary: string[];
     sourceNote: string;
   };
+  /** 按字段列出的数据来源与口径说明（键为指标字段名） */
+  sources: Record<string, WatchFieldSource>;
+  /** 排除了哪些导出数据、为什么 */
+  unused: WatchUnused[];
+  /** 平台专有指标 */
+  extras: WatchExtra[];
+  /** 长周期逐日数据（超出本期周期的部分） */
+  longDaily: WatchDailyPoint[];
+  /** 长周期跨度（天） */
+  spanDays: number;
+  /** 固化分析：整周期 + 近 14 天 + 近 7 天 */
+  verdicts: Record<string, WatchModelVerdict>;
 }

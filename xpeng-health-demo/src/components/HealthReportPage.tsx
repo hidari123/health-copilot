@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+﻿import { useMemo, useRef, useState } from 'react';
 import type { EChartsOption } from 'echarts';
 import {
   Activity,
@@ -33,7 +33,7 @@ import {
   StatTrio,
   type CompletenessRow,
 } from './ReportVisuals';
-import { WATCH_PERSON_REPORTS } from '../data/watchReports';
+import { WATCH_PERSON_REPORTS } from '../data/watchReportsV2';
 import {
   CROSS_SOURCE_ROWS,
   SOURCE_SCOPE_TIERS,

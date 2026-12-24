@@ -6,8 +6,35 @@
  * - 只有「可判定」的维度参与计算；不判定 / 数据不足 / 未接入的维度一律不参与，
  *   既不加分也不扣分，避免「数据差的人分数低」。
  * - 数据质量问题（异常值、口径缺口）不扣健康分，单独列在「口径与数据质量」里。
+ *
+ * ## 两套分数，怎么用
+ *
+ * - **规则分**（本文件的 `buildPersonScore`）：完全确定、可复算，但扣分因子是硬阈值
+ *   （状态扣 0/10/22、趋势扣 8），展示出来就是一张「扣分清单」，观感差且容易被质疑。
+ * - **模型分**（`buildPersonScoreWithModel`）：来自固化分析，每个维度带
+ *   `status` + `score` + `reason` + `evidence[]`，可读性和说服力都更好。
+ *
+ * 源码包已经做过一次选择（`effectiveScore.ts` 原话）：
+ * 「规则扣分因子不再展示（用户选择「规则分不展示」），需要关注的内容改由模型理由承担。」
+ *
+ * 所以本项目：**屏内用模型分，规则分只做兜底和校验。**
+ *
+ * ## 导出必须一致
+ *
+ * 源码包自己有个坑：实时页走模型分（79），下载版 `reports/A.html` 走规则分（88），
+ * 用户导出后看到分数变了。本项目**导出必须和屏内走同一个函数**。
+ *
+ * ## 过期保护
+ *
+ * 固化分析带 `fingerprint`（数据指纹）。数据变了但分析没重新生成时，
+ * **不能静默退回规则分** —— 那会让分数从 79 突然跳到 88，用户以为数据出问题。
+ * 要显式标「分析已过期」。
  */
-import type { WatchDimStatus, WatchPersonReport } from '../types/watchReport';
+import type {
+  WatchDimStatus,
+  WatchModelVerdict,
+  WatchPersonReport,
+} from '../types/watchReport';
 
 /** 维度权重（公开写死在页面上，便于核对）。合计 1.0。 */
 export const DIM_WEIGHTS: Record<string, number> = {
@@ -301,3 +328,207 @@ export function personalBand(values: number[]): PersonalBand | null {
   };
   return { median: q(0.5), p25: q(0.25), p75: q(0.75), n: v.length };
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+ * 模型分层：屏内展示用的分数
+ * ══════════════════════════════════════════════════════════════════════ */
+
+/** 分析窗口 */
+export type WatchWindow = 'whole' | 'd14' | 'd7';
+
+export const WATCH_WINDOW_LABEL: Record<WatchWindow, string> = {
+  whole: '整周期',
+  d14: '近 14 天',
+  d7: '近 7 天',
+};
+
+/** 维度顺序：与评分权重表一致 */
+export const DIM_ORDER = [
+  'cardio',
+  'sleep',
+  'spo2',
+  'activity',
+  'hrv',
+  'respiration',
+  'temp',
+  'stress',
+] as const;
+
+/** 分数环 / 维度条按**分数区间**着色，不按受试者整体评级 ——
+ *  否则一个「关注」受试者连 100 分的维度也是橙的。 */
+export function scoreTone(score: number | null): { color: string; soft: string; label: string } {
+  if (score == null) return { color: '#6E6E6E', soft: '#F0F2F4', label: '—' };
+  if (score >= 90) return { color: '#0B7A6E', soft: '#E3F2F0', label: '在常见区间' };
+  if (score >= 70) return { color: '#A85B05', soft: '#FBF1E3', label: '提示' };
+  return { color: '#C4314E', soft: '#FBECEF', label: '关注' };
+}
+
+/** 维度 key → 中文名（模型分析里也用这套） */
+export const DIM_TITLE: Record<string, string> = {
+  cardio: '心血管与心率',
+  sleep: '睡眠',
+  spo2: '血氧',
+  activity: '活动与运动',
+  hrv: '心率变异性',
+  respiration: '呼吸',
+  temp: '体温',
+  stress: '压力',
+};
+
+/**
+ * 数据指纹：受试者数据变了就变。用于判断固化分析是否过期。
+ * 轻量 FNV-1a 32bit。
+ */
+export function dataFingerprint(person: WatchPersonReport): string {
+  const parts: string[] = [
+    person.code,
+    person.period.start,
+    person.period.end,
+    String(person.daily.length),
+  ];
+  for (const d of person.dims) {
+    for (const r of d.rows) parts.push(`${r.field}:${r.value ?? 'null'}:${r.days ?? '-'}`);
+  }
+  let h = 0x811c9dc5;
+  const s = parts.join('|');
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+}
+
+function windowKey(code: string, w: WatchWindow): string {
+  return w === 'whole' ? code : `${code}@${w}`;
+}
+
+/** 维度分（展示用） */
+export interface DisplayDim {
+  key: string;
+  title: string;
+  status: WatchDimStatus;
+  score: number | null;
+  /** 这一分来自模型还是规则 */
+  origin: 'model' | 'rule';
+  reason?: string;
+  evidence?: string[];
+  /** 规则分的扣分因子（origin=rule 时有值；评审模式展示） */
+  factors: ScoreFactor[];
+}
+
+/** 展示用总分 */
+export interface DisplayScore {
+  total: number | null;
+  totalReason: string;
+  dims: DisplayDim[];
+  /** 用了哪个窗口 */
+  window: WatchWindow;
+  /** 固化分析是否过期（数据指纹对不上） */
+  stale: boolean;
+  /** 模型名 / 生成时间 / 警告 */
+  model?: string;
+  createdAt?: string;
+  warnings: string[];
+  /** 模型分与规则分的差（评审模式报警用；正数 = 模型更严） */
+  modelVsRule: Record<string, number>;
+  /** 底层规则分结果（口径与数据质量、扣分因子从这里取） */
+  rule: PersonScore;
+}
+
+/**
+ * 屏内展示用的分数。
+ *
+ * 口径优先级：**模型分 > 规则分**。
+ * 模型分缺失或过期时用规则分兜底，并标 `stale`。
+ *
+ * ⚠️ 导出 PDF **必须**也调这个函数，否则会出现「屏内 79 / 导出 88」。
+ */
+export function buildDisplayScore(
+  person: WatchPersonReport,
+  window: WatchWindow = 'whole',
+): DisplayScore {
+  const rule = buildPersonScore(person);
+  const verdict: WatchModelVerdict | undefined = person.verdicts?.[windowKey(person.code, window)];
+  const fp = dataFingerprint(person);
+  const stale = !!verdict && verdict.fingerprint !== fp;
+  const useVerdict = !!verdict && !stale;
+
+  const dims: DisplayDim[] = person.dims.map((d) => {
+    const ruleDim = rule.dims.find((x) => x.key === d.key);
+    const mv = verdict?.dims.find((x) => x.key === d.key);
+    const modelScore = useVerdict ? (mv?.score ?? null) : null;
+    const useModel = modelScore != null;
+    return {
+      key: d.key,
+      title: d.title,
+      /* 状态以模型判定为准（模型有 status）；没有模型用维度自带的 status */
+      status: useModel && mv ? mv.status : d.status,
+      score: useModel ? modelScore : (ruleDim?.score ?? null),
+      origin: useModel ? 'model' : 'rule',
+      reason: useModel ? mv?.reason : d.reason,
+      evidence: useModel ? mv?.evidence : undefined,
+      factors: ruleDim?.factors ?? [],
+    };
+  });
+
+  /* 总分按维度分加权（模型只给维度分，总分这里算，避免模型自己算错）。
+     权重口径与规则分一致：没有数据的维度不参与。 */
+  let total: number | null = null;
+  let totalReason: string;
+  const counted = dims.filter((d) => d.score != null);
+  if (person.grade === 'insufficient') {
+    totalReason = '本周期可判定维度有限，不给总分，只给维度覆盖度';
+  } else if (counted.length === 0) {
+    totalReason = '本周期没有可判定的维度，不给总分';
+  } else {
+    const weightSum = counted.reduce((s, d) => s + (DIM_WEIGHTS[d.key] ?? 0), 0);
+    if (weightSum < MIN_WEIGHT_FOR_TOTAL) {
+      totalReason = `可判定维度权重仅 ${Math.round(weightSum * 100)}%，不足 ${Math.round(
+        MIN_WEIGHT_FOR_TOTAL * 100,
+      )}%，不给总分`;
+    } else {
+      const weighted = counted.reduce(
+        (s, d) => s + (d.score as number) * (DIM_WEIGHTS[d.key] ?? 0),
+        0,
+      );
+      total = Math.round(weighted / weightSum);
+      const origin = counted.some((d) => d.origin === 'model') ? '模型维度分按权重加权' : '规则维度分按权重加权';
+      totalReason = `由 ${counted.length} 个可判定维度按权重加权得到（${origin}），覆盖 ${Math.round(
+        weightSum * 100,
+      )}%`;
+    }
+  }
+
+  /* 模型分 vs 规则分差（评审模式报警） */
+  const modelVsRule: Record<string, number> = {};
+  if (useVerdict) {
+    for (const d of dims) {
+      const r = rule.dims.find((x) => x.key === d.key);
+      if (d.score == null || r?.score == null) continue;
+      modelVsRule[d.key] = d.score - r.score;
+    }
+  }
+
+  return {
+    total,
+    totalReason,
+    dims,
+    window,
+    stale,
+    model: verdict?.model,
+    createdAt: verdict?.createdAt,
+    warnings: verdict?.warnings ?? [],
+    modelVsRule,
+    rule,
+  };
+}
+
+/** 按维度顺序排 */
+export function sortDims(dims: DisplayDim[]): DisplayDim[] {
+  return [...dims].sort((a, b) => {
+    const ia = DIM_ORDER.indexOf(a.key as (typeof DIM_ORDER)[number]);
+    const ib = DIM_ORDER.indexOf(b.key as (typeof DIM_ORDER)[number]);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+}
+
