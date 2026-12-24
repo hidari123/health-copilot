@@ -42,6 +42,7 @@ import {
   buildDisplayScore,
   personalBand,
   sortDims,
+  DIM_TITLE,
   type WatchWindow,
 } from '../engine/watchScore';
 import type {
@@ -89,6 +90,41 @@ interface HealthReportPageProps {
   /** 打印 / 存为 PDF */
   onPrint: () => void;
 }
+
+/** 维度中文名 → dim key（异常摘要分组用）。
+ *  「心率变异性 SDNN」这种带后缀的也要能匹配上 —— 前缀命中即可。 */
+const DIM_BY_LABEL: Record<string, string> = Object.fromEntries(
+  Object.entries(DIM_TITLE).map(([k, v]) => [v, k]),
+);
+
+/** summary 前缀 → 所属维度 key（可多个 = 合并行）。
+ *  ⚠️ 这些前缀是**指标名**，不是维度中文名。 */
+const SUMMARY_PREFIX_TO_DIM: Record<string, string[]> = {
+  静息心率: ['cardio'],
+  心率: ['cardio'],
+  心血管: ['cardio'],
+  睡眠: ['sleep'],
+  血氧: ['spo2'],
+  体温: ['temp'],
+  压力: ['stress'],
+  活动: ['activity'],
+  运动: ['activity'],
+  步数: ['activity'],
+  心率变异性: ['hrv'],
+  SDNN: ['hrv'],
+  RMSSD: ['hrv'],
+  呼吸: ['respiration'],
+};
+
+/** 维度状态严重度排序（取最严重的一个） */
+const RANK: Record<string, number> = {
+  attention: 4,
+  notice: 3,
+  insufficient: 2,
+  not_judged: 1,
+  ok: 0,
+  missing: -1,
+};
 
 const STATUS_META: Record<WatchDimStatus, { label: string; chip: string }> = {
   ok: { label: '在常见区间', chip: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
@@ -297,6 +333,82 @@ export function HealthReportPage({
      已按用户要求从**报告页**移除。
      数据本身还在 `PDF_DIM_COVERAGE` / `PDF_ARCHIVE_COMPARE` 里，
      「我」页的数据溯源区仍在用 —— 不是丢掉，是换了个出口。 */
+
+  /* ══ 异常摘要：按维度分组 ══════════════════════════════════════════
+     person.copy.summary 每条是「维度名：内容」的一整句话。
+     直接平铺出来 = 6 段等重的长句，眼睛扫不出重点（用户反馈）。
+
+     这里把它拆成 {dim, detail, tone, statusLabel}：
+       ① 「维度名：」冒号前是维度名
+       ② 状态从**该维度真实的判定状态**取（不是猜的）
+       ③ 排序：需关注 → 提示 → 常见区间 → 无数据
+       ④ 「口径」「没有数据」这类不是结论的，归到最后 */
+  const groupedSummary = useMemo(() => {
+    const statusOf = (dimName: string): { tone: 'attention' | 'notice' | 'ok'; label: string } => {
+      /* ⚠️ summary 里的前缀**不是**维度中文名 —— 它是指标名：
+           「静息心率」→ cardio 维度（心血管与心率）
+           「心率变异性 SDNN」→ hrv 维度
+           「血氧、体温、压力」→ 三个维度的合并行，且是「没有数据」
+        所以要按**指标 → 维度**的对应关系反查，不能直接拿前缀去撞维度名。 */
+      /* ⚠️ 前缀可能带后缀（「心率变异性 SDNN」），
+         也可能是多个维度的合并行（「血氧、体温、压力」）。
+         所以：先整词命中，命中不了就把前缀按「、」拆开逐个查。 */
+      let dimKeys = SUMMARY_PREFIX_TO_DIM[dimName];
+      if (!dimKeys) {
+        const parts = dimName
+          .split(/[、,，]/)
+          .map((x) => x.trim())
+          .filter(Boolean);
+        const hit = parts.map((x) => SUMMARY_PREFIX_TO_DIM[x]).filter(Boolean) as string[][];
+        if (hit.length) dimKeys = hit.flat();
+      }
+      /* 仍命中不了 → 试前缀（「心率变异性 SDNN」命中「心率变异性」） */
+      if (!dimKeys) {
+        const hit = Object.entries(SUMMARY_PREFIX_TO_DIM).find(([k]) => dimName.startsWith(k));
+        dimKeys = hit?.[1];
+      }
+      if (!dimKeys) return { tone: 'ok', label: '说明' };
+
+      /* 合并行（「血氧、体温、压力」）：全都没数据 → 「无数据」
+         否则取最严重的那一个维度状态 */
+      const ds = dimKeys.map((k) => score.dims.find((x) => x.key === k)).filter(Boolean);
+      if (ds.length === 0) return { tone: 'ok', label: '说明' };
+      if (ds.every((d) => d!.status === 'missing' || d!.status === 'not_judged'))
+        return { tone: 'ok', label: '无数据' };
+
+      const worst = ds.reduce((a, b) => (RANK[b!.status] > RANK[a!.status] ? b : a));
+      if (worst!.status === 'attention') return { tone: 'attention', label: '需关注' };
+      if (worst!.status === 'notice') return { tone: 'notice', label: '需留意' };
+      if (worst!.status === 'not_judged' || worst!.status === 'insufficient')
+        return { tone: 'ok', label: '不判定' };
+      return { tone: 'ok', label: '在常见区间' };
+    };
+
+    const ORDER = { attention: 0, notice: 1, ok: 2 };
+    const rows = person.copy.summary.map((line) => {
+      const m = line.match(/^([^：]{1,12})：([\s\S]*)$/);
+      const dim = m ? m[1].trim() : '周期结论';
+      const detail = (m ? m[2] : line).trim();
+      /* 「口径」是解释不是结论 —— 单独标记，排到最后 */
+      const isNote = /口径/.test(dim);
+      const st = statusOf(dim);
+      return {
+        key: line,
+        dim,
+        detail,
+        tone: isNote ? ('ok' as const) : st.tone,
+        statusLabel: isNote ? '口径' : st.label,
+        isNote,
+      };
+    });
+
+    /* 同一维度的多条合并（「睡眠」+「睡眠口径」），口径行归到末尾 */
+    rows.sort((a, b) => {
+      if (a.isNote !== b.isNote) return a.isNote ? 1 : -1;
+      return (ORDER[a.tone] ?? 3) - (ORDER[b.tone] ?? 3);
+    });
+    return rows;
+  }, [person, score]);
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
@@ -635,11 +747,43 @@ export function HealthReportPage({
             {needCount > 0 ? `本周期发现 ${needCount} 项需关注` : '本周期未见需关注项'}
           </span>
         </div>
-        <ul className="mt-3 space-y-2">
-          {person.copy.summary.map((s) => (
-            <li key={s} className="flex gap-2 text-body leading-relaxed">
-              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
-              <span>{s}</span>
+        {/* ⚠️ 第八阶段末重做：原来是 6 段**平铺**的长句，
+            每段一样长、一样重、一样是橙点 —— 眼睛扫不出重点（用户：「整体看不出重点 看着有点累」）。
+
+            改成**按维度分组 + 状态药丸**：
+              ① 标题（维度名）加粗、有色药丸 → 一眼看到哪个维度有问题
+              ② 正文缩到 17px 灰 → 不抢标题的注意力
+              ③ 维度按「需关注 → 提示 → 常见区间 → 无数据」排序 → 重点在前
+              ④ 「口径」类说明单独归到末尾，不混在结论里
+
+            数据没变（还是 person.copy.summary），只是**排版**改了。 */}
+        <ul className="mt-3 space-y-1.5">
+          {groupedSummary.map((g) => (
+            <li
+              key={g.key}
+              className={`rounded-lg border px-3 py-2 ${
+                g.tone === 'attention'
+                  ? 'border-hc-notice/30 bg-hc-notice-tint/45'
+                  : g.tone === 'notice'
+                    ? 'border-hc-brand/20 bg-hc-brand/6'
+                    : 'border-hc-line bg-hc-sunken/50 dark:border-hc-d-line dark:bg-hc-d-canvas/40'
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-body font-bold text-ink dark:text-hc-d-ink">{g.dim}</span>
+                <span
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-meta font-semibold ${
+                    g.tone === 'attention'
+                      ? 'bg-hc-notice/12 text-hc-notice'
+                      : g.tone === 'notice'
+                        ? 'bg-hc-brand/12 text-hc-brand-ink'
+                        : 'bg-ink-mute/10 text-ink-muted dark:text-hc-d-ink-mute'
+                  }`}
+                >
+                  {g.statusLabel}
+                </span>
+              </div>
+              <p className={`mt-0.5 text-fine leading-relaxed ${midText}`}>{g.detail}</p>
             </li>
           ))}
         </ul>
