@@ -455,7 +455,7 @@ export const DIM_ORDER = [
  *  否则一个「关注」受试者连 100 分的维度也是橙的。 */
 export function scoreTone(score: number | null): { color: string; soft: string; label: string } {
   if (score == null) return { color: '#6E6E6E', soft: '#F0F2F4', label: '—' };
-  if (score >= 90) return { color: '#0B7A6E', soft: '#E3F2F0', label: '在常见区间' };
+  if (score >= 90) return { color: '#1D6EA5', soft: '#E3EEF7', label: '在常见区间' };
   if (score >= 70) return { color: '#A85B05', soft: '#FBF1E3', label: '提示' };
   return { color: '#C4314E', soft: '#FBECEF', label: '关注' };
 }

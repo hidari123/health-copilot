@@ -5,7 +5,7 @@
  * 视觉对齐源码包 `subjects-viz` 的设计系统，但画布改浅蓝绿、主色改 teal。
  *
  * ⚠️ 三条硬约束（实测踩过）：
- *   1. `#0D9488` 不能做白字底色 —— 白字仅 3.74:1。带白字的表面用 `#0B7A6E`（5.22:1）。
+ *   1. `#2568C1` 不能做白字底色 —— 白字 4.30:1 偏弱。带白字的表面用 `#1D6EA5`（5.49:1）。
  *   2. 辅助文字不能用 `#8A8A8A` —— 仅 3.45:1。用 `#6E6E6E`（5.10:1）。
  *   3. 卡片 vs 画布分离度只有 1.05–1.12 —— 分离靠**阴影 + 细边**，
  *      不靠压暗画布。画布再浅卡片就会「糊」。
@@ -25,7 +25,7 @@ export type HcStatus = 'ok' | 'notice' | 'attention' | 'not_judged' | 'insuffici
 const STATUS_COLOR: Record<HcStatus, { fg: string; bg: string; label: string }> = {
   /* ⚠️ 「在常见区间」5 字在 20px 下需要 116px，胶囊放不下会折行
      （实测「在常见区 / 间」断成两行）。这里用「常见区间」4 字。 */
-  ok: { fg: '#0B7A6E', bg: '#E3F2F0', label: '常见区间' },
+  ok: { fg: '#1D6EA5', bg: '#E3EEF7', label: '常见区间' },
   notice: { fg: '#175A8A', bg: '#E7F0F8', label: '提示' },
   attention: { fg: '#A85B05', bg: '#FBF1E3', label: '关注' },
   not_judged: { fg: '#6E6E6E', bg: '#F0F2F4', label: '不判定' },
@@ -43,7 +43,7 @@ export function scoreColor(score: number | null) {
   /* ⚠️ 70–89 档用**亮琥珀**而不是深棕 —— 深棕 #A85B05 画 12px 高的条
      看着像「坏了」，而且一条屏上同时出现 3 条深棕条太重。
      条形用亮色、文字用深色（WCAG 要求文字 ≥4.5:1，图形 ≥3:1 即可）。 */
-  if (score >= 90) return { fg: '#0B7A6E', bg: '#E3F2F0', label: '常见区间' };
+  if (score >= 90) return { fg: '#1D6EA5', bg: '#E3EEF7', label: '常见区间' };
   if (score >= 70) return { fg: '#E8963A', bg: '#FBF1E3', label: '提示' };
   return { fg: '#E11D48', bg: '#FBECEF', label: '关注' };
 }
@@ -61,18 +61,18 @@ export function scoreColor(score: number | null) {
 export const METRIC_COLOR: Record<string, string> = {
   rhr: '#E11D48',
   hrAvg: '#F43F5E',
-  sleepMin: '#6366F1',
-  steps: '#0D9488',
-  spo2Avg: '#0EA5E9',
-  spo2Min: '#0284C7',
-  respRate: '#14B8A6',
-  sdnn: '#8B5CF6',
-  hrvMs: '#8B5CF6',
-  exerciseMin: '#F59E0B',
-  recovery: '#0EA5E9',
-  strain: '#F59E0B',
-  vitality: '#14B8A6',
-  daylightMin: '#F59E0B',
+  sleepMin: '#5B52E0',
+  steps: '#2568C1',
+  spo2Avg: '#0284C7',
+  spo2Min: '#0E7490',
+  respRate: '#0E7490',
+  sdnn: '#7C3AED',
+  hrvMs: '#7C3AED',
+  exerciseMin: '#B45309',
+  recovery: '#0284C7',
+  strain: '#B45309',
+  vitality: '#0E7490',
+  daylightMin: '#B45309',
 };
 
 /** 柱状图的指标（面积折线的其余） */
@@ -270,11 +270,11 @@ export function HcTrendPill({
     tone === 'neutral'
       ? { bg: 'rgba(110,110,110,.10)', fg: '#5A5A5A' }
       : tone === 'up'
-        ? { bg: 'rgba(13,148,136,.13)', fg: '#0B7A6E' }
+        ? { bg: 'rgba(37,104,193,.12)', fg: '#1D6EA5' }
         : tone === 'down'
           ? { bg: 'rgba(225,29,72,.11)', fg: '#C4314E' }
           : dir === 'up'
-            ? { bg: 'rgba(13,148,136,.13)', fg: '#0B7A6E' }
+            ? { bg: 'rgba(37,104,193,.12)', fg: '#1D6EA5' }
             : dir === 'down'
               ? { bg: 'rgba(225,29,72,.11)', fg: '#C4314E' }
               : { bg: 'rgba(110,110,110,.10)', fg: '#5A5A5A' };

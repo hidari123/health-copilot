@@ -682,7 +682,7 @@ export function DeviceFrame({
                       <DemoNote as="span"> · 本地 UFS 隔离档案</DemoNote>
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-500/10 px-2 py-0.5 text-tag font-medium text-emerald-700 dark:text-emerald-300">
+                  <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-hc-brand/10 px-2 py-0.5 text-tag font-medium text-hc-brand-ink dark:text-hc-d-brand-ink">
                     <Lock className="h-2.5 w-2.5" />
                     <span>端侧离线</span>
                   </div>
@@ -846,7 +846,7 @@ export function DeviceFrame({
                   {STAGE_LABEL[stage]}
                 </span>
                 {/* 隐私状态：说明数据隔离，有意义 */}
-                <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
+                <span className="flex items-center gap-1 rounded-full bg-hc-brand/10 px-2 py-0.5 font-medium text-hc-brand-ink dark:text-hc-d-brand-ink">
                   <Lock className="h-3 w-3" />
                   端侧加密
                 </span>

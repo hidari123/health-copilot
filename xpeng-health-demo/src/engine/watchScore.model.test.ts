@@ -327,7 +327,7 @@ describe('buildDisplayScore —— 总分口径', () => {
 
 describe('scoreTone', () => {
   it('90 分以上为好，70–89 为注意，低于 70 为差', () => {
-    expect(scoreTone(95).color).toBe('#0B7A6E');
+    expect(scoreTone(95).color).toBe('#1D6EA5');
     expect(scoreTone(80).color).toBe('#A85B05');
     expect(scoreTone(50).color).toBe('#C4314E');
     expect(scoreTone(null).color).toBe('#6E6E6E');

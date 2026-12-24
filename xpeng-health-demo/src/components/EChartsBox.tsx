@@ -65,8 +65,14 @@ const DARK_TO_LIGHT: Record<string, string> = {
   '#94A3B8': 'var(--hc-ink-mute)',
   '#A8B4C7': 'var(--hc-ink-mute)',
   '#64748B': 'var(--hc-ink-mute)',
+  /* ⚠️ 深色模式的新蓝色 —— 换肤后 canvas 里的硬编码 hex 变了，
+     这里必须同步，否则图表里的颜色不会被替换成 CSS 变量。 */
+  '#4DA3E8': 'var(--hc-vital)',
+  '#7CBCF0': 'var(--hc-brand-ink)',
+  '#22D3EE': 'var(--hc-brand-blue)',
+  /* 旧色值保留 —— 历史数据 / 浏览器缓存里可能还有 */
   '#2DD4BF': 'var(--hc-vital)',
-  '#14B8A6': 'var(--hc-vital)',
+  '#0E7490': 'var(--hc-vital)',
   '#5EEAD4': 'var(--hc-brand-ink)',
   '#38BDF8': 'var(--hc-brand)',
   '#5B8DEF': 'var(--hc-brand-blue)',

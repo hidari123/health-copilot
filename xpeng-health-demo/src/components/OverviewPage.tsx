@@ -231,7 +231,7 @@ export function OverviewPage({
     list.push({
       key: 'rr',
       icon: Wind,
-      color: '#14B8A6',
+      color: '#0E7490',
       label: '呼吸频率',
       value: rrValue,
       unit: rrOk ? '次/分' : undefined,
@@ -247,7 +247,7 @@ export function OverviewPage({
     list.push({
       key: 'prv',
       icon: Activity,
-      color: '#8B5CF6',
+      color: '#7C3AED',
       label: 'PRV（RMSSD）',
       value: prvMean != null ? prvMean.toFixed(0) : '暂无',
       unit: prvMean != null ? 'ms' : undefined,
@@ -285,7 +285,7 @@ export function OverviewPage({
         list.push({
           key: 'bp',
           icon: Stethoscope,
-          color: '#F59E0B',
+          color: '#B45309',
           label: '家庭血压',
           value: String(wd.homeBpSystolic),
           unit: 'mmHg',

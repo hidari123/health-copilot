@@ -117,15 +117,15 @@ export interface TripKpi {
 /** 指标色 —— 按指标本身，不按状态 */
 const KPI_COLOR: Record<string, string> = {
   hr: '#E11D48',
-  hrv: '#8B5CF6',
-  resp: '#14B8A6',
-  load: '#0D9488',
+  hrv: '#7C3AED',
+  resp: '#0E7490',
+  load: '#2568C1',
 };
 
-const TONE_COLOR = { ok: '#0B7A6E', notice: '#A85B05', attention: '#C4314E' } as const;
+const TONE_COLOR = { ok: '#1D6EA5', notice: '#A85B05', attention: '#C4314E' } as const;
 
 export function TripKpiCard({ kpi }: { kpi: TripKpi }) {
-  const color = KPI_COLOR[kpi.key] ?? '#0D9488';
+  const color = KPI_COLOR[kpi.key] ?? '#2568C1';
   const stateColor = kpi.tone ? TONE_COLOR[kpi.tone] : color;
   return (
     <div className="flex min-w-0 flex-col rounded-[16px] border border-hc-brand/20 bg-white p-3 shadow-card dark:border-hc-d-line dark:bg-hc-d-card">

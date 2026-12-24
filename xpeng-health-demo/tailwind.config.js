@@ -8,8 +8,8 @@ export default {
         medical: {
           blue: '#073A78',
           'blue-light': '#0E4F9E',
-          teal: '#0D9488',
-          'teal-soft': '#CCFBF1',
+          teal: '#2568C1',
+          'teal-soft': '#DDE9F7',
           canvas: '#F4F7FA',
           darkCanvas: '#0B1120',
           darkCard: '#131C31',

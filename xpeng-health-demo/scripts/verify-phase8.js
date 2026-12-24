@@ -58,7 +58,7 @@ const check = (clause, name, ok, detail) => {
   check('1', 'PDF 表 1（换口径对照）', people.archiveCompare >= 3, `${people.archiveCompare} 份档案`);
 
   /* ══ 2. 设计系统换肤 ══ */
-  console.log('\n【2】设计系统换肤（浅蓝绿 + teal）');
+  console.log('\n【2】设计系统换肤（浅蓝 + 蓝主色）');
 
   const palette = await page.evaluate(() => {
     const cs = getComputedStyle(document.documentElement);
@@ -92,8 +92,11 @@ const check = (clause, name, ok, detail) => {
   const card = [255, 255, 255];
   const sep = ratio(canvas, card);
 
-  check('2', '画布 = 浅蓝绿 #EAF4F7', palette['--hc-canvas'].toLowerCase() === '#eaf4f7', palette['--hc-canvas']);
-  check('2', '主色 = teal #0B7A6E', palette['--hc-brand'].toLowerCase() === '#0b7a6e', palette['--hc-brand']);
+  /* ⚠️ 第八阶段末换肤：teal → 蓝（用户反馈「现在太绿了 原来的那个蓝色调就不错」）
+     验收脚本跟着改 —— 不改的话脚本会一直报「画布/主色不对」，
+     看起来像回归，其实是验收标准过期了。 */
+  check('2', '画布 = 浅蓝 #E9EFF6', palette['--hc-canvas'].toLowerCase() === '#e9eff6', palette['--hc-canvas']);
+  check('2', '主色 = 蓝 #1D6EA5', palette['--hc-brand'].toLowerCase() === '#1d6ea5', palette['--hc-brand']);
   check('2', '白卡 vs 画布分离度 ≥ 1.05', sep >= 1.05, sep.toFixed(3));
 
   /* 对比度 */
@@ -101,7 +104,7 @@ const check = (clause, name, ok, detail) => {
     ['正文 #1A1A1A on 白卡', palette['--hc-ink'], 4.5],
     ['次要 #5A5A5A on 白卡', palette['--hc-ink-soft'], 4.5],
     ['辅助 #6E6E6E on 白卡', palette['--hc-ink-mute'], 4.5],
-    ['teal 深 on 白卡', palette['--hc-brand'], 4.5],
+    ['主色蓝 on 白卡', palette['--hc-brand'], 4.5],
     ['注意色 on 白卡', palette['--hc-notice'], 4.5],
     ['风险色 on 白卡', palette['--hc-risk'], 4.5],
   ];
@@ -110,7 +113,7 @@ const check = (clause, name, ok, detail) => {
     check('2', `对比度 ${name} ≥ ${min}`, r >= min, r.toFixed(2));
   }
   const whiteOnBrand = ratio([255, 255, 255], hex(palette['--hc-brand']));
-  check('2', '白字 on teal 主色 ≥ 4.5', whiteOnBrand >= 4.5, whiteOnBrand.toFixed(2));
+  check('2', '白字 on 主色 ≥ 4.5', whiteOnBrand >= 4.5, whiteOnBrand.toFixed(2));
 
   /* ══ 3. 6 个页面按设计稿重做 ══ */
   console.log('\n【3】6 个页面按设计稿重做');

@@ -68,27 +68,29 @@ const BASE_STYLE = `
    所有 var(--hc-*) 都会失效（body 背景变白、文字变黑、
    图形色退回浏览器默认）。
    实测：加之前导出的 PDF 是「白底 + 蓝条 + 橙色环」，
-   和屏内的 teal 完全不是一套。
+   和屏内的蓝完全不是一套。
 
-   数值与 src/index.css 的 :root 保持一致（第八阶段浅蓝绿 + teal）。
+   数值与 src/index.css 的 :root 保持一致（第八阶段换肤后的蓝色板）。
    ⚠️ 改 index.css 时这里也要同步改。
    ══════════════════════════════════════════════════════════════════════ */
 :root{
-  --hc-brand:#0B7A6E;
-  --hc-brand-ink:#0B7A6E;
-  --hc-brand-tint:#E3F2F0;
-  --hc-data-1:#0D9488;
-  --hc-data-2:#2568C1;
+  --hc-brand:#1D6EA5;
+  --hc-brand-hover:#175A8A;
+  --hc-brand-ink:#1A6089;
+  --hc-brand-blue:#2568C1;
+  --hc-brand-tint:#E3EEF7;
+  --hc-data-1:#2568C1;
+  --hc-data-2:#3B7DD8;
   --hc-data-3:#7B6FE8;
-  --hc-canvas:#EAF4F7;
-  --hc-sunken:#DFEAEF;
+  --hc-canvas:#E9EFF6;
+  --hc-sunken:#DDE7F2;
   --hc-card:#FFFFFF;
-  --hc-line:#D6E5EA;
+  --hc-line:#D3E0EE;
   --hc-ink:#1A1A1A;
   --hc-ink-soft:#5A5A5A;
   --hc-ink-mid:#555F66;
   --hc-ink-mute:#6E6E6E;
-  --hc-vital:#0B7A6E;
+  --hc-vital:#1D6EA5;
   --hc-notice:#A85B05;
   --hc-risk:#C4314E;
 }
@@ -101,9 +103,9 @@ h2{font-size:16px;margin:0 0 10px;color:var(--hc-brand)}
 h3{font-size:14px;margin:0 0 6px}
 p{margin:6px 0}
 .muted{color:var(--hc-ink-mute);font-size:13px}
-.tag{display:inline-block;border:1px solid #D6E5EA;border-radius:999px;padding:1px 10px;font-size:12px;color:var(--hc-ink-soft);margin-right:6px}
+.tag{display:inline-block;border:1px solid #D3E0EE;border-radius:999px;padding:1px 10px;font-size:12px;color:var(--hc-ink-soft);margin-right:6px}
 .tag.warn{border-color:#E8963A;background:#FBF1E3;color:#A85B05}
-.tag.ok{border-color:#0D9488;background:#E3F2F0;color:#0B7A6E}
+.tag.ok{border-color:#2568C1;background:#E3EEF7;color:#1D6EA5}
 header{border-bottom:1px solid var(--hc-line);padding-bottom:14px;margin-bottom:18px}
 section{margin:18px 0;padding:16px 18px;border:1px solid var(--hc-line);border-radius:14px;break-inside:avoid}
 .hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
@@ -241,7 +243,7 @@ export function buildWatchReportHtml(person: WatchPersonReport): string {
     score.total == null
       ? GRADE_COLOR.insufficient
       : score.total >= 90
-        ? '#0B7A6E'
+        ? '#1D6EA5'
         : score.total >= 70
           ? '#E8963A'
           : '#C4314E';

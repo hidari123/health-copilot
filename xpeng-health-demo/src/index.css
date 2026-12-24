@@ -69,13 +69,13 @@
      ⚠️ 对比度全部经 WCAG 公式实算（12 项全部达标）：
        正文 #1A1A1A on 白卡 17.40
        次要 #5A5A5A 6.90 · 辅助 #6E6E6E 5.10
-       teal 深 #0B7A6E 5.22 · 注意 #A85B05 5.04 · 差 #C4314E 5.39
+       蓝 #1D6EA5 5.49 · 注意 #A85B05 5.04 · 差 #C4314E 5.39
        白字 on teal 深 5.22
        好/注意/差 chip 4.53 / 4.51 / 4.71
 
      ⚠️ 两条硬约束（踩过的坑）：
-       1. `#0D9488`（zip 的品牌 teal）**不能做白字底色** —— 白字仅 3.74:1，
-          不达 AA。带白字的表面一律用 `#0B7A6E`（5.22:1）。
+       1. `#2568C1`（装饰蓝）**不能做白字底色** —— 白字 4.30:1 偏弱，
+    带白字的表面一律用 `--hc-brand` `#1D6EA5`（5.49:1）。
        2. 辅助文字不能用 `#8A8A8A` —— 仅 3.45:1。改用 `#6E6E6E`（5.10:1）。
 
      ⚠️ 画布与卡片的分离度（白卡 vs 画布）实测 1.053–1.118。
@@ -84,11 +84,11 @@
      ══════════════════════════════════════════════════════════════ */
 
   /* 主色阶 —— teal 族 */
-  --hc-brand: #0b7a6e; /* 主按钮底 / 选中态 / 文字强调，白字 5.22:1 */
-  --hc-brand-hover: #0a6e63; /* 按下态，白字 6.13:1 */
-  --hc-brand-blue: #0d9488; /* 装饰 teal（进度条 / 图标 / 环） */
-  --hc-brand-ink: #0b7a6e; /* teal 文字级强调 */
-  --hc-brand-tint: #e3f2f0; /* 品牌浅底（药丸 / 标签） */
+  --hc-brand: #1d6ea5; /* 主按钮底 / 选中态 / 文字强调，白字 5.22:1 */
+  --hc-brand-hover: #175a8a; /* 按下态，白字 6.13:1 */
+  --hc-brand-blue: #2568c1; /* 装饰 teal（进度条 / 图标 / 环） */
+  --hc-brand-ink: #1a6089; /* teal 文字级强调 */
+  --hc-brand-tint: #e3eef7; /* 品牌浅底（药丸 / 标签） */
 
   /* 紫色 —— 降级为「数据色第 2 位」（SDNN 专用），不做 UI 装饰。
      ⛔ 禁作文字色  ⛔ 禁作按钮底 */
@@ -97,14 +97,14 @@
   --hc-violet-tint: #f3f0fd;
 
   /* 面板渐变 —— teal 头，浅蓝绿尾 */
-  --hc-panel-gradient: linear-gradient(120deg, #e3f2f0 0%, #e8f1f6 40%, #eef6f8 72%, #f4f9fa 100%);
+  --hc-panel-gradient: linear-gradient(120deg, #e3eef7 0%, #e6eff7 40%, #ecf3fa 72%, #f3f8fc 100%);
 
   /* 表面 —— 浅蓝绿画布（不是中性灰，避免「发灰」）
      ⚠️ 白卡 vs 画布分离度 1.053–1.118，靠阴影 + 细边分离。 */
-  --hc-canvas: #eaf4f7; /* 浅蓝绿 */
+  --hc-canvas: #e9eff6; /* 浅蓝 */
   --hc-card: #ffffff;
-  --hc-sunken: #dfeaef;
-  --hc-line: #d6e5ea;
+  --hc-sunken: #dde7f2;
+  --hc-line: #d3e0ee;
 
   /* 文字 4 档 —— 全部 ≥4.5:1 on 白卡 */
   --hc-ink: #1a1a1a; /* 主 17.40:1 */
@@ -113,25 +113,25 @@
   --hc-ink-mute: #6e6e6e; /* 次要 / 元数据 5.10:1 */
 
   /* 语义色 */
-  --hc-vital: #0b7a6e; /* 正常 / 健康数据 teal 5.22:1 */
+  --hc-vital: #1d6ea5; /* 正常 / 健康数据 teal 5.22:1 */
   --hc-notice: #a85b05; /* 需关注 橙 5.04:1 —— 只做短标签 */
   --hc-notice-tint: #fbf1e3;
   --hc-risk: #c4314e; /* 建议就医 红 5.39:1 */
   --hc-risk-tint: #fbecef;
 
   /* 图表数据色（图形 ≥3:1）—— 按指标分色，状态色只用在徽标和分数上 */
-  --hc-data-1: #0d9488; /* teal 3.74:1（图形） */
-  --hc-data-2: #2568c1; /* 蓝 5.5:1 */
-  --hc-data-3: #7b6fe8; /* 紫 4.9:1 —— 数据色第 2 位（SDNN） */
+  --hc-data-1: #2568c1; /* 蓝 5.48:1（图形） */
+  --hc-data-2: #3b7dd8; /* 亮蓝 4.11:1（图形） */
+  --hc-data-3: #7b6fe8; /* 紫 3.98:1 —— 数据色第 2 位 */
   --hc-data-rhr: #e11d48; /* 静息心率 */
   --hc-data-hravg: #f43f5e; /* 日均心率 */
-  --hc-data-sleep: #6366f1; /* 睡眠时长 */
-  --hc-data-steps: #0d9488; /* 步数 */
-  --hc-data-spo2: #0ea5e9; /* 平均血氧 */
-  --hc-data-spo2min: #0284c7; /* 最低血氧 */
-  --hc-data-resp: #14b8a6; /* 呼吸率 */
-  --hc-data-sdnn: #8b5cf6; /* SDNN / 心率变异性 */
-  --hc-data-exercise: #f59e0b; /* 锻炼时长 */
+  --hc-data-sleep: #5b52e0; /* 睡眠时长 */
+  --hc-data-steps: #2568c1; /* 步数 */
+  --hc-data-spo2: #0284c7; /* 平均血氧 */
+  --hc-data-spo2min: #0e7490; /* 最低血氧 */
+  --hc-data-resp: #0e7490; /* 呼吸率 */
+  --hc-data-sdnn: #7c3aed; /* SDNN / 心率变异性 */
+  --hc-data-exercise: #b45309; /* 锻炼时长 */
 
   /* 两级阴影 —— 卡片靠阴影定义边界，描边只留给次级分区。 */
   --hc-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.1), 0 18px 38px -18px rgba(15, 23, 42, 0.4);
@@ -144,18 +144,18 @@
      指向新色板的深色值（别名定义在 .dark 块末尾）。 */
 
   /* ══ 新色板 · 深色模式 ══
-     深色下主色要更亮更饱和才达标。第八阶段改成 teal 族。 */
-  --hc-brand: #2dd4bf; /* teal 亮色 9.4:1 on #0a0e14 */
-  --hc-brand-hover: #5eead4;
-  --hc-brand-blue: #14b8a6; /* 装饰 teal */
-  --hc-brand-ink: #5eead4; /* teal 文字 12.9:1 */
-  --hc-brand-tint: #123430;
+     深色下主色要更亮更饱和才达标。第八阶段末改成**蓝**族。 */
+  --hc-brand: #4da3e8; /* 亮蓝 7.3:1 on #0a0e14 */
+  --hc-brand-hover: #7cbcf0;
+  --hc-brand-blue: #38bdf8; /* 装饰亮蓝 */
+  --hc-brand-ink: #7cbcf0; /* 蓝文字 10.4:1 */
+  --hc-brand-tint: #12293f;
 
   --hc-violet-decor: #a78bfa; /* 紫 6.9:1 */
   --hc-violet-soft: #241f47;
   --hc-violet-tint: #1a1733;
 
-  --hc-panel-gradient: linear-gradient(120deg, #0d2c2a 0%, #12282e 40%, #161f34 72%, #1c2430 100%);
+  --hc-panel-gradient: linear-gradient(120deg, #10263a 0%, #14283c 40%, #181f34 72%, #1c2430 100%);
 
   /* 深色画布同步加深（与浅色保持同样的层次差） */
   --hc-canvas: #0a0e14;
@@ -168,22 +168,22 @@
   --hc-ink-mid: #a6b0c0; /* 解释 / 说明（与浅色同层次） */
   --hc-ink-mute: #8b97a8;
 
-  --hc-vital: #2dd4bf;
+  --hc-vital: #4da3e8;
   --hc-notice: #fbbf24;
   --hc-notice-tint: #451a03;
   --hc-risk: #f87171;
   --hc-risk-tint: #450a0a;
 
-  --hc-data-1: #14b8a6;
-  --hc-data-2: #5b8def;
+  --hc-data-1: #38bdf8;
+  --hc-data-2: #7cbcf0;
   --hc-data-3: #a78bfa;
   --hc-data-rhr: #fb7185;
   --hc-data-hravg: #fda4af;
   --hc-data-sleep: #818cf8;
-  --hc-data-steps: #2dd4bf;
+  --hc-data-steps: #38bdf8;
   --hc-data-spo2: #38bdf8;
-  --hc-data-spo2min: #0ea5e9;
-  --hc-data-resp: #5eead4;
+  --hc-data-spo2min: #22d3ee;
+  --hc-data-resp: #2dd4bf;
   --hc-data-sdnn: #a78bfa;
   --hc-data-exercise: #fbbf24;
 

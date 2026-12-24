@@ -358,7 +358,7 @@ export async function exportReportLongImage(
         c.fillText(it.label, x + 16, y + 62);
       });
     } else if (op.k === 'dir') {
-      c.fillStyle = '#F59E0B';
+      c.fillStyle = '#B45309';
       c.beginPath();
       c.arc(PAD + 10, op.y + 16, 5, 0, Math.PI * 2);
       c.fill();

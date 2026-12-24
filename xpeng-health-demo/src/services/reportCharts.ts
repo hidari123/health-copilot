@@ -59,7 +59,7 @@ export function buildTripOverviewChart(scenario: DemoScenario, points: SignalPoi
       {
         name: `个人基线 ±10% (${baseLow}–${baseHigh})`,
         yAxis: baseLow,
-        itemStyle: { color: 'rgba(13,148,136,0.12)' },
+        itemStyle: { color: 'rgba(37,104,193,0.12)' },
         label: { color: '#208EB6', fontSize: 11, position: 'insideTopRight' },
       },
       { yAxis: baseHigh },
@@ -231,7 +231,7 @@ export function buildMultiPeriodChart(scenario: DemoScenario): string {
         barMaxWidth: 22,
         data: dataset.map((d) => d.rmssd),
         itemStyle: {
-          color: 'rgba(13,148,136,0.28)',
+          color: 'rgba(37,104,193,0.28)',
           borderColor: '#208EB6',
           borderWidth: 1,
           borderRadius: [6, 6, 0, 0],
