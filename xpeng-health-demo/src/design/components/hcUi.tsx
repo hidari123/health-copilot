@@ -101,11 +101,33 @@ export function metricChartType(field: string): 'area' | 'bar' {
 
 /** 按字段取小数位：步数/时长取整，其余 1 位 */
 const DIGITS: Record<string, number> = {
-  steps: 0, sleepMin: 0, exerciseMin: 0, workoutMin: 0, activeKcal: 0, daylightMin: 0,
-  sleepDebtMin: 0, inBedMin: 0, deepMin: 0, remMin: 0, lightMin: 0, awakeMin: 0,
-  napMin: 0, standHours: 0, workoutCount: 0,
-  rhr: 1, hrAvg: 1, hrMin: 1, hrMax: 1, sdnn: 1, respRate: 1,
-  spo2Avg: 1, spo2Min: 1, hrvMs: 1, recovery: 1, strain: 1, vitality: 1,
+  steps: 0,
+  sleepMin: 0,
+  exerciseMin: 0,
+  workoutMin: 0,
+  activeKcal: 0,
+  daylightMin: 0,
+  sleepDebtMin: 0,
+  inBedMin: 0,
+  deepMin: 0,
+  remMin: 0,
+  lightMin: 0,
+  awakeMin: 0,
+  napMin: 0,
+  standHours: 0,
+  workoutCount: 0,
+  rhr: 1,
+  hrAvg: 1,
+  hrMin: 1,
+  hrMax: 1,
+  sdnn: 1,
+  respRate: 1,
+  spo2Avg: 1,
+  spo2Min: 1,
+  hrvMs: 1,
+  recovery: 1,
+  strain: 1,
+  vitality: 1,
 };
 
 export function fmtMetric(field: string, value: number | null | undefined): string {
@@ -182,7 +204,9 @@ export function HcHeroCard({
       <div
         aria-hidden
         className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(20,160,170,.15) 0%, rgba(20,160,170,0) 70%)' }}
+        style={{
+          background: 'radial-gradient(circle, rgba(20,160,170,.15) 0%, rgba(20,160,170,0) 70%)',
+        }}
       />
       <div className="relative">{children}</div>
     </div>
@@ -363,7 +387,9 @@ export function HcMetricCard({
         <span className="text-number font-bold leading-none tabular-nums tracking-[-0.02em] text-ink dark:text-hc-d-ink">
           {fmtMetric(field, value)}
         </span>
-        {u && <span className="text-meta font-medium text-ink-muted dark:text-hc-d-ink-mute">{u}</span>}
+        {u && (
+          <span className="text-meta font-medium text-ink-muted dark:text-hc-d-ink-mute">{u}</span>
+        )}
       </div>
       {/* ⚠️ 底部一行只放**胶囊 + 天数**。
           「胶囊 + 后半段 + 天数」三样放一行在 230px 宽的卡里放不下，

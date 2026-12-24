@@ -1,20 +1,17 @@
-﻿import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { EChartsOption } from 'echarts';
 import {
   Activity,
   AlertTriangle,
   ArrowLeftRight,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  Cpu,
-  FileDown,
-  Printer,
   Hourglass,
   Info,
   Layers,
   ListChecks,
   MoonStar,
+  Printer,
+  FileDown,
   ShieldCheck,
   Sparkles,
   Users,
@@ -24,10 +21,8 @@ import { Collapsible, InfoTip } from '../design';
 import { canvasPalette } from '../design/canvasPalette';
 import { DemoNote } from '../design/ReviewMode';
 import {
-  CoachAvatar,
   CompletenessGrid,
   DIM_STATUS_COLOR,
-  DimStatusStrip,
   ScoreRing,
   SleepStructureBar,
   StatTrio,
@@ -46,7 +41,6 @@ import {
   DIM_WEIGHTS,
   TREND_THRESHOLD_PCT,
   buildDisplayScore,
-  buildPersonScore,
   personalBand,
   sortDims,
 } from '../engine/watchScore';
@@ -276,6 +270,7 @@ export function HealthReportPage({
   const isMobile = viewport === 'mobile_portrait';
   const [toast, setToast] = useState<string | null>(null);
   /** 维度状态条默认只显示 4 个，「全部 N 项」展开。 */
+  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   const [showAllDims, setShowAllDims] = useState(false);
   const anomalyRef = useRef<HTMLDivElement | null>(null);
 
@@ -406,6 +401,7 @@ export function HealthReportPage({
   const grade = GRADE_META[person.grade];
 
   // 维度状态条数据（首屏一屏看清 8 个维度）
+  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
   const stripDims = score.dims.map((d) => ({
     key: d.key,
     title: d.title,
@@ -493,6 +489,9 @@ export function HealthReportPage({
   })();
 
   // 数据源覆盖：有哪一路就写哪一路，缺的一律标未接入
+  /* eslint-disable-next-line @typescript-eslint/no-unused-vars --
+     数据源覆盖区块第八阶段移到了「我」页（每份档案的真实来源文件清单），
+     这里保留计算供打印版报告复用。 */
   const sources: { label: string; state: '已接入' | '未接入'; note: string }[] = [
     { label: '车端行程', state: '未接入', note: '未接入车端行程数据' },
     { label: '可穿戴', state: '已接入', note: person.formatLabel },
@@ -602,6 +601,31 @@ export function HealthReportPage({
         </div>
       </section>
 
+      {/* 报告输出入口 —— **只在手机端显示**。
+          车机屏内不放产品按钮（用户要求「产品侧都移动到外面」），
+          但手机端没有外侧产品栏，这里不放就没有导出/打印的入口了。
+          功能一个没删，只是按视口决定放哪。 */}
+      {isMobile && (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onPrint}
+            className="inline-flex items-center gap-1.5 rounded-btn border border-hc-line bg-white px-3 py-1.5 text-meta font-semibold text-hc-ink-soft transition hover:bg-hc-sunken dark:border-hc-d-line dark:bg-hc-d-card dark:text-slate-300"
+          >
+            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+            打印 / 存为 PDF
+          </button>
+          <button
+            type="button"
+            onClick={onExport}
+            className="inline-flex items-center gap-1.5 rounded-btn bg-hc-brand px-3 py-1.5 text-meta font-semibold text-white transition hover:bg-hc-brand-hover"
+          >
+            <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+            生成健康报告文件
+          </button>
+        </div>
+      )}
+
       {/* ══ 洞察层（第八阶段新增）═══════════════════════════════════
           两个区块的来源是《个人健康分析总报告》PDF：
             ① 表 12 —— 11 个健康维度里哪些有可量化数据
@@ -619,9 +643,7 @@ export function HealthReportPage({
                 完整 {covOk} · 有限 {covWarn} · 无 {covNone}
               </span>
             </div>
-            <div className={`mt-0.5 text-meta ${metaText}`}>
-              来源：《个人健康分析总报告》表 12
-            </div>
+            <div className={`mt-0.5 text-meta ${metaText}`}>来源：《个人健康分析总报告》表 12</div>
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               {covEntries.map(([name, v]) => (
                 <span
@@ -638,7 +660,9 @@ export function HealthReportPage({
                 </span>
               ))}
             </div>
-            <div className={`mt-2.5 border-t border-hc-brand/15 pt-2 text-meta leading-relaxed ${subText}`}>
+            <div
+              className={`mt-2.5 border-t border-hc-brand/15 pt-2 text-meta leading-relaxed ${subText}`}
+            >
               <b className="font-bold text-ink dark:text-hc-d-ink">
                 {covNone} 个维度没有专项评估数据
               </b>
@@ -664,9 +688,7 @@ export function HealthReportPage({
               </h3>
               <span className={`shrink-0 text-meta ${metaText}`}>{person.code} 档案</span>
             </div>
-            <div className={`mt-0.5 text-meta ${metaText}`}>
-              来源：《个人健康分析总报告》表 1
-            </div>
+            <div className={`mt-0.5 text-meta ${metaText}`}>来源：《个人健康分析总报告》表 1</div>
             {archiveCompare ? (
               <>
                 <div className={`mt-2.5 grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
@@ -684,7 +706,8 @@ export function HealthReportPage({
                   </div>
                 </div>
                 <div className="mt-2.5 rounded-[12px] border border-hc-brand/20 bg-hc-brand/6 p-2.5 text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft">
-                  本报告的每个结论都附一次<b className="font-bold text-ink dark:text-hc-d-ink">敏感性复核</b>
+                  本报告的每个结论都附一次
+                  <b className="font-bold text-ink dark:text-hc-d-ink">敏感性复核</b>
                   ：换一种统计口径后，结论变不变。若两栏结论相反，说明该结论
                   <b className="font-bold text-ink dark:text-hc-d-ink">依赖口径</b>
                   ，不应当作稳定判定。

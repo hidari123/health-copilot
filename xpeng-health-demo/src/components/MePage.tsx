@@ -274,8 +274,14 @@ export function MePage({
           </h3>
           <ul className="mt-2 space-y-1.5">
             {notes.map((n) => (
-              <li key={n} className="flex gap-2 text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft">
-                <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-hc-brand" />
+              <li
+                key={n}
+                className="flex gap-2 text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft"
+              >
+                <span
+                  aria-hidden
+                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-hc-brand"
+                />
                 <span>{n}</span>
               </li>
             ))}

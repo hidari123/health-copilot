@@ -71,15 +71,7 @@ export function HcSparkline({
           const x = i * (width / n) + gap / 2;
           if (v == null) {
             return (
-              <rect
-                key={i}
-                x={x}
-                y={2}
-                width={bw}
-                height={height - 4}
-                rx="2"
-                fill="#E7E9EC"
-              />
+              <rect key={i} x={x} y={2} width={bw} height={height - 4} rx="2" fill="#E7E9EC" />
             );
           }
           /* 柱状一律从 0 起 —— 截断基线会夸大小差异 */
@@ -149,7 +141,9 @@ export function HcSparkline({
       )}
       {/* 面积 + 折线 */}
       {segs.map((sg, si) => {
-        const d = sg.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+        const d = sg
+          .map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`)
+          .join(' ');
         const area = `${d} L${sg[sg.length - 1][0].toFixed(1)} ${height} L${sg[0][0].toFixed(1)} ${height} Z`;
         return (
           <g key={si}>

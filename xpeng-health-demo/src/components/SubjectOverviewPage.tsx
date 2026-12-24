@@ -206,7 +206,9 @@ export function SubjectOverviewPage({
                 </span>
                 <span className="text-emph font-bold tabular-nums tracking-[-0.02em] text-ink dark:text-hc-d-ink">
                   {heroRow.value?.toFixed(
-                    ['rhr', 'hrAvg', 'sdnn', 'respRate', 'spo2Avg', 'spo2Min'].includes(heroRow.field)
+                    ['rhr', 'hrAvg', 'sdnn', 'respRate', 'spo2Avg', 'spo2Min'].includes(
+                      heroRow.field,
+                    )
                       ? 1
                       : 0,
                   )}
@@ -254,9 +256,7 @@ export function SubjectOverviewPage({
       {/* ② 4 个关键数字 */}
       {keyMetrics.length > 0 && (
         <div className={`hc-grid-wrap`}>
-          <div
-            className={`hc-grid-auto ${isMobile ? 'hc-cols-2' : 'hc-cols-4'} gap-2.5`}
-          >
+          <div className={`hc-grid-auto ${isMobile ? 'hc-cols-2' : 'hc-cols-4'} gap-2.5`}>
             {keyMetrics.map((m) => (
               <HcMetricCard
                 key={m.field}
@@ -312,9 +312,7 @@ function ScoreRingMini({
         className="grid shrink-0 place-items-center rounded-full border border-hc-d-line text-center"
         style={{ height: size, width: size }}
       >
-        <div className="px-2 text-meta font-semibold leading-tight text-ink-muted">
-          不给总分
-        </div>
+        <div className="px-2 text-meta font-semibold leading-tight text-ink-muted">不给总分</div>
       </div>
     );
   }

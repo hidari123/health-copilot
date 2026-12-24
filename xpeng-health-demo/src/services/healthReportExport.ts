@@ -7,7 +7,7 @@
  *
  * 口径与页面完全一致：分数只作个人周期内的趋势参考，不构成临床诊断。
  */
-import { DIM_WEIGHTS, buildDisplayScore, buildPersonScore, personalBand } from '../engine/watchScore';
+import { DIM_WEIGHTS, buildDisplayScore, personalBand } from '../engine/watchScore';
 import { CROSS_SOURCE_ROWS, UNUSED_EXPORTS, fieldSource } from '../data/watchSources';
 import type { WatchDimStatus, WatchGrade, WatchPersonReport } from '../types/watchReport';
 import type { CoachVerdict } from '../engine/coachVerdict';
@@ -209,9 +209,7 @@ export function buildWatchReportHtml(person: WatchPersonReport): string {
       const color = STATUS_COLOR[d.status];
       const pct = d.score != null ? d.score : 0;
       /* 依据用模型理由（origin=model）或维度自带的判定说明 */
-      const basis =
-        d.reason ??
-        (rule.dims.find((x) => x.key === d.key)?.skipReason ?? '未参与计算');
+      const basis = d.reason ?? rule.dims.find((x) => x.key === d.key)?.skipReason ?? '未参与计算';
       const evidence =
         d.evidence && d.evidence.length
           ? `<br/><span class="muted">${d.evidence.map((e) => esc(e)).join('；')}</span>`

@@ -20,6 +20,8 @@ import {
   ClipboardCheck,
   Settings2,
   Watch,
+  Printer,
+  FileDown,
 } from 'lucide-react';
 import { DemoNote, DemoOnly, useReviewMode } from '../design/ReviewMode';
 import { RfiDeviceMatrix } from './RfiDeviceMatrix';
@@ -67,6 +69,15 @@ interface PresenterBarProps {
   /** 座舱温度（从车内顶栏移到「显示设置」下拉，可调）。 */
   cabinTempC: number;
   onChangeCabinTemp: (c: number) => void;
+  /**
+   * 报告输出：打印 / 存为 PDF / 生成健康报告文件。
+   *
+   * ⚠️ 第八阶段：这三个按钮原来在**报告页屏内**。
+   *    用户要求「产品侧都移动到外面」—— 屏内一个产品按钮都不留。
+   *    功能没删，挪到这里。
+   */
+  onPrintReport?: () => void;
+  onExportReport?: () => void;
 }
 
 const DRIVING_MODE_OPTIONS: {
@@ -139,6 +150,8 @@ export function PresenterBar({
   presetQuestions,
   cabinTempC,
   onChangeCabinTemp,
+  onPrintReport,
+  onExportReport,
 }: PresenterBarProps) {
   const isDark = theme === 'dark';
   // 评审模式：控制产品/演示文字的显隐。真实模式（默认）隐藏。
@@ -154,6 +167,7 @@ export function PresenterBar({
   const [displayOpen, setDisplayOpen] = useState(false);
   // RFI 多源设备矩阵下拉（2026-12-22 从趋势页挪到外侧产品栏）
   const [deviceMatrixOpen, setDeviceMatrixOpen] = useState(false);
+  const [outputOpen, setOutputOpen] = useState(false);
   const narrow = viewport === 'mobile_portrait';
   // 单独取一份，避开 TS 对 viewport 的窄化（narrow 分支里 viewport 已被判定为 mobile_portrait）。
   const currentViewport = viewport;
@@ -509,6 +523,77 @@ export function PresenterBar({
               </div>
             )}
           </div>
+          {/* 报告输出（打印 / 存为 PDF / 生成健康报告文件）。
+              ⚠️ 第八阶段：这三个按钮原来在**报告页屏内**。
+              用户要求「产品侧都移动到外面」—— 屏内一个产品按钮都不留。
+              功能没删，挪到这里。 */}
+          {(onPrintReport || onExportReport) && (
+            <div className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => setOutputOpen((v) => !v)}
+                aria-expanded={outputOpen}
+                title="报告输出：打印 / 存为 PDF / 生成健康报告文件"
+                className={`hc-bar-compact-icon flex items-center gap-1 rounded-lg border px-2 py-1 text-tag font-medium transition ${
+                  outputOpen
+                    ? 'border-hc-brand bg-hc-brand/10 text-hc-brand dark:text-sky-300'
+                    : isDark
+                      ? 'border-hc-d-line bg-hc-d-card text-slate-300 hover:border-slate-600'
+                      : 'border-hc-line bg-white text-hc-ink-soft dark:text-hc-d-ink-soft hover:text-hc-brand'
+                }`}
+              >
+                <Printer className="h-3 w-3" />
+                <span className="hc-bar-label-optional hidden xl:inline">报告输出</span>
+                {outputOpen ? (
+                  <ChevronUp className="h-3 w-3" />
+                ) : (
+                  <ChevronDown className="h-3 w-3" />
+                )}
+              </button>
+              {outputOpen && (
+                <div
+                  className={`absolute right-0 top-[calc(100%+6px)] z-40 w-56 rounded-xl border p-1.5 shadow-lg ${
+                    isDark ? 'border-hc-d-line bg-hc-d-card' : 'border-hc-line bg-white'
+                  }`}
+                >
+                  {onPrintReport && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onPrintReport();
+                        setOutputOpen(false);
+                      }}
+                      className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-tag font-medium transition ${
+                        isDark
+                          ? 'text-slate-200 hover:bg-slate-700/70'
+                          : 'text-hc-ink-soft hover:bg-hc-sunken'
+                      }`}
+                    >
+                      <Printer className="h-3.5 w-3.5 shrink-0" />
+                      打印 / 存为 PDF
+                    </button>
+                  )}
+                  {onExportReport && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onExportReport();
+                        setOutputOpen(false);
+                      }}
+                      className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-tag font-medium transition ${
+                        isDark
+                          ? 'text-slate-200 hover:bg-slate-700/70'
+                          : 'text-hc-ink-soft hover:bg-hc-sunken'
+                      }`}
+                    >
+                      <FileDown className="h-3.5 w-3.5 shrink-0" />
+                      生成健康报告文件
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* 右侧：显示设置（字号 / 视口 / 日夜）+ 模型档位 + 工程透视 + 评审开关。

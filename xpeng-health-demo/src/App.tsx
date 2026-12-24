@@ -994,6 +994,8 @@ export default function App() {
           }))}
           cabinTempC={effectiveCabinTemp}
           onChangeCabinTemp={(c) => setCabinTempOverride(c)}
+          onPrintReport={handlePrintReport}
+          onExportReport={() => setHealthExportOpen(true)}
         />
       )}
 
@@ -1254,6 +1256,7 @@ export default function App() {
                   pendingQuestion={pendingQuestion}
                   viewport={effectiveViewport}
                   theme={theme}
+                  person={exportPerson}
                 />
               )}
             </>

@@ -326,12 +326,14 @@ export function TrendsSourcesPage({
     }).filter((m) => m.have > 0);
 
     /* 完整度热力：取每个维度里有效天最多的那批字段 */
-    const completeness = person.dims.flatMap((dim) =>
-      dim.rows
-        .filter((r) => r.days != null && r.days > 0)
-        .slice(0, 1)
-        .map((r) => ({ name: splitLabel(r.label).name, have: r.days!, total: daily.length })),
-    ).slice(0, 6);
+    const completeness = person.dims
+      .flatMap((dim) =>
+        dim.rows
+          .filter((r) => r.days != null && r.days > 0)
+          .slice(0, 1)
+          .map((r) => ({ name: splitLabel(r.label).name, have: r.days!, total: daily.length })),
+      )
+      .slice(0, 6);
 
     return { daily, metrics, completeness };
   }, [person]);
@@ -371,9 +373,13 @@ export function TrendsSourcesPage({
                       {m.avg == null ? '—' : m.avg.toFixed(1)}
                     </span>
                     {unit && (
-                      <span className="text-meta text-ink-muted dark:text-hc-d-ink-mute">{unit}</span>
+                      <span className="text-meta text-ink-muted dark:text-hc-d-ink-mute">
+                        {unit}
+                      </span>
                     )}
-                    <span className="ml-auto text-meta text-ink-muted dark:text-hc-d-ink-mute">均值</span>
+                    <span className="ml-auto text-meta text-ink-muted dark:text-hc-d-ink-mute">
+                      均值
+                    </span>
                   </div>
                   <HcSparkline
                     field={m.field}

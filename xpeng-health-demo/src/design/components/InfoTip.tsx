@@ -39,18 +39,35 @@ export function InfoTip({ text, label, align = 'left', className = '' }: InfoTip
         if (e.key === 'Escape') setOpen(false);
       }}
     >
-      <button
-        type="button"
+      {/* ⚠️ 触发器**不能是 `<button>`** ——
+          InfoTip 经常被放在一个整行可点的 `<button>` 里（「我」页的入口列表）。
+          `<button>` 套 `<button>` 是非法的 DOM 嵌套，
+          React 会报 validateDOMNesting 警告，
+          而且键盘行为也会出问题（内层按钮吃掉 Enter）。
+
+          改成 `<span role="button" tabIndex={0}>`：
+          语义上仍是按钮，键盘可聚焦可回车触发，
+          但不违反 HTML 规范。 */}
+      <span
+        role="button"
+        tabIndex={0}
         onClick={() => setOpen((v) => !v)}
         onMouseEnter={() => setOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setOpen((v) => !v);
+          }
+        }}
         aria-expanded={open}
         aria-describedby={open ? tipId : undefined}
-        className="hc-focus inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-[6px] px-1 py-0.5 text-ink-muted transition hover:text-hc-brand"
+        aria-label={label != null ? undefined : '查看说明'}
+        className="hc-focus inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1 rounded-[6px] px-1 py-0.5 text-ink-muted transition hover:text-hc-brand"
       >
         <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
         {label != null && <span className="text-[0.8125rem]">{label}</span>}
         {!label && <span className="sr-only">查看说明</span>}
-      </button>
+      </span>
       {open && (
         <span
           id={tipId}

@@ -37,6 +37,7 @@ import type {
   ThemeMode,
   ViewportMode,
 } from '../types/health';
+import type { WatchPersonReport } from '../types/watchReport';
 
 export type AgentToolActionId =
   | 'cabin_ac_vent'
@@ -65,6 +66,8 @@ interface VoiceChatPageProps {
   pendingQuestion?: string | null;
   viewport: ViewportMode;
   theme: ThemeMode;
+  /** 受试者（可穿戴周期数据）—— 有值时建议问题从他的 advice[] 生成 */
+  person?: WatchPersonReport | null;
 }
 
 interface SpeechRecognitionLike {
@@ -94,10 +97,60 @@ export function VoiceChatPage({
   pendingQuestion,
   viewport,
   theme,
+  person,
 }: VoiceChatPageProps) {
   const isDark = theme === 'dark';
   const isMobile = viewport === 'mobile_portrait';
   const [input, setInput] = useState('');
+
+  /* ══ 建议问题（第八阶段 P9）═════════════════════════════════════
+     受试者视角下，建议问题必须来自**这个人自己的**分析结论，
+     而不是写死的三条通用问题 —— 通用问题跟这个人的数据无关，
+     用户点一下得不到任何新信息。
+
+     数据源：固化分析（verdict）的 analysis.concerns / analysis.highlights
+     —— 每条都是这个人的具体结论（含数值）。
+     ⚠️ `copy.advice[]` 里的 actionLabel 是产品引导（「查看步数趋势」），
+        不是这个人关心的问题，所以不用它。
+
+     转成问句：把陈述句前面的名词短语提到句首。
+     「睡眠时长 355.7 分钟低于常见建议区间」→「睡眠时长为什么偏低？」
+     */
+  const suggestionChips = useMemo(() => {
+    const verdict = person?.verdicts?.[person.code];
+    const concerns = verdict?.analysis?.concerns ?? [];
+    const highlights = verdict?.analysis?.highlights ?? [];
+
+    /** 从结论里提出一个可以追问的点 */
+    const toQuestion = (text: string): string => {
+      /* ⚠️ 取名词短语要**去掉时间词** ——
+         「锻炼时长前半段 35.1 → 后半段 25.6 分钟」直接切会得到
+         「锻炼时长前半段」，问出来是「锻炼时长前半段这一项怎么样？」，不通。
+         先剥掉「前半段 / 后半段 / 整周期 / 本周期」这类时间限定词。 */
+      const head = text.split(/[，,。；;]/)[0];
+      const stripped = head.replace(/(前半段|后半段|整周期|本周期|周期内|期内)/g, '').trim();
+      const subject =
+        stripped.match(/^[^0-9]+?(?=[0-9（(])/)?.[0]?.trim() || stripped || head.trim();
+      if (/下降|回落|降低|减少|走低/.test(text)) return `${subject}为什么下降？`;
+      if (/上升|走高|增加|回升/.test(text)) return `${subject}为什么上升？`;
+      if (/低于|不足|偏低/.test(text)) return `${subject}为什么偏低？`;
+      if (/高于|偏高|超出/.test(text)) return `${subject}为什么偏高？`;
+      return `${subject}这一项怎么样？`;
+    };
+
+    const out: string[] = [];
+    for (const c of concerns) {
+      if (out.length >= 2) break;
+      out.push(toQuestion(c));
+    }
+    if (out.length < 3 && highlights.length) {
+      out.push(toQuestion(highlights[0]));
+    }
+    if (out.length < 3) {
+      out.push('这周期我最需要注意的是什么？', '这个分数是怎么算出来的？');
+    }
+    return out.slice(0, 3);
+  }, [person]);
 
   // 外侧产品栏选了案例 → 回填输入框
   useEffect(() => {
@@ -776,6 +829,25 @@ export function VoiceChatPage({
           })}
           <div ref={bottomRef} />
         </div>
+
+        {/* 建议问题 —— 来自这个人自己的 advice[] */}
+        {suggestionChips.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 border-t border-slate-200/80 px-3 pt-2.5 dark:border-hc-d-line">
+            {suggestionChips.map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => {
+                  setInput(q);
+                  handleSend(q);
+                }}
+                className="rounded-full border border-hc-line bg-white px-3 py-1.5 text-meta font-medium text-hc-ink-soft transition hover:border-hc-brand hover:text-hc-brand-ink dark:border-hc-d-line dark:bg-hc-d-card dark:text-slate-300"
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* 底部输入栏 */}
         <div className="border-t border-slate-200/80 p-3 dark:border-hc-d-line">

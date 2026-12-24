@@ -30,11 +30,7 @@
  * **不能静默退回规则分** —— 那会让分数从 79 突然跳到 88，用户以为数据出问题。
  * 要显式标「分析已过期」。
  */
-import type {
-  WatchDimStatus,
-  WatchModelVerdict,
-  WatchPersonReport,
-} from '../types/watchReport';
+import type { WatchDimStatus, WatchModelVerdict, WatchPersonReport } from '../types/watchReport';
 
 /** 维度权重（公开写死在页面上，便于核对）。合计 1.0。 */
 export const DIM_WEIGHTS: Record<string, number> = {
@@ -628,10 +624,7 @@ export function buildDisplayScore(
       baseSum * 100,
     )}%，不足 ${Math.round(MIN_BASE_COVERAGE * 100)}%，不给总分`;
   } else {
-    const sum = counted.reduce(
-      (s, d) => s + (d.score as number) * (effMap.get(d.key) ?? 0),
-      0,
-    );
+    const sum = counted.reduce((s, d) => s + (d.score as number) * (effMap.get(d.key) ?? 0), 0);
     total = Math.round(sum);
     const origin = counted.some((d) => d.origin === 'model')
       ? '模型维度分按权重加权'
@@ -683,4 +676,3 @@ export function sortDims(dims: DisplayDim[]): DisplayDim[] {
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
   });
 }
-
