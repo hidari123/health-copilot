@@ -371,6 +371,44 @@ export function VoiceChatPage({
           isMobile ? 'order-2' : 'col-span-4'
         }`}
       >
+        {/* 上下文卡 —— 受试者视角下先说清楚读了谁的哪份报告。
+            ⚠️ 第八阶段末：从**右栏**移到**左栏顶部**。
+            原来它和 3 个建议问题一起压在对话区上方，把消息列表挤没了 ——
+            用户反馈「右侧对话区没办法对话了 都给挡完了」。
+            它是**背景信息**不是对话内容，放左侧栏更合适；
+            放**顶部**是因为左栏内容长，放底部要滚动才看得到，等于没挪。
+
+            同时删掉了原来这里的「精选案例已移至外侧工具栏」提示块 ——
+            它只是解释一个已经不在屏内的东西，占位置不办事（用户要求去掉）。 */}
+        {subjectContext && (
+          /* ⚠️ 原来是一整段话，在 300px 宽的左栏里折成 5 行，
+             把下面的「Agent 记忆板」整个顶出可视区（实测）。
+             改成 2 行紧凑式：谁 + 多少分 一行，周期 + 依据 一行。 */
+          <div className="rounded-[16px] border border-hc-brand/20 bg-hc-brand/8 px-3 py-2">
+            <div className="flex flex-wrap items-baseline gap-x-2 text-meta">
+              <span className="text-ink-muted dark:text-hc-d-ink-mute">已读取</span>
+              <b className="font-bold text-ink dark:text-hc-d-ink">{subjectContext.name}</b>
+              {subjectContext.total != null && (
+                <span className="text-ink-muted dark:text-hc-d-ink-mute">
+                  <b className="font-bold tabular-nums text-ink dark:text-hc-d-ink">
+                    {subjectContext.total}
+                  </b>
+                  分
+                </span>
+              )}
+              <span className="shrink-0 rounded-full bg-hc-brand/12 px-1.5 py-0.5 text-meta font-semibold text-hc-brand-ink">
+                {subjectContext.windowLabel}
+              </span>
+            </div>
+            <div className="mt-1 text-meta leading-snug text-ink-muted dark:text-hc-d-ink-mute">
+              {subjectContext.period} · 有效 {subjectContext.valid} 天
+            </div>
+            <div className="mt-0.5 truncate text-meta text-ink-muted dark:text-hc-d-ink-mute">
+              依据：{subjectContext.source}
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center justify-between gap-2">
           {/* ⚠️ 第六阶段：面板标题 text-sm（24px）→ text-verdict（30px），
               与下面的「记忆槽位」（26px）拉开层级。
@@ -480,19 +518,6 @@ export function VoiceChatPage({
                 </span>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* 精选案例已移到**外侧产品栏**（「问答案例」下拉），车机内屏不再展示案例列表。
-            这里保留一行提示，让人知道可以从外面选案例提问。 */}
-        <div className="rounded-btn border border-dashed border-hc-line px-3 py-2.5">
-          <div className="text-note font-semibold text-ink-soft dark:text-ink-muted">
-            精选案例已移至外侧工具栏
-          </div>
-          <div
-            className={`mt-0.5 text-note ${isDark ? 'text-hc-ink-mute' : 'text-hc-ink-mute dark:text-hc-d-ink-mute'}`}
-          >
-            在顶部「问答案例」里选择，可直接一键提问。
           </div>
         </div>
       </div>
@@ -856,32 +881,6 @@ export function VoiceChatPage({
           })}
           <div ref={bottomRef} />
         </div>
-
-        {/* 上下文卡 —— 受试者视角下先说清楚读了谁的哪份报告 */}
-        {subjectContext && (
-          <div className="border-t border-slate-200/80 px-3 pt-2.5 dark:border-hc-d-line">
-            <div className="rounded-[16px] border border-hc-brand/20 bg-hc-brand/8 px-3 py-2.5">
-              <div className="text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft">
-                已读取{' '}
-                <b className="font-bold text-ink dark:text-hc-d-ink">{subjectContext.name}</b>{' '}
-                的周期报告：{subjectContext.period}，有效 {subjectContext.valid} 天
-                {subjectContext.total != null && (
-                  <>
-                    ，总分{' '}
-                    <b className="font-bold tabular-nums text-ink dark:text-hc-d-ink">
-                      {subjectContext.total}
-                    </b>{' '}
-                    分
-                  </>
-                )}
-                （{subjectContext.windowLabel}）
-              </div>
-              <div className="mt-0.5 text-meta text-ink-muted dark:text-hc-d-ink-mute">
-                依据：{subjectContext.source} · {subjectContext.from}
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* 建议问题 —— 按设计稿 §3.4 模板生成 */}
         {suggestionChips.length > 0 && (

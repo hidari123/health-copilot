@@ -29,7 +29,6 @@ import {
   type CompletenessRow,
 } from './ReportVisuals';
 import { WATCH_PERSON_REPORTS } from '../data/watchReportsV2';
-import { PDF_ARCHIVE_COMPARE, PDF_DIM_COVERAGE } from '../data/watchReportsV2';
 import { HcDimensionBar } from '../design/components/hcUi';
 import {
   CROSS_SOURCE_ROWS,
@@ -294,16 +293,10 @@ export function HealthReportPage({
   /** 维度按设计顺序排（心血管 → 睡眠 → 血氧 → 活动 → HRV → 呼吸 → 体温 → 压力） */
   const displayDims = useMemo(() => sortDims(score.dims), [score.dims]);
 
-  /** PDF 表 12：11 个健康维度的覆盖情况 */
-  const covEntries = useMemo(() => Object.entries(PDF_DIM_COVERAGE), []);
-  const covOk = covEntries.filter(([, v]) => v.tier === 'ok').length;
-  const covWarn = covEntries.filter(([, v]) => v.tier === 'warn').length;
-  const covNone = covEntries.filter(([, v]) => v.tier === 'none').length;
-  const covNoneNames = covEntries.filter(([, v]) => v.tier === 'none').map(([k]) => k);
-  const covWarnNames = covEntries.filter(([, v]) => v.tier === 'warn').map(([k]) => k);
-
-  /** PDF 表 1：该档案的「观察结果 / 换口径后」 */
-  const archiveCompare = PDF_ARCHIVE_COMPARE[person.code];
+  /* ⚠️ 第八阶段末：PDF 表 12（11 个维度覆盖）和表 1（换口径复核）的两个洞察区块
+     已按用户要求从**报告页**移除。
+     数据本身还在 `PDF_DIM_COVERAGE` / `PDF_ARCHIVE_COMPARE` 里，
+     「我」页的数据溯源区仍在用 —— 不是丢掉，是换了个出口。 */
 
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
@@ -630,102 +623,6 @@ export function HealthReportPage({
           </button>
         </div>
       )}
-
-      {/* ══ 洞察层（第八阶段新增）═══════════════════════════════════
-          两个区块的来源是《个人健康分析总报告》PDF：
-            ① 表 12 —— 11 个健康维度里哪些有可量化数据
-            ② 表 1  —— 每个结论都配一次「换口径复核」
-          这两份内容当前项目完全没有，是这份 PDF 最有价值的部分。 */}
-      <section className="hc-grid-wrap">
-        <div className={`hc-grid-auto ${isMobile ? 'hc-cols-1' : 'hc-cols-2'} gap-3`}>
-          {/* ① 维度覆盖 */}
-          <div className="rounded-[20px] border border-hc-brand/20 bg-white p-4 shadow-card dark:border-hc-d-line dark:bg-hc-d-card">
-            <div className="flex items-baseline justify-between gap-2">
-              <h3 className="text-body font-bold text-ink dark:text-hc-d-ink">
-                11 个健康维度里，我们能算几个
-              </h3>
-              <span className={`shrink-0 text-meta ${metaText}`}>
-                完整 {covOk} · 有限 {covWarn} · 无 {covNone}
-              </span>
-            </div>
-            <div className={`mt-0.5 text-meta ${metaText}`}>来源：《个人健康分析总报告》表 12</div>
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {covEntries.map(([name, v]) => (
-                <span
-                  key={name}
-                  className={`whitespace-nowrap rounded-full px-2.5 py-1 text-meta font-semibold ${
-                    v.tier === 'ok'
-                      ? 'bg-hc-vital/12 text-hc-vital'
-                      : v.tier === 'warn'
-                        ? 'bg-hc-notice-tint text-hc-notice'
-                        : 'bg-hc-brand/8 text-ink-muted'
-                  }`}
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
-            <div
-              className={`mt-2.5 border-t border-hc-brand/15 pt-2 text-meta leading-relaxed ${subText}`}
-            >
-              <b className="font-bold text-ink dark:text-hc-d-ink">
-                {covNone} 个维度没有专项评估数据
-              </b>
-              ：{covNoneNames.join('、')}。现有导出缺少与这些维度相匹配的评估或检查资料，
-              未计算相应评分 —— 不是「没问题」，是「没数据」。
-              {covWarn > 0 && (
-                <>
-                  <br />
-                  <b className="font-bold text-ink dark:text-hc-d-ink">
-                    {covWarnNames.join('、')}
-                  </b>{' '}
-                  仅有间接指标，缺少量表定义或独立测评，不做独立评分。
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* ② 换口径复核 */}
-          <div className="rounded-[20px] border border-hc-brand/20 bg-white p-4 shadow-card dark:border-hc-d-line dark:bg-hc-d-card">
-            <div className="flex items-baseline justify-between gap-2">
-              <h3 className="text-body font-bold text-ink dark:text-hc-d-ink">
-                这个结论换个口径还成立吗
-              </h3>
-              <span className={`shrink-0 text-meta ${metaText}`}>{person.code} 档案</span>
-            </div>
-            <div className={`mt-0.5 text-meta ${metaText}`}>来源：《个人健康分析总报告》表 1</div>
-            {archiveCompare ? (
-              <>
-                <div className={`mt-2.5 grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-2'}`}>
-                  <div className="rounded-[14px] border border-hc-brand/20 bg-hc-brand/5 p-3">
-                    <div className="text-meta font-bold text-hc-brand-ink">● 观察结果</div>
-                    <p className={`mt-1 text-meta leading-relaxed ${subText}`}>
-                      {archiveCompare.a}
-                    </p>
-                  </div>
-                  <div className="rounded-[14px] border border-hc-notice/25 bg-hc-notice-tint/60 p-3">
-                    <div className="text-meta font-bold text-hc-notice">◆ 换口径后</div>
-                    <p className={`mt-1 text-meta leading-relaxed ${subText}`}>
-                      {archiveCompare.b}
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-2.5 rounded-[12px] border border-hc-brand/20 bg-hc-brand/6 p-2.5 text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft">
-                  本报告的每个结论都附一次
-                  <b className="font-bold text-ink dark:text-hc-d-ink">敏感性复核</b>
-                  ：换一种统计口径后，结论变不变。若两栏结论相反，说明该结论
-                  <b className="font-bold text-ink dark:text-hc-d-ink">依赖口径</b>
-                  ，不应当作稳定判定。
-                </div>
-              </>
-            ) : (
-              <p className={`mt-2.5 text-meta leading-relaxed ${subText}`}>
-                该档案在《个人健康分析总报告》表 1 中没有对应的对照分析。
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
 
       {/* 屏 2 · 异常摘要（置顶，可从首屏跳转） */}
       <section ref={anomalyRef} className={`rounded-card border p-4 ${card}`}>

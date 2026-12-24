@@ -16,7 +16,7 @@ import type { ThemeMode, ViewportMode } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
 import { buildDisplayScore } from '../engine/watchScore';
 import type { WatchWindow } from '../engine/watchScore';
-import { PDF_DIM_COVERAGE, WATCH_BATCH_INFO } from '../data/watchReportsV2';
+import { PDF_ARCHIVE_COMPARE, PDF_DIM_COVERAGE, WATCH_BATCH_INFO } from '../data/watchReportsV2';
 
 /**
  * 「我」页（第八阶段重做）。
@@ -110,6 +110,12 @@ export function MePage({
 
   /* ── 口径说明 ── */
   const notes = person.notes ?? [];
+
+  /* ── 换口径复核（PDF 表 1）──
+     ⚠️ 第八阶段末：这两个洞察区块已从**报告页**移除（用户要求），
+     数据挪到这里 —— 「我」页本来就是数据溯源页，
+     口径复核属于口径，不属于报告结论。 */
+  const archiveCompare = PDF_ARCHIVE_COMPARE[person.code];
 
   /* ── 11 个健康维度里能算几个（PDF 表 12）── */
   const cov = useMemo(() => {
@@ -326,6 +332,34 @@ export function MePage({
               {notes.length} 条本人口径 + {PDF_CALIBERS.length} 条通用口径
             </span>
           </div>
+
+          {/* 换口径复核 —— 来源：《个人健康分析总报告》表 1。
+              每个结论都附一次敏感性复核：换一种统计口径后，结论变不变。 */}
+          {archiveCompare && (
+            <div className="mt-2.5 rounded-[14px] border border-hc-brand/20 bg-hc-brand/5 p-3">
+              <div className="text-meta font-bold text-hc-brand-ink">
+                这个结论换个口径还成立吗
+                <span className="ml-1 font-normal text-ink-muted">来源：表 1</span>
+              </div>
+              <div className="mt-2 grid gap-2">
+                <div>
+                  <div className="text-meta font-semibold text-ink-soft">观察结果</div>
+                  <p className="mt-0.5 text-meta leading-relaxed text-ink-muted">
+                    {archiveCompare.a}
+                  </p>
+                </div>
+                <div>
+                  <div className="text-meta font-semibold text-hc-notice">换口径后</div>
+                  <p className="mt-0.5 text-meta leading-relaxed text-ink-muted">
+                    {archiveCompare.b}
+                  </p>
+                </div>
+              </div>
+              <p className="mt-2 text-meta leading-relaxed text-ink-muted">
+                两栏结论相反，说明该结论依赖口径，不应当作稳定判定。
+              </p>
+            </div>
+          )}
 
           {notes.length > 0 && (
             <>
