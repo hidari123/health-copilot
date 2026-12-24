@@ -34,17 +34,36 @@ export const SUBJECTS: SubjectSummary[] = WATCH_PERSON_REPORTS.map((p) => ({
   isDemo: false,
 }));
 
+/**
+ * 主驾视角。
+ *
+ * ⚠️ 第八阶段末：原来这里是个**虚构的「演示乘员」**
+ * （FACE_ID_01/02，`isDemo: true`）—— 用户反馈
+ * 「主驾是模拟的人是吧 换成一个真人 比如说是某个信息最全面的人 这7个人里面」。
+ *
+ * 现在主驾 = **F（huanghexiao）**，7 人里信息最全的：
+ *   · 7/8 维度可判定（最高）
+ *   · 核心指标逐日 30/30 天齐全（rhr / sleepMin / spo2Avg / respRate / skinTemp）
+ *   · 15 个逐字段来源 + 12 个平台专有指标
+ *
+ * ⚠️ 「车端演示」指的是**车端行程数据**（来自 scenario.signals），
+ *    那是真的没有 —— 7 位受试者都没有自己的车端行程记录。
+ *    所以 hasCarData 仍是 true，但**人**是真的了。
+ */
 const DRIVER_PERSPECTIVE: SubjectSummary = {
   code: DRIVER_CODE,
-  label: '主驾 · 车端演示',
+  label: '主驾',
   periodStart: '',
   periodEnd: '',
   formatLabel: '车端行程数据',
   grade: 'demo',
   headline: '车端能力演示数据',
   hasCarData: true,
-  isDemo: true,
+  isDemo: false,
 };
+
+/** 主驾视角背后用的真实受试者 code（见 DRIVER_PERSPECTIVE 的说明）。 */
+export const DRIVER_PERSON_CODE = 'F';
 
 /** 顶栏可切换的全部视角：7 位受试者 + 主驾演示 */
 export const PERSPECTIVES: SubjectSummary[] = [...SUBJECTS, DRIVER_PERSPECTIVE];

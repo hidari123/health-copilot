@@ -37,7 +37,8 @@ import { DriverHealthReport } from './components/DriverHealthReport';
 import { HealthReportExportModal } from './components/HealthReportExportModal';
 import { DriverReportPreview, SubjectReportPreview } from './components/HealthReportPreview';
 import { CarDemoBanner } from './components/CarDemoBanner';
-import { DRIVER_CODE, getSubject, SUBJECTS } from './data/subjects';
+import { DRIVER_CODE, DRIVER_PERSON_CODE, getSubject, SUBJECTS } from './data/subjects';
+import { personToScenarioUser } from './data/personToScenarioUser';
 import { WATCH_PERSON_REPORTS } from './data/watchReportsV2';
 import { TrendsSourcesPage } from './components/TrendsSourcesPage';
 import { VoiceChatPage, type AgentToolActionId } from './components/VoiceChatPage';
@@ -162,8 +163,18 @@ export default function App() {
   const [watchWindow, setWatchWindow] = useState<WatchWindow>('whole');
   const subject = getSubject(subjectCode);
   const isDriverView = subjectCode === DRIVER_CODE;
-  const exportPerson =
-    WATCH_PERSON_REPORTS.find((p) => p.code === subjectCode) ?? WATCH_PERSON_REPORTS[0];
+  /* 屏内展示用的受试者数据。
+     ⚠️ 第八阶段末：主驾视角现在背后是**真人 F**（7 人里信息最全的），
+        不再是虚构的「演示乘员」—— 用户要求「换成一个真人」。
+        车端行程数据（scenario.signals）仍然是演示的，因为 7 人都没有车端记录。 */
+  const exportPerson = useMemo(() => {
+    const code = isDriverView ? DRIVER_PERSON_CODE : subjectCode;
+    return (
+      WATCH_PERSON_REPORTS.find((p) => p.code === code) ??
+      WATCH_PERSON_REPORTS.find((p) => p.code === DRIVER_PERSON_CODE) ??
+      WATCH_PERSON_REPORTS[0]
+    );
+  }, [subjectCode, isDriverView]);
   const [healthExportOpen, setHealthExportOpen] = useState(false);
   /* 行程报告导出（车端 → 用户手机）。
      ⚠️ 入口在外侧产品栏的「报告输出」下拉 —— 屏内不放产品按钮（第八阶段 P13）。
@@ -457,13 +468,21 @@ export default function App() {
   );
 
   const effectiveScenario = useMemo(() => {
-    if (!respSynthResult) return scenario;
-    return {
-      ...scenario,
-      signals: respSynthResult.points,
-      user: { ...scenario.user, baselineRR: respSynthResult.baselineRr },
-    };
-  }, [scenario, respSynthResult]);
+    /* ⚠️ 第八阶段末：主驾视角背后换成**真人**（F / huanghexiao）。
+       原来用的是虚构的「演示乘员」（FACE_ID_01/02）。
+       姓名、基线（静息心率 / PRV / 呼吸率）都从真实档案推导。
+
+       ⚠️ 车端行程信号仍是 scenario.signals —— 7 位受试者都没有自己的
+       车端行程记录，那部分还是演示数据。 */
+    const base = respSynthResult ? { ...scenario, signals: respSynthResult.points } : scenario;
+    const user = isDriverView
+      ? personToScenarioUser(exportPerson, {
+          ...base.user,
+          ...(respSynthResult ? { baselineRR: respSynthResult.baselineRr } : {}),
+        })
+      : base.user;
+    return { ...base, user };
+  }, [scenario, respSynthResult, isDriverView, exportPerson]);
 
   const respSynthNote = respSynthResult
     ? `合成数据（${respSynthResult.label}），非实测`
@@ -1074,7 +1093,9 @@ export default function App() {
               {activeTab === 'overview' &&
                 (isDriverView ? (
                   <OverviewPage
-                    scenario={scenario}
+                    /* ⚠️ 用 effectiveScenario 而不是 scenario ——
+                       主驾视角下它的 user 才是**真人**（F / huanghexiao）。 */
+                    scenario={effectiveScenario}
                     score={scoreBreakdown}
                     modules={moduleCards}
                     watchConnected={effectiveWatchConnected}
@@ -1257,8 +1278,6 @@ export default function App() {
                   score={scoreBreakdown}
                   watchConnected={effectiveWatchConnected}
                   hasMedicalHistory={effectiveHasMedical}
-                  modelTier={modelTier}
-                  llmConfig={llmConfig}
                   messages={messages}
                   isSending={isSending}
                   onSendMessage={handleSendChat}

@@ -19,7 +19,6 @@ import {
   RotateCcw,
   Send,
   ShieldAlert,
-  ShieldCheck,
   Sparkles,
   User,
   Volume2,
@@ -33,8 +32,6 @@ import type {
   ChatMessage,
   DemoScenario,
   DualTrackScoreBreakdown,
-  LLMConfig,
-  ModelTier,
   SignalQualityReport,
   ThemeMode,
   ViewportMode,
@@ -55,8 +52,6 @@ interface VoiceChatPageProps {
   score: DualTrackScoreBreakdown;
   watchConnected: boolean;
   hasMedicalHistory: boolean;
-  modelTier: ModelTier;
-  llmConfig: LLMConfig;
   messages: ChatMessage[];
   isSending: boolean;
   onSendMessage: (text: string) => void;
@@ -96,8 +91,6 @@ export function VoiceChatPage({
   score,
   watchConnected,
   hasMedicalHistory,
-  modelTier,
-  llmConfig,
   messages,
   isSending,
   onSendMessage,
