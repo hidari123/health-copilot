@@ -1229,6 +1229,7 @@ export default function App() {
                   onImportCheckup={handleImportCheckup}
                   viewport={effectiveViewport}
                   theme={theme}
+                  person={exportPerson}
                 />
               )}
 

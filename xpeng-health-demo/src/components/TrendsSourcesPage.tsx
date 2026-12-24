@@ -24,6 +24,9 @@ import type {
   ThemeMode,
   ViewportMode,
 } from '../types/health';
+import type { WatchPersonReport } from '../types/watchReport';
+import { HcSparkline } from '../design/components/HcSparkline';
+import { HcCompletenessRow, splitLabel } from '../design/components/hcUi';
 
 interface TrendsSourcesPageProps {
   scenario: DemoScenario;
@@ -37,6 +40,8 @@ interface TrendsSourcesPageProps {
   onImportCheckup: () => void;
   viewport: ViewportMode;
   theme: ThemeMode;
+  /** 受试者（可穿戴周期数据）—— 有值时在最上面展示逐日趋势与完整度 */
+  person?: WatchPersonReport | null;
 }
 
 type PeriodKey = 'daily' | 'weekly' | 'monthly';
@@ -68,6 +73,7 @@ export function TrendsSourcesPage({
   onImportCheckup,
   viewport,
   theme,
+  person,
 }: TrendsSourcesPageProps) {
   const isDark = theme === 'dark';
   // ⚠️ ECharts 走 canvas 2D —— 不认 CSS 变量（非法值被静默忽略 → 渲染成黑色）
@@ -280,8 +286,128 @@ export function TrendsSourcesPage({
     }, 950);
   };
 
+  /* ══ 受试者逐日趋势（第八阶段）═════════════════════════════════
+     车机视角的「多周期生理漂移」是演示场景数据（scenario），
+     和受试者报告页的真实数据不是一回事。
+     受试者视角下这一页要展示**这个人的真实逐日数据**：
+       ① 3 个关键指标的 sparkline（缺失日灰柱 + 虚线 + 端点圆点）
+       ② 每个指标的完整度热力条（哪天有数据）
+     这两块是新数据最有说服力的地方 —— 原来的趋势页全是模拟曲线。 */
+  const subjectDaily = useMemo(() => {
+    if (!person) return null;
+    const daily = person.daily ?? [];
+    if (!daily.length) return null;
+
+    /* 3 个关键指标：静息心率 / SDNN / 步数 —— 和总览页首屏保持一致 */
+    const KEY = ['rhr', 'sdnn', 'steps'] as const;
+    const metrics = KEY.map((field) => {
+      const values = daily.map((d) => {
+        const v = (d as unknown as Record<string, unknown>)[field];
+        return typeof v === 'number' && Number.isFinite(v) ? v : null;
+      });
+      const present = values.filter((v): v is number => v != null);
+      /* 指标名从 dims 里取（带单位），没取到就用字段名兜底 */
+      let label = field;
+      for (const dim of person.dims) {
+        const row = dim.rows.find((r) => r.field === field);
+        if (row) {
+          label = row.label;
+          break;
+        }
+      }
+      return {
+        field,
+        label,
+        values,
+        have: present.length,
+        total: daily.length,
+        avg: present.length ? present.reduce((a, b) => a + b, 0) / present.length : null,
+      };
+    }).filter((m) => m.have > 0);
+
+    /* 完整度热力：取每个维度里有效天最多的那批字段 */
+    const completeness = person.dims.flatMap((dim) =>
+      dim.rows
+        .filter((r) => r.days != null && r.days > 0)
+        .slice(0, 1)
+        .map((r) => ({ name: splitLabel(r.label).name, have: r.days!, total: daily.length })),
+    ).slice(0, 6);
+
+    return { daily, metrics, completeness };
+  }, [person]);
+
   return (
     <div className="space-y-4">
+      {/* ══ 受试者逐日趋势（第八阶段新增）══ */}
+      {subjectDaily && subjectDaily.metrics.length > 0 && (
+        <section className={`rounded-[20px] border p-4 ${cardSurface}`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="hc-card-title text-ink dark:text-hc-d-ink">逐日趋势</h2>
+            <span className="text-meta text-ink-muted">
+              {person?.period.start} ~ {person?.period.end} · {subjectDaily.daily.length} 天
+            </span>
+          </div>
+
+          {/* ① 3 个关键指标 sparkline */}
+          <div className={`mt-3 grid gap-2.5 ${isMobile ? 'grid-cols-1' : 'grid-cols-3'}`}>
+            {subjectDaily.metrics.map((m) => {
+              const { name } = splitLabel(m.label);
+              const unit = (m.label.match(/\((.*?)\)/) ?? ['', ''])[1];
+              return (
+                <div
+                  key={m.field}
+                  className="rounded-[16px] border border-hc-brand/20 bg-white p-3 dark:border-hc-d-line dark:bg-hc-d-card"
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="truncate text-meta font-semibold text-ink-soft dark:text-hc-d-ink-soft">
+                      {name}
+                    </span>
+                    <span className="shrink-0 text-meta tabular-nums text-ink-muted dark:text-hc-d-ink-mute">
+                      {m.have}/{m.total} 天
+                    </span>
+                  </div>
+                  <div className="mt-0.5 flex items-baseline gap-1">
+                    <span className="text-verdict font-bold tabular-nums leading-none text-ink dark:text-hc-d-ink">
+                      {m.avg == null ? '—' : m.avg.toFixed(1)}
+                    </span>
+                    {unit && (
+                      <span className="text-meta text-ink-muted dark:text-hc-d-ink-mute">{unit}</span>
+                    )}
+                    <span className="ml-auto text-meta text-ink-muted dark:text-hc-d-ink-mute">均值</span>
+                  </div>
+                  <HcSparkline
+                    field={m.field}
+                    values={m.values}
+                    width={320}
+                    height={36}
+                    className="mt-2 h-9 w-full"
+                  />
+                </div>
+              );
+            })}
+          </div>
+
+          {/* ② 完整度热力条 */}
+          {subjectDaily.completeness.length > 0 && (
+            <div className="mt-3 border-t border-hc-brand/15 pt-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-meta font-semibold text-ink-soft dark:text-hc-d-ink-soft">
+                  数据完整度
+                </span>
+                <span className="text-meta text-ink-muted dark:text-hc-d-ink-mute">
+                  每格 = 一天
+                </span>
+              </div>
+              <div className="mt-2 space-y-1.5">
+                {subjectDaily.completeness.map((c) => (
+                  <HcCompletenessRow key={c.name} name={c.name} have={c.have} total={c.total} />
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* 多周期趋势图 */}
       <div className={`hc-grid-wrap rounded-card border p-4 ${cardSurface}`}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

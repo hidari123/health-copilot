@@ -467,7 +467,9 @@ export function HcCompletenessRow({
 }) {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="w-16 shrink-0 truncate text-meta text-ink-soft dark:text-hc-d-ink-soft">
+      {/* ⚠️ 名称列 64 → 96px —— 「静息心率」4 字 × 20px = 80px，
+          64px 会截成「静息…」（实测）。 */}
+      <span className="w-24 shrink-0 truncate text-meta text-ink-soft dark:text-hc-d-ink-soft">
         {name}
       </span>
       <span className="flex flex-1 gap-0.5" aria-hidden>
