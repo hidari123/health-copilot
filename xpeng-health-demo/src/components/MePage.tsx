@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   Users,
   Bell,
-  FileWarning,
 } from 'lucide-react';
 import { CoverageBar, DemoOnly, InfoTip } from '../design';
 import { DemoNote } from '../design/ReviewMode';
@@ -66,29 +65,6 @@ export function MePage({
   const card = isDark
     ? 'border-hc-d-line bg-hc-d-card text-slate-100'
     : 'border-hc-line bg-white text-hc-ink dark:text-hc-d-ink shadow-card';
-
-  /* ── 数据来源：按文件去重（同一文件里的多个指标只算一个来源）──
-     ⚠️ `person.sources` 是 **Map**（键=字段名），不是数组 ——
-     直接 `for...of` 会抛「person.sources is not iterable」。 */
-  const sourceEntries = useMemo(() => Object.values(person.sources ?? {}), [person.sources]);
-
-  const sources = useMemo(() => {
-    /* ⚠️ 标签也要去重 —— hrAvg/hrMin/hrMax 三个字段的 label 都是
-       「平台心率日聚合表」，不去重会显示成
-       「平台心率日聚合表 · 平台心率日聚合表 · 平台心率日聚合表」。 */
-    const byFile = new Map<string, { file: string; labels: string[]; fields: number }>();
-    for (const s of sourceEntries) {
-      const key = s.file || s.label;
-      const cur = byFile.get(key);
-      if (cur) {
-        cur.fields += 1;
-        if (!cur.labels.includes(s.label)) cur.labels.push(s.label);
-      } else {
-        byFile.set(key, { file: s.file, labels: [s.label], fields: 1 });
-      }
-    }
-    return [...byFile.values()].sort((a, b) => a.file.localeCompare(b.file));
-  }, [sourceEntries]);
 
   const rows: {
     key: string;
@@ -219,104 +195,34 @@ export function MePage({
         </div>
       </section>
 
-      {/* ══ ① 数据来源 ══ */}
-      <section className={`rounded-[20px] border p-4 ${card}`}>
-        <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-body font-bold text-ink dark:text-hc-d-ink">这份报告用了哪些数据</h3>
-          <span className="shrink-0 text-meta text-ink-muted">
-            {sources.length} 个文件 · {sourceEntries.length} 个字段
-          </span>
-        </div>
+      {/* ⚠️ 第八阶段末：「这份报告用了哪些数据」「哪些数据没算进去」
+          「本批规模」三个区块**已按用户要求删除**。
+          逐字段来源清单（文件名 + 指标）、未纳入清单、批次规模都太技术化了，
+          不是「我」页该给的东西。
+          数据本身没丢 —— sources / unused 仍在数据层，报告页和导出里还用。 */}
 
-        {sources.length === 0 ? (
-          /* ⚠️ A/B/D 的 sources 是空的（people.json 没给逐字段来源）——
-             设计稿 §3.5 规定回退到 copy.sourceNote，
-             不能显示成「没有来源」—— 那会让用户以为数据没有出处。 */
-          <p className="mt-2 text-meta leading-relaxed text-ink-soft dark:text-hc-d-ink-soft">
-            {person.copy?.sourceNote ?? '该档案没有逐字段来源清单 —— 导出文件本身即单一来源。'}
-          </p>
-        ) : (
-          <ul className="mt-2 space-y-1.5">
-            {sources.map((s) => (
-              <li key={s.file} className="flex items-baseline gap-2">
-                <code
-                  className="shrink-0 truncate rounded bg-hc-brand/10 px-1.5 py-0.5 font-mono text-meta text-hc-brand-ink"
-                  title={s.file}
-                >
-                  {s.file}
-                </code>
-                <span className="min-w-0 flex-1 truncate text-meta text-ink-muted">
-                  {s.labels.join(' · ')}
-                  {s.fields > s.labels.length && `（${s.fields} 个指标）`}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {/* 本批规模 —— 这批数据一共多大 */}
-        <div className="mt-2.5 border-t border-hc-brand/15 pt-2 text-meta text-ink-muted dark:text-hc-d-ink-mute">
-          本批规模　{WATCH_BATCH_INFO.files} 个文件（{WATCH_BATCH_INFO.filesWithData} 含数据）·
-          {WATCH_BATCH_INFO.rows.toLocaleString('en-US')} 行
-        </div>
-
-        {/* 平台专有字段（E/F 才有）*/}
-        {(person.extras?.length ?? 0) > 0 && (
-          <div className="mt-2.5 border-t border-hc-brand/15 pt-2">
-            <div className="text-meta font-semibold text-ink-soft dark:text-hc-d-ink-soft">
-              平台专有字段（不参与维度计分）
-            </div>
-            <div className="mt-1 flex flex-wrap gap-1.5">
-              {person.extras!.map((e) => (
-                <span
-                  key={e.label}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-hc-brand/10 px-2.5 py-1 text-meta text-ink-soft dark:text-hc-d-ink-soft"
-                  title={e.note}
-                >
-                  {e.label}
-                  <b className="font-bold tabular-nums text-ink dark:text-hc-d-ink">
-                    {e.value}
-                    {e.unit}
-                  </b>
-                </span>
-              ))}
-            </div>
+      {/* 平台专有字段（E/F 才有）*/}
+      {(person.extras?.length ?? 0) > 0 && (
+        <div className="mt-2.5 border-t border-hc-brand/15 pt-2">
+          <div className="text-meta font-semibold text-ink-soft dark:text-hc-d-ink-soft">
+            平台专有字段（不参与维度计分）
           </div>
-        )}
-      </section>
-
-      {/* ══ ② 未纳入 ══ */}
-      {(person.unused?.length ?? 0) > 0 && (
-        <section className={`rounded-[20px] border p-4 ${card}`}>
-          <div className="flex items-baseline justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-body font-bold text-ink dark:text-hc-d-ink">
-              <FileWarning className="h-4 w-4 shrink-0 text-hc-notice" aria-hidden="true" />
-              哪些数据没算进去
-            </h3>
-            <span className="shrink-0 text-meta text-ink-muted">{person.unused!.length} 项</span>
-          </div>
-          {/* ⚠️ 手机竖屏（386px）三列（名称 | 原因 | 文件）放不下 ——
-              原因文字被挤成 4 行竖排（实测「最大摄氧量 VO2max 仅 4 条记 / 录，不足以 / 形成个人对 / 照与本周期」）。
-              手机上改成两层：名称 + 文件一行，原因独占一行。 */}
-          <ul className="mt-2 space-y-2">
-            {person.unused!.map((u) => (
-              <li key={u.label} className="text-meta leading-relaxed">
-                <div className="flex items-baseline gap-2">
-                  <span className="min-w-0 flex-1 font-medium text-ink-soft dark:text-hc-d-ink-soft">
-                    {u.label}
-                  </span>
-                  <code
-                    className="shrink-0 truncate font-mono text-meta text-ink-muted"
-                    title={u.file}
-                  >
-                    {u.file}
-                  </code>
-                </div>
-                <div className="mt-0.5 text-ink-muted">{u.why}</div>
-              </li>
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {person.extras!.map((e) => (
+              <span
+                key={e.label}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-hc-brand/10 px-2.5 py-1 text-meta text-ink-soft dark:text-hc-d-ink-soft"
+                title={e.note}
+              >
+                {e.label}
+                <b className="font-bold tabular-nums text-ink dark:text-hc-d-ink">
+                  {e.value}
+                  {e.unit}
+                </b>
+              </span>
             ))}
-          </ul>
-        </section>
+          </div>
+        </div>
       )}
 
       {/* ══ 入口列表 ══ */}

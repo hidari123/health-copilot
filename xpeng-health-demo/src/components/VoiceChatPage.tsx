@@ -231,6 +231,21 @@ export function VoiceChatPage({
   const [executedActionKeys, setExecutedActionKeys] = useState<string[]>([]);
   const [expandedAuditIds, setExpandedAuditIds] = useState<string[]>([]);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  /* ══ 「猜你想问」插在哪 ══
+     ⚠️ 第八阶段末修：原来它在**消息流最末尾**，用户问完话后
+     AI 的回复被它压在下面看不见（用户：「ai的回复在猜你想问上面 都看不到了」）。
+
+     现在插在**最后一条用户消息之后** —— 也就是用户刚问的那句话下面，
+     AI 的回复在它下面，回复永远可见。
+     还没有用户消息时（空对话），插在最上面（欢迎语之后）。 */
+  const lastUserMsgIdx = useMemo(() => {
+    for (let i = messages.length - 1; i >= 0; i -= 1) {
+      if (messages[i].role === 'user') return i;
+    }
+    return -1;
+  }, [messages]);
+  const showGuess = suggestionChips.length > 0 && !messages.some((m) => m.isStreaming);
   /** 消息流容器 —— 只滚它，不滚外层页面。 */
   const messageListRef = useRef<HTMLDivElement | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
@@ -635,7 +650,7 @@ export function VoiceChatPage({
 
         {/* 消息流 */}
         <div ref={messageListRef} className="flex-1 space-y-3.5 overflow-y-auto p-4">
-          {messages.map((msg) => {
+          {messages.map((msg, msgIdx) => {
             const isUser = msg.role === 'user';
             const auditExpanded = expandedAuditIds.includes(msg.id);
             const hasAuditDetails =
@@ -648,7 +663,7 @@ export function VoiceChatPage({
             return (
               <div
                 key={msg.id}
-                className={`flex gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
+                className={`flex flex-wrap gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
                 {!isUser && (
                   <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-hc-brand text-white">
@@ -961,36 +976,47 @@ export function VoiceChatPage({
                     <User className="h-3.5 w-3.5" />
                   </div>
                 )}
+
+                {/* 猜你想问 —— 紧跟在**最后一条用户消息**下面。
+                    放在消息根 div 内部（w-full 撑满一行），所以它跟消息一起
+                    在同一条流里滚动，不会把 AI 的回复顶到屏幕外。 */}
+                {showGuess && msgIdx === lastUserMsgIdx && (
+                  <div className="w-full basis-full rounded-[14px] border border-hc-brand/20 bg-hc-brand/6 px-3 py-2.5">
+                    <div className="mb-1.5 flex items-center gap-1.5 text-meta font-semibold text-hc-brand-ink">
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      猜你想问
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {suggestionChips.map((q) => (
+                        <button
+                          key={q}
+                          type="button"
+                          onClick={() => {
+                            setInput(q);
+                            handleSend(q);
+                          }}
+                          className="rounded-full border border-hc-brand/25 bg-white px-3 py-1.5 text-meta font-medium text-hc-ink-soft transition hover:border-hc-brand hover:text-hc-brand-ink dark:border-hc-d-line dark:bg-hc-d-card dark:text-slate-300"
+                        >
+                          {q}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
-          {/* 猜你想问 —— **在对话流里面**，不是固定在底部。
-              ⚠️ 第八阶段末：原来固定在输入框上方，把对话区挤没了
-              （用户：「显示：猜你想问：而不是固定在最下方 给对话流留出位置」）。
-              现在它跟着消息流滚动，问完一轮就自然上去了。 */}
-          {suggestionChips.length > 0 && (
-            <div className="mt-3 rounded-[14px] border border-hc-brand/20 bg-hc-brand/6 px-3 py-2.5">
-              <div className="mb-1.5 flex items-center gap-1.5 text-meta font-semibold text-hc-brand-ink">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                猜你想问
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {suggestionChips.map((q) => (
-                  <button
-                    key={q}
-                    type="button"
-                    onClick={() => {
-                      setInput(q);
-                      handleSend(q);
-                    }}
-                    className="rounded-full border border-hc-brand/25 bg-white px-3 py-1.5 text-meta font-medium text-hc-ink-soft transition hover:border-hc-brand hover:text-hc-brand-ink dark:border-hc-d-line dark:bg-hc-d-card dark:text-slate-300"
-                  >
-                    {q}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+
+          {/* ══ 猜你想问 —— 插在**最后一条用户消息之后**、AI 回复之前 ══
+              ⚠️ 第八阶段末修：原来它在**消息流的最末尾**（所有回复之后），
+              所以用户刚问完话、AI 正在回复时，它就压在回复**下面**，
+              最新那条回复被顶到屏幕外看不见了
+              （用户：「猜你想问不要一直固定在对话流最下方啊 跟着一起滚动
+              现在用户问了话 ai的回复在猜你想问上面 都看不到了」）。
+
+              现在：它跟着消息流走，出现在**用户刚问的那句话下面**，
+              AI 的回复在它**下面** —— 回复永远可见。
+              且只在**没有正在流式输出**时显示（避免回复还在生成就跳提示）。 */}
           <div ref={bottomRef} />
         </div>
 
