@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { CoverageBar, DemoOnly, InfoTip } from '../design';
 import { DemoNote } from '../design/ReviewMode';
+import { HcAgeEstimateCard } from '../design/components/HcAgeEstimateCard';
 import type { ThemeMode, ViewportMode } from '../types/health';
 import type { WatchPersonReport } from '../types/watchReport';
 import { buildDisplayScore } from '../engine/watchScore';
@@ -180,6 +181,19 @@ export function MePage({
             total={person.period.days}
             note={`${score.judged}/${score.dimCount} 个维度可判定`}
           />
+        </div>
+
+        {/* ══ 估算年龄范围 ══
+            ⚠️ 第八阶段末新增。这是**粗筛**，不是测量：
+              · 10 岁一档，不给点估计
+              · 单信号（深睡占比），误差约 ±10–15 岁
+              · 数据不足的人显示「数据不足」+ 差多少
+            叫「估算年龄范围」**不叫「生物年龄」** —— 生物年龄是临床概念，
+            需要经过验证的算法；这里只是按深睡占比做的粗分档。
+
+            唯一校验点是 D（zlc，真实 26 岁）→ 引擎层有测试锁住。 */}
+        <div className="mt-3">
+          <HcAgeEstimateCard person={person} isDark={isDark} />
         </div>
       </section>
 
