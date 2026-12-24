@@ -39,11 +39,11 @@ const STATUS_LABEL: Record<WatchDimStatus, string> = {
 
 const STATUS_COLOR: Record<WatchDimStatus, string> = {
   ok: 'var(--hc-data-1)',
-  attention: '#B54708',
-  notice: '#1A6089',
+  attention: '#C4314E',
+  notice: '#E8963A',
   not_judged: 'var(--hc-ink-mute)',
   insufficient: 'var(--hc-ink-mute)',
-  missing: '#CBD5E1',
+  missing: '#E3E7EA',
 };
 
 const GRADE_LABEL: Record<WatchGrade, string> = {
@@ -55,12 +55,43 @@ const GRADE_LABEL: Record<WatchGrade, string> = {
 
 const GRADE_COLOR: Record<WatchGrade, string> = {
   ok: 'var(--hc-data-1)',
-  notice: '#1A6089',
-  attention: '#B54708',
+  notice: '#E8963A',
+  attention: '#C4314E',
   insufficient: 'var(--hc-ink-mute)',
 };
 
 const BASE_STYLE = `
+/* ══════════════════════════════════════════════════════════════════════
+   ★ 独立导出 HTML 的 CSS 变量（第八阶段色板）
+   ⚠️ **必须在这里定义** —— 导出的是一个**自包含 HTML 文件**，
+   拿出去以后没有 index.css，没有 :root 变量，
+   所有 var(--hc-*) 都会失效（body 背景变白、文字变黑、
+   图形色退回浏览器默认）。
+   实测：加之前导出的 PDF 是「白底 + 蓝条 + 橙色环」，
+   和屏内的 teal 完全不是一套。
+
+   数值与 src/index.css 的 :root 保持一致（第八阶段浅蓝绿 + teal）。
+   ⚠️ 改 index.css 时这里也要同步改。
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  --hc-brand:#0B7A6E;
+  --hc-brand-ink:#0B7A6E;
+  --hc-brand-tint:#E3F2F0;
+  --hc-data-1:#0D9488;
+  --hc-data-2:#2568C1;
+  --hc-data-3:#7B6FE8;
+  --hc-canvas:#EAF4F7;
+  --hc-sunken:#DFEAEF;
+  --hc-card:#FFFFFF;
+  --hc-line:#D6E5EA;
+  --hc-ink:#1A1A1A;
+  --hc-ink-soft:#5A5A5A;
+  --hc-ink-mid:#555F66;
+  --hc-ink-mute:#6E6E6E;
+  --hc-vital:#0B7A6E;
+  --hc-notice:#A85B05;
+  --hc-risk:#C4314E;
+}
 *{box-sizing:border-box}
 body{margin:0;padding:24px;background:var(--hc-sunken);color:var(--hc-ink);
   font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:14px;line-height:1.6}
@@ -70,9 +101,9 @@ h2{font-size:16px;margin:0 0 10px;color:var(--hc-brand)}
 h3{font-size:14px;margin:0 0 6px}
 p{margin:6px 0}
 .muted{color:var(--hc-ink-mute);font-size:13px}
-.tag{display:inline-block;border:1px solid #CBD5E1;border-radius:999px;padding:1px 10px;font-size:12px;color:var(--hc-ink-soft);margin-right:6px}
-.tag.warn{border-color:#F59E0B;background:#FFFBEB;color:#92400E}
-.tag.ok{border-color:#A7F3D0;background:#ECFDF5;color:#065F46}
+.tag{display:inline-block;border:1px solid #D6E5EA;border-radius:999px;padding:1px 10px;font-size:12px;color:var(--hc-ink-soft);margin-right:6px}
+.tag.warn{border-color:#E8963A;background:#FBF1E3;color:#A85B05}
+.tag.ok{border-color:#0D9488;background:#E3F2F0;color:#0B7A6E}
 header{border-bottom:1px solid var(--hc-line);padding-bottom:14px;margin-bottom:18px}
 section{margin:18px 0;padding:16px 18px;border:1px solid var(--hc-line);border-radius:14px;break-inside:avoid}
 .hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
@@ -201,7 +232,19 @@ export function buildWatchReportHtml(person: WatchPersonReport): string {
      规则分兜底，屏内导出必然一致。 */
   const score = buildDisplayScore(person, 'whole');
   const rule = score.rule;
-  const gradeColor = GRADE_COLOR[person.grade];
+  /* ⚠️ 分数环的颜色跟着**分数**走，不跟评级走。
+     7 位受试者在 people.json 里评级都是「attention」，
+     但 A 的总分 79 属于「提示」档 ——
+     用评级色会出现「环是红的（差）、旁边 79 分（提示）」的自相矛盾。
+     屏内（SubjectOverviewPage 的 ScoreRingMini）也是按分数着色的。 */
+  const scoreColor =
+    score.total == null
+      ? GRADE_COLOR.insufficient
+      : score.total >= 90
+        ? '#0B7A6E'
+        : score.total >= 70
+          ? '#E8963A'
+          : '#C4314E';
   const reportNo = `HR-${person.code}-${person.period.end.replace(/-/g, '')}`;
 
   const dimRows = score.dims
@@ -249,7 +292,7 @@ ${rule.factors
     const src = fieldSource(person.code, m.field as string);
     return `<div class="chart">
   <div class="cap">${esc(m.label)}（${esc(m.unit)}）</div>
-  ${lineSvg(values, labels, { unit: m.unit, color: gradeColor })}
+  ${lineSvg(values, labels, { unit: m.unit, color: scoreColor })}
   <div class="muted">${esc(stats(values))}</div>
   <div class="muted">${src ? `来源：${esc(src.label)}（${esc(src.file)}）` : ''}</div>
 </div>`;
@@ -291,7 +334,7 @@ ${rule.factors
       score.total != null ? score.total : score.coveragePct,
       score.total != null ? String(score.total) : `${score.coveragePct}%`,
       score.total != null ? '总分' : '维度覆盖',
-      gradeColor,
+      scoreColor,
     )}
     <div class="txt">
       <div class="headline">${esc(person.copy.headline)}</div>
